@@ -2,7 +2,7 @@
 
 > React components that look like Windows 95 and 98: windows, taskbar, menus, dialogs and form controls, typed and tree-shakable.
 
-Version 1.6.0. Install with `npm install retro-react`. Needs React 18 or 19. Every component is a named export of `retro-react`, for example `import { Button, Window } from 'retro-react'`. There is no provider to add and no stylesheet to import.
+Version 2.0.0. Install with `npm install retro-react`. Needs React 18 or 19. Every component is a named export of `retro-react`, for example `import { Button, Window } from 'retro-react'`. There is no provider to add and no stylesheet to import.
 
 ## Conventions
 
