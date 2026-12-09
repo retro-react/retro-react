@@ -1,4 +1,4 @@
-import { create } from '@storybook/theming';
+import { create } from 'storybook/theming';
 import {
 	PRIMARY,
 	VGA_BLACK,
@@ -26,8 +26,7 @@ export default create({
 	barHoverColor: '#3030c0',
 
 	// Typography
-	fontBase:
-		'"MS Sans Serif", "Tahoma", "Geneva", "Verdana", sans-serif',
+	fontBase: '"MS Sans Serif", "Tahoma", "Geneva", "Verdana", sans-serif',
 	fontCode: '"Courier New", "Consolas", "Monaco", monospace',
 
 	textColor: VGA_BLACK,

@@ -1,7 +1,6 @@
-import { INITIAL_VIEWPORTS } from '@storybook/addon-viewport';
+import { INITIAL_VIEWPORTS } from 'storybook/viewport';
 
 export const parameters = {
-	actions: { argTypesRegex: '^on[A-Z].*' },
 	viewport: {
 		viewports: INITIAL_VIEWPORTS,
 	},
@@ -26,7 +25,12 @@ export const parameters = {
 		storySort: {
 			order: [
 				'Overview',
-				['Introduction', 'Retro Components', 'Retro Design Patterns', 'Global Styles'],
+				[
+					'Introduction',
+					'Retro Components',
+					'Retro Design Patterns',
+					'Global Styles',
+				],
 				'Layout',
 				'Data Display',
 				'Forms',
