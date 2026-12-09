@@ -1,127 +1,154 @@
 # retro-react
 
-[![npm version](https://badge.fury.io/js/retro-react.svg)](https://www.npmjs.com/package/retro-react)
-[![npm license](https://img.shields.io/npm/l/retro-react.svg)](https://www.npmjs.com/package/retro-react)
+[![npm version](https://img.shields.io/npm/v/retro-react.svg)](https://www.npmjs.com/package/retro-react)
+[![CI](https://github.com/retro-react/retro-react/actions/workflows/ci.yml/badge.svg)](https://github.com/retro-react/retro-react/actions/workflows/ci.yml)
+[![license](https://img.shields.io/npm/l/retro-react.svg)](./LICENSE)
 
-A React component library that looks like Windows 95 / 98. 50+ typed, tree-shakable components with classic 3D bevels and sharp pixel edges. Includes the usual lineup (buttons, inputs, modals, tabs, accordions, tables, trees, popovers, alerts) plus one-of-a-kind retro pieces like `Pager`, `CRT`, `Terminal`, `WordArt`, `Marquee`, `TypewriterText`, and `SevenSegmentDisplay`.
+React components that look like Windows 95 and 98. Grey bevels, navy title bars, dotted focus rectangles, and a taskbar with a Start menu if you want to go all the way.
 
-![retro-react hero](https://raw.githubusercontent.com/retro-react/retro-react/main/docs/images/hero.png)
+![A desktop built with retro-react: taskbar, Start menu, desktop icons and two windows](https://raw.githubusercontent.com/retro-react/retro-react/main/docs/images/hero.png)
 
 [Live demo and docs](https://retro-react.github.io/retro-react/?path=/docs/overview-introduction--docs/)
-
-## Highlights
-
-- Looks like Win 9x. Sunken / raised / pressed bevels, system fonts, navy-and-silver palette, no rounded corners.
-- Installs with one command. No peer-dep dance, no theme provider, no global CSS.
-- Tree-shakable. `sideEffects: false`, single ESM + CJS entry. Your bundler only ships what you import.
-- TypeScript-first. Strict types ship with the package and work with `tsc`, Vite, Next.js, Remix.
-- Controlled and uncontrolled. Every form-style component supports both.
-- Accessible by default. Focus trap on dialogs, ARIA on combobox / tree / tabs / menu, full keyboard nav.
-- Works in React Server Components. The bundle ships with `"use client"` so it drops into Next.js App Router without setup.
-- React 16.8 through 19 as the only peer dependency.
 
 ## Install
 
 ```bash
 npm install retro-react
-# or
-yarn add retro-react
-# or
-pnpm add retro-react
 ```
 
-That's it. `@emotion/react`, `@emotion/styled`, and `theme-ui` install transitively. No provider setup required.
+It needs React 18 or 19. There is no provider to wrap your app in and no stylesheet to import.
 
-## Quick start
+## Usage
 
 ```tsx
-import { Button, Card, Input, Modal } from 'retro-react';
 import { useState } from 'react';
+import { Button, MessageBox, Window } from 'retro-react';
 
 export default function App() {
-	const [open, setOpen] = useState(false);
+	const [asking, setAsking] = useState(false);
 
 	return (
-		<Card header="Sign in">
-			<Input placeholder="Username" />
-			<Button variant="primary" onClick={() => setOpen(true)}>
-				OK
-			</Button>
-			<Button variant="outline">Cancel</Button>
+		<Window title="Untitled - Notepad" onClose={() => setAsking(true)}>
+			<Button onClick={() => setAsking(true)}>Exit</Button>
 
-			<Modal open={open} onClose={() => setOpen(false)} title="Welcome">
-				<p>Logged in.</p>
-			</Modal>
-		</Card>
+			<MessageBox
+				open={asking}
+				title="Notepad"
+				icon="warning"
+				buttons="yesNoCancel"
+				onAction={(action) => console.log(action)}
+				onClose={() => setAsking(false)}
+			>
+				Do you want to save the changes?
+			</MessageBox>
+		</Window>
 	);
 }
 ```
 
-## What's in the box
+## Components
 
-![Buttons, forms, and chips](https://raw.githubusercontent.com/retro-react/retro-react/main/docs/images/buttons-and-forms.png)
+![Dialogs built from group boxes, radios, a spin field, a calendar and a menu bar](https://raw.githubusercontent.com/retro-react/retro-react/main/docs/images/forms-and-dialogs.png)
 
-Buttons and actions: `Button`, `ButtonGroup`, `ToggleButton`, `ToggleButtonGroup`, `Chip`.
+Desktop shell: `Taskbar`, `StartMenu`, `TaskbarButton`, `TaskbarClock`, `DesktopIcon`, `Window`.
 
-Form controls: `Input`, `PasswordInput`, `Select`, `Autocomplete`, `Checkbox`, `Radio`, `Switch`, `Slider`, `DocumentUpload`.
+Menus and dialogs: `Menubar`, `Menu`, `ContextMenu`, `MessageBox`, `Modal`, `Drawer`, `Popover`, `Tooltip`.
 
-Data display: `Table`, `Statistics`, `Avatar`, `Badge`, `Tree`, `SevenSegmentDisplay`, `Carousel`.
+App chrome: `Toolbar`, `StatusBar`, `ListView`, `Tree`, `Tabs`, `Navbar`, `Breadcrumbs`, `Scrollbar`.
 
-Feedback and status: `Alert`, `ProgressBar`, `Spinner`, `Skeleton`, `Stepper`.
+Form controls: `Button`, `ButtonGroup`, `ToggleButton`, `Input`, `PasswordInput`, `TextArea`, `NumberInput`, `Select`, `Autocomplete`, `Checkbox`, `Radio`, `Switch`, `Slider`, `DatePicker`, `GroupBox`, `DocumentUpload`.
 
-Navigation: `Tabs`, `Menu`, `Navbar`, `Breadcrumbs`, `Pager`.
+Data and feedback: `Table`, `Statistics`, `Avatar`, `Badge`, `Chip`, `Alert`, `ProgressBar`, `Spinner`, `Skeleton`, `Stepper`, `Carousel`.
 
-Layout and containers: `Box`, `Card`, `Container`, `Accordion`, `Divider`, `FlexibleLayout`, `Group`.
+Layout: `Box`, `Card`, `Container`, `Accordion`, `Divider`, `FlexibleLayout`, `Group`.
 
-Retro text effects: `Text`, `WordArt`, `Marquee`, `TypewriterText`.
+And the parts that have nothing to do with Windows but belong to the same decade: `CRT`, `Terminal`, `Pager`, `WordArt`, `Marquee`, `TypewriterText`, `SevenSegmentDisplay`, `StarField`, `MouseTrail`, `PixelatedImage`.
 
-Dialogs and overlays: `Modal`, `Drawer`, `Popover`, `Tooltip`.
+![CRT monitor, WordArt, a pager and a seven segment display](https://raw.githubusercontent.com/retro-react/retro-react/main/docs/images/atmosphere.png)
 
-Atmosphere: `CRT`, `Terminal`, `StarField`, `MouseTrail`, `PixelatedImage`, `Scrollbar`, `Background`.
+The [Storybook](https://retro-react.github.io/retro-react/) has every component with its props and live controls.
 
-![Atmosphere components](https://raw.githubusercontent.com/retro-react/retro-react/main/docs/images/atmosphere.png)
+## What you get
 
-See the [demo](https://retro-react.github.io/retro-react/?path=/docs/overview-introduction--docs/) for live props, controls, and source for every component.
+Types ship with the package and resolve under every TypeScript `moduleResolution` setting. The build is ESM and CommonJS.
+
+Bundlers only include what you import. A lone `Button` adds about 10 KB minified on top of Emotion.
+
+Every file is marked `"use client"`, so the components work in the Next.js App Router without a wrapper of your own.
+
+Menus, tabs, trees, list views and dialogs work from the keyboard. Modal dialogs trap focus and give it back when they close. Animations stop when the system asks for reduced motion.
+
+Most stateful components can be controlled or left to manage themselves, with `value` / `defaultValue` or `open` / `defaultOpen`.
 
 ## Styling
 
-### `sx` prop
-
-Every component accepts an `sx` prop for one-off overrides:
+Components take an `sx` prop for one-off changes:
 
 ```tsx
 <Button sx={{ minWidth: 120 }}>Send</Button>
-<Text sx={{ color: '#000080' }}>Heading</Text>
 ```
 
-### `retro-ui` class
-
-Every component carries a `retro-ui` class so you can override globally without targeting internals:
+Each one also has a `retro-ui` class and a class of its own (`button-root`, `window-root` and so on), so plain CSS works too:
 
 ```css
 .retro-ui {
-	font-family: 'Pixelated MS Sans Serif', system-ui;
+	font-family: 'Pixelated MS Sans Serif', Tahoma, sans-serif;
 }
 ```
 
-### Emotion
-
-`styled` and `useTheme` are re-exported for consumers that want their own retro-styled components:
+Styles are written with [Emotion](https://emotion.sh), which installs along with the package. `styled`, `css` and `useTheme` are re-exported if you want to build your own pieces in the same style:
 
 ```tsx
-import { styled, useTheme } from 'retro-react';
+import { styled } from 'retro-react';
 
-const Bevel = styled('div')`
+const Panel = styled.div`
+	background: #c0c0c0;
 	border: 2px solid;
 	border-color: #fff #808080 #808080 #fff;
-	background: #c0c0c0;
 	padding: 8px 12px;
 `;
 ```
 
+## Fonts
+
+Windows 95 drew its interface in MS Sans Serif at 8 points, a bitmap font no current system ships. The components ask for `'Pixelated MS Sans Serif'` first and fall back to Tahoma, which is close and is installed on both Windows and macOS.
+
+For the real thing, load the bitmap recreation from [98.css](https://github.com/jdan/98.css) (MIT). Nothing else needs to change:
+
+```css
+@font-face {
+	font-family: 'Pixelated MS Sans Serif';
+	font-weight: 400;
+	src: url('https://unpkg.com/98.css@0.1.21/dist/ms_sans_serif.woff2')
+		format('woff2');
+}
+@font-face {
+	font-family: 'Pixelated MS Sans Serif';
+	font-weight: 700;
+	src: url('https://unpkg.com/98.css@0.1.21/dist/ms_sans_serif_bold.woff2')
+		format('woff2');
+}
+.retro-ui {
+	-webkit-font-smoothing: none;
+}
+```
+
+The screenshots on this page use it. `CRT` and `Terminal` look best with [VT323](https://fonts.google.com/specimen/VT323) and fall back to Courier New without it.
+
+## Using it with coding agents
+
+The package ships two plain text files for tools like Claude Code, Cursor and Copilot. `llms.txt` lists every component with a one-line description and the conventions they share. `llms-full.txt` adds a props table and an example for each one. Both are generated from the source at build time, so they match the version you installed.
+
+```
+node_modules/retro-react/llms.txt
+node_modules/retro-react/llms-full.txt
+```
+
+The same files are served from the docs site at [`/llms.txt`](https://retro-react.github.io/retro-react/llms.txt) and [`/llms-full.txt`](https://retro-react.github.io/retro-react/llms-full.txt). Pointing your agent at one of them is usually enough for it to pick the right components and props.
+
 ## Contributing
 
-Issues and PRs are welcome at [github.com/retro-react/retro-react](https://github.com/retro-react/retro-react). For non-trivial changes please open an issue first.
+Bug reports and pull requests are welcome. [CONTRIBUTING.md](./CONTRIBUTING.md) explains the setup and the conventions the components follow.
 
 ## License
 
