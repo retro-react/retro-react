@@ -1,0 +1,134 @@
+# retro-react
+
+> React components that look like Windows 95 and 98: windows, taskbar, menus, dialogs and form controls, typed and tree-shakable.
+
+Version 1.6.0. Install with `npm install retro-react`. Needs React 18 or 19. Every component is a named export of `retro-react`, for example `import { Button, Window } from 'retro-react'`. There is no provider to add and no stylesheet to import.
+
+## Conventions
+
+- Every component forwards its ref and accepts `className`, `style`, an `sx` prop (Theme UI style object) and the DOM attributes of its root element.
+- The root element has the class `retro-ui` plus `<name>-root`, for example `button-root`.
+- Stateful components can be controlled (`value` or `open` with a change callback) or uncontrolled (`defaultValue` or `defaultOpen`). A few older components use their own prop names; the props listed for each component are the source of truth.
+- Event handlers you pass are called before the component's own. Call `event.preventDefault()` to skip the built-in handling.
+- All modules are marked `"use client"`. In the Next.js App Router they can be imported from a Server Component file but render on the client.
+- The look is Windows 95 and 98: grey `#c0c0c0` surfaces, navy `#000080` selection, no rounded corners. `Button` is the grey push button by default; `variant="primary"` makes it navy.
+- Put app content inside `Window`. Use `MessageBox` for confirmations, `Modal` for custom dialogs, `Menubar` with `MenubarMenu` and `MenuItem` for application menus, and `Taskbar` with `StartMenu` for a desktop shell.
+
+## Desktop shell
+
+- `Taskbar`: The Windows 95 taskbar.
+- `StartButton`: The raised Start button.
+- `StartMenu`: A Start button with the menu that pops up above it.
+- `StartMenuItem`: One entry in a `StartMenu`.
+- `StartMenuSeparator`: Etched line between groups of `StartMenuItem`s.
+- `TaskbarButton`: A window button on the taskbar.
+- `TaskbarTray`: The sunken notification area at the far end of the taskbar.
+- `TaskbarClock`: The taskbar clock.
+- `DesktopIcon`: A desktop shortcut: an icon above a label.
+- `Window`: A Windows 95 style window with a title bar.
+
+## Menus and dialogs
+
+- `Menubar`: A horizontal bar of pull-down menus, following the WAI-ARIA menubar pattern.
+- `MenubarMenu`: One pull-down menu of a `Menubar`.
+- `Menu`: Menu component for displaying a list of items.
+- `MenuSeparator`: A separator line between groups of menu items.
+- `MenuItem`: One entry of a `Menu`.
+- `ContextMenu`: Wraps an area and shows a menu at the pointer on right click.
+- `MessageBox`: A modal message with an icon and a standard set of buttons, like the Windows `MessageBox` call.
+- `Modal`: Modals are used to display content in a layer above the app.
+- `Drawer`: A panel that slides in from the left or right edge of the screen.
+- `PopoverButton`: A button that opens a popover.
+- `PopoverContent`: The content of a popover.
+- `Popover`: A popover.
+- `Tooltip`: A tooltip styled like the Windows 95/98 help bubbles.
+
+## App chrome
+
+- `Toolbar`: A Windows 98 style toolbar.
+- `ToolbarButton`: A toolbar button.
+- `ToolbarSeparator`: Etched vertical line between groups of toolbar buttons.
+- `StatusBar`: The strip of sunken fields along the bottom of a window.
+- `StatusBarField`: One sunken field in a `StatusBar`.
+- `ListView`: An Explorer style list of items with icons, list and details views.
+- `Tree`: A tree view styled like Windows 95 Explorer.
+- `Tabs`: Tabs are used to group content together.
+- `Tab`: The tab header.
+- `TabContent`: The content of the tab.
+- `Navbar`: A navigation bar.
+- `NavItem`: NavItem is used inside Navbar to represent an individual navigation item.
+- `NavLogo`: The logo or product name at the start of a `Navbar`.
+- `NavMenu`: A dropdown menu inside a Navbar, for Windows 95 style menu bars.
+- `Breadcrumbs`: Breadcrumbs show where the current page sits in a hierarchy.
+- `Scrollbar`: Restyles the scrollbars of the content inside it.
+
+## Form controls
+
+- `Button`: Buttons are used to trigger an action or event, such as submitting a form, opening a dialog, canceling an action, or performing a delete operation.
+- `ButtonGroup`: ButtonGroup is a component used to group related buttons.
+- `ToggleButton`
+- `ToggleButtonGroup`: A group of toggle buttons.
+- `Input`: A text input with four variants: - Classic: sunken white Windows 95/98 field (default) - Filled: raised grey, like a button - Outlined: flat white, with a plain 1px border - Terminal: dark background with green text
+- `PasswordInput`: A password input with four variants: - Classic: sunken white Windows 95/98 field (default) - Filled: raised grey, like a button - Outlined: flat white, with a plain 1px border - Terminal: dark background with green text
+- `TextArea`: A sunken white multi-line text field with Windows 95 scrollbars.
+- `NumberInput`: A numeric field with a pair of spin buttons.
+- `Select`: A select dropdown with four variants: - Classic: sunken white Windows 95/98 drop-down list (default) - Filled: raised grey, like a button - Outlined: flat white, with a plain 1px border - Terminal: dark background with green text
+- `Autocomplete`: A text field that lists matching suggestions while the user types.
+- `Checkbox`: Checkboxes are used to select one or more options from a list of options.
+- `RadioGroup`: Groups `Radio` buttons so that only one can be selected at a time.
+- `Radio`: A Windows 95 style radio button with a dotted focus rectangle.
+- `Switch`: Switches are used to toggle between two states.
+- `Slider`: A Windows 95/98 style range slider with a beveled track and thumb.
+- `DatePicker`: An inline month calendar in the style of the Windows 98 Date/Time Properties dialog: a month list and a year field above a grid of days.
+- `GroupBox`: An etched frame with a caption, used to group related controls in a dialog.
+- `DocumentUpload`: A file upload field for a single file.
+
+## Data and feedback
+
+- `Table`: A table component that can be used to display data in a tabular format.
+- `Statistics`: Display a number with an optional label, prefix, suffix, and icon.
+- `Avatar`: Avatars are used to represent a user or entity.
+- `Badge`
+- `Chip`: Chips are used to represent small blocks of information.
+- `Alert`: A message box for a status that affects the page or a part of it.
+- `ProgressBar`: Windows 95 style progress bar with an inset border and a diagonal stripe fill.
+- `Spinner`: A Windows 95 style loading indicator.
+- `Skeleton`: A loading placeholder with a sunken 1px edge.
+- `Stepper`: Shows progress through a numbered sequence of steps, in Windows 95 style.
+- `Carousel`: A slideshow with previous/next buttons and dot indicators.
+
+## Layout
+
+- `Box`: A container styled like a Windows 95/98 panel.
+- `Card`: A container with an optional header, image and footer around its content.
+- `Container`: The fundamental building block that centers your content horizontally.
+- `Accordion`: A collapsible panel with a clickable header.
+- `Divider`: A divider between sections.
+- `FlexibleLayout`: FlexibleLayout with header, footer, sidebar, and content.
+- `LayoutHeader`
+- `LayoutFooter`
+- `LayoutSidebarLeft`
+- `LayoutSidebarRight`
+- `LayoutMain`
+- `Group`: Group is a simple layout component that provides a way to group and apply layout to its children.
+
+## Retro extras
+
+- `CRT`: Wraps its children in a CRT monitor effect with phosphor glow, scanlines and screen curvature.
+- `Terminal`: Terminal component that mimics the old command-line terminals.
+- `Pager`: A pager (beeper) display that cycles through a list of messages with PREV/NEXT buttons.
+- `WordArt`: Decorative text in the style of 90s desktop publishing WordArt.
+- `Marquee`: Scrolls its children horizontally in a loop.
+- `TypewriterText`: Types its text out one character at a time in a monospace font, with a blinking terminal cursor.
+- `SevenSegmentDisplay`: A seven segment display component.
+- `StarField`: A starfield component used similarly to the `<Background />` component.
+- `MouseTrail`: A component that renders a trail of particles that follow the mouse cursor around the screen when the mouse is moved.
+- `PixelatedImage`: A component that pixelates an image.
+- `Background`: The Background component is used to display a background.
+- `Text`: Text with different variants.
+
+## More
+
+- [Props for every component](https://unpkg.com/retro-react/llms-full.txt): the same list with a props table and an example per component. It also ships in the package as `node_modules/retro-react/llms-full.txt`.
+- [Storybook](https://retro-react.github.io/retro-react): live examples and controls.
+- [Source](https://github.com/retro-react/retro-react)

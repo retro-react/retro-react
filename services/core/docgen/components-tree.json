@@ -1,0 +1,341 @@
+{
+  "components": {
+    "components-tree": {
+      "id": "components-tree",
+      "path": "./src/components/tree/__stories__/Tree.stories.tsx",
+      "name": "Tree",
+      "description": "A tree view styled like Windows 95 Explorer. It shows hierarchical data\nas collapsible nodes with + and - expand boxes, dotted connector lines\nand small folder and file icons.\nVariants: default, file-manager, explorer.",
+      "jsDocTags": {
+        "example": [
+          "```tsx\n<Tree\n\tvariant=\"file-manager\"\n\tdata={[\n\t\t{\n\t\t\tlabel: 'Documents',\n\t\t\tchildren: [\n\t\t\t\t{ label: 'Resume.doc' },\n\t\t\t\t{ label: 'Cover Letter.doc' }\n\t\t\t]\n\t\t}\n\t]}\n/>\n```"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Tree",
+        "exportName": "Tree",
+        "filePath": "src/components/tree/index.tsx",
+        "props": {
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "TreeNodeData[]",
+              "element": {
+                "name": "TreeNodeData"
+              }
+            },
+            "description": "The data to be displayed in the tree.\n\n`Label` is the only required property.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "TreeProps",
+              "fileName": "src/components/tree/Tree.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreeProps",
+                "fileName": "src/components/tree/Tree.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"file-manager\" | \"explorer\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"file-manager\""
+                },
+                {
+                  "value": "\"explorer\""
+                }
+              ]
+            },
+            "description": "The visual variant of the Tree.\n- default: white background with dotted connector lines\n- file-manager: white background, indentation only, no connector lines\n- explorer: button face background with dotted connector lines",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "TreeProps",
+              "fileName": "src/components/tree/Tree.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreeProps",
+                "fileName": "src/components/tree/Tree.tsx"
+              }
+            ]
+          },
+          "defaultCollapsed": {
+            "name": "defaultCollapsed",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Initial collapsed state of every node that does not set its own\n`collapsed`. Read once on mount and ignored when `expandedNodes` is set.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TreeProps",
+              "fileName": "src/components/tree/Tree.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreeProps",
+                "fileName": "src/components/tree/Tree.tsx"
+              }
+            ]
+          },
+          "selectedNode": {
+            "name": "selectedNode",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label of the selected node. Selection is always controlled: update this\nfrom `onNodeSelect`.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TreeProps",
+              "fileName": "src/components/tree/Tree.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreeProps",
+                "fileName": "src/components/tree/Tree.tsx"
+              }
+            ]
+          },
+          "onNodeSelect": {
+            "name": "onNodeSelect",
+            "required": false,
+            "type": {
+              "name": "(nodeLabel: string) => void"
+            },
+            "description": "Fires with the node's label on click, Enter and Space.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TreeProps",
+              "fileName": "src/components/tree/Tree.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreeProps",
+                "fileName": "src/components/tree/Tree.tsx"
+              }
+            ]
+          },
+          "expandedNodes": {
+            "name": "expandedNodes",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Set of expanded node labels (for controlled expand state).\nWhen provided, the Tree's expand/collapse state is controlled.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TreeProps",
+              "fileName": "src/components/tree/Tree.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreeProps",
+                "fileName": "src/components/tree/Tree.tsx"
+              }
+            ]
+          },
+          "onNodeToggle": {
+            "name": "onNodeToggle",
+            "required": false,
+            "type": {
+              "name": "(nodeLabel: string, expanded: boolean) => void"
+            },
+            "description": "Fires with the node's label and its next expanded state when a node is\nexpanded or collapsed.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TreeProps",
+              "fileName": "src/components/tree/Tree.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreeProps",
+                "fileName": "src/components/tree/Tree.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object. Applied after the component's own styles.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TreeProps",
+              "fileName": "src/components/tree/Tree.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TreeProps",
+                "fileName": "src/components/tree/Tree.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "data": {
+          "name": "data",
+          "description": "The data to be displayed in the tree.\n\n`Label` is the only required property.",
+          "type": {
+            "required": true,
+            "raw": "TreeNodeData[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "TreeNodeData"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TreeNodeData[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The visual variant of the Tree.\n- default: white background with dotted connector lines\n- file-manager: white background, indentation only, no connector lines\n- explorer: button face background with dotted connector lines",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"file-manager\" | \"explorer\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "file-manager",
+              "explorer"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"file-manager\" | \"explorer\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "defaultCollapsed": {
+          "name": "defaultCollapsed",
+          "description": "Initial collapsed state of every node that does not set its own\n`collapsed`. Read once on mount and ignored when `expandedNodes` is set.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "selectedNode": {
+          "name": "selectedNode",
+          "description": "Label of the selected node. Selection is always controlled: update this\nfrom `onNodeSelect`.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onNodeSelect": {
+          "name": "onNodeSelect",
+          "description": "Fires with the node's label on click, Enter and Space.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(nodeLabel: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(nodeLabel: string) => void"
+            }
+          }
+        },
+        "expandedNodes": {
+          "name": "expandedNodes",
+          "description": "Set of expanded node labels (for controlled expand state).\nWhen provided, the Tree's expand/collapse state is controlled.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "onNodeToggle": {
+          "name": "onNodeToggle",
+          "description": "Fires with the node's label and its next expanded state when a node is\nexpanded or collapsed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(nodeLabel: string, expanded: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(nodeLabel: string, expanded: boolean) => void"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object. Applied after the component's own styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

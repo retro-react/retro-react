@@ -1,0 +1,130 @@
+{
+  "components": {
+    "components-skeleton": {
+      "id": "components-skeleton",
+      "name": "Skeleton",
+      "path": "./src/components/skeleton/__stories__/Skeleton.stories.tsx",
+      "import": "import { Skeleton } from 'retro-react';",
+      "stories": {
+        "components-skeleton--default": {
+          "id": "components-skeleton--default",
+          "name": "Default",
+          "snippet": "const Default = () => <div\n\tstyle={{ display: 'flex', flexDirection: 'column', gap: 8, width: 480 }}\n>\n\t<Skeleton height=\"20px\" shape=\"rectangle\" effect=\"dither\" />\n\t<Skeleton height=\"20px\" shape=\"rectangle\" effect=\"dither\" />\n\t<Skeleton height=\"20px\" shape=\"rectangle\" effect=\"dither\" />\n</div>;",
+          "template": [
+            "const Default = () => <div\n\tstyle={{ display: 'flex', flexDirection: 'column', gap: 8, width: 480 }}\n>\n\t<Skeleton",
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": " height=\"20px\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": " shape=\"rectangle\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "effect",
+              "text": " effect=\"dither\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "height",
+                "shape",
+                "effect"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n\t<Skeleton",
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": " height=\"20px\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": " shape=\"rectangle\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "effect",
+              "text": " effect=\"dither\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "height",
+                "shape",
+                "effect"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n\t<Skeleton",
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": " height=\"20px\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "shape",
+              "text": " shape=\"rectangle\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "effect",
+              "text": " effect=\"dither\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "height",
+                "shape",
+                "effect"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</div>;"
+          ]
+        },
+        "components-skeleton--effects": {
+          "id": "components-skeleton--effects",
+          "name": "Effects",
+          "snippet": "const Effects = () => (\n\t<div\n\t\tstyle={{ display: 'flex', flexDirection: 'column', gap: 24, width: 480 }}\n\t>\n\t\t{(['dither', 'scanlines', 'processing'] as const).map((effect) => (\n\t\t\t<div key={effect}>\n\t\t\t\t<div\n\t\t\t\t\tstyle={{\n\t\t\t\t\t\tfontFamily: 'MS Sans Serif',\n\t\t\t\t\t\tfontSize: 11,\n\t\t\t\t\t\tmarginBottom: 6,\n\t\t\t\t\t}}\n\t\t\t\t>\n\t\t\t\t\t{effect}\n\t\t\t\t</div>\n\t\t\t\t<div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>\n\t\t\t\t\t<Skeleton height=\"16px\" effect={effect} />\n\t\t\t\t\t<Skeleton height=\"20px\" effect={effect} />\n\t\t\t\t\t<Skeleton height=\"24px\" effect={effect} />\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);",
+          "template": [
+            "const Effects = () => (\n\t<div\n\t\tstyle={{ display: 'flex', flexDirection: 'column', gap: 24, width: 480 }}\n\t>\n\t\t{(['dither', 'scanlines', 'processing'] as const).map((effect) => (\n\t\t\t<div key={effect}>\n\t\t\t\t<div\n\t\t\t\t\tstyle={{\n\t\t\t\t\t\tfontFamily: 'MS Sans Serif',\n\t\t\t\t\t\tfontSize: 11,\n\t\t\t\t\t\tmarginBottom: 6,\n\t\t\t\t\t}}\n\t\t\t\t>\n\t\t\t\t\t{effect}\n\t\t\t\t</div>\n\t\t\t\t<div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>\n\t\t\t\t\t<Skeleton height=\"16px\" effect={effect} />\n\t\t\t\t\t<Skeleton height=\"20px\" effect={effect} />\n\t\t\t\t\t<Skeleton height=\"24px\" effect={effect} />\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);"
+          ]
+        },
+        "components-skeleton--user-card-placeholder": {
+          "id": "components-skeleton--user-card-placeholder",
+          "name": "User Card Placeholder",
+          "snippet": "const UserCardPlaceholder = () => (\n\t<div style={{ display: 'flex', gap: 16, alignItems: 'center', width: 360 }}>\n\t\t<Skeleton height=\"48px\" shape=\"circle\" effect=\"dither\" />\n\t\t<div\n\t\t\tstyle={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}\n\t\t>\n\t\t\t<Skeleton height=\"16px\" effect=\"dither\" />\n\t\t\t<Skeleton height=\"12px\" effect=\"dither\" sx={{ width: '60%' }} />\n\t\t</div>\n\t</div>\n);",
+          "template": [
+            "const UserCardPlaceholder = () => (\n\t<div style={{ display: 'flex', gap: 16, alignItems: 'center', width: 360 }}>\n\t\t<Skeleton height=\"48px\" shape=\"circle\" effect=\"dither\" />\n\t\t<div\n\t\t\tstyle={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}\n\t\t>\n\t\t\t<Skeleton height=\"16px\" effect=\"dither\" />\n\t\t\t<Skeleton height=\"12px\" effect=\"dither\" sx={{ width: '60%' }} />\n\t\t</div>\n\t</div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

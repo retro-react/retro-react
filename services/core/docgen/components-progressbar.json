@@ -1,0 +1,133 @@
+{
+  "components": {
+    "components-progressbar": {
+      "id": "components-progressbar",
+      "path": "./src/components/progress_bar/__stories__/ProgressBar.stories.tsx",
+      "name": "ProgressBar",
+      "description": "Windows 95 style progress bar with an inset border and a diagonal stripe fill.\nSet `animated` to move the stripes (the \"barber pole\" effect).\nUse the `sx` prop to customize styling.\n\n`id`, `sx`, `aria-label`, `aria-labelledby`, `aria-describedby` and\n`aria-valuetext` go to the inner `progressbar` element. `ref`, `className`\nand all other props go to the wrapper. Give it a label with `aria-label`\nor `aria-labelledby`.",
+      "jsDocTags": {
+        "example": [
+          "<ProgressBar value={50} />\n<ProgressBar value={75} animated />"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ProgressBar",
+        "exportName": "ProgressBar",
+        "filePath": "src/components/progress_bar/index.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The value of the Progress Bar (0-100).",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "ProgressBarProps",
+              "fileName": "src/components/progress_bar/ProgressBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarProps",
+                "fileName": "src/components/progress_bar/ProgressBar.tsx"
+              }
+            ]
+          },
+          "animated": {
+            "name": "animated",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Moves the stripes from left to right (the \"barber pole\" effect).",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ProgressBarProps",
+              "fileName": "src/components/progress_bar/ProgressBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarProps",
+                "fileName": "src/components/progress_bar/ProgressBar.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object. Applied after the component's own styles.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ProgressBarProps",
+              "fileName": "src/components/progress_bar/ProgressBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ProgressBarProps",
+                "fileName": "src/components/progress_bar/ProgressBar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The value of the Progress Bar (0-100).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "animated": {
+          "name": "animated",
+          "description": "Moves the stripes from left to right (the \"barber pole\" effect).",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object. Applied after the component's own styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+  "components": {
+    "overview-retro-design-patterns": {
+      "id": "overview-retro-design-patterns",
+      "name": "Box",
+      "path": "./src/documentation/Patterns.stories.tsx",
+      "import": "import { Box } from 'retro-react';",
+      "stories": {
+        "overview-retro-design-patterns--raised-panel": {
+          "id": "overview-retro-design-patterns--raised-panel",
+          "name": "Raised Panel",
+          "snippet": "const RaisedPanel = () => (\n  <Box variant=\"raised\" style={{ padding: '16px', margin: '8px' }}>\n    Raised panel\n  </Box>\n);",
+          "template": [
+            "const RaisedPanel = () => (\n  <Box",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"raised\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style={{ padding: '16px', margin: '8px' }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Raised panel",
+              "space": "\n    "
+            },
+            "\n  </Box>\n);"
+          ],
+          "description": "Raised panel"
+        },
+        "overview-retro-design-patterns--sunken-panel": {
+          "id": "overview-retro-design-patterns--sunken-panel",
+          "name": "Sunken Panel",
+          "snippet": "const SunkenPanel = () => (\n  <Box variant=\"sunken\" style={{ padding: '16px', margin: '8px' }}>\n    Sunken panel\n  </Box>\n);",
+          "template": [
+            "const SunkenPanel = () => (\n  <Box",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"sunken\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style={{ padding: '16px', margin: '8px' }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Sunken panel",
+              "space": "\n    "
+            },
+            "\n  </Box>\n);"
+          ],
+          "description": "Sunken panel"
+        },
+        "overview-retro-design-patterns--flat-panel": {
+          "id": "overview-retro-design-patterns--flat-panel",
+          "name": "Flat Panel",
+          "snippet": "const FlatPanel = () => (\n  <Box variant=\"flat\" style={{ padding: '16px', margin: '8px' }}>\n    Flat panel\n  </Box>\n);",
+          "template": [
+            "const FlatPanel = () => (\n  <Box",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"flat\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style={{ padding: '16px', margin: '8px' }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Flat panel",
+              "space": "\n    "
+            },
+            "\n  </Box>\n);"
+          ],
+          "description": "Flat panel"
+        },
+        "overview-retro-design-patterns--panel-group": {
+          "id": "overview-retro-design-patterns--panel-group",
+          "name": "Panel Group",
+          "snippet": "const PanelGroup = () => (\n  <Box variant=\"panel\" style={{ padding: '16px', margin: '8px' }}>\n    Default panel\n  </Box>\n);",
+          "template": [
+            "const PanelGroup = () => (\n  <Box",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"panel\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "style",
+              "text": " style={{ padding: '16px', margin: '8px' }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "style",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Default panel",
+              "space": "\n    "
+            },
+            "\n  </Box>\n);"
+          ],
+          "description": "Default panel"
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,285 @@
+{
+  "components": {
+    "components-numberinput": {
+      "id": "components-numberinput",
+      "name": "NumberInput",
+      "path": "./src/components/numberinput/__stories__/NumberInput.stories.tsx",
+      "import": "import { NumberInput } from 'retro-react';\nimport { action } from 'storybook/actions';",
+      "stories": {
+        "components-numberinput--default": {
+          "id": "components-numberinput--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <NumberInput\n    label=\"Copies\"\n    defaultValue={1}\n    min={1}\n    max={99}\n    onChange={action('onChange')}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Copies\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={1}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n    min={1}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max={99}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={action('onChange')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "min",
+                "max",
+                "onChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-numberinput--decimal-step": {
+          "id": "components-numberinput--decimal-step",
+          "name": "Decimal Step",
+          "snippet": "const DecimalStep = () => (\n  <NumberInput label=\"Zoom\" defaultValue={1} min={0.5} max={4} step={0.25} />\n);",
+          "template": [
+            "const DecimalStep = () => (\n  <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Zoom\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": " min={0.5}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": " max={4}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "step",
+              "text": " step={0.25}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "min",
+                "max",
+                "step"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-numberinput--sizes": {
+          "id": "components-numberinput--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => <div style={{ display: 'flex', gap: 16, alignItems: 'flex-end' }}>\n\t<NumberInput defaultValue={10} size=\"small\" label=\"Small\" />\n\t<NumberInput defaultValue={10} size=\"medium\" label=\"Medium\" />\n\t<NumberInput defaultValue={10} size=\"large\" label=\"Large\" />\n</div>;",
+          "template": [
+            "const Sizes = () => <div style={{ display: 'flex', gap: 16, alignItems: 'flex-end' }}>\n\t<NumberInput",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "label",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"small\" label=\"Small\" />\n\t<NumberInput",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "label",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"medium\" label=\"Medium\" />\n\t<NumberInput",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={10}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "label",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " size=\"large\" label=\"Large\" />\n</div>;"
+          ]
+        },
+        "components-numberinput--controlled": {
+          "id": "components-numberinput--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n\tconst [value, setValue] = useState<number | null>(1998);\n\treturn (\n\t\t<NumberInput\n\t\t\tlabel=\"Year\"\n\t\t\tvalue={value}\n\t\t\tonChange={setValue}\n\t\t\tmin={1980}\n\t\t\tmax={2099}\n\t\t/>\n\t);\n};",
+          "template": [
+            "const Controlled = () => {\n\tconst [value, setValue] = useState<number | null>(1998);\n\treturn (\n\t\t<NumberInput",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "value",
+                "onChange",
+                "min",
+                "max"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n\t\t\tlabel=\"Year\"\n\t\t\tvalue={value}\n\t\t\tonChange={setValue}\n\t\t\tmin={1980}\n\t\t\tmax={2099}\n\t\t/>\n\t);\n};"
+          ]
+        },
+        "components-numberinput--disabled": {
+          "id": "components-numberinput--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <NumberInput label=\"Copies\" defaultValue={1} disabled />;",
+          "template": [
+            "const Disabled = () => <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Copies\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-numberinput--read-only": {
+          "id": "components-numberinput--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => <NumberInput label=\"Copies\" defaultValue={1} readOnly />;",
+          "template": [
+            "const ReadOnly = () => <NumberInput",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Copies\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "readOnly",
+              "text": " readOnly",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "readOnly"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

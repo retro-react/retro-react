@@ -1,0 +1,109 @@
+{
+  "components": {
+    "experimental-terminal": {
+      "id": "experimental-terminal",
+      "name": "Terminal",
+      "path": "./src/components/terminal/__stories__/Terminal.stories.tsx",
+      "import": "import { Terminal } from 'retro-react';",
+      "stories": {
+        "experimental-terminal--default": {
+          "id": "experimental-terminal--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Terminal prompt=\"C:\\>\" />;",
+          "template": [
+            "const Default = () => <Terminal",
+            {
+              "kind": "attr",
+              "arg": "prompt",
+              "text": " prompt=\"C:\\>\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "prompt"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "experimental-terminal--with-echo": {
+          "id": "experimental-terminal--with-echo",
+          "name": "With Echo",
+          "snippet": "const WithEcho = () => (\n  <Terminal\n    prompt=\"$\"\n    onCommandSubmit={(cmd) => {\n    \tif (cmd.trim() === 'help') {\n    \t\treturn ['Available commands:', '  help', '  about', '  clear'];\n    \t}\n    \tif (cmd.trim() === 'about') {\n    \t\treturn 'retro-react Terminal v1.0';\n    \t}\n    \treturn `Unknown command: ${cmd}`;\n    }}\n  />\n);",
+          "template": [
+            "const WithEcho = () => (\n  <Terminal",
+            {
+              "kind": "attr",
+              "arg": "prompt",
+              "text": "\n    prompt=\"$\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onCommandSubmit",
+              "text": "\n    onCommandSubmit={(cmd) => {\n    \tif (cmd.trim() === 'help') {\n    \t\treturn ['Available commands:', '  help', '  about', '  clear'];\n    \t}\n    \tif (cmd.trim() === 'about') {\n    \t\treturn 'retro-react Terminal v1.0';\n    \t}\n    \treturn `Unknown command: ${cmd}`;\n    }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "prompt",
+                "onCommandSubmit"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "experimental-terminal--without-auto-focus": {
+          "id": "experimental-terminal--without-auto-focus",
+          "name": "Without Auto Focus",
+          "snippet": "const WithoutAutoFocus = () => (\n  <Terminal prompt=\"C:\\>\" autoFocus={false} inputLabel=\"Command\" />\n);",
+          "template": [
+            "const WithoutAutoFocus = () => (\n  <Terminal",
+            {
+              "kind": "attr",
+              "arg": "prompt",
+              "text": " prompt=\"C:\\>\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "autoFocus",
+              "text": " autoFocus={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "inputLabel",
+              "text": " inputLabel=\"Command\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "prompt",
+                "autoFocus",
+                "inputLabel"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

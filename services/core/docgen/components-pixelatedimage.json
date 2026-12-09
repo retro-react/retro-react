@@ -1,0 +1,236 @@
+{
+  "components": {
+    "components-pixelatedimage": {
+      "id": "components-pixelatedimage",
+      "path": "./src/components/pixelatedimage/__stories__/PixelatedImage.stories.tsx",
+      "name": "PixelatedImage",
+      "description": "A component that pixelates an image. The image is drawn on a canvas element resulting in a pixelated image.\nIt is not a standard img element and does not support the same props.",
+      "jsDocTags": {
+        "example": [
+          "<PixelatedImage src=\"https://picsum.photos/id/91/600/600\" blockSize={5} width={600} height={600} />"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "PixelatedImage",
+        "exportName": "PixelatedImage",
+        "filePath": "src/components/pixelatedimage/index.tsx",
+        "props": {
+          "src": {
+            "name": "src",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The image source. It is loaded with `crossOrigin=\"anonymous\"`, so an\nimage from another origin needs CORS headers or it will not be drawn.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PixelatedImageProps",
+              "fileName": "src/components/pixelatedimage/PixelatedImage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PixelatedImageProps",
+                "fileName": "src/components/pixelatedimage/PixelatedImage.tsx"
+              }
+            ]
+          },
+          "alt": {
+            "name": "alt",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text alternative for the image. Leave empty for decorative images.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "PixelatedImageProps",
+              "fileName": "src/components/pixelatedimage/PixelatedImage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PixelatedImageProps",
+                "fileName": "src/components/pixelatedimage/PixelatedImage.tsx"
+              }
+            ]
+          },
+          "blockSize": {
+            "name": "blockSize",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The size of the pixelation blocks as a percentage of the image dimensions.\nA higher value results in a image with more pixels (higher resolution).\nRecommended range: 1 to 50.",
+            "defaultValue": {
+              "value": "20"
+            },
+            "parent": {
+              "name": "PixelatedImageProps",
+              "fileName": "src/components/pixelatedimage/PixelatedImage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PixelatedImageProps",
+                "fileName": "src/components/pixelatedimage/PixelatedImage.tsx"
+              }
+            ]
+          },
+          "width": {
+            "name": "width",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The width of the image. You have to explicitly set this value since it controls the canvas width.",
+            "defaultValue": {
+              "value": "600"
+            },
+            "parent": {
+              "name": "PixelatedImageProps",
+              "fileName": "src/components/pixelatedimage/PixelatedImage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PixelatedImageProps",
+                "fileName": "src/components/pixelatedimage/PixelatedImage.tsx"
+              }
+            ]
+          },
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The height of the image. You have to explicitly set this value since it controls the canvas height.",
+            "defaultValue": {
+              "value": "600"
+            },
+            "parent": {
+              "name": "PixelatedImageProps",
+              "fileName": "src/components/pixelatedimage/PixelatedImage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PixelatedImageProps",
+                "fileName": "src/components/pixelatedimage/PixelatedImage.tsx"
+              }
+            ]
+          },
+          "style": {
+            "name": "style",
+            "required": false,
+            "type": {
+              "name": "CSSProperties"
+            },
+            "description": "The style of the image. Used instead of the `sx` prop.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "PixelatedImageProps",
+              "fileName": "src/components/pixelatedimage/PixelatedImage.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PixelatedImageProps",
+                "fileName": "src/components/pixelatedimage/PixelatedImage.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "src": {
+          "name": "src",
+          "description": "The image source. It is loaded with `crossOrigin=\"anonymous\"`, so an\nimage from another origin needs CORS headers or it will not be drawn.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "alt": {
+          "name": "alt",
+          "description": "Text alternative for the image. Leave empty for decorative images.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "blockSize": {
+          "name": "blockSize",
+          "description": "The size of the pixelation blocks as a percentage of the image dimensions.\nA higher value results in a image with more pixels (higher resolution).\nRecommended range: 1 to 50.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "20"
+            }
+          }
+        },
+        "width": {
+          "name": "width",
+          "description": "The width of the image. You have to explicitly set this value since it controls the canvas width.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "600"
+            }
+          }
+        },
+        "height": {
+          "name": "height",
+          "description": "The height of the image. You have to explicitly set this value since it controls the canvas height.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "600"
+            }
+          }
+        },
+        "style": {
+          "name": "style",
+          "description": "The style of the image. Used instead of the `sx` prop.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CSSProperties"
+          },
+          "table": {
+            "type": {
+              "summary": "CSSProperties"
+            }
+          }
+        }
+      }
+    }
+  }
+}

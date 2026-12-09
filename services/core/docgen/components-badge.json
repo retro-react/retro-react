@@ -1,0 +1,316 @@
+{
+  "components": {
+    "components-badge": {
+      "id": "components-badge",
+      "path": "./src/components/badge/__stories__/Badge.stories.tsx",
+      "name": "Badge",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Badge",
+        "exportName": "Badge",
+        "filePath": "src/components/badge/index.tsx",
+        "props": {
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"highlight\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warn\""
+                },
+                {
+                  "value": "\"highlight\""
+                }
+              ]
+            },
+            "description": "The color of the Badge.",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/badge/Badge.tsx"
+              }
+            ]
+          },
+          "pulse": {
+            "name": "pulse",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the badge should pulsate to draw attention.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/badge/Badge.tsx"
+              }
+            ]
+          },
+          "badgeContent": {
+            "name": "badgeContent",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "The value the badge shows, typically a count or short label. The badge\nis hidden when this is `null`, `undefined`, or `0` unless `showZero` is\nset.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/badge/Badge.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The element the badge anchors to. The badge floats in the top-right\ncorner of this child. Most commonly an icon, button, or avatar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/badge/Badge.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "The size of the Badge.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/badge/Badge.tsx"
+              }
+            ]
+          },
+          "showZero": {
+            "name": "showZero",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show the badge when the count is zero.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/badge/Badge.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object. Applied after the component's own styles.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "BadgeProps",
+              "fileName": "src/components/badge/Badge.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BadgeProps",
+                "fileName": "src/components/badge/Badge.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "color": {
+          "name": "color",
+          "description": "The color of the Badge.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"highlight\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "success",
+              "error",
+              "warn",
+              "highlight"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"highlight\""
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "pulse": {
+          "name": "pulse",
+          "description": "Whether the badge should pulsate to draw attention.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "badgeContent": {
+          "name": "badgeContent",
+          "description": "The value the badge shows, typically a count or short label. The badge\nis hidden when this is `null`, `undefined`, or `0` unless `showZero` is\nset.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The element the badge anchors to. The badge floats in the top-right\ncorner of this child. Most commonly an icon, button, or avatar.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the Badge.",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "showZero": {
+          "name": "showZero",
+          "description": "Whether to show the badge when the count is zero.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object. Applied after the component's own styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

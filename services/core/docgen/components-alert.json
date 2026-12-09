@@ -1,0 +1,324 @@
+{
+  "components": {
+    "components-alert": {
+      "id": "components-alert",
+      "path": "./src/components/alert/__stories__/Alert.stories.tsx",
+      "name": "Alert",
+      "description": "A message box for a status that affects the page or a part of it.\nRender it directly, or control its visibility with the `open` prop.",
+      "jsDocTags": {
+        "example": [
+          "<Alert color=\"success\" title=\"Success\">\n\tYour account has been created.\n</Alert>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Alert",
+        "exportName": "Alert",
+        "filePath": "src/components/alert/index.tsx",
+        "props": {
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controls a floating alert. When this is set, the Alert renders in a\nPortal at `position` while `true` and renders nothing while `false`. It\ndoes not close itself: set this to `false` from `onClose`. Leave it\nundefined to render the Alert inline.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/alert/Alert.tsx"
+              }
+            ]
+          },
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"bottom-left\" | \"bottom-right\" | \"top-left\" | \"top-right\"",
+              "value": [
+                {
+                  "value": "\"bottom-left\""
+                },
+                {
+                  "value": "\"bottom-right\""
+                },
+                {
+                  "value": "\"top-left\""
+                },
+                {
+                  "value": "\"top-right\""
+                }
+              ]
+            },
+            "description": "The position of the Alert. Only works if `open` is passed.",
+            "defaultValue": {
+              "value": "'bottom-left'"
+            },
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/alert/Alert.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warn\""
+                }
+              ]
+            },
+            "description": "The color of the Alert.",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/alert/Alert.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The title of the Alert.",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/alert/Alert.tsx"
+              }
+            ]
+          },
+          "showCloseButton": {
+            "name": "showCloseButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show close button.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/alert/Alert.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "MouseEventHandler<HTMLButtonElement>"
+            },
+            "description": "Fires when the close button is clicked.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/alert/Alert.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object. Applied after the component's own styles.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AlertProps",
+              "fileName": "src/components/alert/Alert.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AlertProps",
+                "fileName": "src/components/alert/Alert.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "open": {
+          "name": "open",
+          "description": "Controls a floating alert. When this is set, the Alert renders in a\nPortal at `position` while `true` and renders nothing while `false`. It\ndoes not close itself: set this to `false` from `onClose`. Leave it\nundefined to render the Alert inline.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "The position of the Alert. Only works if `open` is passed.",
+          "type": {
+            "required": false,
+            "raw": "\"bottom-left\" | \"bottom-right\" | \"top-left\" | \"top-right\"",
+            "name": "enum",
+            "value": [
+              "bottom-left",
+              "bottom-right",
+              "top-left",
+              "top-right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"bottom-left\" | \"bottom-right\" | \"top-left\" | \"top-right\""
+            },
+            "defaultValue": {
+              "summary": "'bottom-left'"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The color of the Alert.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "success",
+              "error",
+              "warn"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\""
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "The title of the Alert.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "showCloseButton": {
+          "name": "showCloseButton",
+          "description": "Show close button.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "Fires when the close button is clicked.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "MouseEventHandler<HTMLButtonElement>"
+          },
+          "table": {
+            "type": {
+              "summary": "MouseEventHandler<HTMLButtonElement>"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object. Applied after the component's own styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

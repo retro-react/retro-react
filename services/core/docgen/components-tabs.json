@@ -1,0 +1,195 @@
+{
+  "components": {
+    "components-tabs": {
+      "id": "components-tabs",
+      "path": "./src/components/tabs/__stories__/Tabs.stories.tsx",
+      "name": "Tabs",
+      "description": "Tabs are used to group content together. Used with `Tab` and `TabContent` components.\n`Tab` is used to create the tab header, and `TabContent` is used to create the tab content.\nBoth components have to have the same label. The first tab is active by default.\n\nThe order of the `Tab` and `TabContent` components doesn't matter.\n\nLeft and Right move between tabs and wrap around, Home and End jump to\nthe first and last tab. The tab that takes focus becomes the active one.",
+      "jsDocTags": {
+        "example": [
+          "<Tabs>\n\t<Tab label=\"Tab 1\">\n\t\tContent 1\n\t</Tab>\n\t<Tab label=\"Tab 2\">\n\t\tContent 2\n\t</Tab>\n\t<TabContent label=\"Tab 1\">\n\t\tContent 1\n\t</TabContent>\n\t<TabContent label=\"Tab 2\">\n\t\tContent 2\n\t</TabContent>\n</Tabs>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Tabs",
+        "exportName": "Tabs",
+        "filePath": "src/components/tabs/index.tsx",
+        "props": {
+          "defaultActiveTabLabel": {
+            "name": "defaultActiveTabLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The default active tab label (uncontrolled mode).",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "activeTabLabel": {
+            "name": "activeTabLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The active tab label (controlled mode).",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "onTabChange": {
+            "name": "onTabChange",
+            "required": false,
+            "type": {
+              "name": "(label: string) => void"
+            },
+            "description": "Callback fired when the active tab changes.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "TabsChildren | TabsChildren[]"
+            },
+            "description": "The content of the tabs (only Tab and TabContent components).",
+            "defaultValue": null,
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/tabs/Tabs.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TabsProps",
+              "fileName": "src/components/tabs/Tabs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TabsProps",
+                "fileName": "src/components/tabs/Tabs.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "defaultActiveTabLabel": {
+          "name": "defaultActiveTabLabel",
+          "description": "The default active tab label (uncontrolled mode).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "activeTabLabel": {
+          "name": "activeTabLabel",
+          "description": "The active tab label (controlled mode).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "onTabChange": {
+          "name": "onTabChange",
+          "description": "Callback fired when the active tab changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(label: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(label: string) => void"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The content of the tabs (only Tab and TabContent components).",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "TabsChildren | TabsChildren[]"
+          },
+          "table": {
+            "type": {
+              "summary": "TabsChildren | TabsChildren[]"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

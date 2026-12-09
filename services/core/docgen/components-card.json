@@ -1,0 +1,200 @@
+{
+  "components": {
+    "components-card": {
+      "id": "components-card",
+      "path": "./src/components/card/__stories__/Card.stories.tsx",
+      "name": "Card",
+      "description": "A container with an optional header, image and footer around its content.",
+      "jsDocTags": {
+        "example": [
+          "<Card header=\"Hello World\" image=\"getImageUrl()\" footer=\"Goodbye World\">\n\t\tContent\n</Card>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Card",
+        "exportName": "Card",
+        "filePath": "src/components/card/index.tsx",
+        "props": {
+          "header": {
+            "name": "header",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The header of the Card.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/card/Card.tsx"
+              }
+            ]
+          },
+          "image": {
+            "name": "image",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The image of the Card.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/card/Card.tsx"
+              }
+            ]
+          },
+          "alt": {
+            "name": "alt",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The alt text of the Card image.",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/card/Card.tsx"
+              }
+            ]
+          },
+          "footer": {
+            "name": "footer",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The footer of the Card.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/card/Card.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object. Applied after the component's own styles.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "CardProps",
+              "fileName": "src/components/card/Card.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CardProps",
+                "fileName": "src/components/card/Card.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "header": {
+          "name": "header",
+          "description": "The header of the Card.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "image": {
+          "name": "image",
+          "description": "The image of the Card.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "alt": {
+          "name": "alt",
+          "description": "The alt text of the Card image.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "footer": {
+          "name": "footer",
+          "description": "The footer of the Card.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object. Applied after the component's own styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "components": {
+    "components-contextmenu": {
+      "id": "components-contextmenu",
+      "path": "./src/components/contextmenu/__stories__/ContextMenu.stories.tsx",
+      "name": "ContextMenu",
+      "description": "Wraps an area and shows a menu at the pointer on right click. Shift+F10\nand the ContextMenu key open it from the keyboard. The menu closes on\nEscape, an outside click, scrolling or when an item is chosen, and focus\ngoes back to where it was.",
+      "jsDocTags": {
+        "example": [
+          "<ContextMenu\n\tmenu={[\n\t\t<MenuItem key=\"cut\" onClick={cut}>Cut</MenuItem>,\n\t\t<MenuItem key=\"copy\" onClick={copy}>Copy</MenuItem>,\n\t]}\n>\n\t<Desktop />\n</ContextMenu>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ContextMenu",
+        "exportName": "ContextMenu",
+        "filePath": "src/components/contextmenu/index.tsx",
+        "props": {
+          "menu": {
+            "name": "menu",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The `MenuItem`s to show in the menu.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/contextmenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContextMenuProps",
+                "fileName": "src/components/contextmenu/ContextMenu.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The area that opens the menu on right click, Shift+F10 or the\nContextMenu key. The keys only work while focus is inside the area, so\ngive it a focusable child or pass `tabIndex={0}`.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/contextmenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContextMenuProps",
+                "fileName": "src/components/contextmenu/ContextMenu.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the menu is open. Pass it to control the component.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/contextmenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContextMenuProps",
+                "fileName": "src/components/contextmenu/ContextMenu.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the menu starts open when uncontrolled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/contextmenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContextMenuProps",
+                "fileName": "src/components/contextmenu/ContextMenu.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Called when the menu opens or closes.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/contextmenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContextMenuProps",
+                "fileName": "src/components/contextmenu/ContextMenu.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Leaves the browser's own context menu in place.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/contextmenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContextMenuProps",
+                "fileName": "src/components/contextmenu/ContextMenu.tsx"
+              }
+            ]
+          },
+          "menuLabel": {
+            "name": "menuLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the menu.",
+            "defaultValue": {
+              "value": "'Context menu'"
+            },
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/contextmenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContextMenuProps",
+                "fileName": "src/components/contextmenu/ContextMenu.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ContextMenuProps",
+              "fileName": "src/components/contextmenu/ContextMenu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContextMenuProps",
+                "fileName": "src/components/contextmenu/ContextMenu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "menu": {
+          "name": "menu",
+          "description": "The `MenuItem`s to show in the menu.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The area that opens the menu on right click, Shift+F10 or the\nContextMenu key. The keys only work while focus is inside the area, so\ngive it a focusable child or pass `tabIndex={0}`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the menu is open. Pass it to control the component.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the menu starts open when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Called when the menu opens or closes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Leaves the browser's own context menu in place.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "menuLabel": {
+          "name": "menuLabel",
+          "description": "Accessible name of the menu.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Context menu'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

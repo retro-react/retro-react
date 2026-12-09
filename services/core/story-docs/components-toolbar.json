@@ -1,0 +1,72 @@
+{
+  "components": {
+    "components-toolbar": {
+      "id": "components-toolbar",
+      "name": "Toolbar",
+      "path": "./src/components/toolbar/__stories__/Toolbar.stories.tsx",
+      "import": "import { Toolbar, ToolbarButton, ToolbarSeparator, Tooltip } from 'retro-react';",
+      "stories": {
+        "components-toolbar--default": {
+          "id": "components-toolbar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Toolbar aria-label=\"Standard\">\n\t<ToolbarButton aria-label=\"New\">\n\t\t<Glyph d={NEW} />\n\t</ToolbarButton>\n\t<ToolbarButton aria-label=\"Open\">\n\t\t<Glyph d={OPEN} />\n\t</ToolbarButton>\n\t<ToolbarButton aria-label=\"Save\">\n\t\t<Glyph d={SAVE} />\n\t</ToolbarButton>\n\t<ToolbarSeparator />\n\t<ToolbarButton aria-label=\"Cut\">\n\t\t<Glyph d={CUT} />\n\t</ToolbarButton>\n\t<ToolbarButton aria-label=\"Copy\">\n\t\t<Glyph d={COPY} />\n\t</ToolbarButton>\n\t<ToolbarButton aria-label=\"Paste\" disabled>\n\t\t<Glyph d={PASTE} />\n\t</ToolbarButton>\n</Toolbar>;",
+          "template": [
+            "const Default = () => <Toolbar",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": " aria-label=\"Standard\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<ToolbarButton aria-label=\"New\">\n\t\t<Glyph d={NEW} />\n\t</ToolbarButton>\n\t<ToolbarButton aria-label=\"Open\">\n\t\t<Glyph d={OPEN} />\n\t</ToolbarButton>\n\t<ToolbarButton aria-label=\"Save\">\n\t\t<Glyph d={SAVE} />\n\t</ToolbarButton>\n\t<ToolbarSeparator />\n\t<ToolbarButton aria-label=\"Cut\">\n\t\t<Glyph d={CUT} />\n\t</ToolbarButton>\n\t<ToolbarButton aria-label=\"Copy\">\n\t\t<Glyph d={COPY} />\n\t</ToolbarButton>\n\t<ToolbarButton aria-label=\"Paste\" disabled>\n\t\t<Glyph d={PASTE} />\n\t</ToolbarButton>\n</Toolbar>;"
+          ]
+        },
+        "components-toolbar--toggle-buttons": {
+          "id": "components-toolbar--toggle-buttons",
+          "name": "Toggle Buttons",
+          "snippet": "const ToggleButtons = () => {\n\tconst [active, setActive] = useState<Record<string, boolean>>({\n\t\tBold: true,\n\t});\n\tconst formats = [\n\t\t{ name: 'Bold', d: BOLD },\n\t\t{ name: 'Italic', d: ITALIC },\n\t\t{ name: 'Underline', d: UNDERLINE },\n\t];\n\treturn (\n\t\t<Toolbar aria-label=\"Formatting\">\n\t\t\t{formats.map(({ name, d }) => (\n\t\t\t\t<ToolbarButton\n\t\t\t\t\tkey={name}\n\t\t\t\t\taria-label={name}\n\t\t\t\t\tactive={!!active[name]}\n\t\t\t\t\tonClick={() =>\n\t\t\t\t\t\tsetActive((current) => ({ ...current, [name]: !current[name] }))\n\t\t\t\t\t}\n\t\t\t\t>\n\t\t\t\t\t<Glyph d={d} />\n\t\t\t\t</ToolbarButton>\n\t\t\t))}\n\t\t</Toolbar>\n\t);\n};",
+          "template": [
+            "const ToggleButtons = () => {\n\tconst [active, setActive] = useState<Record<string, boolean>>({\n\t\tBold: true,\n\t});\n\tconst formats = [\n\t\t{ name: 'Bold', d: BOLD },\n\t\t{ name: 'Italic', d: ITALIC },\n\t\t{ name: 'Underline', d: UNDERLINE },\n\t];\n\treturn (\n\t\t<Toolbar aria-label=\"Formatting\">\n\t\t\t{formats.map(({ name, d }) => (\n\t\t\t\t<ToolbarButton\n\t\t\t\t\tkey={name}\n\t\t\t\t\taria-label={name}\n\t\t\t\t\tactive={!!active[name]}\n\t\t\t\t\tonClick={() =>\n\t\t\t\t\t\tsetActive((current) => ({ ...current, [name]: !current[name] }))\n\t\t\t\t\t}\n\t\t\t\t>\n\t\t\t\t\t<Glyph d={d} />\n\t\t\t\t</ToolbarButton>\n\t\t\t))}\n\t\t</Toolbar>\n\t);\n};"
+          ]
+        },
+        "components-toolbar--with-text-labels": {
+          "id": "components-toolbar--with-text-labels",
+          "name": "With Text Labels",
+          "snippet": "const WithTextLabels = () => (\n\t<Toolbar aria-label=\"File\">\n\t\t<ToolbarButton>\n\t\t\t<Glyph d={NEW} />\n\t\t\tNew\n\t\t</ToolbarButton>\n\t\t<ToolbarButton>\n\t\t\t<Glyph d={OPEN} />\n\t\t\tOpen\n\t\t</ToolbarButton>\n\t\t<ToolbarButton disabled>\n\t\t\t<Glyph d={SAVE} />\n\t\t\tSave\n\t\t</ToolbarButton>\n\t</Toolbar>\n);",
+          "template": [
+            "const WithTextLabels = () => (\n\t<Toolbar aria-label=\"File\">\n\t\t<ToolbarButton>\n\t\t\t<Glyph d={NEW} />\n\t\t\tNew\n\t\t</ToolbarButton>\n\t\t<ToolbarButton>\n\t\t\t<Glyph d={OPEN} />\n\t\t\tOpen\n\t\t</ToolbarButton>\n\t\t<ToolbarButton disabled>\n\t\t\t<Glyph d={SAVE} />\n\t\t\tSave\n\t\t</ToolbarButton>\n\t</Toolbar>\n);"
+          ]
+        },
+        "components-toolbar--sizes": {
+          "id": "components-toolbar--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n\t\t{(['small', 'medium', 'large'] as const).map((size) => (\n\t\t\t<Toolbar key={size} size={size} aria-label={`${size} toolbar`}>\n\t\t\t\t{[NEW, OPEN, SAVE].map((d, index) => (\n\t\t\t\t\t<ToolbarButton\n\t\t\t\t\t\tkey={d}\n\t\t\t\t\t\taria-label={['New', 'Open', 'Save'][index]}\n\t\t\t\t\t\tactive={index === 2}\n\t\t\t\t\t>\n\t\t\t\t\t\t<Glyph d={d} size={size === 'large' ? 32 : 16} />\n\t\t\t\t\t</ToolbarButton>\n\t\t\t\t))}\n\t\t\t</Toolbar>\n\t\t))}\n\t</div>\n);",
+          "template": [
+            "const Sizes = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n\t\t{(['small', 'medium', 'large'] as const).map((size) => (\n\t\t\t<Toolbar key={size} size={size} aria-label={`${size} toolbar`}>\n\t\t\t\t{[NEW, OPEN, SAVE].map((d, index) => (\n\t\t\t\t\t<ToolbarButton\n\t\t\t\t\t\tkey={d}\n\t\t\t\t\t\taria-label={['New', 'Open', 'Save'][index]}\n\t\t\t\t\t\tactive={index === 2}\n\t\t\t\t\t>\n\t\t\t\t\t\t<Glyph d={d} size={size === 'large' ? 32 : 16} />\n\t\t\t\t\t</ToolbarButton>\n\t\t\t\t))}\n\t\t\t</Toolbar>\n\t\t))}\n\t</div>\n);"
+          ]
+        },
+        "components-toolbar--with-tooltips": {
+          "id": "components-toolbar--with-tooltips",
+          "name": "With Tooltips",
+          "snippet": "const WithTooltips = () => (\n\t<div style={{ paddingTop: 32 }}>\n\t\t<Toolbar aria-label=\"Clipboard\">\n\t\t\t<Tooltip label=\"Cut\" delay={200}>\n\t\t\t\t<ToolbarButton aria-label=\"Cut\">\n\t\t\t\t\t<Glyph d={CUT} />\n\t\t\t\t</ToolbarButton>\n\t\t\t</Tooltip>\n\t\t\t<Tooltip label=\"Copy\" delay={200}>\n\t\t\t\t<ToolbarButton aria-label=\"Copy\">\n\t\t\t\t\t<Glyph d={COPY} />\n\t\t\t\t</ToolbarButton>\n\t\t\t</Tooltip>\n\t\t\t<Tooltip label=\"Paste\" delay={200}>\n\t\t\t\t<ToolbarButton aria-label=\"Paste\">\n\t\t\t\t\t<Glyph d={PASTE} />\n\t\t\t\t</ToolbarButton>\n\t\t\t</Tooltip>\n\t\t</Toolbar>\n\t</div>\n);",
+          "template": [
+            "const WithTooltips = () => (\n\t<div style={{ paddingTop: 32 }}>\n\t\t<Toolbar aria-label=\"Clipboard\">\n\t\t\t<Tooltip label=\"Cut\" delay={200}>\n\t\t\t\t<ToolbarButton aria-label=\"Cut\">\n\t\t\t\t\t<Glyph d={CUT} />\n\t\t\t\t</ToolbarButton>\n\t\t\t</Tooltip>\n\t\t\t<Tooltip label=\"Copy\" delay={200}>\n\t\t\t\t<ToolbarButton aria-label=\"Copy\">\n\t\t\t\t\t<Glyph d={COPY} />\n\t\t\t\t</ToolbarButton>\n\t\t\t</Tooltip>\n\t\t\t<Tooltip label=\"Paste\" delay={200}>\n\t\t\t\t<ToolbarButton aria-label=\"Paste\">\n\t\t\t\t\t<Glyph d={PASTE} />\n\t\t\t\t</ToolbarButton>\n\t\t\t</Tooltip>\n\t\t</Toolbar>\n\t</div>\n);"
+          ],
+          "description": "Buttons wrapped in a Tooltip still share the toolbar's single tab stop."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

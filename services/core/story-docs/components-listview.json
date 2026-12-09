@@ -1,0 +1,268 @@
+{
+  "components": {
+    "components-listview": {
+      "id": "components-listview",
+      "name": "ListView",
+      "path": "./src/components/listview/__stories__/ListView.stories.tsx",
+      "import": "import { DocumentIcon, FolderIcon, ListView, NotepadIcon } from 'retro-react';",
+      "stories": {
+        "components-listview--default": {
+          "id": "components-listview--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <ListView\n    aria-label=\"Files\"\n    items={toItems(files, 32)}\n    view=\"icons\"\n    defaultSelectedIds={['Games']}\n    sx={{ height: 220 }}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <ListView",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Files\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={toItems(files, 32)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "view",
+              "text": "\n    view=\"icons\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultSelectedIds",
+              "text": "\n    defaultSelectedIds={['Games']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n    sx={{ height: 220 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "items",
+                "view",
+                "defaultSelectedIds",
+                "sx"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `toItems`, `files` could not be resolved statically."
+        },
+        "components-listview--list": {
+          "id": "components-listview--list",
+          "name": "List",
+          "snippet": "const List = () => (\n  <ListView\n    aria-label=\"Files\"\n    items={toItems(files, 16)}\n    view=\"list\"\n    defaultSelectedIds={['notes.txt']}\n    sx={{ height: 110 }}\n  />\n);",
+          "template": [
+            "const List = () => (\n  <ListView",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Files\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={toItems(files, 16)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "view",
+              "text": "\n    view=\"list\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultSelectedIds",
+              "text": "\n    defaultSelectedIds={['notes.txt']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n    sx={{ height: 110 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "items",
+                "view",
+                "defaultSelectedIds",
+                "sx"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `toItems`, `files` could not be resolved statically."
+        },
+        "components-listview--details": {
+          "id": "components-listview--details",
+          "name": "Details",
+          "snippet": "const Details = () => (\n  <ListView\n    aria-label=\"Files\"\n    items={toItems(files, 16)}\n    view=\"details\"\n    columns={[\n    \t{ key: 'name', label: 'Name', width: 'minmax(140px, 2fr)' },\n    \t{ key: 'size', label: 'Size', width: 70 },\n    \t{ key: 'type', label: 'Type' },\n    \t{ key: 'modified', label: 'Modified', width: 90 },\n    ]}\n    defaultSelectedIds={['letter.doc']}\n    sx={{ height: 180 }}\n  />\n);",
+          "template": [
+            "const Details = () => (\n  <ListView",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Files\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={toItems(files, 16)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "view",
+              "text": "\n    view=\"details\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n    \t{ key: 'name', label: 'Name', width: 'minmax(140px, 2fr)' },\n    \t{ key: 'size', label: 'Size', width: 70 },\n    \t{ key: 'type', label: 'Type' },\n    \t{ key: 'modified', label: 'Modified', width: 90 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultSelectedIds",
+              "text": "\n    defaultSelectedIds={['letter.doc']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n    sx={{ height: 180 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "items",
+                "view",
+                "columns",
+                "defaultSelectedIds",
+                "sx"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "warning": "Incomplete snippet: `toItems`, `files` could not be resolved statically."
+        },
+        "components-listview--multiple-selection": {
+          "id": "components-listview--multiple-selection",
+          "name": "Multiple Selection",
+          "snippet": "const MultipleSelection = () => (\n  <ListView\n    aria-label=\"Files\"\n    items={toItems(files, 16)}\n    view=\"details\"\n    columns={[\n    \t{ key: 'name', label: 'Name', width: 'minmax(140px, 2fr)' },\n    \t{ key: 'size', label: 'Size', width: 70 },\n    \t{ key: 'type', label: 'Type' },\n    \t{ key: 'modified', label: 'Modified', width: 90 },\n    ]}\n    selectionMode=\"multiple\"\n    defaultSelectedIds={['autoexec.bat', 'config.sys', 'notes.txt']}\n    sx={{ height: 180 }}\n  />\n);",
+          "template": [
+            "const MultipleSelection = () => (\n  <ListView",
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Files\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={toItems(files, 16)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "view",
+              "text": "\n    view=\"details\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columns",
+              "text": "\n    columns={[\n    \t{ key: 'name', label: 'Name', width: 'minmax(140px, 2fr)' },\n    \t{ key: 'size', label: 'Size', width: 70 },\n    \t{ key: 'type', label: 'Type' },\n    \t{ key: 'modified', label: 'Modified', width: 90 },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "selectionMode",
+              "text": "\n    selectionMode=\"multiple\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultSelectedIds",
+              "text": "\n    defaultSelectedIds={['autoexec.bat', 'config.sys', 'notes.txt']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n    sx={{ height: 180 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "aria-label",
+                "items",
+                "view",
+                "columns",
+                "selectionMode",
+                "defaultSelectedIds",
+                "sx"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ],
+          "description": "Ctrl click toggles, Shift click selects a range, Ctrl+A selects all.",
+          "warning": "Incomplete snippet: `toItems`, `files` could not be resolved statically."
+        },
+        "components-listview--sortable": {
+          "id": "components-listview--sortable",
+          "name": "Sortable",
+          "snippet": "const Sortable = () => {\n\tconst [sortKey, setSortKey] = useState('name');\n\tconst [direction, setDirection] =\n\t\tuseState<ListViewSortDirection>('ascending');\n\n\tconst field = { name: 'name', size: 'kb', type: 'type' }[sortKey] as\n\t\t'name' | 'kb' | 'type';\n\tconst sorted = [...files].sort((a, b) => {\n\t\tconst order =\n\t\t\tfield === 'kb' ? a.kb - b.kb : a[field].localeCompare(b[field]);\n\t\treturn direction === 'ascending' ? order : -order;\n\t});\n\n\treturn (\n\t\t<ListView\n\t\t\taria-label=\"Files\"\n\t\t\tview=\"details\"\n\t\t\titems={toItems(sorted, 16)}\n\t\t\tcolumns={columns.map((column) => ({\n\t\t\t\t...column,\n\t\t\t\tsortable: column.key !== 'modified',\n\t\t\t}))}\n\t\t\tsortKey={sortKey}\n\t\t\tsortDirection={direction}\n\t\t\tonSort={(key) => {\n\t\t\t\tsetDirection(\n\t\t\t\t\tkey === sortKey && direction === 'ascending'\n\t\t\t\t\t\t? 'descending'\n\t\t\t\t\t\t: 'ascending',\n\t\t\t\t);\n\t\t\t\tsetSortKey(key);\n\t\t\t}}\n\t\t\tsx={{ height: 180 }}\n\t\t/>\n\t);\n};",
+          "template": [
+            "const Sortable = () => {\n\tconst [sortKey, setSortKey] = useState('name');\n\tconst [direction, setDirection] =\n\t\tuseState<ListViewSortDirection>('ascending');\n\n\tconst field = { name: 'name', size: 'kb', type: 'type' }[sortKey] as\n\t\t'name' | 'kb' | 'type';\n\tconst sorted = [...files].sort((a, b) => {\n\t\tconst order =\n\t\t\tfield === 'kb' ? a.kb - b.kb : a[field].localeCompare(b[field]);\n\t\treturn direction === 'ascending' ? order : -order;\n\t});\n\n\treturn (\n\t\t<ListView\n\t\t\taria-label=\"Files\"\n\t\t\tview=\"details\"\n\t\t\titems={toItems(sorted, 16)}\n\t\t\tcolumns={columns.map((column) => ({\n\t\t\t\t...column,\n\t\t\t\tsortable: column.key !== 'modified',\n\t\t\t}))}\n\t\t\tsortKey={sortKey}\n\t\t\tsortDirection={direction}\n\t\t\tonSort={(key) => {\n\t\t\t\tsetDirection(\n\t\t\t\t\tkey === sortKey && direction === 'ascending'\n\t\t\t\t\t\t? 'descending'\n\t\t\t\t\t\t: 'ascending',\n\t\t\t\t);\n\t\t\t\tsetSortKey(key);\n\t\t\t}}\n\t\t\tsx={{ height: 180 }}\n\t\t/>\n\t);\n};"
+          ],
+          "description": "The list does not sort on its own: `onSort` reports the clicked column and\nthe story sorts the rows."
+        },
+        "components-listview--open-and-select": {
+          "id": "components-listview--open-and-select",
+          "name": "Open And Select",
+          "snippet": "const OpenAndSelect = () => {\n\tconst [selectedIds, setSelectedIds] = useState<string[]>([]);\n\tconst [opened, setOpened] = useState('nothing yet');\n\treturn (\n\t\t<div style={{ font: '11px sans-serif' }}>\n\t\t\t<ListView\n\t\t\t\taria-label=\"Files\"\n\t\t\t\titems={toItems(files, 32)}\n\t\t\t\tselectionMode=\"multiple\"\n\t\t\t\tselectedIds={selectedIds}\n\t\t\t\tonSelectionChange={setSelectedIds}\n\t\t\t\tonOpen={(item) => setOpened(item.id)}\n\t\t\t\tsx={{ height: 200 }}\n\t\t\t/>\n\t\t\t<p>Selected: {selectedIds.join(', ') || 'none'}</p>\n\t\t\t<p>Opened: {opened}</p>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const OpenAndSelect = () => {\n\tconst [selectedIds, setSelectedIds] = useState<string[]>([]);\n\tconst [opened, setOpened] = useState('nothing yet');\n\treturn (\n\t\t<div style={{ font: '11px sans-serif' }}>\n\t\t\t<ListView\n\t\t\t\taria-label=\"Files\"\n\t\t\t\titems={toItems(files, 32)}\n\t\t\t\tselectionMode=\"multiple\"\n\t\t\t\tselectedIds={selectedIds}\n\t\t\t\tonSelectionChange={setSelectedIds}\n\t\t\t\tonOpen={(item) => setOpened(item.id)}\n\t\t\t\tsx={{ height: 200 }}\n\t\t\t/>\n\t\t\t<p>Selected: {selectedIds.join(', ') || 'none'}</p>\n\t\t\t<p>Opened: {opened}</p>\n\t\t</div>\n\t);\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

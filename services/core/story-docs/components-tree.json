@@ -1,0 +1,108 @@
+{
+  "components": {
+    "components-tree": {
+      "id": "components-tree",
+      "name": "Tree",
+      "path": "./src/components/tree/__stories__/Tree.stories.tsx",
+      "import": "import { Text, Tree } from 'retro-react';",
+      "stories": {
+        "components-tree--default": {
+          "id": "components-tree--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Tree\n    variant=\"default\"\n    defaultCollapsed={false}\n    data={[\n    \t{\n    \t\tlabel: 'C:\\\\',\n    \t\tchildren: [\n    \t\t\t{\n    \t\t\t\tlabel: 'Windows',\n    \t\t\t\tchildren: [\n    \t\t\t\t\t{ label: 'System' },\n    \t\t\t\t\t{ label: 'System32' },\n    \t\t\t\t\t{ label: 'Temp' },\n    \t\t\t\t],\n    \t\t\t},\n    \t\t\t{\n    \t\t\t\tlabel: 'Program Files',\n    \t\t\t\tchildren: [\n    \t\t\t\t\t{\n    \t\t\t\t\t\tlabel: 'Microsoft Office',\n    \t\t\t\t\t\tchildren: [{ label: 'WINWORD.EXE' }, { label: 'EXCEL.EXE' }],\n    \t\t\t\t\t},\n    \t\t\t\t\t{ label: 'Adobe' },\n    \t\t\t\t],\n    \t\t\t},\n    \t\t\t{\n    \t\t\t\tlabel: 'Documents',\n    \t\t\t\tchildren: [\n    \t\t\t\t\t{ label: 'README.TXT' },\n    \t\t\t\t\t{ label: 'AUTOEXEC.BAT' },\n    \t\t\t\t\t{ label: 'CONFIG.SYS' },\n    \t\t\t\t],\n    \t\t\t},\n    \t\t],\n    \t},\n    ]}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Tree",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultCollapsed",
+              "text": "\n    defaultCollapsed={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n    \t{\n    \t\tlabel: 'C:\\\\',\n    \t\tchildren: [\n    \t\t\t{\n    \t\t\t\tlabel: 'Windows',\n    \t\t\t\tchildren: [\n    \t\t\t\t\t{ label: 'System' },\n    \t\t\t\t\t{ label: 'System32' },\n    \t\t\t\t\t{ label: 'Temp' },\n    \t\t\t\t],\n    \t\t\t},\n    \t\t\t{\n    \t\t\t\tlabel: 'Program Files',\n    \t\t\t\tchildren: [\n    \t\t\t\t\t{\n    \t\t\t\t\t\tlabel: 'Microsoft Office',\n    \t\t\t\t\t\tchildren: [{ label: 'WINWORD.EXE' }, { label: 'EXCEL.EXE' }],\n    \t\t\t\t\t},\n    \t\t\t\t\t{ label: 'Adobe' },\n    \t\t\t\t],\n    \t\t\t},\n    \t\t\t{\n    \t\t\t\tlabel: 'Documents',\n    \t\t\t\tchildren: [\n    \t\t\t\t\t{ label: 'README.TXT' },\n    \t\t\t\t\t{ label: 'AUTOEXEC.BAT' },\n    \t\t\t\t\t{ label: 'CONFIG.SYS' },\n    \t\t\t\t],\n    \t\t\t},\n    \t\t],\n    \t},\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "defaultCollapsed",
+                "data"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-tree--variants": {
+          "id": "components-tree--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'grid',\n\t\t\tgridTemplateColumns: 'repeat(3, 1fr)',\n\t\t\tgap: 16,\n\t\t}}\n\t>\n\t\t<div>\n\t\t\t<Text variant=\"h6\">Default</Text>\n\t\t\t<Tree variant=\"default\" data={fileSystemData} />\n\t\t</div>\n\t\t<div>\n\t\t\t<Text variant=\"h6\">File Manager</Text>\n\t\t\t<Tree variant=\"file-manager\" data={fileSystemData} />\n\t\t</div>\n\t\t<div>\n\t\t\t<Text variant=\"h6\">Explorer</Text>\n\t\t\t<Tree variant=\"explorer\" data={fileSystemData} />\n\t\t</div>\n\t</div>\n);",
+          "template": [
+            "const Variants = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'grid',\n\t\t\tgridTemplateColumns: 'repeat(3, 1fr)',\n\t\t\tgap: 16,\n\t\t}}\n\t>\n\t\t<div>\n\t\t\t<Text variant=\"h6\">Default</Text>\n\t\t\t<Tree variant=\"default\" data={fileSystemData} />\n\t\t</div>\n\t\t<div>\n\t\t\t<Text variant=\"h6\">File Manager</Text>\n\t\t\t<Tree variant=\"file-manager\" data={fileSystemData} />\n\t\t</div>\n\t\t<div>\n\t\t\t<Text variant=\"h6\">Explorer</Text>\n\t\t\t<Tree variant=\"explorer\" data={fileSystemData} />\n\t\t</div>\n\t</div>\n);"
+          ]
+        },
+        "components-tree--with-content": {
+          "id": "components-tree--with-content",
+          "name": "With Content",
+          "snippet": "const WithContent = () => (\n  <Tree\n    variant=\"default\"\n    data={[\n    \t{\n    \t\tlabel: 'Documents',\n    \t\tcontent: <Text variant=\"body2\">Important files and documents.</Text>,\n    \t\tchildren: [\n    \t\t\t{\n    \t\t\t\tlabel: 'README.TXT',\n    \t\t\t\tcontent: (\n    \t\t\t\t\t<Text variant=\"body2\">\n    \t\t\t\t\t\tProject documentation and setup instructions.\n    \t\t\t\t\t</Text>\n    \t\t\t\t),\n    \t\t\t},\n    \t\t\t{\n    \t\t\t\tlabel: 'Reports',\n    \t\t\t\tchildren: [\n    \t\t\t\t\t{\n    \t\t\t\t\t\tlabel: 'Monthly Report.doc',\n    \t\t\t\t\t\tcontent: (\n    \t\t\t\t\t\t\t<Text variant=\"body2\">Financial summary for the month.</Text>\n    \t\t\t\t\t\t),\n    \t\t\t\t\t},\n    \t\t\t\t],\n    \t\t\t},\n    \t\t],\n    \t},\n    ]}\n  />\n);",
+          "template": [
+            "const WithContent = () => (\n  <Tree",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n    \t{\n    \t\tlabel: 'Documents',\n    \t\tcontent: <Text variant=\"body2\">Important files and documents.</Text>,\n    \t\tchildren: [\n    \t\t\t{\n    \t\t\t\tlabel: 'README.TXT',\n    \t\t\t\tcontent: (\n    \t\t\t\t\t<Text variant=\"body2\">\n    \t\t\t\t\t\tProject documentation and setup instructions.\n    \t\t\t\t\t</Text>\n    \t\t\t\t),\n    \t\t\t},\n    \t\t\t{\n    \t\t\t\tlabel: 'Reports',\n    \t\t\t\tchildren: [\n    \t\t\t\t\t{\n    \t\t\t\t\t\tlabel: 'Monthly Report.doc',\n    \t\t\t\t\t\tcontent: (\n    \t\t\t\t\t\t\t<Text variant=\"body2\">Financial summary for the month.</Text>\n    \t\t\t\t\t\t),\n    \t\t\t\t\t},\n    \t\t\t\t],\n    \t\t\t},\n    \t\t],\n    \t},\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "data"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-tree--with-selection": {
+          "id": "components-tree--with-selection",
+          "name": "With Selection",
+          "snippet": "const WithSelection = () => {\n\tconst [selectedNode, setSelectedNode] =\n\t\tReact.useState<string>('README.TXT');\n\treturn (\n\t\t<div>\n\t\t\t<Text variant=\"body2\">Selected: {selectedNode || 'None'}</Text>\n\t\t\t<Tree\n\t\t\t\tvariant=\"default\"\n\t\t\t\tselectedNode={selectedNode}\n\t\t\t\tonNodeSelect={setSelectedNode}\n\t\t\t\tdata={fileSystemData}\n\t\t\t/>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const WithSelection = () => {\n\tconst [selectedNode, setSelectedNode] =\n\t\tReact.useState<string>('README.TXT');\n\treturn (\n\t\t<div>\n\t\t\t<Text variant=\"body2\">Selected: {selectedNode || 'None'}</Text>\n\t\t\t<Tree\n\t\t\t\tvariant=\"default\"\n\t\t\t\tselectedNode={selectedNode}\n\t\t\t\tonNodeSelect={setSelectedNode}\n\t\t\t\tdata={fileSystemData}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
+          ]
+        },
+        "components-tree--controlled-expansion": {
+          "id": "components-tree--controlled-expansion",
+          "name": "Controlled Expansion",
+          "snippet": "const ControlledExpansion = () => {\n\tconst [expanded, setExpanded] = React.useState<string[]>([]);\n\treturn (\n\t\t<div>\n\t\t\t<Text variant=\"body2\">Expanded: {expanded.join(', ') || 'None'}</Text>\n\t\t\t<Tree\n\t\t\t\tdata={fileSystemData}\n\t\t\t\texpandedNodes={expanded}\n\t\t\t\tonNodeToggle={(label, isExpanded) =>\n\t\t\t\t\tsetExpanded((current) =>\n\t\t\t\t\t\tisExpanded\n\t\t\t\t\t\t\t? [...current, label]\n\t\t\t\t\t\t\t: current.filter((other) => other !== label),\n\t\t\t\t\t)\n\t\t\t\t}\n\t\t\t/>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const ControlledExpansion = () => {\n\tconst [expanded, setExpanded] = React.useState<string[]>([]);\n\treturn (\n\t\t<div>\n\t\t\t<Text variant=\"body2\">Expanded: {expanded.join(', ') || 'None'}</Text>\n\t\t\t<Tree\n\t\t\t\tdata={fileSystemData}\n\t\t\t\texpandedNodes={expanded}\n\t\t\t\tonNodeToggle={(label, isExpanded) =>\n\t\t\t\t\tsetExpanded((current) =>\n\t\t\t\t\t\tisExpanded\n\t\t\t\t\t\t\t? [...current, label]\n\t\t\t\t\t\t\t: current.filter((other) => other !== label),\n\t\t\t\t\t)\n\t\t\t\t}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

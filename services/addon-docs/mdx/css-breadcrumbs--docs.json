@@ -1,0 +1,18 @@
+{
+  "components": {
+    "css-breadcrumbs--docs": {
+      "id": "css-breadcrumbs--docs",
+      "name": "css-breadcrumbs--docs",
+      "docs": {
+        "css-breadcrumbs--docs": {
+          "id": "css-breadcrumbs--docs",
+          "name": "Docs",
+          "path": "./src/components/breadcrumbs/__stories__/Breadcrumbs.mdx",
+          "title": "CSS/Breadcrumbs",
+          "content": "import {\n\tHeading,\n\tMarkdown,\n\tMeta,\n\tSource,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\n\n<Meta title=\"CSS/Breadcrumbs\" />\n\n## Breadcrumbs CSS\n\n<Markdown>\n{`\nTarget these class names from the sx prop or from your own stylesheet.\n\n| Class name          | Description                                        |\n| ------------------- | -------------------------------------------------- |\n| 'breadcrumbs-root'  | The root element of the breadcrumbs.               |\n| 'breadcrumb'        | The breadcrumb element itself.                     |\n| 'breadcrumb-active' | The active breadcrumb item.                        |\n| 'breadcrumb-anchor' | The anchor element for non-active breadcrumb item. |\n\n`}\n\n</Markdown>\n\n## Examples\n\n<Source\n\tdark\n\tlanguage=\"tsx\"\n\tcode={`\n    <Breadcrumbs\n      sx={{\n        '& .breadcrumbs-root': {\n          backgroundColor: 'red',\n          color: 'blue',\n        },\n      }}\n      items={[\n        { text: 'Home', href: '/' },\n        { text: 'About', href: '/about' },\n        { text: 'Contact', active: true },\n      ]}\n    />\n  `}\n/>\n",
+          "summary": "## Breadcrumbs CSS ## Examples"
+        }
+      }
+    }
+  }
+}

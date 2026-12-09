@@ -1,0 +1,105 @@
+{
+  "components": {
+    "experimental-starfield": {
+      "id": "experimental-starfield",
+      "name": "StarField",
+      "path": "./src/components/starfield/__stories__/StarField.stories.tsx",
+      "import": "import { Container, StarField, Text } from 'retro-react';",
+      "stories": {
+        "experimental-starfield--default": {
+          "id": "experimental-starfield--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Container sx={{ width: '100%', height: 500, position: 'relative' }}>\n\t<StarField starColor=\"white\" numStars={100} speed={1} size={2} />\n\t<Text\n\t\tsx={{\n\t\t\tposition: 'absolute',\n\t\t\ttop: '50%',\n\t\t\tleft: '50%',\n\t\t\ttransform: 'translate(-50%, -50%)',\n\t\t\ttextAlign: 'center',\n\t\t}}\n\t\tcolor=\"#ffffe0\"\n\t>\n\t\tLong ago in a galaxy far, far away....\n\t</Text>\n</Container>;",
+          "template": [
+            "const Default = () => <Container sx={{ width: '100%', height: 500, position: 'relative' }}>\n\t<StarField",
+            {
+              "kind": "attr",
+              "arg": "starColor",
+              "text": " starColor=\"white\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "numStars",
+              "text": " numStars={100}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "speed",
+              "text": " speed={1}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={2}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "starColor",
+                "numStars",
+                "speed",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n\t<Text\n\t\tsx={{\n\t\t\tposition: 'absolute',\n\t\t\ttop: '50%',\n\t\t\tleft: '50%',\n\t\t\ttransform: 'translate(-50%, -50%)',\n\t\t\ttextAlign: 'center',\n\t\t}}\n\t\tcolor=\"#ffffe0\"\n\t>\n\t\tLong ago in a galaxy far, far away....\n\t</Text>\n</Container>;"
+          ]
+        },
+        "experimental-starfield--hyperspace": {
+          "id": "experimental-starfield--hyperspace",
+          "name": "Hyperspace",
+          "snippet": "const Hyperspace = () => <Container sx={{ width: '100%', height: 500, position: 'relative' }}>\n\t<StarField starColor=\"#9be7ff\" numStars={400} speed={6} size={2} />\n</Container>;",
+          "template": [
+            "const Hyperspace = () => <Container sx={{ width: '100%', height: 500, position: 'relative' }}>\n\t<StarField",
+            {
+              "kind": "attr",
+              "arg": "starColor",
+              "text": " starColor=\"#9be7ff\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "numStars",
+              "text": " numStars={400}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "speed",
+              "text": " speed={6}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size={2}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "starColor",
+                "numStars",
+                "speed",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</Container>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

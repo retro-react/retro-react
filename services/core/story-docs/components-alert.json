@@ -1,0 +1,164 @@
+{
+  "components": {
+    "components-alert": {
+      "id": "components-alert",
+      "name": "Alert",
+      "path": "./src/components/alert/__stories__/Alert.stories.tsx",
+      "import": "import { Alert } from 'retro-react';\nimport { Flex } from 'theme-ui';",
+      "stories": {
+        "components-alert--default": {
+          "id": "components-alert--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Alert\n  color=\"success\"\n  title=\"Account created\"\n  showCloseButton\n>\n  Your account has been created successfully.\n</Alert>;",
+          "template": [
+            "const Default = () => <Alert",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n  color=\"success\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n  title=\"Account created\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCloseButton",
+              "text": "\n  showCloseButton",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "title",
+                "showCloseButton",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  Your account has been created successfully.",
+              "space": "\n  "
+            },
+            "\n</Alert>;"
+          ]
+        },
+        "components-alert--variants": {
+          "id": "components-alert--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<Flex sx={{ flexDirection: 'column', gap: '1rem', width: '320px' }}>\n\t\t<Alert color=\"primary\" title=\"Information\">\n\t\t\tA new update is available for download.\n\t\t</Alert>\n\t\t<Alert color=\"success\" title=\"Success\">\n\t\t\tYour changes have been saved.\n\t\t</Alert>\n\t\t<Alert color=\"warn\" title=\"Warning\">\n\t\t\tYour session will expire in 5 minutes.\n\t\t</Alert>\n\t\t<Alert color=\"error\" title=\"Error\">\n\t\t\tUnable to connect to the server.\n\t\t</Alert>\n\t</Flex>\n);",
+          "template": [
+            "const Variants = () => (\n\t<Flex sx={{ flexDirection: 'column', gap: '1rem', width: '320px' }}>\n\t\t<Alert color=\"primary\" title=\"Information\">\n\t\t\tA new update is available for download.\n\t\t</Alert>\n\t\t<Alert color=\"success\" title=\"Success\">\n\t\t\tYour changes have been saved.\n\t\t</Alert>\n\t\t<Alert color=\"warn\" title=\"Warning\">\n\t\t\tYour session will expire in 5 minutes.\n\t\t</Alert>\n\t\t<Alert color=\"error\" title=\"Error\">\n\t\t\tUnable to connect to the server.\n\t\t</Alert>\n\t</Flex>\n);"
+          ]
+        },
+        "components-alert--dismissible": {
+          "id": "components-alert--dismissible",
+          "name": "Dismissible",
+          "snippet": "const Dismissible = () => <Alert\n  color=\"warn\"\n  title=\"Unsaved changes\"\n  showCloseButton\n>\n  You have unsaved changes. They will be lost if you leave this page.\n</Alert>;",
+          "template": [
+            "const Dismissible = () => <Alert",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n  color=\"warn\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n  title=\"Unsaved changes\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCloseButton",
+              "text": "\n  showCloseButton",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "title",
+                "showCloseButton",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  You have unsaved changes. They will be lost if you leave this page.",
+              "space": "\n  "
+            },
+            "\n</Alert>;"
+          ]
+        },
+        "components-alert--floating": {
+          "id": "components-alert--floating",
+          "name": "Floating",
+          "snippet": "const Floating = () => {\n\tconst [open, setOpen] = useState(true);\n\treturn (\n\t\t<>\n\t\t\t<button type=\"button\" onClick={() => setOpen(true)}>\n\t\t\t\tShow alert\n\t\t\t</button>\n\t\t\t<Alert\n\t\t\t\tcolor=\"primary\" position=\"bottom-right\" title=\"Download complete\"\n\t\t\t\topen={open}\n\t\t\t\tshowCloseButton\n\t\t\t\tonClose={() => setOpen(false)}>setup.exe was saved to C:\\Downloads.</Alert>\n\t\t</>\n\t);\n};",
+          "template": [
+            "const Floating = () => {\n\tconst [open, setOpen] = useState(true);\n\treturn (\n\t\t<>\n\t\t\t<button type=\"button\" onClick={() => setOpen(true)}>\n\t\t\t\tShow alert\n\t\t\t</button>\n\t\t\t<Alert",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n\t\t\t\tcolor=\"primary\"",
+              "space": "\n\t\t\t\t"
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": " position=\"bottom-right\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": " title=\"Download complete\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "showCloseButton",
+                "onClose",
+                "color",
+                "position",
+                "title",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n\t\t\t\topen={open}\n\t\t\t\tshowCloseButton\n\t\t\t\tonClose={() => setOpen(false)}>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "setup.exe was saved to C:\\Downloads."
+            },
+            "</Alert>\n\t\t</>\n\t);\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

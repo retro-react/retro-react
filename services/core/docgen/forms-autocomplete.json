@@ -1,0 +1,470 @@
+{
+  "components": {
+    "forms-autocomplete": {
+      "id": "forms-autocomplete",
+      "path": "./src/components/autocomplete/__stories__/Autocomplete.stories.tsx",
+      "name": "Autocomplete",
+      "description": "A text field that lists matching suggestions while the user types.\nArrow Down and Arrow Up move through the list (and reopen it when it is\nclosed), Enter picks the highlighted suggestion and Escape closes the\nlist. The ref and any extra props go to the native `input`. `className`\nand `sx` go to the root wrapper.",
+      "jsDocTags": {
+        "example": [
+          "<Autocomplete\n\tsuggestions={['Doom', 'Duke Nukem 3D', 'Quake']}\n\tonSuggestionSelect={(game) => console.log(game)}\n/>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Autocomplete",
+        "exportName": "Autocomplete",
+        "filePath": "src/components/autocomplete/index.tsx",
+        "props": {
+          "suggestions": {
+            "name": "suggestions",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "An array of strings that will be used as suggestions.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "AutocompleteProps",
+              "fileName": "src/components/autocomplete/Autocomplete.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AutocompleteProps",
+                "fileName": "src/components/autocomplete/Autocomplete.tsx"
+              }
+            ]
+          },
+          "onSuggestionSelect": {
+            "name": "onSuggestionSelect",
+            "required": false,
+            "type": {
+              "name": "(selected: string) => void"
+            },
+            "description": "Callback function that will be called when a suggestion is selected.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AutocompleteProps",
+              "fileName": "src/components/autocomplete/Autocomplete.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AutocompleteProps",
+                "fileName": "src/components/autocomplete/Autocomplete.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Controls the input value. When provided, the Autocomplete is controlled.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AutocompleteProps",
+              "fileName": "src/components/autocomplete/Autocomplete.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AutocompleteProps",
+                "fileName": "src/components/autocomplete/Autocomplete.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string | number | readonly string[] | undefined"
+            },
+            "description": "The starting input value when the Autocomplete is uncontrolled.",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "AutocompleteProps",
+              "fileName": "src/components/autocomplete/Autocomplete.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AutocompleteProps",
+                "fileName": "src/components/autocomplete/Autocomplete.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: string) => void"
+            },
+            "description": "Callback function called when the input value changes.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AutocompleteProps",
+              "fileName": "src/components/autocomplete/Autocomplete.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AutocompleteProps",
+                "fileName": "src/components/autocomplete/Autocomplete.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"outlined\" | \"filled\"",
+              "value": [
+                {
+                  "value": "\"outlined\""
+                },
+                {
+                  "value": "\"filled\""
+                }
+              ]
+            },
+            "description": "Specifies the visual variant of the Autocomplete input.\n\n'filled' - Sunken white Windows 95 field.\n'outlined' - Flat white field with a plain 1px border.",
+            "defaultValue": {
+              "value": "'filled'"
+            },
+            "parent": {
+              "name": "AutocompleteInputProps",
+              "fileName": "src/components/autocomplete/Autocomplete.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AutocompleteInputProps",
+                "fileName": "src/components/autocomplete/Autocomplete.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warn\""
+                },
+                {
+                  "value": "\"greyscale\""
+                }
+              ]
+            },
+            "description": "Colour of the ring drawn around the focused input. Without it the\nfield shows focus with its caret alone.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AutocompleteInputProps",
+              "fileName": "src/components/autocomplete/Autocomplete.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AutocompleteInputProps",
+                "fileName": "src/components/autocomplete/Autocomplete.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "AutocompleteSizes | undefined"
+            },
+            "description": "Specifies the size of the Autocomplete input.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "AutocompleteInputProps",
+              "fileName": "src/components/autocomplete/Autocomplete.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AutocompleteInputProps",
+                "fileName": "src/components/autocomplete/Autocomplete.tsx"
+              }
+            ]
+          },
+          "noResultsMessage": {
+            "name": "noResultsMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Message to display when there are no suggestions.",
+            "defaultValue": {
+              "value": "'No suggestions'"
+            },
+            "parent": {
+              "name": "AutocompleteInputProps",
+              "fileName": "src/components/autocomplete/Autocomplete.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AutocompleteInputProps",
+                "fileName": "src/components/autocomplete/Autocomplete.tsx"
+              }
+            ]
+          },
+          "clearable": {
+            "name": "clearable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Determines if the Autocomplete input should be clearable.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "AutocompleteInputProps",
+              "fileName": "src/components/autocomplete/Autocomplete.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AutocompleteInputProps",
+                "fileName": "src/components/autocomplete/Autocomplete.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Allows for custom styles using ThemeUI's sx prop.",
+            "defaultValue": null,
+            "parent": {
+              "name": "AutocompleteInputProps",
+              "fileName": "src/components/autocomplete/Autocomplete.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AutocompleteInputProps",
+                "fileName": "src/components/autocomplete/Autocomplete.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "suggestions": {
+          "name": "suggestions",
+          "description": "An array of strings that will be used as suggestions.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "onSuggestionSelect": {
+          "name": "onSuggestionSelect",
+          "description": "Callback function that will be called when a suggestion is selected.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(selected: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(selected: string) => void"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "Controls the input value. When provided, the Autocomplete is controlled.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The starting input value when the Autocomplete is uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | readonly string[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | readonly string[] | undefined"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback function called when the input value changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string) => void"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "Specifies the visual variant of the Autocomplete input.\n\n'filled' - Sunken white Windows 95 field.\n'outlined' - Flat white field with a plain 1px border.",
+          "type": {
+            "required": false,
+            "raw": "\"outlined\" | \"filled\"",
+            "name": "enum",
+            "value": [
+              "outlined",
+              "filled"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"outlined\" | \"filled\""
+            },
+            "defaultValue": {
+              "summary": "'filled'"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Colour of the ring drawn around the focused input. Without it the\nfield shows focus with its caret alone.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "success",
+              "error",
+              "warn",
+              "greyscale"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\""
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Specifies the size of the Autocomplete input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "AutocompleteSizes | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "AutocompleteSizes | undefined"
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "noResultsMessage": {
+          "name": "noResultsMessage",
+          "description": "Message to display when there are no suggestions.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'No suggestions'"
+            }
+          }
+        },
+        "clearable": {
+          "name": "clearable",
+          "description": "Determines if the Autocomplete input should be clearable.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Allows for custom styles using ThemeUI's sx prop.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

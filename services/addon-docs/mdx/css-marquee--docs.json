@@ -1,0 +1,18 @@
+{
+  "components": {
+    "css-marquee--docs": {
+      "id": "css-marquee--docs",
+      "name": "css-marquee--docs",
+      "docs": {
+        "css-marquee--docs": {
+          "id": "css-marquee--docs",
+          "name": "Docs",
+          "path": "./src/components/marquee/__stories__/Marquee.mdx",
+          "title": "CSS/Marquee",
+          "content": "import {\n\tHeading,\n\tMarkdown,\n\tMeta,\n\tSource,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\n\n<Meta title=\"CSS/Marquee\" />\n\n## Marquee CSS\n\n<Markdown>\n{`\nTarget these class names from the sx prop or from your own stylesheet.\n\n| Class name              | Description                                                   |\n| ----------------------- | ------------------------------------------------------------- |\n| 'marquee-root'          | The root element of the marquee.                              |\n| 'marquee-content'       | Both copies of the scrolling content.                         |\n| 'marquee-content-clone' | The second copy, which closes the loop and is hidden from AT. |\n\n`}\n\n</Markdown>\n\n## Examples\n\n<Source\n\tdark\n\tlanguage=\"tsx\"\n\tcode={`\n    <Marquee\n      sx={{\n        backgroundColor: 'red',\n        '& .marquee-content': {\n          color: 'blue',\n        },\n      }}>\n    The quick brown fox jumps over the lazy dog.\n</Marquee>\n  `}\n/>\n",
+          "summary": "## Marquee CSS ## Examples"
+        }
+      }
+    }
+  }
+}

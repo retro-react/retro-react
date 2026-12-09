@@ -1,0 +1,755 @@
+{
+  "v": 1,
+  "components": {
+    "components-accordion": {
+      "id": "components-accordion",
+      "name": "Accordion",
+      "description": "A collapsible panel with a clickable header. Control it with `open` and\n`onToggle`, or let it keep its own state with `defaultOpen`.\n\nEnter or Space on the header toggles it. It also takes a header icon,\ncustom expand/collapse icons, and loading and disabled states.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-accordion.json#/components/components-accordion"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-accordion.json#/components/components-accordion"
+      }
+    },
+    "components-alert": {
+      "id": "components-alert",
+      "name": "Alert",
+      "description": "A message box for a status that affects the page or a part of it.\nRender it directly, or control its visibility with the `open` prop.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-alert.json#/components/components-alert"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-alert.json#/components/components-alert"
+      }
+    },
+    "forms-autocomplete": {
+      "id": "forms-autocomplete",
+      "name": "Autocomplete",
+      "description": "A text field that lists matching suggestions while the user types.\nArrow Down and Arrow Up move through the list (and reopen it when it is\nclosed), Enter picks the highlighted suggestion and Escape closes the\nlist. The ref and any extra props go to the native `input`. `className`\nand `sx` go to the root wrapper.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-autocomplete.json#/components/forms-autocomplete"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-autocomplete.json#/components/forms-autocomplete"
+      }
+    },
+    "components-avatar": {
+      "id": "components-avatar",
+      "name": "Avatar",
+      "description": "Avatars are used to represent a user or entity.\nThey can be used to display a user's profile picture, initials or icon.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-avatar.json#/components/components-avatar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-avatar.json#/components/components-avatar"
+      }
+    },
+    "components-background": {
+      "id": "components-background",
+      "name": "Background",
+      "description": "The Background component is used to display a background.\nIt can be used to display a background image or a background color.\nIt accepts `children` prop that will be displayed on top of the background.\nBackground will take the full width and height of its parent.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-background.json#/components/components-background"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-background.json#/components/components-background"
+      }
+    },
+    "components-badge": {
+      "id": "components-badge",
+      "name": "Badge",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-badge.json#/components/components-badge"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-badge.json#/components/components-badge"
+      }
+    },
+    "components-box": {
+      "id": "components-box",
+      "name": "Box",
+      "description": "A container styled like a Windows 95/98 panel. It has four variants:\n- Raised: raised borders, like a button\n- Sunken: inset borders, like a text field or a dialog content area\n- Flat: a plain border\n- Panel: grey face color background with a thin border (default)",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-box.json#/components/components-box"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-box.json#/components/components-box"
+      }
+    },
+    "components-breadcrumbs": {
+      "id": "components-breadcrumbs",
+      "name": "Breadcrumbs",
+      "description": "Breadcrumbs show where the current page sits in a hierarchy.\n\nItems can have icons. `maxItems` truncates long paths, `separator` picks\nthe separator style, and `showCopyButton` adds a button that copies the path.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-breadcrumbs.json#/components/components-breadcrumbs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-breadcrumbs.json#/components/components-breadcrumbs"
+      }
+    },
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "description": "Buttons are used to trigger an action or event, such as submitting a form, opening a dialog, canceling an action, or performing a delete operation.\nSet `aria-busy` to show a loading indicator. The native `type` is not set,\nso inside a form the button submits unless you pass `type=\"button\"`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-button.json#/components/components-button"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-button.json#/components/components-button"
+      }
+    },
+    "components-buttongroup": {
+      "id": "components-buttongroup",
+      "name": "ButtonGroup",
+      "description": "ButtonGroup is a component used to group related buttons.\nIt's recommended to pass Button components as children.\nArrow Left and Arrow Right move focus between the enabled buttons.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-buttongroup.json#/components/components-buttongroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-buttongroup.json#/components/components-buttongroup"
+      }
+    },
+    "components-card": {
+      "id": "components-card",
+      "name": "Card",
+      "description": "A container with an optional header, image and footer around its content.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-card.json#/components/components-card"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-card.json#/components/components-card"
+      }
+    },
+    "components-carousel": {
+      "id": "components-carousel",
+      "name": "Carousel",
+      "description": "A slideshow with previous/next buttons and dot indicators.\n\nThe carousel resizes to fit the current slide. To avoid layout shifts,\ngive the images a fixed size that works on all screen sizes.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-carousel.json#/components/components-carousel"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-carousel.json#/components/components-carousel"
+      }
+    },
+    "forms-checkbox": {
+      "id": "forms-checkbox",
+      "name": "Checkbox",
+      "description": "Checkboxes are used to select one or more options from a list of options.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-checkbox.json#/components/forms-checkbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-checkbox.json#/components/forms-checkbox"
+      }
+    },
+    "components-chip": {
+      "id": "components-chip",
+      "name": "Chip",
+      "description": "Chips are used to represent small blocks of information. A Chip is drawn\nlike a status bar field. Pass the `onClick` or `onKeyDown` prop to make it\nclickable, which draws it like a button.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-chip.json#/components/components-chip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-chip.json#/components/components-chip"
+      }
+    },
+    "layout-container": {
+      "id": "layout-container",
+      "name": "Container",
+      "description": "The fundamental building block that centers your content horizontally.\nIt creates a simple `div` to wrap your content and align within a given viewport.\nSupports `sx` prop from Theme UI.",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-container.json#/components/layout-container"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-container.json#/components/layout-container"
+      }
+    },
+    "components-contextmenu": {
+      "id": "components-contextmenu",
+      "name": "ContextMenu",
+      "description": "Wraps an area and shows a menu at the pointer on right click. Shift+F10\nand the ContextMenu key open it from the keyboard. The menu closes on\nEscape, an outside click, scrolling or when an item is chosen, and focus\ngoes back to where it was.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-contextmenu.json#/components/components-contextmenu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-contextmenu.json#/components/components-contextmenu"
+      }
+    },
+    "components-crt": {
+      "id": "components-crt",
+      "name": "CRT",
+      "description": "Wraps its children in a CRT monitor effect with phosphor glow, scanlines\nand screen curvature.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-crt.json#/components/components-crt"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-crt.json#/components/components-crt"
+      }
+    },
+    "components-datepicker": {
+      "id": "components-datepicker",
+      "name": "DatePicker",
+      "description": "An inline month calendar in the style of the Windows 98 Date/Time\nProperties dialog: a month list and a year field above a grid of days.\n\nIn the grid the arrow keys move by day and week, Home and End go to the\nends of the week, Page Up and Page Down change the month (with Shift, the\nyear) and Enter or Space choose the focused day.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-datepicker.json#/components/components-datepicker"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-datepicker.json#/components/components-datepicker"
+      }
+    },
+    "components-desktopicon": {
+      "id": "components-desktopicon",
+      "name": "DesktopIcon",
+      "description": "A desktop shortcut: an icon above a label. A single click selects it and a\ndouble click or Enter opens it. The label is white, as on the Windows 95\ndesktop, so place it on a dark background or set the colour with `sx`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-desktopicon.json#/components/components-desktopicon"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-desktopicon.json#/components/components-desktopicon"
+      }
+    },
+    "components-divider": {
+      "id": "components-divider",
+      "name": "Divider",
+      "description": "A divider between sections. It is an etched line by default and a solid or\ngradient bar when the `color` prop is set.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-divider.json#/components/components-divider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-divider.json#/components/components-divider"
+      }
+    },
+    "forms-documentupload": {
+      "id": "forms-documentupload",
+      "name": "DocumentUpload",
+      "description": "A file upload field for a single file. Pick a file or drop one on it.\nIt shows the selected file with a remove button, and calls `onChange`\nwith the file (or `null` when it is removed). The ref and any extra props\ngo to the native file input. `className` and `sx` go to the drop zone.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-documentupload.json#/components/forms-documentupload"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-documentupload.json#/components/forms-documentupload"
+      }
+    },
+    "components-drawer": {
+      "id": "components-drawer",
+      "name": "Drawer",
+      "description": "A panel that slides in from the left or right edge of the screen.\n`isOpen` controls whether it is visible, and the Drawer calls `setIsOpen` to close itself.\n`direction` sets the side it slides in from.\n\nPressing `Escape` closes the Drawer.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-drawer.json#/components/components-drawer"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-drawer.json#/components/components-drawer"
+      }
+    },
+    "layout-flexiblelayout": {
+      "id": "layout-flexiblelayout",
+      "name": "FlexibleLayout",
+      "description": "FlexibleLayout with header, footer, sidebar, and content. Used for the main layout of the app. Similar to old school HTML tables.\nUses CSS Grid and media queries to change the layout at different breakpoints. Use `sx` prop to modify the layout.\n\nIncludes `LayoutHeader`, `LayoutFooter`, `LayoutSidebarLeft`, `LayoutSidebarRight`, and `LayoutMain`.\nMust be wrapped in `FlexibleLayout`.\nEach of these components can be used individually. The order of the components does not matter.",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-flexiblelayout.json#/components/layout-flexiblelayout"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-flexiblelayout.json#/components/layout-flexiblelayout"
+      }
+    },
+    "layout-group": {
+      "id": "layout-group",
+      "name": "Group",
+      "description": "Group is a simple layout component that provides a way to group and apply layout to its children.",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-group.json#/components/layout-group"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-group.json#/components/layout-group"
+      }
+    },
+    "components-groupbox": {
+      "id": "components-groupbox",
+      "name": "GroupBox",
+      "description": "An etched frame with a caption, used to group related controls in a\ndialog. It has no background of its own and shows the surface behind it.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-groupbox.json#/components/components-groupbox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-groupbox.json#/components/components-groupbox"
+      }
+    },
+    "forms-input": {
+      "id": "forms-input",
+      "name": "Input",
+      "description": "A text input with four variants:\n- Classic: sunken white Windows 95/98 field (default)\n- Filled: raised grey, like a button\n- Outlined: flat white, with a plain 1px border\n- Terminal: dark background with green text",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-input.json#/components/forms-input"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-input.json#/components/forms-input"
+      }
+    },
+    "components-listview": {
+      "id": "components-listview",
+      "name": "ListView",
+      "description": "An Explorer style list of items with icons, list and details views. It is a\nlistbox in icons and list view and a grid in details view. Give it an\n`aria-label`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-listview.json#/components/components-listview"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-listview.json#/components/components-listview"
+      }
+    },
+    "components-marquee": {
+      "id": "components-marquee",
+      "name": "Marquee",
+      "description": "Scrolls its children horizontally in a loop. The content is rendered twice\nso the loop has no gap, and the second copy is hidden from assistive\ntechnology. With `prefers-reduced-motion` the text stays still and the\nmarquee scrolls by hand instead.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-marquee.json#/components/components-marquee"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-marquee.json#/components/components-marquee"
+      }
+    },
+    "components-menu": {
+      "id": "components-menu",
+      "name": "Menu",
+      "description": "Menu component for displaying a list of items. Can be used for navigation or dropdowns. Uses the `Menu` and `MenuItem` components for implementation.\n\nUp and Down move between the enabled items and wrap around, Home and End\njump to the first and last one, Enter and Space activate the focused item.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-menu.json#/components/components-menu"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-menu.json#/components/components-menu"
+      }
+    },
+    "components-menubar": {
+      "id": "components-menubar",
+      "name": "Menubar",
+      "description": "A horizontal bar of pull-down menus, following the WAI-ARIA menubar\npattern. Left and Right move between menus, Down, Enter or Space open\none, Escape closes it and returns focus to the bar.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-menubar.json#/components/components-menubar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-menubar.json#/components/components-menubar"
+      }
+    },
+    "components-messagebox": {
+      "id": "components-messagebox",
+      "name": "MessageBox",
+      "description": "A modal message with an icon and a standard set of buttons, like the\nWindows `MessageBox` call. The default button takes focus when the box\nopens and answers Enter; Escape cancels.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-messagebox.json#/components/components-messagebox"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-messagebox.json#/components/components-messagebox"
+      }
+    },
+    "components-modal": {
+      "id": "components-modal",
+      "name": "Modal",
+      "description": "Modals are used to display content in a layer above the app.\nThey are centered on the screen and can be triggered by a button.\n\nFocus moves into the Modal when it opens, Tab stays inside it and focus\nreturns to the previously focused element when it closes. Pressing\n`Escape` calls `onClose`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-modal.json#/components/components-modal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-modal.json#/components/components-modal"
+      }
+    },
+    "components-mousetrail": {
+      "id": "components-mousetrail",
+      "name": "MouseTrail",
+      "description": "A component that renders a trail of particles that follow the mouse cursor around the screen when the mouse is moved.\nWill render only inside of a container where the component is placed. For entire screen coverage, place inside of a root container.\n\n`IMPORTANT:` Make sure to set the parent container to `position: relative`.\n\nThe trail is decorative: it ignores pointer events, is hidden from assistive\ntechnology and draws nothing with `prefers-reduced-motion`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-mousetrail.json#/components/components-mousetrail"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-mousetrail.json#/components/components-mousetrail"
+      }
+    },
+    "layout-navbar": {
+      "id": "layout-navbar",
+      "name": "Navbar",
+      "description": "A navigation bar. The `variant` prop switches between a top app bar, a\ndropdown menu bar and a bottom status strip.",
+      "docgen": {
+        "$ref": "../services/core/docgen/layout-navbar.json#/components/layout-navbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/layout-navbar.json#/components/layout-navbar"
+      }
+    },
+    "components-numberinput": {
+      "id": "components-numberinput",
+      "name": "NumberInput",
+      "description": "A numeric field with a pair of spin buttons. Arrow Up and Arrow Down\nchange the number by one step, Page Up and Page Down by ten, Home and End\njump to `min` and `max`. Holding a spin button repeats the step. The ref\nand any extra props go to the native `input`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-numberinput.json#/components/components-numberinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-numberinput.json#/components/components-numberinput"
+      }
+    },
+    "components-pager": {
+      "id": "components-pager",
+      "name": "Pager",
+      "description": "A pager (beeper) display that cycles through a list of messages with\nPREV/NEXT buttons.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-pager.json#/components/components-pager"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-pager.json#/components/components-pager"
+      }
+    },
+    "forms-passwordinput": {
+      "id": "forms-passwordinput",
+      "name": "PasswordInput",
+      "description": "A password input with four variants:\n- Classic: sunken white Windows 95/98 field (default)\n- Filled: raised grey, like a button\n- Outlined: flat white, with a plain 1px border\n- Terminal: dark background with green text",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-passwordinput.json#/components/forms-passwordinput"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-passwordinput.json#/components/forms-passwordinput"
+      }
+    },
+    "components-pixelatedimage": {
+      "id": "components-pixelatedimage",
+      "name": "PixelatedImage",
+      "description": "A component that pixelates an image. The image is drawn on a canvas element resulting in a pixelated image.\nIt is not a standard img element and does not support the same props.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-pixelatedimage.json#/components/components-pixelatedimage"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-pixelatedimage.json#/components/components-pixelatedimage"
+      }
+    },
+    "components-popover": {
+      "id": "components-popover",
+      "name": "Popover",
+      "description": "A popover. The content is rendered in a Portal. Use `sx` to style the popover container.\n\nIt closes on Escape and, unless `closeOnClickOutside` is off, on a click\noutside. Escape is not passed on, so a Modal or Window around the popover\nstays open.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-popover.json#/components/components-popover"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-popover.json#/components/components-popover"
+      }
+    },
+    "components-progressbar": {
+      "id": "components-progressbar",
+      "name": "ProgressBar",
+      "description": "Windows 95 style progress bar with an inset border and a diagonal stripe fill.\nSet `animated` to move the stripes (the \"barber pole\" effect).\nUse the `sx` prop to customize styling.\n\n`id`, `sx`, `aria-label`, `aria-labelledby`, `aria-describedby` and\n`aria-valuetext` go to the inner `progressbar` element. `ref`, `className`\nand all other props go to the wrapper. Give it a label with `aria-label`\nor `aria-labelledby`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-progressbar.json#/components/components-progressbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-progressbar.json#/components/components-progressbar"
+      }
+    },
+    "forms-radiogroup": {
+      "id": "forms-radiogroup",
+      "name": "RadioGroup",
+      "description": "Groups `Radio` buttons so that only one can be selected at a time.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-radiogroup.json#/components/forms-radiogroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-radiogroup.json#/components/forms-radiogroup"
+      }
+    },
+    "components-scrollbar": {
+      "id": "components-scrollbar",
+      "name": "Scrollbar",
+      "description": "Restyles the scrollbars of the content inside it. It has four variants:\n- Default: Windows 95/98 scrollbar with a raised thumb, arrow buttons and\n  a dithered track\n- Windows: the same scrollbar with a darker thumb\n- Terminal: dark scrollbar with green accents\n- Amber: amber terminal scrollbar\n\nOnly works on Chrome, Edge, Safari and other browsers that support the\n`::-webkit-scrollbar` pseudo element. Other browsers show their native\nscrollbars.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-scrollbar.json#/components/components-scrollbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-scrollbar.json#/components/components-scrollbar"
+      }
+    },
+    "forms-select": {
+      "id": "forms-select",
+      "name": "Select",
+      "description": "A select dropdown with four variants:\n- Classic: sunken white Windows 95/98 drop-down list (default)\n- Filled: raised grey, like a button\n- Outlined: flat white, with a plain 1px border\n- Terminal: dark background with green text",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-select.json#/components/forms-select"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-select.json#/components/forms-select"
+      }
+    },
+    "components-sevensegmentdisplay": {
+      "id": "components-sevensegmentdisplay",
+      "name": "SevenSegmentDisplay",
+      "description": "A seven segment display component. Useful for displaying visitor counts, scores, etc.\nDoes not use font files, so it is compatible with all browsers.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-sevensegmentdisplay.json#/components/components-sevensegmentdisplay"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-sevensegmentdisplay.json#/components/components-sevensegmentdisplay"
+      }
+    },
+    "components-skeleton": {
+      "id": "components-skeleton",
+      "name": "Skeleton",
+      "description": "A loading placeholder with a sunken 1px edge. The `effect` prop picks the\nfill: dither (the default), scan lines or processing.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-skeleton.json#/components/components-skeleton"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-skeleton.json#/components/components-skeleton"
+      }
+    },
+    "forms-slider": {
+      "id": "forms-slider",
+      "name": "Slider",
+      "description": "A Windows 95/98 style range slider with a beveled track and thumb.\nTick marks, labelled marks and a value tooltip are optional.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-slider.json#/components/forms-slider"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-slider.json#/components/forms-slider"
+      }
+    },
+    "components-spinner": {
+      "id": "components-spinner",
+      "name": "Spinner",
+      "description": "A Windows 95 style loading indicator. The default variant is an hourglass.\nIt is a `status` region labelled \"Loading\". Pass `aria-label` to change\nthe label.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-spinner.json#/components/components-spinner"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-spinner.json#/components/components-spinner"
+      }
+    },
+    "experimental-starfield": {
+      "id": "experimental-starfield",
+      "name": "StarField",
+      "description": "A starfield component used similarly to the `<Background />` component. It renders a `canvas` element that animates a starfield. It is recommended to wrap this component in a `<Container />` component.\nSince this component uses a canvas element, it is recommended to use this component sparingly.\nThe canvas is decorative and hidden from assistive technology unless you pass\n`aria-label`, `aria-labelledby` or `role`. With\n`prefers-reduced-motion` the stars are drawn once and do not move.",
+      "docgen": {
+        "$ref": "../services/core/docgen/experimental-starfield.json#/components/experimental-starfield"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/experimental-starfield.json#/components/experimental-starfield"
+      }
+    },
+    "data-display-statistics": {
+      "id": "data-display-statistics",
+      "name": "Statistics",
+      "description": "Display a number with an optional label, prefix, suffix, and icon.\nSupports vertical and horizontal layouts and three sizes.",
+      "docgen": {
+        "$ref": "../services/core/docgen/data-display-statistics.json#/components/data-display-statistics"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/data-display-statistics.json#/components/data-display-statistics"
+      }
+    },
+    "components-statusbar": {
+      "id": "components-statusbar",
+      "name": "StatusBar",
+      "description": "The strip of sunken fields along the bottom of a window. It is a labelled\nregion and not a live region: add `role=\"status\"` to the one field whose\nchanges should be announced.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-statusbar.json#/components/components-statusbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-statusbar.json#/components/components-statusbar"
+      }
+    },
+    "components-stepper": {
+      "id": "components-stepper",
+      "name": "Stepper",
+      "description": "Shows progress through a numbered sequence of steps, in Windows 95 style.\n\nActive, completed and inactive steps look different, and connectors\nbetween them show how far along the process is. Step labels are optional.\nVariants: default, process, warning, success.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-stepper.json#/components/components-stepper"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-stepper.json#/components/components-stepper"
+      }
+    },
+    "forms-switch": {
+      "id": "forms-switch",
+      "name": "Switch",
+      "description": "Switches are used to toggle between two states. The ref, `id`,\n`className` and any extra props go to the root `label`. The native\ncheckbox inside it has `role=\"switch\"`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/forms-switch.json#/components/forms-switch"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/forms-switch.json#/components/forms-switch"
+      }
+    },
+    "data-display-table": {
+      "id": "data-display-table",
+      "name": "Table",
+      "description": "A table component that can be used to display data in a tabular format. It supports pagination, zebra-striping, and row click events.\n\nServer-side pagination is currently not supported. If you need to use server-side pagination, you should use a different table component.",
+      "docgen": {
+        "$ref": "../services/core/docgen/data-display-table.json#/components/data-display-table"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/data-display-table.json#/components/data-display-table"
+      }
+    },
+    "components-tabs": {
+      "id": "components-tabs",
+      "name": "Tabs",
+      "description": "Tabs are used to group content together. Used with `Tab` and `TabContent` components.\n`Tab` is used to create the tab header, and `TabContent` is used to create the tab content.\nBoth components have to have the same label. The first tab is active by default.\n\nThe order of the `Tab` and `TabContent` components doesn't matter.\n\nLeft and Right move between tabs and wrap around, Home and End jump to\nthe first and last tab. The tab that takes focus becomes the active one.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tabs.json#/components/components-tabs"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tabs.json#/components/components-tabs"
+      }
+    },
+    "components-taskbar": {
+      "id": "components-taskbar",
+      "name": "Taskbar",
+      "description": "The Windows 95 taskbar. Holds a `StartMenu` or `StartButton`,\n`TaskbarButton`s for open windows and a `TaskbarTray`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-taskbar.json#/components/components-taskbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-taskbar.json#/components/components-taskbar"
+      }
+    },
+    "experimental-terminal": {
+      "id": "experimental-terminal",
+      "name": "Terminal",
+      "description": "Terminal component that mimics the old command-line terminals.",
+      "docgen": {
+        "$ref": "../services/core/docgen/experimental-terminal.json#/components/experimental-terminal"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/experimental-terminal.json#/components/experimental-terminal"
+      }
+    },
+    "components-text": {
+      "id": "components-text",
+      "name": "Text",
+      "description": "Text with different variants. Used instead of HTML tags. Has bevel and blink effects.\nEach variant has a fixed font size. Use `paragraph` variant for generic text blocks.\n\nYou can target the `Text` component with the global class `.text-root` in order to change the font family.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-text.json#/components/components-text"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-text.json#/components/components-text"
+      }
+    },
+    "components-textarea": {
+      "id": "components-textarea",
+      "name": "TextArea",
+      "description": "A sunken white multi-line text field with Windows 95 scrollbars. The ref and\nany extra props go to the native `textarea`.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-textarea.json#/components/components-textarea"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-textarea.json#/components/components-textarea"
+      }
+    },
+    "components-togglebuttongroup": {
+      "id": "components-togglebuttongroup",
+      "name": "ToggleButtonGroup",
+      "description": "A group of toggle buttons. It can be used to select one or multiple values.\nPass `value` to control it, or leave it out and listen to `onValueChange`.\n`ToggleButton` renders a `Button`, so it accepts the `Button` props.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-togglebuttongroup.json#/components/components-togglebuttongroup"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-togglebuttongroup.json#/components/components-togglebuttongroup"
+      }
+    },
+    "components-toolbar": {
+      "id": "components-toolbar",
+      "name": "Toolbar",
+      "description": "A Windows 98 style toolbar. The whole bar is one tab stop: Left and Right\narrows, Home and End move between its buttons.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-toolbar.json#/components/components-toolbar"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-toolbar.json#/components/components-toolbar"
+      }
+    },
+    "components-tooltip": {
+      "id": "components-tooltip",
+      "name": "Tooltip",
+      "description": "A tooltip styled like the Windows 95/98 help bubbles. It has four variants:\n- Default: Yellow info bubble (like Windows help tooltips)\n- Help: Question mark style help tooltip\n- Warning: Alert style warning tooltip\n- Info: Blue informational tooltip",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tooltip.json#/components/components-tooltip"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tooltip.json#/components/components-tooltip"
+      }
+    },
+    "components-tree": {
+      "id": "components-tree",
+      "name": "Tree",
+      "description": "A tree view styled like Windows 95 Explorer. It shows hierarchical data\nas collapsible nodes with + and - expand boxes, dotted connector lines\nand small folder and file icons.\nVariants: default, file-manager, explorer.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-tree.json#/components/components-tree"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-tree.json#/components/components-tree"
+      }
+    },
+    "components-typewritertext": {
+      "id": "components-typewritertext",
+      "name": "TypewriterText",
+      "description": "Types its text out one character at a time in a monospace font, with a\nblinking terminal cursor. The typing speed is configurable, and `repeat`\nerases the text and types it again. With `prefers-reduced-motion` the full\ntext is shown at once and the cursor does not blink.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-typewritertext.json#/components/components-typewritertext"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-typewritertext.json#/components/components-typewritertext"
+      }
+    },
+    "components-window": {
+      "id": "components-window",
+      "name": "Window",
+      "description": "A Windows 95 style window with a title bar. It can be dragged by the title\nbar, resized from the bottom-right corner and closed with its close button\nor Escape. Position, size and active state each work controlled or\nuncontrolled.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-window.json#/components/components-window"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-window.json#/components/components-window"
+      }
+    },
+    "components-wordart": {
+      "id": "components-wordart",
+      "name": "WordArt",
+      "description": "Decorative text in the style of 90s desktop publishing WordArt. Combine a\ncolor `variant` with an `artStyle` such as beveled, shadowed, outlined,\npixelated or rainbow.",
+      "docgen": {
+        "$ref": "../services/core/docgen/components-wordart.json#/components/components-wordart"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/components-wordart.json#/components/components-wordart"
+      }
+    },
+    "overview-retro-components": {
+      "id": "overview-retro-components",
+      "name": "RetroComponents",
+      "docgen": {
+        "$ref": "../services/core/docgen/overview-retro-components.json#/components/overview-retro-components"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/overview-retro-components.json#/components/overview-retro-components"
+      }
+    },
+    "overview-retro-design-patterns": {
+      "id": "overview-retro-design-patterns",
+      "name": "Box",
+      "description": "A container styled like a Windows 95/98 panel. It has four variants:\n- Raised: raised borders, like a button\n- Sunken: inset borders, like a text field or a dialog content area\n- Flat: a plain border\n- Panel: grey face color background with a thin border (default)",
+      "docgen": {
+        "$ref": "../services/core/docgen/overview-retro-design-patterns.json#/components/overview-retro-design-patterns"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/overview-retro-design-patterns.json#/components/overview-retro-design-patterns"
+      }
+    },
+    "showcase-readme": {
+      "id": "showcase-readme",
+      "name": "README",
+      "description": "The scenes behind the README screenshots in `docs/images`. Each story\nnames its file and the viewport it is captured at. Capture a story from\n`iframe.html?id=<story id>&viewMode=story` at 2x device scale.",
+      "docgen": {
+        "$ref": "../services/core/docgen/showcase-readme.json#/components/showcase-readme"
+      },
+      "stories": {
+        "$ref": "../services/core/story-docs/showcase-readme.json#/components/showcase-readme"
+      }
+    }
+  },
+  "meta": {
+    "docgen": "react-component-meta",
+    "durationMs": 0
+  }
+}

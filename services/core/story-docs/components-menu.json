@@ -1,0 +1,53 @@
+{
+  "components": {
+    "components-menu": {
+      "id": "components-menu",
+      "name": "Menu",
+      "path": "./src/components/menu/__stories__/Menu.stories.tsx",
+      "import": "import { Menu, MenuItem, MenuSeparator } from 'retro-react';",
+      "stories": {
+        "components-menu--default": {
+          "id": "components-menu--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n\t<Menu>\n\t\t<MenuItem>New Document</MenuItem>\n\t\t<MenuItem>Open File...</MenuItem>\n\t\t<MenuItem>Save</MenuItem>\n\t\t<MenuItem>Save As...</MenuItem>\n\t\t<MenuItem>Exit</MenuItem>\n\t</Menu>\n);",
+          "template": [
+            "const Default = () => (\n\t<Menu>\n\t\t<MenuItem>New Document</MenuItem>\n\t\t<MenuItem>Open File...</MenuItem>\n\t\t<MenuItem>Save</MenuItem>\n\t\t<MenuItem>Save As...</MenuItem>\n\t\t<MenuItem>Exit</MenuItem>\n\t</Menu>\n);"
+          ]
+        },
+        "components-menu--context-menu": {
+          "id": "components-menu--context-menu",
+          "name": "Context Menu",
+          "snippet": "const ContextMenu = () => (\n\t<Menu>\n\t\t<MenuItem>Cut</MenuItem>\n\t\t<MenuItem>Copy</MenuItem>\n\t\t<MenuItem>Paste</MenuItem>\n\t\t<MenuItem>Delete</MenuItem>\n\t\t<MenuItem>Properties</MenuItem>\n\t</Menu>\n);",
+          "template": [
+            "const ContextMenu = () => (\n\t<Menu>\n\t\t<MenuItem>Cut</MenuItem>\n\t\t<MenuItem>Copy</MenuItem>\n\t\t<MenuItem>Paste</MenuItem>\n\t\t<MenuItem>Delete</MenuItem>\n\t\t<MenuItem>Properties</MenuItem>\n\t</Menu>\n);"
+          ]
+        },
+        "components-menu--with-handlers": {
+          "id": "components-menu--with-handlers",
+          "name": "With Handlers",
+          "snippet": "const WithHandlers = () => (\n\t<Menu>\n\t\t<MenuItem onClick={() => alert('New')}>New</MenuItem>\n\t\t<MenuItem onClick={() => alert('Open')}>Open...</MenuItem>\n\t\t<MenuItem onClick={() => alert('Save')}>Save</MenuItem>\n\t</Menu>\n);",
+          "template": [
+            "const WithHandlers = () => (\n\t<Menu>\n\t\t<MenuItem onClick={() => alert('New')}>New</MenuItem>\n\t\t<MenuItem onClick={() => alert('Open')}>Open...</MenuItem>\n\t\t<MenuItem onClick={() => alert('Save')}>Save</MenuItem>\n\t</Menu>\n);"
+          ]
+        },
+        "components-menu--grouped-with-separators": {
+          "id": "components-menu--grouped-with-separators",
+          "name": "Grouped With Separators",
+          "snippet": "const GroupedWithSeparators = () => (\n\t<Menu aria-label=\"Edit\">\n\t\t<MenuItem>Undo</MenuItem>\n\t\t<MenuSeparator />\n\t\t<MenuItem>Cut</MenuItem>\n\t\t<MenuItem>Copy</MenuItem>\n\t\t<MenuItem>Paste</MenuItem>\n\t\t<MenuSeparator />\n\t\t<MenuItem>Select All</MenuItem>\n\t</Menu>\n);",
+          "template": [
+            "const GroupedWithSeparators = () => (\n\t<Menu aria-label=\"Edit\">\n\t\t<MenuItem>Undo</MenuItem>\n\t\t<MenuSeparator />\n\t\t<MenuItem>Cut</MenuItem>\n\t\t<MenuItem>Copy</MenuItem>\n\t\t<MenuItem>Paste</MenuItem>\n\t\t<MenuSeparator />\n\t\t<MenuItem>Select All</MenuItem>\n\t</Menu>\n);"
+          ]
+        },
+        "components-menu--disabled-items": {
+          "id": "components-menu--disabled-items",
+          "name": "Disabled Items",
+          "snippet": "const DisabledItems = () => (\n\t<Menu aria-label=\"Edit\">\n\t\t<MenuItem disabled>Undo</MenuItem>\n\t\t<MenuItem>Cut</MenuItem>\n\t\t<MenuItem>Copy</MenuItem>\n\t\t<MenuItem disabled>Paste</MenuItem>\n\t</Menu>\n);",
+          "template": [
+            "const DisabledItems = () => (\n\t<Menu aria-label=\"Edit\">\n\t\t<MenuItem disabled>Undo</MenuItem>\n\t\t<MenuItem>Cut</MenuItem>\n\t\t<MenuItem>Copy</MenuItem>\n\t\t<MenuItem disabled>Paste</MenuItem>\n\t</Menu>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

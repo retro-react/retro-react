@@ -1,0 +1,475 @@
+{
+  "components": {
+    "components-messagebox": {
+      "id": "components-messagebox",
+      "path": "./src/components/messagebox/__stories__/MessageBox.stories.tsx",
+      "name": "MessageBox",
+      "description": "A modal message with an icon and a standard set of buttons, like the\nWindows `MessageBox` call. The default button takes focus when the box\nopens and answers Enter; Escape cancels.",
+      "jsDocTags": {
+        "example": [
+          "<MessageBox\n\topen={open}\n\ttitle=\"Confirm File Delete\"\n\ticon=\"question\"\n\tbuttons=\"yesNo\"\n\tonAction={(action) => action === 'yes' && remove()}\n\tonClose={() => setOpen(false)}\n>\n\tAre you sure you want to send 'Readme.txt' to the Recycle Bin?\n</MessageBox>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "MessageBox",
+        "exportName": "MessageBox",
+        "filePath": "src/components/messagebox/index.tsx",
+        "props": {
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the message box is shown.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MessageBoxProps",
+              "fileName": "src/components/messagebox/MessageBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageBoxProps",
+                "fileName": "src/components/messagebox/MessageBox.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "(event: Event | MouseEvent<Element, MouseEvent> | KeyboardEvent) => void"
+            },
+            "description": "Called whenever the box should close: after any button, on Escape, on\nthe title bar close button and on a backdrop click.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "MessageBoxProps",
+              "fileName": "src/components/messagebox/MessageBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageBoxProps",
+                "fileName": "src/components/messagebox/MessageBox.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Text in the title bar.",
+            "defaultValue": {
+              "value": "'Dialog'"
+            },
+            "parent": {
+              "name": "MessageBoxProps",
+              "fileName": "src/components/messagebox/MessageBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageBoxProps",
+                "fileName": "src/components/messagebox/MessageBox.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The message. It is announced as the dialog's description.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "MessageBoxProps",
+              "fileName": "src/components/messagebox/MessageBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageBoxProps",
+                "fileName": "src/components/messagebox/MessageBox.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...> | null | undefined"
+            },
+            "description": "Icon shown left of the message: one of the four built-in icons or any\nnode of your own.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "MessageBoxProps",
+              "fileName": "src/components/messagebox/MessageBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageBoxProps",
+                "fileName": "src/components/messagebox/MessageBox.tsx"
+              }
+            ]
+          },
+          "buttons": {
+            "name": "buttons",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"ok\" | \"okCancel\" | \"yesNo\" | \"yesNoCancel\" | \"retryCancel\"",
+              "value": [
+                {
+                  "value": "\"ok\""
+                },
+                {
+                  "value": "\"okCancel\""
+                },
+                {
+                  "value": "\"yesNo\""
+                },
+                {
+                  "value": "\"yesNoCancel\""
+                },
+                {
+                  "value": "\"retryCancel\""
+                }
+              ]
+            },
+            "description": "Which set of buttons to show.",
+            "defaultValue": {
+              "value": "'ok'"
+            },
+            "parent": {
+              "name": "MessageBoxProps",
+              "fileName": "src/components/messagebox/MessageBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageBoxProps",
+                "fileName": "src/components/messagebox/MessageBox.tsx"
+              }
+            ]
+          },
+          "onAction": {
+            "name": "onAction",
+            "required": false,
+            "type": {
+              "name": "(action: MessageBoxAction) => void"
+            },
+            "description": "Called with the chosen action before `onClose`. Escape, the close\nbutton and the backdrop report `'cancel'` when the box has a Cancel\nbutton. Without one they only call `onClose`, so dismissing a yes/no\nbox is not reported as an answer.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "MessageBoxProps",
+              "fileName": "src/components/messagebox/MessageBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageBoxProps",
+                "fileName": "src/components/messagebox/MessageBox.tsx"
+              }
+            ]
+          },
+          "defaultButton": {
+            "name": "defaultButton",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"ok\" | \"cancel\" | \"yes\" | \"no\" | \"retry\"",
+              "value": [
+                {
+                  "value": "\"ok\""
+                },
+                {
+                  "value": "\"cancel\""
+                },
+                {
+                  "value": "\"yes\""
+                },
+                {
+                  "value": "\"no\""
+                },
+                {
+                  "value": "\"retry\""
+                }
+              ]
+            },
+            "description": "The button that takes initial focus and answers Enter.",
+            "defaultValue": {
+              "value": "the first button"
+            },
+            "parent": {
+              "name": "MessageBoxProps",
+              "fileName": "src/components/messagebox/MessageBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageBoxProps",
+                "fileName": "src/components/messagebox/MessageBox.tsx"
+              }
+            ]
+          },
+          "labels": {
+            "name": "labels",
+            "required": false,
+            "type": {
+              "name": "Partial<Record<MessageBoxAction, string>>"
+            },
+            "description": "Replacement button captions, for translation.",
+            "defaultValue": {
+              "value": "{ ok: 'OK', cancel: 'Cancel', yes: 'Yes', no: 'No', retry: 'Retry' }"
+            },
+            "parent": {
+              "name": "MessageBoxProps",
+              "fileName": "src/components/messagebox/MessageBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MessageBoxProps",
+                "fileName": "src/components/messagebox/MessageBox.tsx"
+              }
+            ]
+          },
+          "backdrop": {
+            "name": "backdrop",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Renders an invisible layer behind the Modal that blocks clicks on the\npage and asks to close when clicked. The page is not dimmed.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/modal/Modal.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/modal/Modal.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "open": {
+          "name": "open",
+          "description": "Whether the message box is shown.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "Called whenever the box should close: after any button, on Escape, on\nthe title bar close button and on a backdrop click.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: Event | MouseEvent<Element, MouseEvent> | KeyboardEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: Event | MouseEvent<Element, MouseEvent> | KeyboardEvent) => void"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "Text in the title bar.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Dialog'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The message. It is announced as the dialog's description.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Icon shown left of the message: one of the four built-in icons or any\nnode of your own.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...> | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | bigint | boolean | ReactElement<unknown, string | JSXElementConstructor<any>> | Iterable<ReactNode> | ReactPortal | Promise<...> | null | undefined"
+            }
+          }
+        },
+        "buttons": {
+          "name": "buttons",
+          "description": "Which set of buttons to show.",
+          "type": {
+            "required": false,
+            "raw": "\"ok\" | \"okCancel\" | \"yesNo\" | \"yesNoCancel\" | \"retryCancel\"",
+            "name": "enum",
+            "value": [
+              "ok",
+              "okCancel",
+              "yesNo",
+              "yesNoCancel",
+              "retryCancel"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"ok\" | \"okCancel\" | \"yesNo\" | \"yesNoCancel\" | \"retryCancel\""
+            },
+            "defaultValue": {
+              "summary": "'ok'"
+            }
+          }
+        },
+        "onAction": {
+          "name": "onAction",
+          "description": "Called with the chosen action before `onClose`. Escape, the close\nbutton and the backdrop report `'cancel'` when the box has a Cancel\nbutton. Without one they only call `onClose`, so dismissing a yes/no\nbox is not reported as an answer.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(action: MessageBoxAction) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(action: MessageBoxAction) => void"
+            }
+          }
+        },
+        "defaultButton": {
+          "name": "defaultButton",
+          "description": "The button that takes initial focus and answers Enter.",
+          "type": {
+            "required": false,
+            "raw": "\"ok\" | \"cancel\" | \"yes\" | \"no\" | \"retry\"",
+            "name": "enum",
+            "value": [
+              "ok",
+              "cancel",
+              "yes",
+              "no",
+              "retry"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"ok\" | \"cancel\" | \"yes\" | \"no\" | \"retry\""
+            },
+            "defaultValue": {
+              "summary": "the first button"
+            }
+          }
+        },
+        "labels": {
+          "name": "labels",
+          "description": "Replacement button captions, for translation.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<Record<MessageBoxAction, string>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<Record<MessageBoxAction, string>>"
+            },
+            "defaultValue": {
+              "summary": "object",
+              "detail": "{\n  ok: 'OK',\n  cancel: 'Cancel',\n  yes: 'Yes',\n  no: 'No',\n  retry: 'Retry'\n}"
+            }
+          }
+        },
+        "backdrop": {
+          "name": "backdrop",
+          "description": "Renders an invisible layer behind the Modal that blocks clicks on the\npage and asks to close when clicked. The page is not dimmed.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

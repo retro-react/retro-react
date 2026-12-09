@@ -1,0 +1,199 @@
+{
+  "components": {
+    "components-mousetrail": {
+      "id": "components-mousetrail",
+      "path": "./src/components/mousetrail/__stories__/MouseTrail.stories.tsx",
+      "name": "MouseTrail",
+      "description": "A component that renders a trail of particles that follow the mouse cursor around the screen when the mouse is moved.\nWill render only inside of a container where the component is placed. For entire screen coverage, place inside of a root container.\n\n`IMPORTANT:` Make sure to set the parent container to `position: relative`.\n\nThe trail is decorative: it ignores pointer events, is hidden from assistive\ntechnology and draws nothing with `prefers-reduced-motion`.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "MouseTrail",
+        "exportName": "MouseTrail",
+        "filePath": "src/components/mousetrail/index.tsx",
+        "props": {
+          "particleSize": {
+            "name": "particleSize",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The base size of each particle in pixels. Particles vary between half\nand one and a half times this size.",
+            "defaultValue": {
+              "value": "5"
+            },
+            "parent": {
+              "name": "MouseTrailProps",
+              "fileName": "src/components/mousetrail/MouseTrail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MouseTrailProps",
+                "fileName": "src/components/mousetrail/MouseTrail.tsx"
+              }
+            ]
+          },
+          "particleColor": {
+            "name": "particleColor",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"rainbow\" | \"neon\" | \"pastel\" | \"grayscale\" | \"retro\" | \"primary\" | \"secondary\"",
+              "value": [
+                {
+                  "value": "\"rainbow\""
+                },
+                {
+                  "value": "\"neon\""
+                },
+                {
+                  "value": "\"pastel\""
+                },
+                {
+                  "value": "\"grayscale\""
+                },
+                {
+                  "value": "\"retro\""
+                },
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                }
+              ]
+            },
+            "description": "The named palette the particle colors are picked from.",
+            "defaultValue": {
+              "value": "'rainbow'"
+            },
+            "parent": {
+              "name": "MouseTrailProps",
+              "fileName": "src/components/mousetrail/MouseTrail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MouseTrailProps",
+                "fileName": "src/components/mousetrail/MouseTrail.tsx"
+              }
+            ]
+          },
+          "offset": {
+            "name": "offset",
+            "required": false,
+            "type": {
+              "name": "{ x: number; y: number; }"
+            },
+            "description": "The offset of the particles from the mouse cursor.\nFor example, if you want the particles to be at the bottom of the standard cursor, set offsetY to 15 and offsetX to 5.",
+            "defaultValue": {
+              "value": "{ x: 0, y: 0 }"
+            },
+            "parent": {
+              "name": "MouseTrailProps",
+              "fileName": "src/components/mousetrail/MouseTrail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MouseTrailProps",
+                "fileName": "src/components/mousetrail/MouseTrail.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object applied to the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MouseTrailProps",
+              "fileName": "src/components/mousetrail/MouseTrail.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MouseTrailProps",
+                "fileName": "src/components/mousetrail/MouseTrail.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "particleSize": {
+          "name": "particleSize",
+          "description": "The base size of each particle in pixels. Particles vary between half\nand one and a half times this size.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "5"
+            }
+          }
+        },
+        "particleColor": {
+          "name": "particleColor",
+          "description": "The named palette the particle colors are picked from.",
+          "type": {
+            "required": false,
+            "raw": "\"rainbow\" | \"neon\" | \"pastel\" | \"grayscale\" | \"retro\" | \"primary\" | \"secondary\"",
+            "name": "enum",
+            "value": [
+              "rainbow",
+              "neon",
+              "pastel",
+              "grayscale",
+              "retro",
+              "primary",
+              "secondary"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"rainbow\" | \"neon\" | \"pastel\" | \"grayscale\" | \"retro\" | \"primary\" | \"secondary\""
+            },
+            "defaultValue": {
+              "summary": "'rainbow'"
+            }
+          }
+        },
+        "offset": {
+          "name": "offset",
+          "description": "The offset of the particles from the mouse cursor.\nFor example, if you want the particles to be at the bottom of the standard cursor, set offsetY to 15 and offsetX to 5.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "{ x: number; y: number; }"
+          },
+          "table": {
+            "type": {
+              "summary": "{ x: number; y: number; }"
+            },
+            "defaultValue": {
+              "summary": "{ x: 0, y: 0 }"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object applied to the root element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

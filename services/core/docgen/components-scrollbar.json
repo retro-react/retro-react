@@ -1,0 +1,116 @@
+{
+  "components": {
+    "components-scrollbar": {
+      "id": "components-scrollbar",
+      "path": "./src/components/scrollbar/__stories__/Scrollbar.stories.tsx",
+      "name": "Scrollbar",
+      "description": "Restyles the scrollbars of the content inside it. It has four variants:\n- Default: Windows 95/98 scrollbar with a raised thumb, arrow buttons and\n  a dithered track\n- Windows: the same scrollbar with a darker thumb\n- Terminal: dark scrollbar with green accents\n- Amber: amber terminal scrollbar\n\nOnly works on Chrome, Edge, Safari and other browsers that support the\n`::-webkit-scrollbar` pseudo element. Other browsers show their native\nscrollbars.",
+      "jsDocTags": {
+        "example": [
+          "// Windows 95 scrollbar\n<Scrollbar variant=\"default\">\n\t<div style={{ height: 200, overflow: 'auto' }}>\n\t\tLong content here...\n\t</div>\n</Scrollbar>\n\n// Terminal style scrollbar\n<Scrollbar variant=\"terminal\">\n\t<div style={{ height: 200, overflow: 'auto' }}>\n\t\tTerminal content...\n\t</div>\n</Scrollbar>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Scrollbar",
+        "exportName": "Scrollbar",
+        "filePath": "src/components/scrollbar/index.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"windows\" | \"terminal\" | \"amber\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"windows\""
+                },
+                {
+                  "value": "\"terminal\""
+                },
+                {
+                  "value": "\"amber\""
+                }
+              ]
+            },
+            "description": "The variant of the Scrollbar.\n- default: Windows 95/98 scrollbar with a raised thumb, arrow buttons\n  and a dithered track\n- windows: the same scrollbar with a darker thumb\n- terminal: Dark terminal-style scrollbar with green accents\n- amber: Amber terminal scrollbar",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "ScrollbarProps",
+              "fileName": "src/components/scrollbar/Scrollbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScrollbarProps",
+                "fileName": "src/components/scrollbar/Scrollbar.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object applied to the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ScrollbarProps",
+              "fileName": "src/components/scrollbar/Scrollbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ScrollbarProps",
+                "fileName": "src/components/scrollbar/Scrollbar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "The variant of the Scrollbar.\n- default: Windows 95/98 scrollbar with a raised thumb, arrow buttons\n  and a dithered track\n- windows: the same scrollbar with a darker thumb\n- terminal: Dark terminal-style scrollbar with green accents\n- amber: Amber terminal scrollbar",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"windows\" | \"terminal\" | \"amber\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "windows",
+              "terminal",
+              "amber"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"windows\" | \"terminal\" | \"amber\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object applied to the root element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

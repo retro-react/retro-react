@@ -1,0 +1,18 @@
+{
+  "components": {
+    "css-carousel--docs": {
+      "id": "css-carousel--docs",
+      "name": "css-carousel--docs",
+      "docs": {
+        "css-carousel--docs": {
+          "id": "css-carousel--docs",
+          "name": "Docs",
+          "path": "./src/components/carousel/__stories__/Carousel.mdx",
+          "title": "CSS/Carousel",
+          "content": "import { Meta, Source } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"CSS/Carousel\" />\n\n## CSS\n\nThe Carousel and its parts have the class names below. Use them from the `sx` prop or a stylesheet to change the default styles.\n\n## Root element\n\nThe root element of the Carousel component has the following class names:\n\n- `carousel-root`: A common class for the root element of the Carousel component.\n\n## Carousel item\n\nThe Carousel item has the following class name:\n\n- `carousel-item`: Applied to each Carousel item.\n\n## Carousel buttons\n\nThe Carousel buttons have the following class names:\n\n- `carousel-button`: Applied to both the previous and next buttons in the Carousel.\n- `carousel-button-prev`: Applied specifically to the previous button in the Carousel.\n- `carousel-button-next`: Applied specifically to the next button in the Carousel.\n\n## Carousel button icons\n\nThe Carousel button icons have the following class names:\n\n- `carousel-button-icon`: Applied to both the previous and next button icons in the Carousel.\n- `carousel-button-icon-prev`: Applied specifically to the previous button icon in the Carousel.\n- `carousel-button-icon-next`: Applied specifically to the next button icon in the Carousel.\n\n## Examples\n\n<Source\n\tdark\n\tlanguage=\"tsx\"\n\tcode={`\n<Carousel\n  sx={{\n    '& .carousel-root': {\n      backgroundColor: 'red',\n    },\n    '& .carousel-item': {\n      color: 'blue',\n    },\n  }}\n>\n  <div>Item 1</div>\n  <div>Item 2</div>\n  <div>Item 3</div>\n</Carousel>\n`}\n/>\n",
+          "summary": "## CSS The Carousel and its parts have the class names below. Use them from the `sx` prop ..."
+        }
+      }
+    }
+  }
+}

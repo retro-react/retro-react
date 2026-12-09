@@ -1,0 +1,131 @@
+{
+  "components": {
+    "components-wordart": {
+      "id": "components-wordart",
+      "name": "WordArt",
+      "path": "./src/components/wordart/__stories__/WordArt.stories.tsx",
+      "import": "import { WordArt } from 'retro-react';",
+      "stories": {
+        "components-wordart--default": {
+          "id": "components-wordart--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <WordArt variant=\"primary\" artStyle=\"beveled\" size=\"large\" rotation={0}>\n    RETRO COMPUTING\n  </WordArt>\n);",
+          "template": [
+            "const Default = () => (\n  <WordArt",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "artStyle",
+              "text": " artStyle=\"beveled\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"large\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "rotation",
+              "text": " rotation={0}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "artStyle",
+                "size",
+                "rotation",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    RETRO COMPUTING",
+              "space": "\n    "
+            },
+            "\n  </WordArt>\n);"
+          ]
+        },
+        "components-wordart--art-styles": {
+          "id": "components-wordart--art-styles",
+          "name": "Art Styles",
+          "snippet": "const ArtStyles = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'grid',\n\t\t\tgridTemplateColumns: 'repeat(2, 1fr)',\n\t\t\tgap: 24,\n\t\t\talignItems: 'center',\n\t\t\tjustifyItems: 'center',\n\t\t}}\n\t>\n\t\t<WordArt artStyle=\"classic\">CLASSIC</WordArt>\n\t\t<WordArt artStyle=\"beveled\">BEVELED</WordArt>\n\t\t<WordArt artStyle=\"shadowed\">SHADOWED</WordArt>\n\t\t<WordArt artStyle=\"outlined\">OUTLINED</WordArt>\n\t\t<WordArt artStyle=\"rainbow\">RAINBOW</WordArt>\n\t\t<WordArt artStyle=\"wavy\" variant=\"retro\">\n\t\t\tWAVY\n\t\t</WordArt>\n\t\t<WordArt artStyle=\"arch\">ARCH</WordArt>\n\t\t<WordArt artStyle=\"extruded\">EXTRUDED</WordArt>\n\t\t<WordArt artStyle=\"perspective\">PERSPECTIVE</WordArt>\n\t\t<WordArt artStyle=\"inflate\" variant=\"warning\">\n\t\t\tINFLATE\n\t\t</WordArt>\n\t\t<WordArt artStyle=\"pixelated\" variant=\"terminal\">\n\t\t\tPIXELATED\n\t\t</WordArt>\n\t\t<WordArt artStyle=\"retro3d\" variant=\"retro\">\n\t\t\tRETRO 3D\n\t\t</WordArt>\n\t</div>\n);",
+          "template": [
+            "const ArtStyles = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'grid',\n\t\t\tgridTemplateColumns: 'repeat(2, 1fr)',\n\t\t\tgap: 24,\n\t\t\talignItems: 'center',\n\t\t\tjustifyItems: 'center',\n\t\t}}\n\t>\n\t\t<WordArt artStyle=\"classic\">CLASSIC</WordArt>\n\t\t<WordArt artStyle=\"beveled\">BEVELED</WordArt>\n\t\t<WordArt artStyle=\"shadowed\">SHADOWED</WordArt>\n\t\t<WordArt artStyle=\"outlined\">OUTLINED</WordArt>\n\t\t<WordArt artStyle=\"rainbow\">RAINBOW</WordArt>\n\t\t<WordArt artStyle=\"wavy\" variant=\"retro\">\n\t\t\tWAVY\n\t\t</WordArt>\n\t\t<WordArt artStyle=\"arch\">ARCH</WordArt>\n\t\t<WordArt artStyle=\"extruded\">EXTRUDED</WordArt>\n\t\t<WordArt artStyle=\"perspective\">PERSPECTIVE</WordArt>\n\t\t<WordArt artStyle=\"inflate\" variant=\"warning\">\n\t\t\tINFLATE\n\t\t</WordArt>\n\t\t<WordArt artStyle=\"pixelated\" variant=\"terminal\">\n\t\t\tPIXELATED\n\t\t</WordArt>\n\t\t<WordArt artStyle=\"retro3d\" variant=\"retro\">\n\t\t\tRETRO 3D\n\t\t</WordArt>\n\t</div>\n);"
+          ]
+        },
+        "components-wordart--variants": {
+          "id": "components-wordart--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'flex',\n\t\t\tflexDirection: 'column',\n\t\t\tgap: 16,\n\t\t\talignItems: 'center',\n\t\t}}\n\t>\n\t\t<WordArt variant=\"primary\">PRIMARY</WordArt>\n\t\t<WordArt variant=\"secondary\">SECONDARY</WordArt>\n\t\t<WordArt variant=\"success\">SUCCESS</WordArt>\n\t\t<WordArt variant=\"warning\">WARNING</WordArt>\n\t\t<WordArt variant=\"retro\">RETRO</WordArt>\n\t\t<WordArt variant=\"terminal\">TERMINAL</WordArt>\n\t</div>\n);",
+          "template": [
+            "const Variants = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'flex',\n\t\t\tflexDirection: 'column',\n\t\t\tgap: 16,\n\t\t\talignItems: 'center',\n\t\t}}\n\t>\n\t\t<WordArt variant=\"primary\">PRIMARY</WordArt>\n\t\t<WordArt variant=\"secondary\">SECONDARY</WordArt>\n\t\t<WordArt variant=\"success\">SUCCESS</WordArt>\n\t\t<WordArt variant=\"warning\">WARNING</WordArt>\n\t\t<WordArt variant=\"retro\">RETRO</WordArt>\n\t\t<WordArt variant=\"terminal\">TERMINAL</WordArt>\n\t</div>\n);"
+          ]
+        },
+        "components-wordart--sizes": {
+          "id": "components-wordart--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'flex',\n\t\t\tflexDirection: 'column',\n\t\t\tgap: 16,\n\t\t\talignItems: 'center',\n\t\t}}\n\t>\n\t\t<WordArt size=\"small\">SMALL</WordArt>\n\t\t<WordArt size=\"medium\">MEDIUM</WordArt>\n\t\t<WordArt size=\"large\">LARGE</WordArt>\n\t\t<WordArt size=\"xlarge\">XLARGE</WordArt>\n\t</div>\n);",
+          "template": [
+            "const Sizes = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'flex',\n\t\t\tflexDirection: 'column',\n\t\t\tgap: 16,\n\t\t\talignItems: 'center',\n\t\t}}\n\t>\n\t\t<WordArt size=\"small\">SMALL</WordArt>\n\t\t<WordArt size=\"medium\">MEDIUM</WordArt>\n\t\t<WordArt size=\"large\">LARGE</WordArt>\n\t\t<WordArt size=\"xlarge\">XLARGE</WordArt>\n\t</div>\n);"
+          ]
+        },
+        "components-wordart--rotated": {
+          "id": "components-wordart--rotated",
+          "name": "Rotated",
+          "snippet": "const Rotated = () => (\n  <WordArt artStyle=\"shadowed\" rotation={-8}>\n    TILTED\n  </WordArt>\n);",
+          "template": [
+            "const Rotated = () => (\n  <WordArt",
+            {
+              "kind": "attr",
+              "arg": "artStyle",
+              "text": " artStyle=\"shadowed\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "rotation",
+              "text": " rotation={-8}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "artStyle",
+                "rotation",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    TILTED",
+              "space": "\n    "
+            },
+            "\n  </WordArt>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

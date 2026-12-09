@@ -1,0 +1,18 @@
+{
+  "components": {
+    "css-statistics--docs": {
+      "id": "css-statistics--docs",
+      "name": "css-statistics--docs",
+      "docs": {
+        "css-statistics--docs": {
+          "id": "css-statistics--docs",
+          "name": "Docs",
+          "path": "./src/components/statistics/__stories__/Statistics.mdx",
+          "title": "CSS/Statistics",
+          "content": "import {\n\tHeading,\n\tMarkdown,\n\tMeta,\n\tSource,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\n\n<Meta title=\"CSS/Statistics\" />\n\n## Statistics CSS\n\n<Markdown>\n{`\nTarget these class names from the sx prop or from your own stylesheet.\n\n| Class name                  | Description                                                       |\n| --------------------------- | ----------------------------------------------------------------- |\n| 'statistics-root'           | The root element of the Statistics component.                     |\n| 'statistics-icon-container' | The container for the icon in the Statistics component.           |\n| 'statistics-number'         | The element that displays the number in the Statistics component. |\n| 'statistics-prefix'         | The prefix to the number in the Statistics component.             |\n| 'statistics-suffix'         | The suffix to the number in the Statistics component.             |\n| 'statistics-label'          | The label element of the Statistics component.                    |\n\n`}\n\n</Markdown>\n\n## Examples\n\n<Source\n\tdark\n\tlanguage=\"tsx\"\n\tcode={`\n<Statistics\n  sx={{\n    '& .statistics-root': { backgroundColor: 'transparent' },\n    '& .statistics-icon-container': { opacity: 0.5 },\n    '& .statistics-number': { color: 'red' },\n    '& .statistics-prefix': { fontWeight: 'bold' },\n    '& .statistics-suffix': { fontWeight: 'bold' },\n    '& .statistics-label': { textTransform: 'uppercase' },\n  }}\n  number={1234}\n  label=\"Users\"\n/>\n    `}\n/>\n",
+          "summary": "## Statistics CSS ## Examples"
+        }
+      }
+    }
+  }
+}

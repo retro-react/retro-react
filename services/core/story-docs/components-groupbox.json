@@ -1,0 +1,91 @@
+{
+  "components": {
+    "components-groupbox": {
+      "id": "components-groupbox",
+      "name": "GroupBox",
+      "path": "./src/components/groupbox/__stories__/GroupBox.stories.tsx",
+      "import": "import { Button, GroupBox, Input } from 'retro-react';",
+      "stories": {
+        "components-groupbox--default": {
+          "id": "components-groupbox--default",
+          "name": "Default",
+          "snippet": "const Default = () => <GroupBox label=\"Identification\">\n\t<Fields />\n</GroupBox>;",
+          "template": [
+            "const Default = () => <GroupBox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Identification\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<Fields />\n</GroupBox>;"
+          ]
+        },
+        "components-groupbox--disabled": {
+          "id": "components-groupbox--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <GroupBox label=\"Identification\" disabled>\n\t<Fields />\n</GroupBox>;",
+          "template": [
+            "const Disabled = () => <GroupBox",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Identification\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<Fields />\n</GroupBox>;"
+          ]
+        },
+        "components-groupbox--without-label": {
+          "id": "components-groupbox--without-label",
+          "name": "Without Label",
+          "snippet": "const WithoutLabel = () => <GroupBox>\n\t<Fields />\n</GroupBox>;",
+          "template": [
+            "const WithoutLabel = () => <GroupBox",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<Fields />\n</GroupBox>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

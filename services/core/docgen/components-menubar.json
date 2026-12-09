@@ -1,0 +1,392 @@
+{
+  "components": {
+    "components-menubar": {
+      "id": "components-menubar",
+      "path": "./src/components/menubar/__stories__/Menubar.stories.tsx",
+      "name": "Menubar",
+      "description": "A horizontal bar of pull-down menus, following the WAI-ARIA menubar\npattern. Left and Right move between menus, Down, Enter or Space open\none, Escape closes it and returns focus to the bar.",
+      "jsDocTags": {
+        "example": [
+          "<Menubar>\n\t<MenubarMenu label=\"File\" mnemonic=\"F\">\n\t\t<MenuItem onClick={create}>New</MenuItem>\n\t\t<MenuItem onClick={open}>Open...</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Edit\" mnemonic=\"E\">\n\t\t<MenuItem onClick={undo}>Undo</MenuItem>\n\t</MenubarMenu>\n</Menubar>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Menubar",
+        "exportName": "Menubar",
+        "filePath": "src/components/menubar/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The top-level menus. Each direct child should be a `MenubarMenu`.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "MenubarProps",
+              "fileName": "src/components/menubar/Menubar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenubarProps",
+                "fileName": "src/components/menubar/Menubar.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "MenubarProps",
+              "fileName": "src/components/menubar/Menubar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenubarProps",
+                "fileName": "src/components/menubar/Menubar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "subcomponents": {
+        "MenubarMenu": {
+          "name": "MenubarMenu",
+          "path": "./src/components/menubar/index.tsx",
+          "description": "One pull-down menu of a `Menubar`. Its children are the `MenuItem`s of\nthe dropdown.",
+          "import": "import { MenubarMenu } from 'retro-react';",
+          "jsDocTags": {},
+          "reactComponentMeta": {
+            "displayName": "MenubarMenu",
+            "exportName": "MenubarMenu",
+            "filePath": "src/components/menubar/index.tsx",
+            "props": {
+              "label": {
+                "name": "label",
+                "required": true,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "Caption of the top-level entry.",
+                "defaultValue": null,
+                "parent": {
+                  "name": "MenubarMenuProps",
+                  "fileName": "src/components/menubar/Menubar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "MenubarMenuProps",
+                    "fileName": "src/components/menubar/Menubar.tsx"
+                  }
+                ]
+              },
+              "mnemonic": {
+                "name": "mnemonic",
+                "required": false,
+                "type": {
+                  "name": "string"
+                },
+                "description": "A letter of `label` to underline. Alt plus that letter opens the menu\nfrom anywhere on the page. Underlining needs `label` to be a string.",
+                "defaultValue": {
+                  "value": "undefined"
+                },
+                "parent": {
+                  "name": "MenubarMenuProps",
+                  "fileName": "src/components/menubar/Menubar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "MenubarMenuProps",
+                    "fileName": "src/components/menubar/Menubar.tsx"
+                  }
+                ]
+              },
+              "open": {
+                "name": "open",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the dropdown is open. Pass it to control the menu.",
+                "defaultValue": {
+                  "value": "undefined"
+                },
+                "parent": {
+                  "name": "MenubarMenuProps",
+                  "fileName": "src/components/menubar/Menubar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "MenubarMenuProps",
+                    "fileName": "src/components/menubar/Menubar.tsx"
+                  }
+                ]
+              },
+              "defaultOpen": {
+                "name": "defaultOpen",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Whether the dropdown starts open when uncontrolled.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "MenubarMenuProps",
+                  "fileName": "src/components/menubar/Menubar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "MenubarMenuProps",
+                    "fileName": "src/components/menubar/Menubar.tsx"
+                  }
+                ]
+              },
+              "onOpenChange": {
+                "name": "onOpenChange",
+                "required": false,
+                "type": {
+                  "name": "(open: boolean) => void"
+                },
+                "description": "Called when the dropdown opens or closes.",
+                "defaultValue": {
+                  "value": "undefined"
+                },
+                "parent": {
+                  "name": "MenubarMenuProps",
+                  "fileName": "src/components/menubar/Menubar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "MenubarMenuProps",
+                    "fileName": "src/components/menubar/Menubar.tsx"
+                  }
+                ]
+              },
+              "disabled": {
+                "name": "disabled",
+                "required": false,
+                "type": {
+                  "name": "boolean"
+                },
+                "description": "Greys out the entry and skips it during keyboard navigation.",
+                "defaultValue": {
+                  "value": "false"
+                },
+                "parent": {
+                  "name": "MenubarMenuProps",
+                  "fileName": "src/components/menubar/Menubar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "MenubarMenuProps",
+                    "fileName": "src/components/menubar/Menubar.tsx"
+                  }
+                ]
+              },
+              "children": {
+                "name": "children",
+                "required": false,
+                "type": {
+                  "name": "ReactNode"
+                },
+                "description": "The `MenuItem`s shown in the dropdown.",
+                "defaultValue": {
+                  "value": "undefined"
+                },
+                "parent": {
+                  "name": "MenubarMenuProps",
+                  "fileName": "src/components/menubar/Menubar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "MenubarMenuProps",
+                    "fileName": "src/components/menubar/Menubar.tsx"
+                  }
+                ]
+              },
+              "sx": {
+                "name": "sx",
+                "required": false,
+                "type": {
+                  "name": "ThemeUICSSObject"
+                },
+                "description": "Theme-ui styling properties",
+                "defaultValue": {
+                  "value": "undefined"
+                },
+                "parent": {
+                  "name": "MenubarMenuProps",
+                  "fileName": "src/components/menubar/Menubar.tsx"
+                },
+                "declarations": [
+                  {
+                    "name": "MenubarMenuProps",
+                    "fileName": "src/components/menubar/Menubar.tsx"
+                  }
+                ]
+              }
+            }
+          },
+          "argTypes": {
+            "label": {
+              "name": "label",
+              "description": "Caption of the top-level entry.",
+              "type": {
+                "required": true,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "mnemonic": {
+              "name": "mnemonic",
+              "description": "A letter of `label` to underline. Alt plus that letter opens the menu\nfrom anywhere on the page. Underlining needs `label` to be a string.",
+              "type": {
+                "required": false,
+                "name": "string"
+              },
+              "table": {
+                "type": {
+                  "summary": "string"
+                }
+              }
+            },
+            "open": {
+              "name": "open",
+              "description": "Whether the dropdown is open. Pass it to control the menu.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                }
+              }
+            },
+            "defaultOpen": {
+              "name": "defaultOpen",
+              "description": "Whether the dropdown starts open when uncontrolled.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "onOpenChange": {
+              "name": "onOpenChange",
+              "description": "Called when the dropdown opens or closes.",
+              "type": {
+                "required": false,
+                "name": "function",
+                "value": "(open: boolean) => void"
+              },
+              "table": {
+                "type": {
+                  "summary": "(open: boolean) => void"
+                }
+              }
+            },
+            "disabled": {
+              "name": "disabled",
+              "description": "Greys out the entry and skips it during keyboard navigation.",
+              "type": {
+                "required": false,
+                "name": "boolean"
+              },
+              "table": {
+                "type": {
+                  "summary": "boolean"
+                },
+                "defaultValue": {
+                  "summary": "false"
+                }
+              }
+            },
+            "children": {
+              "name": "children",
+              "description": "The `MenuItem`s shown in the dropdown.",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ReactNode"
+              },
+              "table": {
+                "type": {
+                  "summary": "ReactNode"
+                }
+              }
+            },
+            "sx": {
+              "name": "sx",
+              "description": "Theme-ui styling properties",
+              "type": {
+                "required": false,
+                "name": "other",
+                "value": "ThemeUICSSObject"
+              },
+              "table": {
+                "type": {
+                  "summary": "ThemeUICSSObject"
+                }
+              }
+            }
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The top-level menus. Each direct child should be a `MenubarMenu`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

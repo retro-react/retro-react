@@ -1,0 +1,383 @@
+{
+  "components": {
+    "data-display-statistics": {
+      "id": "data-display-statistics",
+      "path": "./src/components/statistics/__stories__/Statistics.stories.tsx",
+      "name": "Statistics",
+      "description": "Display a number with an optional label, prefix, suffix, and icon.\nSupports vertical and horizontal layouts and three sizes.",
+      "jsDocTags": {
+        "example": [
+          "<Statistics number=\"1,000\" label=\"Total Users\" />"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Statistics",
+        "exportName": "Statistics",
+        "filePath": "src/components/statistics/index.tsx",
+        "props": {
+          "number": {
+            "name": "number",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The numeric value of the statistic.",
+            "defaultValue": {
+              "value": "'0'"
+            },
+            "parent": {
+              "name": "StatisticsProps",
+              "fileName": "src/components/statistics/Statistics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatisticsProps",
+                "fileName": "src/components/statistics/Statistics.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The description of the number.",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "StatisticsProps",
+              "fileName": "src/components/statistics/Statistics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatisticsProps",
+                "fileName": "src/components/statistics/Statistics.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "The size of the displayed number.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "StatisticsProps",
+              "fileName": "src/components/statistics/Statistics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatisticsProps",
+                "fileName": "src/components/statistics/Statistics.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The icon displayed next to the number. Accepts any React node but is intended to be used with icons.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "StatisticsProps",
+              "fileName": "src/components/statistics/Statistics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatisticsProps",
+                "fileName": "src/components/statistics/Statistics.tsx"
+              }
+            ]
+          },
+          "prefix": {
+            "name": "prefix",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The prefix text displayed before the number.",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "StatisticsProps",
+              "fileName": "src/components/statistics/Statistics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatisticsProps",
+                "fileName": "src/components/statistics/Statistics.tsx"
+              }
+            ]
+          },
+          "suffix": {
+            "name": "suffix",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The suffix text displayed after the number.",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "StatisticsProps",
+              "fileName": "src/components/statistics/Statistics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatisticsProps",
+                "fileName": "src/components/statistics/Statistics.tsx"
+              }
+            ]
+          },
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"horizontal\" | \"vertical\"",
+              "value": [
+                {
+                  "value": "\"horizontal\""
+                },
+                {
+                  "value": "\"vertical\""
+                }
+              ]
+            },
+            "description": "The direction of the statistic. Can be either horizontal or vertical.",
+            "defaultValue": {
+              "value": "'vertical'"
+            },
+            "parent": {
+              "name": "StatisticsProps",
+              "fileName": "src/components/statistics/Statistics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatisticsProps",
+                "fileName": "src/components/statistics/Statistics.tsx"
+              }
+            ]
+          },
+          "onClick": {
+            "name": "onClick",
+            "required": false,
+            "type": {
+              "name": "(event: MouseEvent<HTMLDivElement, MouseEvent>) => void"
+            },
+            "description": "Optional click handler for the entire component. When set, the root is\na focusable button that Enter and Space activate.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "StatisticsProps",
+              "fileName": "src/components/statistics/Statistics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatisticsProps",
+                "fileName": "src/components/statistics/Statistics.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object. Applied after the component's own styles.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "StatisticsProps",
+              "fileName": "src/components/statistics/Statistics.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatisticsProps",
+                "fileName": "src/components/statistics/Statistics.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "number": {
+          "name": "number",
+          "description": "The numeric value of the statistic.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'0'"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The description of the number.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the displayed number.",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "The icon displayed next to the number. Accepts any React node but is intended to be used with icons.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "prefix": {
+          "name": "prefix",
+          "description": "The prefix text displayed before the number.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "suffix": {
+          "name": "suffix",
+          "description": "The suffix text displayed after the number.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "direction": {
+          "name": "direction",
+          "description": "The direction of the statistic. Can be either horizontal or vertical.",
+          "type": {
+            "required": false,
+            "raw": "\"horizontal\" | \"vertical\"",
+            "name": "enum",
+            "value": [
+              "horizontal",
+              "vertical"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"horizontal\" | \"vertical\""
+            },
+            "defaultValue": {
+              "summary": "'vertical'"
+            }
+          }
+        },
+        "onClick": {
+          "name": "onClick",
+          "description": "Optional click handler for the entire component. When set, the root is\na focusable button that Enter and Space activate.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: MouseEvent<HTMLDivElement, MouseEvent>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: MouseEvent<HTMLDivElement, MouseEvent>) => void"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object. Applied after the component's own styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

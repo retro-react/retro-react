@@ -1,0 +1,93 @@
+{
+  "components": {
+    "components-background": {
+      "id": "components-background",
+      "name": "Background",
+      "path": "./src/components/background/__stories__/Background.stories.tsx",
+      "import": "import { Background, Container, Text } from 'retro-react';",
+      "stories": {
+        "components-background--default": {
+          "id": "components-background--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Container sx={{ width: '100%', height: 400 }}>\n\t<Background\n\t  color=\"#000000\"\n\t  backgroundImage=\"https://eol.jsc.nasa.gov/Collections/EarthArt/img/CloudsSaudiArabia/ISS047-E-57170-57184_preview.jpg\"\n\t  backgroundRepeat=\"no-repeat\"\n\t  backgroundSize=\"cover\"\n\t  backgroundPosition=\"center center\"\n\t>\n\t\t<Text sx={{ color: 'white', p: 4 }}>\n\t\t\tPlace any content inside Background. It will render on top of the\n\t\t\timage or color.\n\t\t</Text>\n\t</Background>\n</Container>;",
+          "template": [
+            "const Default = () => <Container sx={{ width: '100%', height: 400 }}>\n\t<Background",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n\t  color=\"#000000\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "backgroundImage",
+              "text": "\n\t  backgroundImage=\"https://eol.jsc.nasa.gov/Collections/EarthArt/img/CloudsSaudiArabia/ISS047-E-57170-57184_preview.jpg\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "backgroundRepeat",
+              "text": "\n\t  backgroundRepeat=\"no-repeat\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "backgroundSize",
+              "text": "\n\t  backgroundSize=\"cover\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "backgroundPosition",
+              "text": "\n\t  backgroundPosition=\"center center\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "backgroundImage",
+                "backgroundRepeat",
+                "backgroundSize",
+                "backgroundPosition",
+                "children"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t>\n\t\t<Text sx={{ color: 'white', p: 4 }}>\n\t\t\tPlace any content inside Background. It will render on top of the\n\t\t\timage or color.\n\t\t</Text>\n\t</Background>\n</Container>;"
+          ]
+        },
+        "components-background--color-only": {
+          "id": "components-background--color-only",
+          "name": "Color Only",
+          "snippet": "const ColorOnly = () => <Container sx={{ width: '100%', height: 200 }}>\n\t<Background color=\"#000080\">\n\t\t<Text sx={{ color: 'white', p: 4 }}>Solid color background.</Text>\n\t</Background>\n</Container>;",
+          "template": [
+            "const ColorOnly = () => <Container sx={{ width: '100%', height: 200 }}>\n\t<Background",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"#000080\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t\t<Text sx={{ color: 'white', p: 4 }}>Solid color background.</Text>\n\t</Background>\n</Container>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

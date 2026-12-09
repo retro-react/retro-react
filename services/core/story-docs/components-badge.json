@@ -1,0 +1,156 @@
+{
+  "components": {
+    "components-badge": {
+      "id": "components-badge",
+      "name": "Badge",
+      "path": "./src/components/badge/__stories__/Badge.stories.tsx",
+      "import": "import { Badge } from 'retro-react';",
+      "stories": {
+        "components-badge--default": {
+          "id": "components-badge--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Badge color=\"primary\" badgeContent={12} size=\"medium\">\n\t<Anchor />\n</Badge>;",
+          "template": [
+            "const Default = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "badgeContent",
+              "text": " badgeContent={12}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"medium\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "badgeContent",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<Anchor />\n</Badge>;"
+          ]
+        },
+        "components-badge--text-content": {
+          "id": "components-badge--text-content",
+          "name": "Text Content",
+          "snippet": "const TextContent = () => <Badge\n  color=\"highlight\"\n  badgeContent=\"NEW\"\n  size=\"medium\"\n>\n\t<Anchor />\n</Badge>;",
+          "template": [
+            "const TextContent = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n  color=\"highlight\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "badgeContent",
+              "text": "\n  badgeContent=\"NEW\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"medium\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "badgeContent",
+                "size",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n\t<Anchor />\n</Badge>;"
+          ]
+        },
+        "components-badge--pulse": {
+          "id": "components-badge--pulse",
+          "name": "Pulse",
+          "snippet": "const Pulse = () => <Badge color=\"error\" badgeContent={3} pulse size=\"medium\">\n\t<Anchor />\n</Badge>;",
+          "template": [
+            "const Pulse = () => <Badge",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"error\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "badgeContent",
+              "text": " badgeContent={3}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pulse",
+              "text": " pulse",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"medium\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "badgeContent",
+                "pulse",
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<Anchor />\n</Badge>;"
+          ]
+        },
+        "components-badge--sizes": {
+          "id": "components-badge--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n\t<div style={{ display: 'flex', gap: 32 }}>\n\t\t<Badge badgeContent={4} size=\"small\">\n\t\t\t<Anchor />\n\t\t</Badge>\n\t\t<Badge badgeContent={4} size=\"medium\">\n\t\t\t<Anchor />\n\t\t</Badge>\n\t\t<Badge badgeContent={4} size=\"large\">\n\t\t\t<Anchor />\n\t\t</Badge>\n\t</div>\n);",
+          "template": [
+            "const Sizes = () => (\n\t<div style={{ display: 'flex', gap: 32 }}>\n\t\t<Badge badgeContent={4} size=\"small\">\n\t\t\t<Anchor />\n\t\t</Badge>\n\t\t<Badge badgeContent={4} size=\"medium\">\n\t\t\t<Anchor />\n\t\t</Badge>\n\t\t<Badge badgeContent={4} size=\"large\">\n\t\t\t<Anchor />\n\t\t</Badge>\n\t</div>\n);"
+          ]
+        },
+        "components-badge--show-zero": {
+          "id": "components-badge--show-zero",
+          "name": "Show Zero",
+          "snippet": "const ShowZero = () => (\n\t<div style={{ display: 'flex', gap: 32 }}>\n\t\t<Badge badgeContent={0}>\n\t\t\t<Anchor />\n\t\t</Badge>\n\t\t<Badge badgeContent={0} showZero>\n\t\t\t<Anchor />\n\t\t</Badge>\n\t</div>\n);",
+          "template": [
+            "const ShowZero = () => (\n\t<div style={{ display: 'flex', gap: 32 }}>\n\t\t<Badge badgeContent={0}>\n\t\t\t<Anchor />\n\t\t</Badge>\n\t\t<Badge badgeContent={0} showZero>\n\t\t\t<Anchor />\n\t\t</Badge>\n\t</div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

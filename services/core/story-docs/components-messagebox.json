@@ -1,0 +1,438 @@
+{
+  "components": {
+    "components-messagebox": {
+      "id": "components-messagebox",
+      "name": "MessageBox",
+      "path": "./src/components/messagebox/__stories__/MessageBox.stories.tsx",
+      "import": "import { Button, MessageBox } from 'retro-react';\nimport { action } from 'storybook/actions';",
+      "stories": {
+        "components-messagebox--default": {
+          "id": "components-messagebox--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <MessageBox\n    open\n    onAction={action('onAction')}\n    onClose={action('onClose')}\n    title=\"Windows\"\n    icon=\"info\"\n  >\n    The operation completed successfully.\n  </MessageBox>\n);",
+          "template": [
+            "const Default = () => (\n  <MessageBox",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n    open",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n    onAction={action('onAction')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n    onClose={action('onClose')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Windows\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"info\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "onAction",
+                "onClose",
+                "title",
+                "icon",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    The operation completed successfully.",
+              "space": "\n    "
+            },
+            "\n  </MessageBox>\n);"
+          ]
+        },
+        "components-messagebox--warning": {
+          "id": "components-messagebox--warning",
+          "name": "Warning",
+          "snippet": "const Warning = () => (\n  <MessageBox\n    open\n    onAction={action('onAction')}\n    onClose={action('onClose')}\n    title=\"Notepad\"\n    icon=\"warning\"\n    buttons=\"yesNoCancel\"\n  >\n    <>\n    \tThe text in the Untitled file has changed.\n    \t<br />\n    \t<br />\n    \tDo you want to save the changes?\n    </>\n  </MessageBox>\n);",
+          "template": [
+            "const Warning = () => (\n  <MessageBox",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n    open",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n    onAction={action('onAction')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n    onClose={action('onClose')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Notepad\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"warning\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttons",
+              "text": "\n    buttons=\"yesNoCancel\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "onAction",
+                "onClose",
+                "title",
+                "icon",
+                "buttons",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <>\n    \tThe text in the Untitled file has changed.\n    \t<br />\n    \t<br />\n    \tDo you want to save the changes?\n    </>",
+              "space": "\n    "
+            },
+            "\n  </MessageBox>\n);"
+          ]
+        },
+        "components-messagebox--error": {
+          "id": "components-messagebox--error",
+          "name": "Error",
+          "snippet": "const Error = () => (\n  <MessageBox\n    open\n    onAction={action('onAction')}\n    onClose={action('onClose')}\n    title=\"Error Copying File\"\n    icon=\"error\"\n    buttons=\"retryCancel\"\n  >\n    Cannot copy Setup: The disk is write-protected. Remove the write-protection or use another disk.\n  </MessageBox>\n);",
+          "template": [
+            "const Error = () => (\n  <MessageBox",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n    open",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n    onAction={action('onAction')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n    onClose={action('onClose')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Error Copying File\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"error\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttons",
+              "text": "\n    buttons=\"retryCancel\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "onAction",
+                "onClose",
+                "title",
+                "icon",
+                "buttons",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Cannot copy Setup: The disk is write-protected. Remove the write-protection or use another disk.",
+              "space": "\n    "
+            },
+            "\n  </MessageBox>\n);"
+          ]
+        },
+        "components-messagebox--question": {
+          "id": "components-messagebox--question",
+          "name": "Question",
+          "snippet": "const Question = () => (\n  <MessageBox\n    open\n    onAction={action('onAction')}\n    onClose={action('onClose')}\n    title=\"Confirm File Delete\"\n    icon=\"question\"\n    buttons=\"yesNo\"\n    defaultButton=\"no\"\n  >\n    Are you sure you want to send 'Readme.txt' to the Recycle Bin?\n  </MessageBox>\n);",
+          "template": [
+            "const Question = () => (\n  <MessageBox",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n    open",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n    onAction={action('onAction')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n    onClose={action('onClose')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Confirm File Delete\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"question\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttons",
+              "text": "\n    buttons=\"yesNo\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultButton",
+              "text": "\n    defaultButton=\"no\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "onAction",
+                "onClose",
+                "title",
+                "icon",
+                "buttons",
+                "defaultButton",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Are you sure you want to send 'Readme.txt' to the Recycle Bin?",
+              "space": "\n    "
+            },
+            "\n  </MessageBox>\n);"
+          ]
+        },
+        "components-messagebox--ok-cancel": {
+          "id": "components-messagebox--ok-cancel",
+          "name": "Ok Cancel",
+          "snippet": "const OkCancel = () => (\n  <MessageBox\n    open\n    onAction={action('onAction')}\n    onClose={action('onClose')}\n    title=\"Format - 3½ Floppy (A:)\"\n    icon=\"warning\"\n    buttons=\"okCancel\"\n  >\n    Formatting will erase all data on this disk.\n  </MessageBox>\n);",
+          "template": [
+            "const OkCancel = () => (\n  <MessageBox",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n    open",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n    onAction={action('onAction')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n    onClose={action('onClose')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Format - 3½ Floppy (A:)\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon=\"warning\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "buttons",
+              "text": "\n    buttons=\"okCancel\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "onAction",
+                "onClose",
+                "title",
+                "icon",
+                "buttons",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Formatting will erase all data on this disk.",
+              "space": "\n    "
+            },
+            "\n  </MessageBox>\n);"
+          ]
+        },
+        "components-messagebox--without-icon": {
+          "id": "components-messagebox--without-icon",
+          "name": "Without Icon",
+          "snippet": "const WithoutIcon = () => (\n  <MessageBox\n    open\n    onAction={action('onAction')}\n    onClose={action('onClose')}\n    title=\"About\"\n  >\n    retro-react, a Windows 95 styled component library.\n  </MessageBox>\n);",
+          "template": [
+            "const WithoutIcon = () => (\n  <MessageBox",
+            {
+              "kind": "attr",
+              "arg": "open",
+              "text": "\n    open",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n    onAction={action('onAction')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClose",
+              "text": "\n    onClose={action('onClose')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"About\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "onAction",
+                "onClose",
+                "title",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    retro-react, a Windows 95 styled component library.",
+              "space": "\n    "
+            },
+            "\n  </MessageBox>\n);"
+          ]
+        },
+        "components-messagebox--opened-from-button": {
+          "id": "components-messagebox--opened-from-button",
+          "name": "Opened From Button",
+          "snippet": "const OpenedFromButton = () => {\n\tconst [open, setOpen] = useState(false);\n\treturn (\n\t\t<div style={{ padding: 16 }}>\n\t\t\t<Button variant=\"secondary\" type=\"button\" onClick={() => setOpen(true)}>\n\t\t\t\tShut Down...\n\t\t\t</Button>\n\t\t\t<MessageBox\n\t\t\t\tonAction={action('onAction')}\n\t\t\t\topen={open}\n\t\t\t\tonClose={() => setOpen(false)}\n\t\t\t\ttitle=\"Shut Down Windows\"\n\t\t\t\ticon=\"question\"\n\t\t\t\tbuttons=\"yesNo\"\n\t\t\t>\n\t\t\t\tAre you sure you want to shut down your computer?\n\t\t\t</MessageBox>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const OpenedFromButton = () => {\n\tconst [open, setOpen] = useState(false);\n\treturn (\n\t\t<div style={{ padding: 16 }}>\n\t\t\t<Button variant=\"secondary\" type=\"button\" onClick={() => setOpen(true)}>\n\t\t\t\tShut Down...\n\t\t\t</Button>\n\t\t\t<MessageBox",
+            {
+              "kind": "attr",
+              "arg": "onAction",
+              "text": "\n\t\t\t\tonAction={action('onAction')}",
+              "space": "\n\t\t\t\t"
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "open",
+                "onClose",
+                "title",
+                "icon",
+                "buttons",
+                "onAction",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n\t\t\t\topen={open}\n\t\t\t\tonClose={() => setOpen(false)}\n\t\t\t\ttitle=\"Shut Down Windows\"\n\t\t\t\ticon=\"question\"\n\t\t\t\tbuttons=\"yesNo\"\n\t\t\t>\n\t\t\t\tAre you sure you want to shut down your computer?\n\t\t\t</MessageBox>\n\t\t</div>\n\t);\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

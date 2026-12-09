@@ -1,0 +1,142 @@
+{
+  "components": {
+    "forms-documentupload": {
+      "id": "forms-documentupload",
+      "name": "DocumentUpload",
+      "path": "./src/components/documentupload/__stories__/DocumentUpload.stories.tsx",
+      "import": "import { DocumentUpload } from 'retro-react';",
+      "stories": {
+        "forms-documentupload--default": {
+          "id": "forms-documentupload--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DocumentUpload color=\"primary\" accept=\".pdf,.png,.jpg,.doc,.docx\" />\n);",
+          "template": [
+            "const Default = () => (\n  <DocumentUpload",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "accept",
+              "text": " accept=\".pdf,.png,.jpg,.doc,.docx\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "accept"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "forms-documentupload--uploading": {
+          "id": "forms-documentupload--uploading",
+          "name": "Uploading",
+          "snippet": "const Uploading = () => <DocumentUpload color=\"primary\" isUploading />;",
+          "template": [
+            "const Uploading = () => <DocumentUpload",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "isUploading",
+              "text": " isUploading",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "isUploading"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "forms-documentupload--colors": {
+          "id": "forms-documentupload--colors",
+          "name": "Colors",
+          "snippet": "const Colors = () => (\n\t<div style={{ display: 'grid', gap: 16, gridTemplateColumns: '1fr 1fr' }}>\n\t\t<DocumentUpload color=\"primary\" />\n\t\t<DocumentUpload color=\"success\" />\n\t\t<DocumentUpload color=\"warn\" />\n\t\t<DocumentUpload color=\"error\" />\n\t</div>\n);",
+          "template": [
+            "const Colors = () => (\n\t<div style={{ display: 'grid', gap: 16, gridTemplateColumns: '1fr 1fr' }}>\n\t\t<DocumentUpload color=\"primary\" />\n\t\t<DocumentUpload color=\"success\" />\n\t\t<DocumentUpload color=\"warn\" />\n\t\t<DocumentUpload color=\"error\" />\n\t</div>\n);"
+          ]
+        },
+        "forms-documentupload--disabled": {
+          "id": "forms-documentupload--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <DocumentUpload color=\"primary\" disabled />;",
+          "template": [
+            "const Disabled = () => <DocumentUpload",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "forms-documentupload--with-file": {
+          "id": "forms-documentupload--with-file",
+          "name": "With File",
+          "snippet": "const WithFile = () => {\n\tconst ref = useRef<HTMLInputElement>(null);\n\t// Picks a file the way a user would, so the selected state shows.\n\tuseEffect(() => {\n\t\tconst input = ref.current;\n\t\tif (!input) return;\n\t\tconst transfer = new DataTransfer();\n\t\ttransfer.items.add(\n\t\t\tnew File(['hello'], 'readme.txt', {\n\t\t\t\ttype: 'text/plain',\n\t\t\t\tlastModified: new Date(1998, 5, 25).getTime(),\n\t\t\t}),\n\t\t);\n\t\tinput.files = transfer.files;\n\t\tinput.dispatchEvent(new Event('change', { bubbles: true }));\n\t}, []);\n\treturn <DocumentUpload ref={ref} />;\n};",
+          "template": [
+            "const WithFile = () => {\n\tconst ref = useRef<HTMLInputElement>(null);\n\t// Picks a file the way a user would, so the selected state shows.\n\tuseEffect(() => {\n\t\tconst input = ref.current;\n\t\tif (!input) return;\n\t\tconst transfer = new DataTransfer();\n\t\ttransfer.items.add(\n\t\t\tnew File(['hello'], 'readme.txt', {\n\t\t\t\ttype: 'text/plain',\n\t\t\t\tlastModified: new Date(1998, 5, 25).getTime(),\n\t\t\t}),\n\t\t);\n\t\tinput.files = transfer.files;\n\t\tinput.dispatchEvent(new Event('change', { bubbles: true }));\n\t}, []);\n\treturn <DocumentUpload",
+            {
+              "kind": "attr",
+              "arg": "ref",
+              "text": " ref={ref}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "ref"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,422 @@
+{
+  "components": {
+    "forms-slider": {
+      "id": "forms-slider",
+      "path": "./src/components/slider/__stories__/Slider.stories.tsx",
+      "name": "Slider",
+      "description": "A Windows 95/98 style range slider with a beveled track and thumb.\nTick marks, labelled marks and a value tooltip are optional.",
+      "jsDocTags": {
+        "example": [
+          "// Basic volume slider\n<Slider value={75} min={0} max={100} onChange={setVolume} />\n\n// Slider with custom marks and tooltip\n<Slider\n  value={50}\n  showTicks\n  marks={{ 0: 'Min', 50: 'Mid', 100: 'Max' }}\n  showTooltip\n/>\n\n// Disabled slider\n<Slider value={25} disabled />"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Slider",
+        "exportName": "Slider",
+        "filePath": "src/components/slider/index.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The value of the Slider. When provided, the Slider is controlled.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/slider/Slider.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The default value of the Slider when uncontrolled.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/slider/Slider.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The minimum allowed value of the Slider.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/slider/Slider.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The maximum allowed value of the Slider.",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/slider/Slider.tsx"
+              }
+            ]
+          },
+          "step": {
+            "name": "step",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The granularity the Slider can step through values.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/slider/Slider.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: number) => void"
+            },
+            "description": "Callback fired when the value changes.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/slider/Slider.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the Slider will be disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/slider/Slider.tsx"
+              }
+            ]
+          },
+          "showTooltip": {
+            "name": "showTooltip",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the Slider will show a tooltip with the current value when dragging.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/slider/Slider.tsx"
+              }
+            ]
+          },
+          "showTicks": {
+            "name": "showTicks",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, the Slider will show tick marks along the track.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/slider/Slider.tsx"
+              }
+            ]
+          },
+          "marks": {
+            "name": "marks",
+            "required": false,
+            "type": {
+              "name": "Record<number, string>"
+            },
+            "description": "Custom labels for specific values. Object with value as key and label as value.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/slider/Slider.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties, applied to the native input.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/slider/Slider.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The value of the Slider. When provided, the Slider is controlled.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The default value of the Slider when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "The minimum allowed value of the Slider.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "The maximum allowed value of the Slider.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "step": {
+          "name": "step",
+          "description": "The granularity the Slider can step through values.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback fired when the value changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number) => void"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "If `true`, the Slider will be disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "showTooltip": {
+          "name": "showTooltip",
+          "description": "If `true`, the Slider will show a tooltip with the current value when dragging.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "showTicks": {
+          "name": "showTicks",
+          "description": "If `true`, the Slider will show tick marks along the track.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "marks": {
+          "name": "marks",
+          "description": "Custom labels for specific values. Object with value as key and label as value.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Record<number, string>"
+          },
+          "table": {
+            "type": {
+              "summary": "Record<number, string>"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties, applied to the native input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

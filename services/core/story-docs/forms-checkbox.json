@@ -1,0 +1,71 @@
+{
+  "components": {
+    "forms-checkbox": {
+      "id": "forms-checkbox",
+      "name": "Checkbox",
+      "path": "./src/components/checkbox/__stories__/Checkbox.stories.tsx",
+      "import": "import { Checkbox } from 'retro-react';",
+      "stories": {
+        "forms-checkbox--default": {
+          "id": "forms-checkbox--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n\tconst [checked, setChecked] = React.useState(args.checked ?? false);\n\treturn (\n\t\t<Checkbox\n\t\t\tcolor=\"primary\" label=\"Accept terms and conditions\"\n\t\t\tchecked={checked}\n\t\t\tonChange={(e) => {\n\t\t\t\tsetChecked(e.target.checked);\n\t\t\t\taction('changed')(e.target.checked);\n\t\t\t}}\n\t\t/>\n\t);\n};",
+          "template": [
+            "const Default = (args) => {\n\tconst [checked, setChecked] = React.useState(args.checked ?? false);\n\treturn (\n\t\t<Checkbox",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n\t\t\tcolor=\"primary\"",
+              "space": "\n\t\t\t"
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Accept terms and conditions\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "checked",
+                "onChange",
+                "color",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n\t\t\tchecked={checked}\n\t\t\tonChange={(e) => {\n\t\t\t\tsetChecked(e.target.checked);\n\t\t\t\taction('changed')(e.target.checked);\n\t\t\t}}\n\t\t/>\n\t);\n};"
+          ]
+        },
+        "forms-checkbox--variants": {
+          "id": "forms-checkbox--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>\n\t\t<Checkbox color=\"primary\" label=\"Primary\" defaultChecked />\n\t\t<Checkbox color=\"secondary\" label=\"Secondary\" defaultChecked />\n\t\t<Checkbox color=\"success\" label=\"Success\" defaultChecked />\n\t\t<Checkbox color=\"warn\" label=\"Warning\" defaultChecked />\n\t\t<Checkbox color=\"error\" label=\"Error\" defaultChecked />\n\t</div>\n);",
+          "template": [
+            "const Variants = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>\n\t\t<Checkbox color=\"primary\" label=\"Primary\" defaultChecked />\n\t\t<Checkbox color=\"secondary\" label=\"Secondary\" defaultChecked />\n\t\t<Checkbox color=\"success\" label=\"Success\" defaultChecked />\n\t\t<Checkbox color=\"warn\" label=\"Warning\" defaultChecked />\n\t\t<Checkbox color=\"error\" label=\"Error\" defaultChecked />\n\t</div>\n);"
+          ]
+        },
+        "forms-checkbox--states": {
+          "id": "forms-checkbox--states",
+          "name": "States",
+          "snippet": "const States = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>\n\t\t<Checkbox label=\"Unchecked\" />\n\t\t<Checkbox label=\"Checked\" defaultChecked />\n\t\t<Checkbox label=\"Indeterminate\" indeterminate />\n\t\t<Checkbox label=\"Disabled\" disabled />\n\t\t<Checkbox label=\"Disabled & checked\" disabled defaultChecked />\n\t</div>\n);",
+          "template": [
+            "const States = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>\n\t\t<Checkbox label=\"Unchecked\" />\n\t\t<Checkbox label=\"Checked\" defaultChecked />\n\t\t<Checkbox label=\"Indeterminate\" indeterminate />\n\t\t<Checkbox label=\"Disabled\" disabled />\n\t\t<Checkbox label=\"Disabled & checked\" disabled defaultChecked />\n\t</div>\n);"
+          ]
+        },
+        "forms-checkbox--without-label": {
+          "id": "forms-checkbox--without-label",
+          "name": "Without Label",
+          "snippet": "const WithoutLabel = () => (\n\t<div style={{ display: 'flex', gap: 8 }}>\n\t\t<Checkbox color=\"primary\" defaultChecked />\n\t\t<Checkbox color=\"success\" defaultChecked />\n\t\t<Checkbox color=\"error\" defaultChecked />\n\t</div>\n);",
+          "template": [
+            "const WithoutLabel = () => (\n\t<div style={{ display: 'flex', gap: 8 }}>\n\t\t<Checkbox color=\"primary\" defaultChecked />\n\t\t<Checkbox color=\"success\" defaultChecked />\n\t\t<Checkbox color=\"error\" defaultChecked />\n\t</div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

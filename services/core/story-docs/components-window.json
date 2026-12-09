@@ -1,0 +1,170 @@
+{
+  "components": {
+    "components-window": {
+      "id": "components-window",
+      "name": "Window",
+      "path": "./src/components/window/__stories__/Window.stories.tsx",
+      "import": "import { Button, NotepadIcon, Text, Window } from 'retro-react';",
+      "stories": {
+        "components-window--default": {
+          "id": "components-window--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Stage>\n\t<Window\n\t  title=\"My Computer\"\n\t  defaultPosition={{ x: 80, y: 60 }}\n\t  defaultSize={{ width: 360, height: 220 }}\n\t>\n\t\t<Text>A draggable window. Grab the title bar to move it.</Text>\n\t</Window>\n</Stage>;",
+          "template": [
+            "const Default = () => <Stage>\n\t<Window",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n\t  title=\"My Computer\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultPosition",
+              "text": "\n\t  defaultPosition={{ x: 80, y: 60 }}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultSize",
+              "text": "\n\t  defaultSize={{ width: 360, height: 220 }}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "defaultPosition",
+                "defaultSize",
+                "children"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t>\n\t\t<Text>A draggable window. Grab the title bar to move it.</Text>\n\t</Window>\n</Stage>;"
+          ]
+        },
+        "components-window--resizable": {
+          "id": "components-window--resizable",
+          "name": "Resizable",
+          "snippet": "const Resizable = () => <Stage>\n\t<Window\n\t  title=\"Notepad - Untitled\"\n\t  resizable\n\t  defaultPosition={{ x: 80, y: 60 }}\n\t  defaultSize={{ width: 380, height: 240 }}\n\t>\n\t\t<Text>\n\t\t\tDrag the bottom-right corner to resize. Drag the title bar to move.\n\t\t</Text>\n\t</Window>\n</Stage>;",
+          "template": [
+            "const Resizable = () => <Stage>\n\t<Window",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n\t  title=\"Notepad - Untitled\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "resizable",
+              "text": "\n\t  resizable",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultPosition",
+              "text": "\n\t  defaultPosition={{ x: 80, y: 60 }}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultSize",
+              "text": "\n\t  defaultSize={{ width: 380, height: 240 }}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "resizable",
+                "defaultPosition",
+                "defaultSize",
+                "children"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t>\n\t\t<Text>\n\t\t\tDrag the bottom-right corner to resize. Drag the title bar to move.\n\t\t</Text>\n\t</Window>\n</Stage>;"
+          ]
+        },
+        "components-window--many-windows": {
+          "id": "components-window--many-windows",
+          "name": "Many Windows",
+          "snippet": "const ManyWindows = () => {\n\tconst [active, setActive] = useState('a');\n\tconst windows = [\n\t\t{\n\t\t\tid: 'a',\n\t\t\ttitle: 'My Computer',\n\t\t\tpos: { x: 60, y: 40 },\n\t\t\tcolor: 'primary' as const,\n\t\t},\n\t\t{\n\t\t\tid: 'b',\n\t\t\ttitle: 'Calculator',\n\t\t\tpos: { x: 220, y: 110 },\n\t\t\tcolor: 'success' as const,\n\t\t},\n\t\t{\n\t\t\tid: 'c',\n\t\t\ttitle: 'System Settings',\n\t\t\tpos: { x: 380, y: 180 },\n\t\t\tcolor: 'secondary' as const,\n\t\t},\n\t];\n\treturn (\n\t\t<Stage>\n\t\t\t{windows.map((w) => (\n\t\t\t\t<Window\n\t\t\t\t\tkey={w.id}\n\t\t\t\t\ttitle={w.title}\n\t\t\t\t\tdefaultPosition={w.pos}\n\t\t\t\t\tdefaultSize={{ width: 280, height: 160 }}\n\t\t\t\t\tcolor={w.color}\n\t\t\t\t\tactive={active === w.id}\n\t\t\t\t\tonActivate={() => setActive(w.id)}\n\t\t\t\t\tresizable\n\t\t\t\t>\n\t\t\t\t\t<Text>\n\t\t\t\t\t\tWindow {w.id.toUpperCase()}. Click another window to deactivate\n\t\t\t\t\t\tthis one.\n\t\t\t\t\t</Text>\n\t\t\t\t</Window>\n\t\t\t))}\n\t\t</Stage>\n\t);\n};",
+          "template": [
+            "const ManyWindows = () => {\n\tconst [active, setActive] = useState('a');\n\tconst windows = [\n\t\t{\n\t\t\tid: 'a',\n\t\t\ttitle: 'My Computer',\n\t\t\tpos: { x: 60, y: 40 },\n\t\t\tcolor: 'primary' as const,\n\t\t},\n\t\t{\n\t\t\tid: 'b',\n\t\t\ttitle: 'Calculator',\n\t\t\tpos: { x: 220, y: 110 },\n\t\t\tcolor: 'success' as const,\n\t\t},\n\t\t{\n\t\t\tid: 'c',\n\t\t\ttitle: 'System Settings',\n\t\t\tpos: { x: 380, y: 180 },\n\t\t\tcolor: 'secondary' as const,\n\t\t},\n\t];\n\treturn (\n\t\t<Stage>\n\t\t\t{windows.map((w) => (\n\t\t\t\t<Window\n\t\t\t\t\tkey={w.id}\n\t\t\t\t\ttitle={w.title}\n\t\t\t\t\tdefaultPosition={w.pos}\n\t\t\t\t\tdefaultSize={{ width: 280, height: 160 }}\n\t\t\t\t\tcolor={w.color}\n\t\t\t\t\tactive={active === w.id}\n\t\t\t\t\tonActivate={() => setActive(w.id)}\n\t\t\t\t\tresizable\n\t\t\t\t>\n\t\t\t\t\t<Text>\n\t\t\t\t\t\tWindow {w.id.toUpperCase()}. Click another window to deactivate\n\t\t\t\t\t\tthis one.\n\t\t\t\t\t</Text>\n\t\t\t\t</Window>\n\t\t\t))}\n\t\t</Stage>\n\t);\n};"
+          ]
+        },
+        "components-window--controlled": {
+          "id": "components-window--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n\tconst [pos, setPos] = useState({ x: 100, y: 80 });\n\treturn (\n\t\t<Stage>\n\t\t\t<div\n\t\t\t\tstyle={{\n\t\t\t\t\tposition: 'absolute',\n\t\t\t\t\ttop: 10,\n\t\t\t\t\tleft: 10,\n\t\t\t\t\tbackground: '#c0c0c0',\n\t\t\t\t\tpadding: 8,\n\t\t\t\t}}\n\t\t\t>\n\t\t\t\t<Text>\n\t\t\t\t\tx: {pos.x}, y: {pos.y}\n\t\t\t\t</Text>\n\t\t\t\t<Button size=\"small\" onClick={() => setPos({ x: 100, y: 80 })}>\n\t\t\t\t\tReset\n\t\t\t\t</Button>\n\t\t\t</div>\n\t\t\t<Window\n\t\t\t\ttitle=\"Controlled position\"\n\t\t\t\tposition={pos}\n\t\t\t\tonPositionChange={setPos}\n\t\t\t\tdefaultSize={{ width: 320, height: 180 }}\n\t\t\t>\n\t\t\t\t<Text>Position is controlled by parent state.</Text>\n\t\t\t</Window>\n\t\t</Stage>\n\t);\n};",
+          "template": [
+            "const Controlled = () => {\n\tconst [pos, setPos] = useState({ x: 100, y: 80 });\n\treturn (\n\t\t<Stage>\n\t\t\t<div\n\t\t\t\tstyle={{\n\t\t\t\t\tposition: 'absolute',\n\t\t\t\t\ttop: 10,\n\t\t\t\t\tleft: 10,\n\t\t\t\t\tbackground: '#c0c0c0',\n\t\t\t\t\tpadding: 8,\n\t\t\t\t}}\n\t\t\t>\n\t\t\t\t<Text>\n\t\t\t\t\tx: {pos.x}, y: {pos.y}\n\t\t\t\t</Text>\n\t\t\t\t<Button size=\"small\" onClick={() => setPos({ x: 100, y: 80 })}>\n\t\t\t\t\tReset\n\t\t\t\t</Button>\n\t\t\t</div>\n\t\t\t<Window\n\t\t\t\ttitle=\"Controlled position\"\n\t\t\t\tposition={pos}\n\t\t\t\tonPositionChange={setPos}\n\t\t\t\tdefaultSize={{ width: 320, height: 180 }}\n\t\t\t>\n\t\t\t\t<Text>Position is controlled by parent state.</Text>\n\t\t\t</Window>\n\t\t</Stage>\n\t);\n};"
+          ]
+        },
+        "components-window--with-icon": {
+          "id": "components-window--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => <Stage>\n\t<Window\n\t  title=\"README.txt\"\n\t  icon={<NotepadIcon size={16} />}\n\t  defaultPosition={{ x: 80, y: 60 }}\n\t  defaultSize={{ width: 360, height: 220 }}\n\t  resizable\n\t>\n\t\t<Text>Window with a leading icon in the title bar.</Text>\n\t</Window>\n</Stage>;",
+          "template": [
+            "const WithIcon = () => <Stage>\n\t<Window",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n\t  title=\"README.txt\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n\t  icon={<NotepadIcon size={16} />}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultPosition",
+              "text": "\n\t  defaultPosition={{ x: 80, y: 60 }}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultSize",
+              "text": "\n\t  defaultSize={{ width: 360, height: 220 }}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "resizable",
+              "text": "\n\t  resizable",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "icon",
+                "defaultPosition",
+                "defaultSize",
+                "resizable",
+                "children"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t>\n\t\t<Text>Window with a leading icon in the title bar.</Text>\n\t</Window>\n</Stage>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

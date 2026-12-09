@@ -1,0 +1,77 @@
+{
+  "components": {
+    "components-text": {
+      "id": "components-text",
+      "name": "Text",
+      "path": "./src/components/text/__stories__/Text.stories.tsx",
+      "import": "import { Text } from 'retro-react';",
+      "stories": {
+        "components-text--default": {
+          "id": "components-text--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Text variant=\"paragraph\" color=\"#000000\">\n    It was the best of times, it was the worst of times, and retro-react was on the screen.\n  </Text>\n);",
+          "template": [
+            "const Default = () => (\n  <Text",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"paragraph\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"#000000\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "color",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    It was the best of times, it was the worst of times, and retro-react was on the screen.",
+              "space": "\n    "
+            },
+            "\n  </Text>\n);"
+          ]
+        },
+        "components-text--variants": {
+          "id": "components-text--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>\n\t\t<Text variant=\"h1\">Heading 1</Text>\n\t\t<Text variant=\"h2\">Heading 2</Text>\n\t\t<Text variant=\"h3\">Heading 3</Text>\n\t\t<Text variant=\"h4\">Heading 4</Text>\n\t\t<Text variant=\"h5\">Heading 5</Text>\n\t\t<Text variant=\"h6\">Heading 6</Text>\n\t\t<Text variant=\"paragraph\">\n\t\t\tParagraph, used for blocks of running prose.\n\t\t</Text>\n\t\t<Text variant=\"body1\">Body 1, primary body copy.</Text>\n\t\t<Text variant=\"body2\">Body 2, secondary body copy.</Text>\n\t\t<Text variant=\"small\">Small, fine print.</Text>\n\t</div>\n);",
+          "template": [
+            "const Variants = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>\n\t\t<Text variant=\"h1\">Heading 1</Text>\n\t\t<Text variant=\"h2\">Heading 2</Text>\n\t\t<Text variant=\"h3\">Heading 3</Text>\n\t\t<Text variant=\"h4\">Heading 4</Text>\n\t\t<Text variant=\"h5\">Heading 5</Text>\n\t\t<Text variant=\"h6\">Heading 6</Text>\n\t\t<Text variant=\"paragraph\">\n\t\t\tParagraph, used for blocks of running prose.\n\t\t</Text>\n\t\t<Text variant=\"body1\">Body 1, primary body copy.</Text>\n\t\t<Text variant=\"body2\">Body 2, secondary body copy.</Text>\n\t\t<Text variant=\"small\">Small, fine print.</Text>\n\t</div>\n);"
+          ]
+        },
+        "components-text--colors": {
+          "id": "components-text--colors",
+          "name": "Colors",
+          "snippet": "const Colors = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>\n\t\t<Text color=\"primary\">Primary</Text>\n\t\t<Text color=\"secondary\">Secondary</Text>\n\t\t<Text color=\"success\">Success</Text>\n\t\t<Text color=\"error\">Error</Text>\n\t\t<Text color=\"warn\">Warn</Text>\n\t\t<Text color=\"rainbow\" variant=\"h3\">\n\t\t\tSomewhere over the rainbow\n\t\t</Text>\n\t</div>\n);",
+          "template": [
+            "const Colors = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>\n\t\t<Text color=\"primary\">Primary</Text>\n\t\t<Text color=\"secondary\">Secondary</Text>\n\t\t<Text color=\"success\">Success</Text>\n\t\t<Text color=\"error\">Error</Text>\n\t\t<Text color=\"warn\">Warn</Text>\n\t\t<Text color=\"rainbow\" variant=\"h3\">\n\t\t\tSomewhere over the rainbow\n\t\t</Text>\n\t</div>\n);"
+          ]
+        },
+        "components-text--effects": {
+          "id": "components-text--effects",
+          "name": "Effects",
+          "snippet": "const Effects = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>\n\t\t<Text variant=\"h3\" bevel>\n\t\t\tBeveled heading\n\t\t</Text>\n\t\t<Text blink color=\"error\">\n\t\t\tBlinking warning text\n\t\t</Text>\n\t</div>\n);",
+          "template": [
+            "const Effects = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>\n\t\t<Text variant=\"h3\" bevel>\n\t\t\tBeveled heading\n\t\t</Text>\n\t\t<Text blink color=\"error\">\n\t\t\tBlinking warning text\n\t\t</Text>\n\t</div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

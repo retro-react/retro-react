@@ -1,0 +1,153 @@
+{
+  "components": {
+    "components-avatar": {
+      "id": "components-avatar",
+      "name": "Avatar",
+      "path": "./src/components/avatar/__stories__/Avatar.stories.tsx",
+      "import": "import { Avatar, Badge, Group } from 'retro-react';",
+      "stories": {
+        "components-avatar--default": {
+          "id": "components-avatar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Avatar\n  color=\"primary\"\n  size=\"medium\"\n  variant=\"square\"\n  src=\"https://i.pravatar.cc/300\"\n>\n  AB\n</Avatar>;",
+          "template": [
+            "const Default = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n  color=\"primary\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"medium\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n  variant=\"square\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n  src=\"https://i.pravatar.cc/300\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "size",
+                "variant",
+                "src",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  AB",
+              "space": "\n  "
+            },
+            "\n</Avatar>;"
+          ]
+        },
+        "components-avatar--initials": {
+          "id": "components-avatar--initials",
+          "name": "Initials",
+          "snippet": "const Initials = () => <Avatar color=\"primary\" size=\"medium\" variant=\"square\">AB</Avatar>;",
+          "template": [
+            "const Initials = () => <Avatar",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"primary\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"medium\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"square\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "size",
+                "variant",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "AB"
+            },
+            "</Avatar>;"
+          ]
+        },
+        "components-avatar--sizes": {
+          "id": "components-avatar--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n\t<Group>\n\t\t<Avatar size=\"small\">SM</Avatar>\n\t\t<Avatar size=\"medium\">MD</Avatar>\n\t\t<Avatar size=\"large\">LG</Avatar>\n\t</Group>\n);",
+          "template": [
+            "const Sizes = () => (\n\t<Group>\n\t\t<Avatar size=\"small\">SM</Avatar>\n\t\t<Avatar size=\"medium\">MD</Avatar>\n\t\t<Avatar size=\"large\">LG</Avatar>\n\t</Group>\n);"
+          ]
+        },
+        "components-avatar--grouped": {
+          "id": "components-avatar--grouped",
+          "name": "Grouped",
+          "snippet": "const Grouped = () => {\n\tconst randomImage = () => `https://i.pravatar.cc/300?random=${Math.random()}`;\n\treturn (\n\t\t<Group>\n\t\t\t<Avatar color=\"primary\" src={randomImage()} />\n\t\t\t<Avatar color=\"secondary\" src={randomImage()} />\n\t\t\t<Avatar color=\"success\" src={randomImage()} />\n\t\t\t<Avatar color=\"error\" src={randomImage()} />\n\t\t\t<Avatar color=\"warn\" src={randomImage()} />\n\t\t</Group>\n\t);\n};",
+          "template": [
+            "const Grouped = () => {\n\tconst randomImage = () => `https://i.pravatar.cc/300?random=${Math.random()}`;\n\treturn (\n\t\t<Group>\n\t\t\t<Avatar color=\"primary\" src={randomImage()} />\n\t\t\t<Avatar color=\"secondary\" src={randomImage()} />\n\t\t\t<Avatar color=\"success\" src={randomImage()} />\n\t\t\t<Avatar color=\"error\" src={randomImage()} />\n\t\t\t<Avatar color=\"warn\" src={randomImage()} />\n\t\t</Group>\n\t);\n};"
+          ]
+        },
+        "components-avatar--with-badge": {
+          "id": "components-avatar--with-badge",
+          "name": "With Badge",
+          "snippet": "const WithBadge = () => (\n\t<Badge badgeContent={5} color=\"secondary\">\n\t\t<Avatar color=\"primary\">AB</Avatar>\n\t</Badge>\n);",
+          "template": [
+            "const WithBadge = () => (\n\t<Badge badgeContent={5} color=\"secondary\">\n\t\t<Avatar color=\"primary\">AB</Avatar>\n\t</Badge>\n);"
+          ]
+        },
+        "components-avatar--colors": {
+          "id": "components-avatar--colors",
+          "name": "Colors",
+          "snippet": "const Colors = () => (\n\t<Group>\n\t\t<Avatar color=\"primary\">PR</Avatar>\n\t\t<Avatar color=\"secondary\">SE</Avatar>\n\t\t<Avatar color=\"success\">SU</Avatar>\n\t\t<Avatar color=\"error\">ER</Avatar>\n\t\t<Avatar color=\"warn\">WA</Avatar>\n\t\t<Avatar color=\"greyscale\">GR</Avatar>\n\t\t<Avatar color=\"greyscale-dark\">GD</Avatar>\n\t</Group>\n);",
+          "template": [
+            "const Colors = () => (\n\t<Group>\n\t\t<Avatar color=\"primary\">PR</Avatar>\n\t\t<Avatar color=\"secondary\">SE</Avatar>\n\t\t<Avatar color=\"success\">SU</Avatar>\n\t\t<Avatar color=\"error\">ER</Avatar>\n\t\t<Avatar color=\"warn\">WA</Avatar>\n\t\t<Avatar color=\"greyscale\">GR</Avatar>\n\t\t<Avatar color=\"greyscale-dark\">GD</Avatar>\n\t</Group>\n);"
+          ]
+        },
+        "components-avatar--square": {
+          "id": "components-avatar--square",
+          "name": "Square",
+          "snippet": "const Square = () => (\n\t<Group>\n\t\t<Avatar variant=\"square\">SQ</Avatar>\n\t\t<Avatar variant=\"square\" rounded>\n\t\t\tRO\n\t\t</Avatar>\n\t</Group>\n);",
+          "template": [
+            "const Square = () => (\n\t<Group>\n\t\t<Avatar variant=\"square\">SQ</Avatar>\n\t\t<Avatar variant=\"square\" rounded>\n\t\t\tRO\n\t\t</Avatar>\n\t</Group>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

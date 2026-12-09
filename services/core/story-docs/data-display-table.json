@@ -1,0 +1,299 @@
+{
+  "components": {
+    "data-display-table": {
+      "id": "data-display-table",
+      "name": "Table",
+      "path": "./src/components/table/__stories__/Table.stories.tsx",
+      "import": "import { Table } from 'retro-react';",
+      "stories": {
+        "data-display-table--default": {
+          "id": "data-display-table--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Table\n    color=\"greyscale\"\n    headers={['Name', 'Role', 'Location']}\n    data={[\n    \t['Ada Lovelace', 'Engineer', 'London'],\n    \t['Grace Hopper', 'Admiral', 'New York'],\n    \t['Alan Turing', 'Cryptographer', 'Cambridge'],\n    \t['Linus Torvalds', 'Maintainer', 'Helsinki'],\n    ]}\n    columnWidths={['30%', '30%', '40%']}\n    striped={false}\n    bordered\n    sortable\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Table",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color=\"greyscale\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headers",
+              "text": "\n    headers={['Name', 'Role', 'Location']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n    \t['Ada Lovelace', 'Engineer', 'London'],\n    \t['Grace Hopper', 'Admiral', 'New York'],\n    \t['Alan Turing', 'Cryptographer', 'Cambridge'],\n    \t['Linus Torvalds', 'Maintainer', 'Helsinki'],\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columnWidths",
+              "text": "\n    columnWidths={['30%', '30%', '40%']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "striped",
+              "text": "\n    striped={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bordered",
+              "text": "\n    bordered",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sortable",
+              "text": "\n    sortable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "headers",
+                "data",
+                "columnWidths",
+                "striped",
+                "bordered",
+                "sortable"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "data-display-table--striped": {
+          "id": "data-display-table--striped",
+          "name": "Striped",
+          "snippet": "const Striped = () => (\n  <Table\n    color=\"greyscale\"\n    headers={['Name', 'Role', 'Location']}\n    data={[\n    \t['Ada Lovelace', 'Engineer', 'London'],\n    \t['Grace Hopper', 'Admiral', 'New York'],\n    \t['Alan Turing', 'Cryptographer', 'Cambridge'],\n    \t['Linus Torvalds', 'Maintainer', 'Helsinki'],\n    ]}\n    columnWidths={['30%', '30%', '40%']}\n    striped\n    bordered\n    sortable\n  />\n);",
+          "template": [
+            "const Striped = () => (\n  <Table",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color=\"greyscale\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "headers",
+              "text": "\n    headers={['Name', 'Role', 'Location']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n    \t['Ada Lovelace', 'Engineer', 'London'],\n    \t['Grace Hopper', 'Admiral', 'New York'],\n    \t['Alan Turing', 'Cryptographer', 'Cambridge'],\n    \t['Linus Torvalds', 'Maintainer', 'Helsinki'],\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columnWidths",
+              "text": "\n    columnWidths={['30%', '30%', '40%']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "striped",
+              "text": "\n    striped",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bordered",
+              "text": "\n    bordered",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sortable",
+              "text": "\n    sortable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "headers",
+                "data",
+                "columnWidths",
+                "striped",
+                "bordered",
+                "sortable"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "data-display-table--pagination": {
+          "id": "data-display-table--pagination",
+          "name": "Pagination",
+          "snippet": "const Pagination = () => (\n  <Table\n    headers={['Name', 'Role', 'Location']}\n    data={Array.from({ length: 23 }, (_, i) => [\n    \t`User ${i + 1}`,\n    \ti % 2 === 0 ? 'Engineer' : 'Designer',\n    \t['London', 'Tokyo', 'Berlin', 'Austin'][i % 4],\n    ])}\n    columnWidths={['30%', '30%', '40%']}\n    bordered\n    sortable\n    pagination\n    paginationOptions={{ pageSize: 8, initialPage: 1 }}\n  />\n);",
+          "template": [
+            "const Pagination = () => (\n  <Table",
+            {
+              "kind": "attr",
+              "arg": "headers",
+              "text": "\n    headers={['Name', 'Role', 'Location']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={Array.from({ length: 23 }, (_, i) => [\n    \t`User ${i + 1}`,\n    \ti % 2 === 0 ? 'Engineer' : 'Designer',\n    \t['London', 'Tokyo', 'Berlin', 'Austin'][i % 4],\n    ])}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "columnWidths",
+              "text": "\n    columnWidths={['30%', '30%', '40%']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bordered",
+              "text": "\n    bordered",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sortable",
+              "text": "\n    sortable",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "pagination",
+              "text": "\n    pagination",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "paginationOptions",
+              "text": "\n    paginationOptions={{ pageSize: 8, initialPage: 1 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "headers",
+                "data",
+                "columnWidths",
+                "bordered",
+                "sortable",
+                "pagination",
+                "paginationOptions"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "data-display-table--scrollable": {
+          "id": "data-display-table--scrollable",
+          "name": "Scrollable",
+          "snippet": "const Scrollable = () => (\n  <Table\n    headers={['Name', 'Role', 'Location']}\n    data={Array.from({ length: 30 }, (_, i) => [\n    \t`Row ${i + 1}`,\n    \t'Operator',\n    \t'Remote',\n    ])}\n    bordered\n    maxHeight=\"240px\"\n  />\n);",
+          "template": [
+            "const Scrollable = () => (\n  <Table",
+            {
+              "kind": "attr",
+              "arg": "headers",
+              "text": "\n    headers={['Name', 'Role', 'Location']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={Array.from({ length: 30 }, (_, i) => [\n    \t`Row ${i + 1}`,\n    \t'Operator',\n    \t'Remote',\n    ])}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "bordered",
+              "text": "\n    bordered",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxHeight",
+              "text": "\n    maxHeight=\"240px\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "headers",
+                "data",
+                "bordered",
+                "maxHeight"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "data-display-table--clickable-rows": {
+          "id": "data-display-table--clickable-rows",
+          "name": "Clickable Rows",
+          "snippet": "const ClickableRows = () => (\n  <Table\n    headers={['Name', 'Role', 'Location']}\n    data={[\n    \t['Ada Lovelace', 'Engineer', 'London'],\n    \t['Grace Hopper', 'Admiral', 'New York'],\n    \t['Alan Turing', 'Cryptographer', 'Cambridge'],\n    \t['Linus Torvalds', 'Maintainer', 'Helsinki'],\n    ]}\n    onRowClick={(row) => alert(`Opened ${row[0]}`)}\n  />\n);",
+          "template": [
+            "const ClickableRows = () => (\n  <Table",
+            {
+              "kind": "attr",
+              "arg": "headers",
+              "text": "\n    headers={['Name', 'Role', 'Location']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "data",
+              "text": "\n    data={[\n    \t['Ada Lovelace', 'Engineer', 'London'],\n    \t['Grace Hopper', 'Admiral', 'New York'],\n    \t['Alan Turing', 'Cryptographer', 'Cambridge'],\n    \t['Linus Torvalds', 'Maintainer', 'Helsinki'],\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onRowClick",
+              "text": "\n    onRowClick={(row) => alert(`Opened ${row[0]}`)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "headers",
+                "data",
+                "onRowClick"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

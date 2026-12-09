@@ -1,0 +1,18 @@
+{
+  "components": {
+    "css-table--docs": {
+      "id": "css-table--docs",
+      "name": "css-table--docs",
+      "docs": {
+        "css-table--docs": {
+          "id": "css-table--docs",
+          "name": "Docs",
+          "path": "./src/components/table/__stories__/Table.mdx",
+          "title": "CSS/Table",
+          "content": "import {\n\tHeading,\n\tMarkdown,\n\tMeta,\n\tSource,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\n\n<Meta title=\"CSS/Table\" />\n\n## Table CSS\n\n<Markdown>\n{`\nTarget these class names from the sx prop or from your own stylesheet.\n\n| Class name                | Description                                    |\n| ------------------------- | ---------------------------------------------- |\n| 'table-wrapper'           | The outermost wrapper of the Table component.  |\n| 'table-root'              | The root element of the Table component.       |\n| 'retro-table-header'      | The container for the table headers.           |\n| 'retro-table-header-cell' | Each individual cell of the table header.      |\n| 'retro-table-row'         | Each row of the table in table body.           |\n| 'retro-table-cell'        | Each individual cell within a table body row.  |\n| 'table-pagination'        | The container for the pagination controls.     |\n| 'retro-pagination-button' | The buttons used to navigate through pages.    |\n| 'retro-pagination-arrow'  | The arrow icons within the pagination buttons. |\n\n`}\n\n</Markdown>\n\n## Examples\n\n<Source\n\tdark\n\tlanguage=\"tsx\"\n\tcode={`\n<Table\n  sx={{\n    '& .table-wrapper': { maxHeight: '500px' },\n    '& .table-root': { backgroundColor: 'transparent' },\n    '& .retro-table-header': { fontWeight: 'bold' },\n    '& .retro-table-header-cell': { color: 'red' },\n    '& .retro-table-row': { borderBottom: '1px solid black' },\n    '& .retro-table-cell': { padding: '0.5rem' },\n    '& .table-pagination': { backgroundColor: 'gray' },\n    '& .retro-pagination-button': { opacity: 0.5 },\n    '& .retro-pagination-arrow': { transform: 'rotate(180deg)' },\n  }}\n  headers={['Name', 'Age', 'Location']}\n  data={[['John Doe', 30, 'NYC'], ['Jane Doe', 28, 'LA']]}\n/>\n    `}\n/>\n",
+          "summary": "## Table CSS ## Examples"
+        }
+      }
+    }
+  }
+}

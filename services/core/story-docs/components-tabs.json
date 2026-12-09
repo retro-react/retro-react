@@ -1,0 +1,55 @@
+{
+  "components": {
+    "components-tabs": {
+      "id": "components-tabs",
+      "name": "Tabs",
+      "path": "./src/components/tabs/__stories__/Tabs.stories.tsx",
+      "import": "import { Tab, TabContent, Tabs } from 'retro-react';",
+      "stories": {
+        "components-tabs--default": {
+          "id": "components-tabs--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Tabs defaultActiveTabLabel=\"general\">\n\t<Tab label=\"general\">General</Tab>\n\t<Tab label=\"advanced\">Advanced</Tab>\n\t<Tab label=\"about\">About</Tab>\n\t<TabContent label=\"general\">\n\t\tConfigure the basic settings for your application here.\n\t</TabContent>\n\t<TabContent label=\"advanced\">\n\t\tFine-tune performance, caching and experimental flags.\n\t</TabContent>\n\t<TabContent label=\"about\">\n\t\tretro-react v1.0, a React component library with a 90s flair.\n\t</TabContent>\n</Tabs>;",
+          "template": [
+            "const Default = () => <Tabs",
+            {
+              "kind": "attr",
+              "arg": "defaultActiveTabLabel",
+              "text": " defaultActiveTabLabel=\"general\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultActiveTabLabel",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<Tab label=\"general\">General</Tab>\n\t<Tab label=\"advanced\">Advanced</Tab>\n\t<Tab label=\"about\">About</Tab>\n\t<TabContent label=\"general\">\n\t\tConfigure the basic settings for your application here.\n\t</TabContent>\n\t<TabContent label=\"advanced\">\n\t\tFine-tune performance, caching and experimental flags.\n\t</TabContent>\n\t<TabContent label=\"about\">\n\t\tretro-react v1.0, a React component library with a 90s flair.\n\t</TabContent>\n</Tabs>;"
+          ]
+        },
+        "components-tabs--controlled": {
+          "id": "components-tabs--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => <ControlledTabs />;",
+          "template": [
+            "const Controlled = () => <ControlledTabs />;"
+          ]
+        },
+        "components-tabs--with-click-handler": {
+          "id": "components-tabs--with-click-handler",
+          "name": "With Click Handler",
+          "snippet": "const WithClickHandler = () => (\n\t<Tabs>\n\t\t<Tab label=\"open\">Open</Tab>\n\t\t<Tab label=\"locked\" onClick={(event) => event.preventDefault()}>\n\t\t\tLocked\n\t\t</Tab>\n\t\t<TabContent label=\"open\">This tab can be selected.</TabContent>\n\t\t<TabContent label=\"locked\">This content is never shown.</TabContent>\n\t</Tabs>\n);",
+          "template": [
+            "const WithClickHandler = () => (\n\t<Tabs>\n\t\t<Tab label=\"open\">Open</Tab>\n\t\t<Tab label=\"locked\" onClick={(event) => event.preventDefault()}>\n\t\t\tLocked\n\t\t</Tab>\n\t\t<TabContent label=\"open\">This tab can be selected.</TabContent>\n\t\t<TabContent label=\"locked\">This content is never shown.</TabContent>\n\t</Tabs>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

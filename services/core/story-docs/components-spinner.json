@@ -1,0 +1,61 @@
+{
+  "components": {
+    "components-spinner": {
+      "id": "components-spinner",
+      "name": "Spinner",
+      "path": "./src/components/spinner/__stories__/Spinner.stories.tsx",
+      "import": "import { Spinner } from 'retro-react';",
+      "stories": {
+        "components-spinner--default": {
+          "id": "components-spinner--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Spinner variant=\"hourglass\" size=\"medium\" />;",
+          "template": [
+            "const Default = () => <Spinner",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"hourglass\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"medium\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-spinner--variants": {
+          "id": "components-spinner--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<div style={{ display: 'flex', gap: 32, alignItems: 'center' }}>\n\t\t<Spinner variant=\"hourglass\" />\n\t\t<Spinner variant=\"dots\" />\n\t\t<Spinner variant=\"bars\" />\n\t\t<Spinner variant=\"rotating\" />\n\t</div>\n);",
+          "template": [
+            "const Variants = () => (\n\t<div style={{ display: 'flex', gap: 32, alignItems: 'center' }}>\n\t\t<Spinner variant=\"hourglass\" />\n\t\t<Spinner variant=\"dots\" />\n\t\t<Spinner variant=\"bars\" />\n\t\t<Spinner variant=\"rotating\" />\n\t</div>\n);"
+          ]
+        },
+        "components-spinner--sizes": {
+          "id": "components-spinner--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n\t<div style={{ display: 'flex', gap: 32, alignItems: 'center' }}>\n\t\t<Spinner variant=\"hourglass\" size=\"small\" />\n\t\t<Spinner variant=\"hourglass\" size=\"medium\" />\n\t\t<Spinner variant=\"hourglass\" size=\"large\" />\n\t</div>\n);",
+          "template": [
+            "const Sizes = () => (\n\t<div style={{ display: 'flex', gap: 32, alignItems: 'center' }}>\n\t\t<Spinner variant=\"hourglass\" size=\"small\" />\n\t\t<Spinner variant=\"hourglass\" size=\"medium\" />\n\t\t<Spinner variant=\"hourglass\" size=\"large\" />\n\t</div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

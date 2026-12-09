@@ -1,0 +1,117 @@
+{
+  "components": {
+    "components-statusbar": {
+      "id": "components-statusbar",
+      "name": "StatusBar",
+      "path": "./src/components/statusbar/__stories__/StatusBar.stories.tsx",
+      "import": "import { Button, StatusBar, StatusBarField } from 'retro-react';",
+      "stories": {
+        "components-statusbar--default": {
+          "id": "components-statusbar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <StatusBar>\n\t<StatusBarField grow>6 object(s)</StatusBarField>\n\t<StatusBarField>1.44 MB</StatusBarField>\n\t<StatusBarField>My Computer</StatusBarField>\n</StatusBar>;",
+          "template": [
+            "const Default = () => <StatusBar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<StatusBarField grow>6 object(s)</StatusBarField>\n\t<StatusBarField>1.44 MB</StatusBarField>\n\t<StatusBarField>My Computer</StatusBarField>\n</StatusBar>;"
+          ]
+        },
+        "components-statusbar--single-field": {
+          "id": "components-statusbar--single-field",
+          "name": "Single Field",
+          "snippet": "const SingleField = () => <StatusBar>\n\t<StatusBarField grow>For Help, press F1</StatusBarField>\n</StatusBar>;",
+          "template": [
+            "const SingleField = () => <StatusBar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<StatusBarField grow>For Help, press F1</StatusBarField>\n</StatusBar>;"
+          ]
+        },
+        "components-statusbar--size-grip": {
+          "id": "components-statusbar--size-grip",
+          "name": "Size Grip",
+          "snippet": "const SizeGrip = () => <StatusBar sizeGrip>\n\t<StatusBarField grow>For Help, press F1</StatusBarField>\n\t<StatusBarField>NUM</StatusBarField>\n</StatusBar>;",
+          "template": [
+            "const SizeGrip = () => <StatusBar",
+            {
+              "kind": "attr",
+              "arg": "sizeGrip",
+              "text": " sizeGrip",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sizeGrip",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<StatusBarField grow>For Help, press F1</StatusBarField>\n\t<StatusBarField>NUM</StatusBarField>\n</StatusBar>;"
+          ],
+          "description": "`sizeGrip` draws the grip that the status bar of a resizable window has."
+        },
+        "components-statusbar--fixed-widths": {
+          "id": "components-statusbar--fixed-widths",
+          "name": "Fixed Widths",
+          "snippet": "const FixedWidths = () => <StatusBar>\n\t<StatusBarField grow>\n\t\tA long message is cut off with an ellipsis when the window is too narrow\n\t\tto show all of it\n\t</StatusBarField>\n\t<StatusBarField sx={{ width: 60 }}>Ln 12</StatusBarField>\n\t<StatusBarField sx={{ width: 60 }}>Col 40</StatusBarField>\n\t<StatusBarField sx={{ width: 40 }}>INS</StatusBarField>\n</StatusBar>;",
+          "template": [
+            "const FixedWidths = () => <StatusBar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<StatusBarField grow>\n\t\tA long message is cut off with an ellipsis when the window is too narrow\n\t\tto show all of it\n\t</StatusBarField>\n\t<StatusBarField sx={{ width: 60 }}>Ln 12</StatusBarField>\n\t<StatusBarField sx={{ width: 60 }}>Col 40</StatusBarField>\n\t<StatusBarField sx={{ width: 40 }}>INS</StatusBarField>\n</StatusBar>;"
+          ]
+        },
+        "components-statusbar--announced-field": {
+          "id": "components-statusbar--announced-field",
+          "name": "Announced Field",
+          "snippet": "const AnnouncedField = () => {\n\tconst [saves, setSaves] = useState(0);\n\treturn (\n\t\t<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>\n\t\t\t<Button\n\t\t\t\tvariant=\"secondary\"\n\t\t\t\tonClick={() => setSaves((count) => count + 1)}\n\t\t\t>\n\t\t\t\tSave\n\t\t\t</Button>\n\t\t\t<StatusBar>\n\t\t\t\t<StatusBarField grow role=\"status\">\n\t\t\t\t\t{saves === 0 ? 'Ready' : `Saved ${saves} time(s)`}\n\t\t\t\t</StatusBarField>\n\t\t\t\t<StatusBarField>readme.txt</StatusBarField>\n\t\t\t</StatusBar>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const AnnouncedField = () => {\n\tconst [saves, setSaves] = useState(0);\n\treturn (\n\t\t<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>\n\t\t\t<Button\n\t\t\t\tvariant=\"secondary\"\n\t\t\t\tonClick={() => setSaves((count) => count + 1)}\n\t\t\t>\n\t\t\t\tSave\n\t\t\t</Button>\n\t\t\t<StatusBar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t\t\t\t<StatusBarField grow role=\"status\">\n\t\t\t\t\t{saves === 0 ? 'Ready' : `Saved ${saves} time(s)`}\n\t\t\t\t</StatusBarField>\n\t\t\t\t<StatusBarField>readme.txt</StatusBarField>\n\t\t\t</StatusBar>\n\t\t</div>\n\t);\n};"
+          ],
+          "description": "`role=\"status\"` on one field makes screen readers announce its changes."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

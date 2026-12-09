@@ -1,0 +1,102 @@
+{
+  "components": {
+    "components-divider": {
+      "id": "components-divider",
+      "name": "Divider",
+      "path": "./src/components/divider/__stories__/Divider.stories.tsx",
+      "import": "import { Divider } from 'retro-react';\nimport { Flex } from 'theme-ui';",
+      "stories": {
+        "components-divider--default": {
+          "id": "components-divider--default",
+          "name": "Default",
+          "snippet": "const Default = () => <div>\n\t<p>Section one, introductory copy.</p>\n\t<Divider orientation=\"horizontal\" />\n\t<p>Section two, more content below.</p>\n</div>;",
+          "template": [
+            "const Default = () => <div>\n\t<p>Section one, introductory copy.</p>\n\t<Divider",
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": " orientation=\"horizontal\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orientation"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n\t<p>Section two, more content below.</p>\n</div>;"
+          ]
+        },
+        "components-divider--vertical": {
+          "id": "components-divider--vertical",
+          "name": "Vertical",
+          "snippet": "const Vertical = () => <Flex sx={{ height: 120, alignItems: 'center' }}>\n\t<div style={{ padding: 16 }}>Left</div>\n\t<Divider orientation=\"vertical\" flexItem />\n\t<div style={{ padding: 16 }}>Right</div>\n</Flex>;",
+          "template": [
+            "const Vertical = () => <Flex sx={{ height: 120, alignItems: 'center' }}>\n\t<div style={{ padding: 16 }}>Left</div>\n\t<Divider",
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": " orientation=\"vertical\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flexItem",
+              "text": " flexItem",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "orientation",
+                "flexItem"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n\t<div style={{ padding: 16 }}>Right</div>\n</Flex>;"
+          ]
+        },
+        "components-divider--rainbow": {
+          "id": "components-divider--rainbow",
+          "name": "Rainbow",
+          "snippet": "const Rainbow = () => <div>\n\t<p>Section one, introductory copy.</p>\n\t<Divider color=\"rainbow\" orientation=\"horizontal\" />\n\t<p>Section two, more content below.</p>\n</div>;",
+          "template": [
+            "const Rainbow = () => <div>\n\t<p>Section one, introductory copy.</p>\n\t<Divider",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"rainbow\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "orientation",
+              "text": " orientation=\"horizontal\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "orientation"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n\t<p>Section two, more content below.</p>\n</div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,147 @@
+{
+  "components": {
+    "layout-navbar": {
+      "id": "layout-navbar",
+      "path": "./src/components/navbar/__stories__/Navbar.stories.tsx",
+      "name": "Navbar",
+      "description": "A navigation bar. The `variant` prop switches between a top app bar, a\ndropdown menu bar and a bottom status strip.",
+      "jsDocTags": {
+        "example": [
+          "<Navbar variant=\"menu-bar\">\n\t<NavItem>File</NavItem>\n\t<NavItem>Edit</NavItem>\n\t<NavItem>View</NavItem>\n</Navbar>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Navbar",
+        "exportName": "Navbar",
+        "filePath": "src/components/navbar/Navbar.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"menu-bar\" | \"status-bar\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"menu-bar\""
+                },
+                {
+                  "value": "\"status-bar\""
+                }
+              ]
+            },
+            "description": "The visual variant of the Navbar.\n- default: Standard Windows 95 application bar\n- menu-bar: Top menu bar with Windows 95 styling\n- status-bar: Bottom status bar styling",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/components/navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/components/navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The items of the Navbar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/components/navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/components/navbar/Navbar.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "NavbarProps",
+              "fileName": "src/components/navbar/Navbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NavbarProps",
+                "fileName": "src/components/navbar/Navbar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "The visual variant of the Navbar.\n- default: Standard Windows 95 application bar\n- menu-bar: Top menu bar with Windows 95 styling\n- status-bar: Bottom status bar styling",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"menu-bar\" | \"status-bar\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "menu-bar",
+              "status-bar"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"menu-bar\" | \"status-bar\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The items of the Navbar.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

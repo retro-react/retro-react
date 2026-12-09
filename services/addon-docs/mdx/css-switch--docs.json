@@ -1,0 +1,18 @@
+{
+  "components": {
+    "css-switch--docs": {
+      "id": "css-switch--docs",
+      "name": "css-switch--docs",
+      "docs": {
+        "css-switch--docs": {
+          "id": "css-switch--docs",
+          "name": "Docs",
+          "path": "./src/components/switch/__stories__/Switch.mdx",
+          "title": "CSS/Switch",
+          "content": "import {\n\tHeading,\n\tMarkdown,\n\tMeta,\n\tSource,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\n\n<Meta title=\"CSS/Switch\" />\n\n## Switch CSS\n\n<Markdown>\n{`\nTarget these class names from the sx prop or from your own stylesheet.\n\n| Class name              | Description                                    |\n| ----------------------- | ---------------------------------------------- |\n| 'switch-root'           | The root element of the Switch component.      |\n| 'switch-input'          | The checkbox input element inside the Switch.  |\n| 'switch-rounded-slider' | The slider element with the \"rounded\" variant. |\n| 'switch-square-slider'  | The slider element with the \"square\" variant.  |\n\n`}\n\n</Markdown>\n\n## Examples\n\n<Source\n\tdark\n\tlanguage=\"tsx\"\n\tcode={`\n<Switch\n  sx={{\n    '& .switch-root': { backgroundColor: 'transparent' },\n    '& .switch-input': { opacity: 0.5 },\n    '& .switch-rounded-slider': { backgroundColor: 'red' },\n  }}\n  toggled={true}\n  onChange={(e) => console.log(e.target.checked)}\n/>\n    `}\n/>\n",
+          "summary": "## Switch CSS ## Examples"
+        }
+      }
+    }
+  }
+}

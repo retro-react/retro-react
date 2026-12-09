@@ -1,0 +1,193 @@
+{
+  "components": {
+    "components-typewritertext": {
+      "id": "components-typewritertext",
+      "name": "TypewriterText",
+      "path": "./src/components/typewritertext/__stories__/TypewriterText.stories.tsx",
+      "import": "import { TypewriterText } from 'retro-react';",
+      "stories": {
+        "components-typewritertext--default": {
+          "id": "components-typewritertext--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <TypewriterText\n    text=\"Life is like a box of chocolates. You never know what you are going to get.\"\n    typingSpeed={80}\n    repeat={false}\n    showCursor\n    color=\"#000000\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <TypewriterText",
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n    text=\"Life is like a box of chocolates. You never know what you are going to get.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "typingSpeed",
+              "text": "\n    typingSpeed={80}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "repeat",
+              "text": "\n    repeat={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCursor",
+              "text": "\n    showCursor",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color=\"#000000\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "text",
+                "typingSpeed",
+                "repeat",
+                "showCursor",
+                "color"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-typewritertext--looping": {
+          "id": "components-typewritertext--looping",
+          "name": "Looping",
+          "snippet": "const Looping = () => (\n  <TypewriterText\n    text=\"Welcome to the retro terminal...\"\n    typingSpeed={80}\n    erasingSpeed={40}\n    repeat\n    pauseDuration={2000}\n    restartPause={1000}\n    showCursor\n    cursor=\"_\"\n    color=\"#00ff00\"\n  />\n);",
+          "template": [
+            "const Looping = () => (\n  <TypewriterText",
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n    text=\"Welcome to the retro terminal...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "typingSpeed",
+              "text": "\n    typingSpeed={80}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "erasingSpeed",
+              "text": "\n    erasingSpeed={40}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "repeat",
+              "text": "\n    repeat",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "pauseDuration",
+              "text": "\n    pauseDuration={2000}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "restartPause",
+              "text": "\n    restartPause={1000}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCursor",
+              "text": "\n    showCursor",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "cursor",
+              "text": "\n    cursor=\"_\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color=\"#00ff00\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "text",
+                "typingSpeed",
+                "erasingSpeed",
+                "repeat",
+                "pauseDuration",
+                "restartPause",
+                "showCursor",
+                "cursor",
+                "color"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-typewritertext--no-cursor": {
+          "id": "components-typewritertext--no-cursor",
+          "name": "No Cursor",
+          "snippet": "const NoCursor = () => (\n  <TypewriterText\n    text=\"Plain typewriter text without a cursor.\"\n    typingSpeed={70}\n    showCursor={false}\n    color=\"#000000\"\n  />\n);",
+          "template": [
+            "const NoCursor = () => (\n  <TypewriterText",
+            {
+              "kind": "attr",
+              "arg": "text",
+              "text": "\n    text=\"Plain typewriter text without a cursor.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "typingSpeed",
+              "text": "\n    typingSpeed={70}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCursor",
+              "text": "\n    showCursor={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color=\"#000000\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "text",
+                "typingSpeed",
+                "showCursor",
+                "color"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

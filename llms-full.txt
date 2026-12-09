@@ -1,0 +1,1925 @@
+# retro-react
+
+> React components that look like Windows 95 and 98: windows, taskbar, menus, dialogs and form controls, typed and tree-shakable.
+
+Version 1.6.0. Install with `npm install retro-react`. Needs React 18 or 19. Every component is a named export of `retro-react`, for example `import { Button, Window } from 'retro-react'`. There is no provider to add and no stylesheet to import.
+
+## Conventions
+
+- Every component forwards its ref and accepts `className`, `style`, an `sx` prop (Theme UI style object) and the DOM attributes of its root element.
+- The root element has the class `retro-ui` plus `<name>-root`, for example `button-root`.
+- Stateful components can be controlled (`value` or `open` with a change callback) or uncontrolled (`defaultValue` or `defaultOpen`). A few older components use their own prop names; the props listed for each component are the source of truth.
+- Event handlers you pass are called before the component's own. Call `event.preventDefault()` to skip the built-in handling.
+- All modules are marked `"use client"`. In the Next.js App Router they can be imported from a Server Component file but render on the client.
+- The look is Windows 95 and 98: grey `#c0c0c0` surfaces, navy `#000080` selection, no rounded corners. `Button` is the grey push button by default; `variant="primary"` makes it navy.
+- Put app content inside `Window`. Use `MessageBox` for confirmations, `Modal` for custom dialogs, `Menubar` with `MenubarMenu` and `MenuItem` for application menus, and `Taskbar` with `StartMenu` for a desktop shell.
+
+## Desktop shell
+
+### Taskbar
+
+The Windows 95 taskbar. Holds a `StartMenu` or `StartButton`,
+`TaskbarButton`s for open windows and a `TaskbarTray`.
+
+```tsx
+<Taskbar>
+	<StartMenu banner="Retro 98">
+		<StartMenuItem>Programs</StartMenuItem>
+	</StartMenu>
+	<TaskbarButton active>Notepad</TaskbarButton>
+	<TaskbarTray>
+		<TaskbarClock />
+	</TaskbarTray>
+</Taskbar>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `position` | `TaskbarPosition` | `fixed` | How the bar is docked to the bottom edge. - fixed: bottom of the viewport - absolute: bottom of the nearest positioned ancestor - static: stays in normal document flow |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### StartButton
+
+The raised Start button. Use it on its own for a custom popup, or use
+`StartMenu`, which renders one and wires it to a menu.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | `Start` | The button label. |
+| `icon` | `ReactNode` | `undefined` | Optional 16px icon shown before the label. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### StartMenu
+
+A Start button with the menu that pops up above it. Arrow keys move through
+the items, Escape, an outside click or picking an item closes the menu.
+
+```tsx
+<StartMenu banner="Retro 98">
+	<StartMenuItem icon={<ProgramsIcon />}>Programs</StartMenuItem>
+	<StartMenuSeparator />
+	<StartMenuItem onClick={shutDown}>Shut Down...</StartMenuItem>
+</StartMenu>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `banner` | `ReactNode` | `undefined` | Text for the vertical banner on the left side of the menu. |
+| `children` | `ReactNode` | `Start` | `StartMenuItem` and `StartMenuSeparator` elements. |
+| `defaultOpen` | `boolean` | `false` | Initial open state when uncontrolled. |
+| `icon` | `ReactNode` | `undefined` | Optional 16px icon for the Start button. |
+| `label` | `ReactNode` | `Start` | Label of the Start button. |
+| `onOpenChange` | `((open: boolean) => void)` | `undefined` | Fires when the menu wants to open or close. |
+| `open` | `boolean` | `undefined` | Controlled open state. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### StartMenuItem
+
+One entry in a `StartMenu`. Picking it closes the menu unless `onClick`
+calls `event.preventDefault()`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disabled` | `boolean` | `false` | Greys out the item and blocks activation. |
+| `icon` | `ReactNode` | `undefined` | Icon shown before the label, up to 32px. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### StartMenuSeparator
+
+Etched line between groups of `StartMenuItem`s.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### TaskbarButton
+
+A window button on the taskbar. Long labels are cut off with an ellipsis.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `active` | `boolean` | `false` | Marks the button as the active window. It stays pressed in. |
+| `icon` | `ReactNode` | `undefined` | Optional 16px icon shown before the label. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### TaskbarTray
+
+The sunken notification area at the far end of the taskbar.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### TaskbarClock
+
+The taskbar clock. Shows the current time and updates on each new minute.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `date` | `Date` | `undefined` | A fixed time to show. Leave it out for a live clock. |
+| `format` | `((date: Date) => string)` | `(date: Date) =>
+	date.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })` | Turns the date into the text to show. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### DesktopIcon
+
+A desktop shortcut: an icon above a label. A single click selects it and a
+double click or Enter opens it. The label is white, as on the Windows 95
+desktop, so place it on a dark background or set the colour with `sx`.
+
+```tsx
+<DesktopIcon icon={<ComputerIcon />} label="My Computer" onOpen={open} />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultSelected` | `boolean` | `false` | Initial selected state when uncontrolled. |
+| `icon` | `ReactNode` | `undefined` | The icon image, drawn in a 32px slot. |
+| `label` | `ReactNode` | `undefined` | Text shown under the icon. `children` works as well. |
+| `onOpen` | `(() => void)` | `undefined` | Fires on double click and on Enter. |
+| `onSelectionChange` | `((selected: boolean) => void)` | `undefined` | Fires with `true` on click or Space and with `false` when focus leaves a selected icon. |
+| `selected` | `boolean` | `undefined` | Controlled selected state. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+
+### Window
+
+A Windows 95 style window with a title bar. It can be dragged by the title
+bar, resized from the bottom-right corner and closed with its close button
+or Escape. Position, size and active state each work controlled or
+uncontrolled.
+
+```tsx
+<Window title="Notepad" defaultPosition={{ x: 80, y: 60 }} onClose={close}>
+	Window content
+</Window>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `active` | `boolean` | `undefined` | Marks the window as the active one. The title bar darkens and z-index drops when inactive. Pass it to control the active state. |
+| `bounds` | `WindowBounds` | `viewport` | Constrain dragging. - `'viewport'` keeps the window inside the browser viewport. - `'parent'` keeps the window inside its offset parent. - `false` disables clamping. |
+| `closable` | `boolean` | `true` | Show the close button in the title bar. |
+| `color` | `string` | `primary` | Title bar background color when the window is active. |
+| `defaultActive` | `boolean` | `true` | Initial active state when uncontrolled. |
+| `defaultPosition` | `WindowPosition` | `{ x: 40, y: 40 }` | Initial position when uncontrolled. Only read on first render. |
+| `defaultSize` | `WindowSize` |  | Initial size when uncontrolled and resizable. |
+| `draggable` | `boolean` | `true` | Allow dragging the window by its title bar. |
+| `icon` | `ReactNode` |  | Optional icon rendered to the left of the title. |
+| `maxSize` | `WindowSize` |  | Largest size the window can be resized to. |
+| `minSize` | `WindowSize` | `{ width: 160, height: 80 }` | Smallest size the window can be resized to. |
+| `onActivate` | `(() => void)` |  | Fires when the user interacts with an inactive window. |
+| `onClose` | `(() => void)` |  | Fires when the user clicks the close button or presses Escape. |
+| `onDragEnd` | `((position: WindowPosition) => void)` |  | Fires when a drag gesture ends. |
+| `onDragStart` | `((position: WindowPosition) => void)` |  | Fires when a drag gesture begins. |
+| `onPositionChange` | `((position: WindowPosition) => void)` |  | Fires when the user drags the window. |
+| `onResizeEnd` | `((size: WindowSize) => void)` |  | Fires when a resize gesture ends. |
+| `onResizeStart` | `((size: WindowSize) => void)` |  | Fires when a resize gesture begins. |
+| `onSizeChange` | `((size: WindowSize) => void)` |  | Fires when the user resizes the window. |
+| `position` | `WindowPosition` |  | Controlled window position. |
+| `resizable` | `boolean` | `false` | Show a resize handle in the bottom-right corner. |
+| `size` | `WindowSize` |  | Controlled window size. Requires `resizable` and `onSizeChange`. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+| `title` | `ReactNode` |  | The title shown in the title bar. |
+
+## Menus and dialogs
+
+### Menubar
+
+A horizontal bar of pull-down menus, following the WAI-ARIA menubar
+pattern. Left and Right move between menus, Down, Enter or Space open
+one, Escape closes it and returns focus to the bar.
+
+```tsx
+<Menubar>
+	<MenubarMenu label="File" mnemonic="F">
+		<MenuItem onClick={create}>New</MenuItem>
+		<MenuItem onClick={open}>Open...</MenuItem>
+	</MenubarMenu>
+	<MenubarMenu label="Edit" mnemonic="E">
+		<MenuItem onClick={undo}>Undo</MenuItem>
+	</MenubarMenu>
+</Menubar>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | `undefined` | The top-level menus. Each direct child should be a `MenubarMenu`. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### MenubarMenu
+
+One pull-down menu of a `Menubar`. Its children are the `MenuItem`s of
+the dropdown.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | `undefined` | The `MenuItem`s shown in the dropdown. |
+| `defaultOpen` | `boolean` | `false` | Whether the dropdown starts open when uncontrolled. |
+| `disabled` | `boolean` | `false` | Greys out the entry and skips it during keyboard navigation. |
+| `label (required)` | `ReactNode` |  | Caption of the top-level entry. |
+| `mnemonic` | `string` | `undefined` | A letter of `label` to underline. Alt plus that letter opens the menu from anywhere on the page. Underlining needs `label` to be a string. |
+| `onOpenChange` | `((open: boolean) => void)` | `undefined` | Called when the dropdown opens or closes. |
+| `open` | `boolean` | `undefined` | Whether the dropdown is open. Pass it to control the menu. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### Menu
+
+Menu component for displaying a list of items. Can be used for navigation or dropdowns. Uses the `Menu` and `MenuItem` components for implementation.
+
+Up and Down move between the enabled items and wrap around, Home and End
+jump to the first and last one, Enter and Space activate the focused item.
+
+```tsx
+<Menu>
+	<MenuItem>Item 1</MenuItem>
+	<MenuItem>Item 2</MenuItem>
+	<MenuItem>Item 3</MenuItem>
+</Menu>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | Children elements, ideally MenuItem components. |
+| `separators` | `boolean` | `false` | Draws a separator line between every pair of items. Leave it off and place `MenuSeparator` yourself to group items the way Windows menus do. |
+| `sx` | `ThemeUICSSObject` |  | Theme-ui styling properties @example { backgroundColor: 'primary', ':hover': { backgroundColor: 'secondary' } } |
+
+### MenuSeparator
+
+A separator line between groups of menu items. Use it inside a
+`Menu` to group its items.
+
+No props of its own beyond the DOM attributes of its root.
+
+### MenuItem
+
+One entry of a `Menu`. A disabled item is skipped by the arrow keys and
+does not run `onClick`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disabled` | `boolean` | `false` | Greys out the item and disables click and keyboard activation. |
+| `sx` | `ThemeUICSSObject` |  | Theme-ui styling properties @example { backgroundColor: 'primary', ':hover': { backgroundColor: 'secondary' } } |
+
+### ContextMenu
+
+Wraps an area and shows a menu at the pointer on right click. Shift+F10
+and the ContextMenu key open it from the keyboard. The menu closes on
+Escape, an outside click, scrolling or when an item is chosen, and focus
+goes back to where it was.
+
+```tsx
+<ContextMenu
+	menu={[
+		<MenuItem key="cut" onClick={cut}>Cut</MenuItem>,
+		<MenuItem key="copy" onClick={copy}>Copy</MenuItem>,
+	]}
+>
+	<Desktop />
+</ContextMenu>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | `undefined` | The area that opens the menu on right click, Shift+F10 or the ContextMenu key. The keys only work while focus is inside the area, so give it a focusable child or pass `tabIndex={0}`. |
+| `defaultOpen` | `boolean` | `false` | Whether the menu starts open when uncontrolled. |
+| `disabled` | `boolean` | `false` | Leaves the browser's own context menu in place. |
+| `menu (required)` | `ReactNode` |  | The `MenuItem`s to show in the menu. |
+| `menuLabel` | `string` | `Context menu` | Accessible name of the menu. |
+| `onOpenChange` | `((open: boolean) => void)` | `undefined` | Called when the menu opens or closes. |
+| `open` | `boolean` | `undefined` | Whether the menu is open. Pass it to control the component. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### MessageBox
+
+A modal message with an icon and a standard set of buttons, like the
+Windows `MessageBox` call. The default button takes focus when the box
+opens and answers Enter; Escape cancels.
+
+```tsx
+<MessageBox
+	open={open}
+	title="Confirm File Delete"
+	icon="question"
+	buttons="yesNo"
+	onAction={(action) => action === 'yes' && remove()}
+	onClose={() => setOpen(false)}
+>
+	Are you sure you want to send 'Readme.txt' to the Recycle Bin?
+</MessageBox>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `backdrop` | `boolean` | `true` | Renders an invisible layer behind the Modal that blocks clicks on the page and asks to close when clicked. The page is not dimmed. |
+| `buttons` | `MessageBoxButtons` | `ok` | Which set of buttons to show. |
+| `children` | `ReactNode` | `undefined` | The message. It is announced as the dialog's description. |
+| `defaultButton` | `MessageBoxAction` | `the first button` | The button that takes initial focus and answers Enter. |
+| `icon` | `string \| number \| bigint \| boolean \| ReactElement<unknown, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| Promise<...> \| null` | `undefined` | Icon shown left of the message: one of the four built-in icons or any node of your own. |
+| `labels` | `Partial<Record<MessageBoxAction, string>>` | `{ ok: 'OK', cancel: 'Cancel', yes: 'Yes', no: 'No', retry: 'Retry' }` | Replacement button captions, for translation. |
+| `onAction` | `((action: MessageBoxAction) => void)` | `undefined` | Called with the chosen action before `onClose`. Escape, the close button and the backdrop report `'cancel'` when the box has a Cancel button. Without one they only call `onClose`, so dismissing a yes/no box is not reported as an answer. |
+| `onClose` | `((event: Event \| MouseEvent<Element, MouseEvent> \| KeyboardEvent) => void)` | `undefined` | Called whenever the box should close: after any button, on Escape, on the title bar close button and on a backdrop click. |
+| `open` | `boolean` | `false` | Whether the message box is shown. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+| `title` | `string` | `'Dialog'` | Text in the title bar. |
+
+### Modal
+
+Modals are used to display content in a layer above the app.
+They are centered on the screen and can be triggered by a button.
+
+Focus moves into the Modal when it opens, Tab stays inside it and focus
+returns to the previously focused element when it closes. Pressing
+`Escape` calls `onClose`.
+
+```tsx
+<Modal open={open} onClose={handleClose} title="Dialog">
+		Content
+</Modal>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `backdrop` | `boolean` | `true` | Renders an invisible layer behind the Modal that blocks clicks on the page and asks to close when clicked. The page is not dimmed. |
+| `color` | `string` | `primary` | The library color or hex color of the title bar. |
+| `onClose` | `((event: Event \| MouseEvent<Element, MouseEvent> \| KeyboardEvent) => void)` | `undefined` | Called when the Modal asks to close: on Escape, on the title bar close button and on a backdrop click. The Modal does not close itself, so set `open` to `false` here. @param event The click or key event that asked for the close. |
+| `open` | `boolean` | `false` | Whether the Modal is open or not. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+| `title` | `string` | `Dialog` | The title of the modal (displayed in title bar). |
+
+### Drawer
+
+A panel that slides in from the left or right edge of the screen.
+`isOpen` controls whether it is visible, and the Drawer calls `setIsOpen` to close itself.
+`direction` sets the side it slides in from.
+
+Pressing `Escape` closes the Drawer.
+
+```tsx
+const [isOpen, setIsOpen] = useState(false);
+
+<Drawer isOpen={isOpen} setIsOpen={setIsOpen} direction="right">
+    Drawer Content
+</Drawer>
+<button onClick={() => setIsOpen(true)}>Open Drawer</button>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `color` | `DrawerColors` | `undefined` | Background colour of the panel. Without it the Drawer is a grey `#c0c0c0` panel with black text. |
+| `direction` | `DrawerDirection` | `right` | The direction from which the drawer will appear. |
+| `isOpen (required)` | `boolean` |  | Whether the drawer is visible or not. |
+| `onOpenChange` | `((open: boolean) => void)` |  | Callback fired when the drawer's open state should change. Receives the next open value. |
+| `setIsOpen` | `Dispatch<SetStateAction<boolean>>` |  | A function to set the visibility of the drawer. Compatible with `useState` setters. Prefer `onOpenChange` for non-`useState` integrations (Zustand, Redux, controlled parents). If both are provided, both run. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### PopoverButton
+
+A button that opens a popover.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disableClickEffect` | `boolean` | `false` | If true the button does not draw its pressed state while held. |
+| `isButtonGroup` | `boolean` |  | @internal Modify styles for ButtonGroup component. |
+| `isOpen` | `boolean` | `undefined` | Set by `Popover`. Marks the button as pressed while the popover is open. |
+| `size` | `ButtonSize` | `'medium'` | The size of the Button. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+| `variant` | `ButtonVariant` | `'secondary'` | The visual style of the Button. - secondary: Grey Windows 95 button - primary: Navy button with white text - success: Green button - warning: Yellow button - error: Red button - outline: Grey button with a flat black border - flat: No edge until hovered or focused, like a toolbar button |
+
+### PopoverContent
+
+The content of a popover.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `position` | `{ top: number; left: number; }` | `bottom` | Set by `Popover`: the viewport offsets of the content in pixels. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### Popover
+
+A popover. The content is rendered in a Portal. Use `sx` to style the popover container.
+
+It closes on Escape and, unless `closeOnClickOutside` is off, on a click
+outside. Escape is not passed on, so a Modal or Window around the popover
+stays open.
+
+```tsx
+<Popover>
+	<PopoverButton>Open Popover</PopoverButton>
+	<PopoverContent>
+		<Text>This is the content of the popover.</Text>
+	</PopoverContent>
+</Popover>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children (required)` | `ReactElement<unknown, string \| JSXElementConstructor<any>> \| ReactElement<unknown, string \| JSXElementConstructor<any>>[]` |  | The content and trigger of the popover. Use `PopoverButton` and `PopoverContent` to render the trigger and content. |
+| `closeOnClickOutside` | `boolean` | `true` | Close the popover when clicking outside of it. |
+| `defaultOpen` | `boolean` | `false` | Whether the popover starts open when uncontrolled. |
+| `isOpen` | `boolean` | `undefined` | Controls the open state of the popover. When provided, the popover is controlled. |
+| `onOpenChange` | `((open: boolean) => void)` | `undefined` | Callback fired when the open state should change. |
+| `position` | `PopoverPosition` | `bottom` | Position of the popover relative to the trigger. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### Tooltip
+
+A tooltip styled like the Windows 95/98 help bubbles. It has four variants:
+- Default: Yellow info bubble (like Windows help tooltips)
+- Help: Question mark style help tooltip
+- Warning: Alert style warning tooltip
+- Info: Blue informational tooltip
+
+```tsx
+// Yellow Windows tooltip
+<Tooltip label="This is a help tooltip">
+	<Button>Hover me</Button>
+</Tooltip>
+
+// Warning tooltip
+<Tooltip label="This action cannot be undone" variant="warning">
+	<Button>Delete</Button>
+</Tooltip>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children (required)` | `ReactElement<unknown, string \| JSXElementConstructor<any>>` |  | The element the Tooltip describes. It must be a single element. |
+| `delay` | `number` | `500` | The delay in milliseconds before the Tooltip appears on hover. Keyboard focus shows it at once. |
+| `label` | `string` | `undefined` | The label for the Tooltip. |
+| `position` | `TooltipPositions` | `top` | The position of the Tooltip. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties for the tooltip bubble. |
+| `variant` | `TooltipVariants` | `default` | The visual variant of the Tooltip. - default: Standard yellow info tooltip (Windows 95/98 style) - help: Help tooltip with question mark styling - warning: Warning tooltip with alert styling - info: Info tooltip with blue styling |
+
+## App chrome
+
+### Toolbar
+
+A Windows 98 style toolbar. The whole bar is one tab stop: Left and Right
+arrows, Home and End move between its buttons.
+
+```tsx
+<Toolbar aria-label="Formatting">
+	<ToolbarButton aria-label="Bold" active>B</ToolbarButton>
+	<ToolbarSeparator />
+	<ToolbarButton>Print</ToolbarButton>
+</Toolbar>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | `ToolbarButton` and `ToolbarSeparator` elements. |
+| `size` | `ToolbarSize` | `medium` | Size of the buttons. Use small for 16px icons, large for 32px icons. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### ToolbarButton
+
+A toolbar button. It is flat until hovered, focused or pressed. Give
+icon-only buttons an `aria-label`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `active` | `boolean` | `undefined` | Shows the button as toggled on. Leave it out for a plain command button. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### ToolbarSeparator
+
+Etched vertical line between groups of toolbar buttons.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### StatusBar
+
+The strip of sunken fields along the bottom of a window. It is a labelled
+region and not a live region: add `role="status"` to the one field whose
+changes should be announced.
+
+```tsx
+<StatusBar>
+	<StatusBarField grow>3 object(s)</StatusBarField>
+	<StatusBarField>1.2 MB</StatusBarField>
+</StatusBar>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | `'Status bar'` | Accessible name of the region. |
+| `children` | `ReactNode` |  | `StatusBarField` elements. |
+| `sizeGrip` | `boolean` | `false` | Draws the diagonal size grip in the bottom right corner, as the status bar of a resizable window has. The grip is decoration only. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### StatusBarField
+
+One sunken field in a `StatusBar`. Text that does not fit is cut off.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `grow` | `boolean` | `false` | Lets the field take up the space the other fields leave free. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### ListView
+
+An Explorer style list of items with icons, list and details views. It is a
+listbox in icons and list view and a grid in details view. Give it an
+`aria-label`.
+
+```tsx
+<ListView
+	aria-label="Files"
+	view="details"
+	items={[{ id: 'a', label: 'readme.txt', values: { size: '2 KB' } }]}
+	columns={[{ key: 'name', label: 'Name' }, { key: 'size', label: 'Size' }]}
+	onOpen={(item) => open(item.id)}
+/>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `columns` | `ListViewColumn[]` | `[]` | Columns of the details view. The first column always shows the item's icon and label, the others show `item.values[column.key]`. |
+| `defaultSelectedIds` | `string[]` | `[]` | Initial selection when uncontrolled. |
+| `items (required)` | `ListViewItem[]` |  | The items to show. |
+| `onOpen` | `((item: ListViewItem) => void)` | `undefined` | Fires on double click and on Enter. |
+| `onSelectionChange` | `((selectedIds: string[]) => void)` | `undefined` | Fires with the selected ids, in item order. |
+| `onSort` | `((key: string) => void)` | `undefined` | Fires with the column key when a header is clicked. Headers are only buttons when this is set. Sorting the items is up to the consumer. |
+| `selectedIds` | `string[]` | `undefined` | Controlled selection. |
+| `selectionMode` | `ListViewSelectionMode` | `single` | Whether one or several items can be selected. |
+| `sortDirection` | `ListViewSortDirection` | `ascending` | Direction of the current sort. |
+| `sortKey` | `string` | `undefined` | Key of the column the items are sorted by. Shows the sort arrow. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+| `view` | `ListViewMode` | `icons` | Layout of the items. - icons: large icons in a wrapping grid - list: small icons in columns - details: one row per item with column headers |
+
+### Tree
+
+A tree view styled like Windows 95 Explorer. It shows hierarchical data
+as collapsible nodes with + and - expand boxes, dotted connector lines
+and small folder and file icons.
+Variants: default, file-manager, explorer.
+
+```tsx
+```tsx
+<Tree
+	variant="file-manager"
+	data={[
+		{
+			label: 'Documents',
+			children: [
+				{ label: 'Resume.doc' },
+				{ label: 'Cover Letter.doc' }
+			]
+		}
+	]}
+/>
+```
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `data (required)` | `TreeNodeData[]` | `[]` | The data to be displayed in the tree. `Label` is the only required property. @example ```tsx const data = [ { label: 'Parent 1', content: <Text variant="paragraph">This is some content</Text>, children: [ { label: 'Child 1', content: 'Child 1 content', collapsed: false, }, { label: 'Child 2', children: [ ... ], }, ], }, ]; ``` |
+| `defaultCollapsed` | `boolean` | `false` | Initial collapsed state of every node that does not set its own `collapsed`. Read once on mount and ignored when `expandedNodes` is set. |
+| `expandedNodes` | `string[]` | `undefined` | Set of expanded node labels (for controlled expand state). When provided, the Tree's expand/collapse state is controlled. |
+| `onNodeSelect` | `((nodeLabel: string) => void)` | `undefined` | Fires with the node's label on click, Enter and Space. |
+| `onNodeToggle` | `((nodeLabel: string, expanded: boolean) => void)` | `undefined` | Fires with the node's label and its next expanded state when a node is expanded or collapsed. |
+| `selectedNode` | `string` | `undefined` | Label of the selected node. Selection is always controlled: update this from `onNodeSelect`. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+| `variant` | `TreeVariant` | `default` | The visual variant of the Tree. - default: white background with dotted connector lines - file-manager: white background, indentation only, no connector lines - explorer: button face background with dotted connector lines |
+
+### Tabs
+
+Tabs are used to group content together. Used with `Tab` and `TabContent` components.
+`Tab` is used to create the tab header, and `TabContent` is used to create the tab content.
+Both components have to have the same label. The first tab is active by default.
+
+The order of the `Tab` and `TabContent` components doesn't matter.
+
+Left and Right move between tabs and wrap around, Home and End jump to
+the first and last tab. The tab that takes focus becomes the active one.
+
+```tsx
+<Tabs>
+	<Tab label="Tab 1">
+		Content 1
+	</Tab>
+	<Tab label="Tab 2">
+		Content 2
+	</Tab>
+	<TabContent label="Tab 1">
+		Content 1
+	</TabContent>
+	<TabContent label="Tab 2">
+		Content 2
+	</TabContent>
+</Tabs>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `activeTabLabel` | `string` | `undefined` | The active tab label (controlled mode). |
+| `children (required)` | `TabsChildren \| TabsChildren[]` |  | The content of the tabs (only Tab and TabContent components). |
+| `defaultActiveTabLabel` | `string` | `undefined` | The default active tab label (uncontrolled mode). |
+| `onTabChange` | `((label: string) => void)` | `undefined` | Callback fired when the active tab changes. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### Tab
+
+The tab header. Has to be used with `Tabs` component. Has to have the same label as the corresponding `TabContent`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `$isActive` | `boolean` | `false` | Whether the tab is active. @internal Used to set the active tab. |
+| `label (required)` | `string` |  | The label of the tab. Has to match the id of the corresponding TabContent. |
+| `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | `undefined` | The onClick handler of the tab. It runs before the tab is activated. Call `event.preventDefault()` to keep the current tab. |
+| `setActiveTabLabel` | `((label: string) => void)` |  | @internal Used to set the active tab label. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### TabContent
+
+The content of the tab. Has to be a child of the `Tabs` component.
+Pass the label of the `Tab` component as the `label` prop.
+
+The `label` prop has to match the label of the corresponding `Tab` component.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | `undefined` | The content of the tab. |
+| `label (required)` | `string` |  | The label of the `TabContent` component. Has to match the label of the corresponding Tab. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### Navbar
+
+A navigation bar. The `variant` prop switches between a top app bar, a
+dropdown menu bar and a bottom status strip.
+
+```tsx
+<Navbar variant="menu-bar">
+	<NavItem>File</NavItem>
+	<NavItem>Edit</NavItem>
+	<NavItem>View</NavItem>
+</Navbar>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children (required)` | `ReactNode` |  | The items of the Navbar. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+| `variant` | `NavbarVariant` | `default` | The visual variant of the Navbar. - default: Standard Windows 95 application bar - menu-bar: Top menu bar with Windows 95 styling - status-bar: Bottom status bar styling |
+
+### NavItem
+
+NavItem is used inside Navbar to represent an individual navigation item.
+It can contain any sort of children components, typically anchor (<a>) tags.
+
+```tsx
+<Navbar>
+	<NavItem><a href="#">Home</a></NavItem>
+	<NavItem><a href="#">About</a></NavItem>
+	<NavItem><a href="#">Contact</a></NavItem>
+</Navbar>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `_internalOnClick` | `(() => void)` |  | @internal On click handler for the NavItem. |
+| `_internalVariant` | `NavbarVariant` | `default` | @internal The variant of the NavItem. |
+| `children (required)` | `ReactNode` |  | The content of the NavItem. |
+| `onClick` | `MouseEventHandler<HTMLSpanElement>` |  | On click handler for the NavItem. |
+
+### NavLogo
+
+The logo or product name at the start of a `Navbar`. It stays visible when
+the other items collapse behind the hamburger button.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children (required)` | `ReactNode` | `undefined` | The content of the NavLogo. Typically an image or text. |
+
+### NavMenu
+
+A dropdown menu inside a Navbar, for Windows 95 style menu bars.
+
+```tsx
+<Navbar variant="menu-bar">
+	<NavMenu label="File">
+		<MenuItem>New</MenuItem>
+		<MenuItem>Open</MenuItem>
+		<MenuItem>Save</MenuItem>
+	</NavMenu>
+</Navbar>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `_internalOnClick` | `(() => void)` |  | @internal Injected by Navbar. Unused here, kept off the DOM. |
+| `_internalVariant` | `NavbarVariant` | `default` | @internal The variant of the NavMenu |
+| `children (required)` | `ReactNode` |  | Menu items to be displayed in the dropdown |
+| `label (required)` | `string` |  | The label for the menu trigger |
+
+### Breadcrumbs
+
+Breadcrumbs show where the current page sits in a hierarchy.
+
+Items can have icons. `maxItems` truncates long paths, `separator` picks
+the separator style, and `showCopyButton` adds a button that copies the path.
+
+```tsx
+<Breadcrumbs
+  items={[
+    { text: 'Home', href: '/', icon: <FolderIcon /> },
+    { text: 'Documents', href: '/docs', icon: <FolderIcon /> },
+    { text: 'Projects', active: true, icon: <FolderIcon /> }
+  ]}
+  separator="arrow"
+  showCopyButton
+  maxItems={4}
+/>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `items` | `BreadcrumbItem[]` | `[]` | The items of the breadcrumb. @example <Breadcrumbs items={[{ text: 'Home', href: '/', icon: <FolderIcon /> }, { text: 'About', href: '/about', active: true }]} /> |
+| `maxItems` | `number` | `undefined` | Maximum number of visible items before truncation. With 3 or more, the first item, an ellipsis and the last items are shown. |
+| `onCopy` | `((path: string) => void)` | `undefined` | Callback when path is copied. |
+| `separator` | `"arrow" \| "backslash" \| "dot" \| "pipe"` | `arrow` | Style of separator between breadcrumbs. |
+| `showCopyButton` | `boolean` | `false` | Whether to show a copy path button. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### Scrollbar
+
+Restyles the scrollbars of the content inside it. It has four variants:
+- Default: Windows 95/98 scrollbar with a raised thumb, arrow buttons and
+  a dithered track
+- Windows: the same scrollbar with a darker thumb
+- Terminal: dark scrollbar with green accents
+- Amber: amber terminal scrollbar
+
+Only works on Chrome, Edge, Safari and other browsers that support the
+`::-webkit-scrollbar` pseudo element. Other browsers show their native
+scrollbars.
+
+```tsx
+// Windows 95 scrollbar
+<Scrollbar variant="default">
+	<div style={{ height: 200, overflow: 'auto' }}>
+		Long content here...
+	</div>
+</Scrollbar>
+
+// Terminal style scrollbar
+<Scrollbar variant="terminal">
+	<div style={{ height: 200, overflow: 'auto' }}>
+		Terminal content...
+	</div>
+</Scrollbar>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `sx` | `ThemeUICSSObject` |  | Theme UI style object applied to the root element. |
+| `variant` | `ScrollbarVariant` | `default` | The variant of the Scrollbar. - default: Windows 95/98 scrollbar with a raised thumb, arrow buttons and a dithered track - windows: the same scrollbar with a darker thumb - terminal: Dark terminal-style scrollbar with green accents - amber: Amber terminal scrollbar |
+
+## Form controls
+
+### Button
+
+Buttons are used to trigger an action or event, such as submitting a form, opening a dialog, canceling an action, or performing a delete operation.
+Set `aria-busy` to show a loading indicator. The native `type` is not set,
+so inside a form the button submits unless you pass `type="button"`.
+
+```tsx
+<Button variant="success">
+	Submit
+</Button>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disableClickEffect` | `boolean` | `false` | If true the button does not draw its pressed state while held. |
+| `isButtonGroup` | `boolean` | `false` | @internal Modify styles for ButtonGroup component. |
+| `size` | `ButtonSize` | `medium` | The size of the Button. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+| `variant` | `ButtonVariant` | `secondary` | The visual style of the Button. - secondary: Grey Windows 95 button - primary: Navy button with white text - success: Green button - warning: Yellow button - error: Red button - outline: Grey button with a flat black border - flat: No edge until hovered or focused, like a toolbar button |
+
+### ButtonGroup
+
+ButtonGroup is a component used to group related buttons.
+It's recommended to pass Button components as children.
+Arrow Left and Arrow Right move focus between the enabled buttons.
+
+```tsx
+<ButtonGroup>
+	<Button variant="success">Submit</Button>
+	<Button variant="primary">Cancel</Button>
+</ButtonGroup>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | The children of the ButtonGroup, ideally Button components. |
+| `size` | `ButtonSize` | `medium` | The size of the Buttons in the ButtonGroup. It replaces the `size` of each Button child. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### ToggleButton
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disableClickEffect` | `boolean` | `false` | If true the button does not draw its pressed state while held. |
+| `isButtonGroup` | `boolean` |  | @internal Modify styles for ButtonGroup component. |
+| `selected` | `boolean` | `false` | Draws the button pressed in and sets `aria-pressed`. Inside a `ToggleButtonGroup` the group sets it. |
+| `size` | `ButtonSize` | `medium` | The size of the Button. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+| `value` | `string` | `undefined` | Identifies the button inside a `ToggleButtonGroup`. A button without a string value is not managed by the group. |
+| `variant` | `ButtonVariant` | `'secondary'` | The visual style of the Button. - secondary: Grey Windows 95 button - primary: Navy button with white text - success: Green button - warning: Yellow button - error: Red button - outline: Grey button with a flat black border - flat: No edge until hovered or focused, like a toolbar button |
+
+### ToggleButtonGroup
+
+A group of toggle buttons. It can be used to select one or multiple values.
+Pass `value` to control it, or leave it out and listen to `onValueChange`.
+`ToggleButton` renders a `Button`, so it accepts the `Button` props.
+
+```tsx
+```tsx
+
+<ToggleButtonGroup
+	value={selectedValues}
+	onValueChange={(value) => setSelectedValues(value)}
+	multiple
+>
+	<ToggleButton value="first">A</ToggleButton>
+	<ToggleButton value="second">B</ToggleButton>
+</ToggleButtonGroup>
+```
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` |  | The children of this component, typically `ToggleButton` components. |
+| `multiple` | `boolean` | `false` | If true, multiple buttons can be selected. If false (default), only one button can be selected, and clicking the selected button leaves it selected. |
+| `onValueChange` | `((value: string[]) => void)` | `undefined` | A callback function that is called when the selected value changes. The new selection (array of values of the selected buttons) is passed as argument. |
+| `size` | `ButtonSize` | `medium` | The size of the buttons. It will be passed to the `ToggleButton` children. |
+| `sx` | `ThemeUICSSObject` |  | Additional style that should be applied to the group. It's a style object defined by Theme UI. |
+| `value` | `string[]` | `undefined` | An array of values of the selected buttons in this group. It can be used to control the selection (controlled component). Without it the group keeps its own selection, which starts empty. |
+
+### Input
+
+A text input with four variants:
+- Classic: sunken white Windows 95/98 field (default)
+- Filled: raised grey, like a button
+- Outlined: flat white, with a plain 1px border
+- Terminal: dark background with green text
+
+```tsx
+// Sunken Windows 95 field (default)
+<Input placeholder="Enter text..." />
+
+// Raised input
+<Input variant="filled" placeholder="Enter username..." />
+
+// Flat outlined style
+<Input variant="outlined" placeholder="Search..." />
+
+// Terminal style
+<Input variant="terminal" placeholder="C:\> _" />
+
+// Multiline classic dialog
+<Input multiline variant="classic" rows={4} placeholder="Message..." />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `error` | `boolean` | `false` | If `true`, the input is marked invalid and `helperText` is shown as an error message with a warning sign. The field keeps its sunken edge. |
+| `helperText` | `string` |  | Optional helper text rendered below the input. |
+| `label` | `string` |  | Optional label rendered above the input. |
+| `multiline` | `boolean` | `false` | Add a multiline Input for longer text. Replaces the `input` element with a `textarea` element. With `multiline` enabled, you can also pass `rows` and `cols` props to the Input. |
+| `size` | `string` | `medium` | The size of the Input. Supports predefined sizes: 'small', 'medium', 'large' Or custom size string for font-size |
+| `sx` | `ThemeUICSSObject` |  | Theme-UI sx prop for additional styling |
+| `variant` | `InputVariants` | `classic` | The variant of the Input. - classic: sunken white Windows 95/98 field - filled: raised grey, like a button - outlined: flat white, with a plain 1px border - terminal: dark background with green text |
+
+### PasswordInput
+
+A password input with four variants:
+- Classic: sunken white Windows 95/98 field (default)
+- Filled: raised grey, like a button
+- Outlined: flat white, with a plain 1px border
+- Terminal: dark background with green text
+
+```tsx
+// Sunken Windows 95 field (default)
+<PasswordInput placeholder="Enter password..." />
+
+// Raised input
+<PasswordInput variant="filled" placeholder="Enter password..." />
+
+// Flat outlined style
+<PasswordInput variant="outlined" placeholder="Password..." />
+
+// Terminal style
+<PasswordInput variant="terminal" placeholder="Enter passphrase..." />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `onPasswordChange` | `((password: string) => void)` |  | A function to be called when the password changes. |
+| `showToggle` | `boolean` | `true` | Whether to show a toggle button to reveal/hide the password. |
+| `size` | `string` | `medium` | The size of the PasswordInput. Supports predefined sizes: 'small', 'medium', 'large' Or custom size string for font-size |
+| `sx` | `ThemeUICSSObject` |  | Theme-UI sx prop for additional styling |
+| `variant` | `PasswordInputVariants` | `classic` | The variant of the PasswordInput. - classic: sunken white Windows 95/98 field - filled: raised grey, like a button - outlined: flat white, with a plain 1px border - terminal: dark background with green text |
+
+### TextArea
+
+A sunken white multi-line text field with Windows 95 scrollbars. The ref and
+any extra props go to the native `textarea`.
+
+```tsx
+<TextArea label="Comments" rows={5} helperText="Up to 500 characters." />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `error` | `boolean` | `false` | Renders the field in an error state and marks it invalid. |
+| `helperText` | `string` | `undefined` | Helper text rendered below the field. Shown in the error colour when `error` is set. |
+| `label` | `string` | `undefined` | Label rendered above the field. |
+| `resize` | `TextAreaResize` | `vertical` | Which directions the user can drag the field to resize it. |
+| `rows` | `number` | `4` | Number of visible text lines. |
+| `size` | `TextAreaSize` | `medium` | Text size of the field. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties, applied to the root wrapper. |
+
+### NumberInput
+
+A numeric field with a pair of spin buttons. Arrow Up and Arrow Down
+change the number by one step, Page Up and Page Down by ten, Home and End
+jump to `min` and `max`. Holding a spin button repeats the step. The ref
+and any extra props go to the native `input`.
+
+```tsx
+<NumberInput label="Copies" defaultValue={1} min={1} max={99} />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `decrementLabel` | `string` | `Decrease` | Accessible name of the button that steps down. |
+| `defaultValue` | `number \| null` | `null` | Starting number when the component is uncontrolled. |
+| `disabled` | `boolean` | `false` | Disables the field and both spin buttons. |
+| `error` | `boolean` | `false` | Renders the field in an error state and marks it invalid. |
+| `helperText` | `string` | `undefined` | Helper text rendered below the field. Shown in the error colour when `error` is set. |
+| `incrementLabel` | `string` | `Increase` | Accessible name of the button that steps up. |
+| `label` | `string` | `undefined` | Label rendered above the field. |
+| `max` | `number` | `undefined` | Largest allowed number. |
+| `min` | `number` | `undefined` | Smallest allowed number. |
+| `onChange` | `((value: number \| null) => void)` | `undefined` | Called with the new number, or `null` when the field is emptied. Typed numbers are reported as typed and clamped when the field loses focus. |
+| `readOnly` | `boolean` | `false` | Shows the number but blocks typing and stepping. |
+| `size` | `NumberInputSize` | `medium` | Height and text size of the field. |
+| `step` | `number` | `1` | Amount added or removed by the arrow keys and the spin buttons. Page Up and Page Down move by ten steps. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties, applied to the root wrapper. |
+| `value` | `number \| null` | `undefined` | The number in the field, or `null` when it is empty. Pass it to control the component. |
+
+### Select
+
+A select dropdown with four variants:
+- Classic: sunken white Windows 95/98 drop-down list (default)
+- Filled: raised grey, like a button
+- Outlined: flat white, with a plain 1px border
+- Terminal: dark background with green text
+
+```tsx
+// Sunken Windows 95 drop-down list (default)
+<Select label="Choose option">
+  <option value="1">Option 1</option>
+</Select>
+
+// Raised select
+<Select variant="filled" label="Select car">
+  <option value="camaro">Camaro</option>
+</Select>
+
+// Flat outlined style
+<Select variant="outlined" label="Filter by">
+  <option value="all">All</option>
+</Select>
+
+// Terminal style
+<Select variant="terminal" label="System">
+  <option value="dos">MS-DOS</option>
+</Select>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `ReactNode` | `undefined` | The options of the Select. |
+| `clearable` | `boolean` | `true` | Shows a button that clears the selection. |
+| `disabled` | `boolean` | `false` | If disabled is passed, the Select will be disabled. |
+| `errorMessage` | `string` | `undefined` | The error message shown below the Select after a warning sign. It also marks the Select invalid for assistive technology. |
+| `label` | `string` | `undefined` | The label for the Select. |
+| `required` | `boolean` | `false` | If required is passed, the Select will be required. |
+| `size` | `SelectSizes` | `medium` | The size of the Select. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties, applied to the root wrapper. |
+| `variant` | `SelectVariants` | `classic` | The variant of the Select. - classic: sunken white Windows 95/98 drop-down list with an arrow button - filled: raised grey, like a button - outlined: flat white, with a plain 1px border and an arrow button - terminal: dark background with green text |
+
+### Autocomplete
+
+A text field that lists matching suggestions while the user types.
+Arrow Down and Arrow Up move through the list (and reopen it when it is
+closed), Enter picks the highlighted suggestion and Escape closes the
+list. The ref and any extra props go to the native `input`. `className`
+and `sx` go to the root wrapper.
+
+```tsx
+<Autocomplete
+	suggestions={['Doom', 'Duke Nukem 3D', 'Quake']}
+	onSuggestionSelect={(game) => console.log(game)}
+/>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `clearable` | `boolean` | `true` | Determines if the Autocomplete input should be clearable. |
+| `color` | `ComponentColors \| "greyscale"` | `undefined` | Colour of the ring drawn around the focused input. Without it the field shows focus with its caret alone. |
+| `defaultValue` | `string \| number \| readonly string[]` | `''` | The starting input value when the Autocomplete is uncontrolled. |
+| `noResultsMessage` | `string` | `No suggestions` | Message to display when there are no suggestions. |
+| `onChange` | `((value: string) => void)` | `undefined` | Callback function called when the input value changes. |
+| `onSuggestionSelect` | `((selected: string) => void)` | `undefined` | Callback function that will be called when a suggestion is selected. |
+| `size` | `AutocompleteSizes` | `medium` | Specifies the size of the Autocomplete input. |
+| `suggestions` | `string[]` | `[]` | An array of strings that will be used as suggestions. |
+| `sx` | `ThemeUICSSObject` |  | Allows for custom styles using ThemeUI's sx prop. |
+| `value` | `string` | `undefined` | Controls the input value. When provided, the Autocomplete is controlled. |
+| `variant` | `AutocompleteVariants` | `filled` | Specifies the visual variant of the Autocomplete input. 'filled' - Sunken white Windows 95 field. 'outlined' - Flat white field with a plain 1px border. |
+
+### Checkbox
+
+Checkboxes are used to select one or more options from a list of options.
+
+```tsx
+<Checkbox color="primary" />
+<Checkbox color="primary" checked />
+<Checkbox color="primary" disabled />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `color` | `CheckboxColor` | `primary` | The color of the tick. The default draws the black Windows 95 tick. Any other value tints it. |
+| `indeterminate` | `boolean` | `false` | Puts the checkbox in an indeterminate state. |
+| `label` | `ReactNode` | `undefined` | The label next to the Checkbox. With a label, `className` goes to the wrapper around the input and the label. Without one it goes to the input. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties, applied to the native input. |
+
+### RadioGroup
+
+Groups `Radio` buttons so that only one can be selected at a time.
+
+```tsx
+<RadioGroup defaultValue="playstation" onChange={setValue}>
+	<Radio label="Super Nintendo" name="console" value="snes" />
+	<Radio label="Sega Genesis" name="console" value="genesis" />
+	<Radio label="Sony PlayStation" name="console" value="playstation" />
+</RadioGroup>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultValue` | `string` | `undefined` | Value set by default. Must match the value of one of the Radio children. Used when the RadioGroup is uncontrolled. |
+| `disabled` | `boolean` | `false` | Controls whether the RadioGroup is disabled. |
+| `name` | `string` | `undefined` | The shared `name` for the radio inputs. Injected into each child Radio. |
+| `onChange` | `((newValue: string) => void)` | `undefined` | Callback fired when the value changes. @param newValue The new value of the radio group. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+| `value` | `string` | `undefined` | The selected value. When provided, the RadioGroup is controlled. |
+
+### Radio
+
+A Windows 95 style radio button with a dotted focus rectangle.
+Use it inside a `RadioGroup`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `checked` | `boolean` | `undefined` | If true, the Radio is checked. Inside a `RadioGroup` the group sets it. |
+| `label` | `ReactNode` |  | Label for the radio button. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties, applied to the native input. |
+
+### Switch
+
+Switches are used to toggle between two states. The ref, `id`,
+`className` and any extra props go to the root `label`. The native
+checkbox inside it has `role="switch"`.
+
+```tsx
+<Switch toggled={toggled} onChange={handleToggle} />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `aria-label` | `string` | `Toggle switch` | The accessible label of the Switch. |
+| `color` | `ComponentColors \| "greyscale"` | `primary` | The color of the Switch. |
+| `defaultToggled` | `boolean` | `false` | The initial state of the Switch when uncontrolled. |
+| `disabled` | `boolean` | `false` | Is the Switch disabled? |
+| `name` | `string` | `undefined` | The name of the underlying input, forwarded for form usage. |
+| `onChange` | `ChangeEventHandler<HTMLInputElement, Element>` | `undefined` | The onChange event handler of the Switch. |
+| `size` | `SwitchSize` | `medium` | The size of the Switch. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties, applied to the root label. |
+| `toggled` | `boolean` | `undefined` | The controlled state of the Switch. |
+| `value` | `string` | `undefined` | The value of the underlying input, forwarded for form usage. |
+| `variant` | `SwitchVariant` | `square` | The variant of the Switch. |
+
+### Slider
+
+A Windows 95/98 style range slider with a beveled track and thumb.
+Tick marks, labelled marks and a value tooltip are optional.
+
+```tsx
+// Basic volume slider
+<Slider value={75} min={0} max={100} onChange={setVolume} />
+
+// Slider with custom marks and tooltip
+<Slider
+  value={50}
+  showTicks
+  marks={{ 0: 'Min', 50: 'Mid', 100: 'Max' }}
+  showTooltip
+/>
+
+// Disabled slider
+<Slider value={25} disabled />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultValue` | `number` | `0` | The default value of the Slider when uncontrolled. |
+| `disabled` | `boolean` | `false` | If `true`, the Slider will be disabled. |
+| `marks` | `Record<number, string>` | `undefined` | Custom labels for specific values. Object with value as key and label as value. |
+| `max` | `number` | `100` | The maximum allowed value of the Slider. |
+| `min` | `number` | `0` | The minimum allowed value of the Slider. |
+| `onChange` | `((value: number) => void)` | `undefined` | Callback fired when the value changes. @param value The new value of the Slider. |
+| `showTicks` | `boolean` | `false` | If `true`, the Slider will show tick marks along the track. |
+| `showTooltip` | `boolean` | `true` | If `true`, the Slider will show a tooltip with the current value when dragging. |
+| `step` | `number` | `1` | The granularity the Slider can step through values. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties, applied to the native input. |
+| `value` | `number` | `undefined` | The value of the Slider. When provided, the Slider is controlled. |
+
+### DatePicker
+
+An inline month calendar in the style of the Windows 98 Date/Time
+Properties dialog: a month list and a year field above a grid of days.
+
+In the grid the arrow keys move by day and week, Home and End go to the
+ends of the week, Page Up and Page Down change the month (with Shift, the
+year) and Enter or Space choose the focused day.
+
+```tsx
+<DatePicker
+	value={date}
+	onChange={setDate}
+	min={new Date(1998, 0, 1)}
+	weekStartsOn={1}
+/>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `defaultValue` | `Date \| null` | `null` | The day selected at first when uncontrolled. |
+| `disabled` | `boolean` | `false` | Disables the month list, the year field and every day. |
+| `locale` | `string` | `en-US` | BCP 47 locale for the month and weekday names. |
+| `max` | `Date` | `undefined` | Latest day that can be chosen. |
+| `min` | `Date` | `undefined` | Earliest day that can be chosen. |
+| `monthLabel` | `string` | `Month` | Accessible name of the month list. |
+| `nextYearLabel` | `string` | `Next year` | Accessible name of the button that moves to the next year. |
+| `onChange` | `((date: Date \| null) => void)` | `undefined` | Called with the chosen day at local midnight. |
+| `previousYearLabel` | `string` | `Previous year` | Accessible name of the button that moves to the previous year. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+| `today` | `Date` | `new Date()` | The day marked as today, and the month shown when there is no value. Pass it when rendering on a server so the markup does not depend on the server's clock. |
+| `value` | `Date \| null` | `undefined` | The selected day, or `null` for none. Pass it to control the component. Only the year, month and day are used. |
+| `weekStartsOn` | `0 \| 1 \| 2 \| 3 \| 4 \| 5 \| 6` | `0` | First column of the grid: 0 for Sunday, 1 for Monday, up to 6. |
+| `yearLabel` | `string` | `Year` | Accessible name of the year field. |
+
+### GroupBox
+
+An etched frame with a caption, used to group related controls in a
+dialog. It has no background of its own and shows the surface behind it.
+
+```tsx
+<GroupBox label="Wallpaper">
+	<Radio name="wallpaper" label="Tile" />
+	<Radio name="wallpaper" label="Center" />
+</GroupBox>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `disabled` | `boolean` | `false` | Disables every form control inside the group and greys out the label. |
+| `label` | `ReactNode` | `undefined` | Caption that sits on the top edge of the frame. Rendered as the fieldset's `legend`, so it also names the group for assistive tech. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### DocumentUpload
+
+A file upload field for a single file. Pick a file or drop one on it.
+It shows the selected file with a remove button, and calls `onChange`
+with the file (or `null` when it is removed). The ref and any extra props
+go to the native file input. `className` and `sx` go to the drop zone.
+
+```tsx
+<DocumentUpload accept=".pdf,.doc" onChange={(file) => setFile(file)} />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `accept` | `string` |  | The file types that the DocumentUpload accepts. @example '.jpg,.png,.doc,.pdf' |
+| `color` | `UploadColor` | `primary` | The color of the dotted rectangle shown while a file is dragged over the well. The default draws it black. |
+| `isUploading` | `boolean` | `false` | Shows an indeterminate progress bar in place of the prompt or the file. |
+| `onChange` | `((file: File \| null) => void)` | `undefined` | Called with the file when one is picked or dropped, and with `null` when it is removed. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties, applied to the root drop zone. |
+
+## Data and feedback
+
+### Table
+
+A table component that can be used to display data in a tabular format. It supports pagination, zebra-striping, and row click events.
+
+Server-side pagination is currently not supported. If you need to use server-side pagination, you should use a different table component.
+
+```tsx
+<Table
+	headers={['Name', 'Age', 'City']}
+	data={[
+		['John', '30', 'New York'],
+		['Jane', '25', 'London'],
+		['Jack', '20', 'Paris'],
+]}
+	columnWidths={['20%', '30%', '50%']}
+	columnAlign={['left', 'center', 'right']}
+/>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `bordered` | `boolean` | `true` | A boolean that, if true, adds borders around the cells of the table. |
+| `color` | `TableColors` | `greyscale` | The color of the table. Accepts library colors. If this is not provided, the `greyscale` color will be used. |
+| `columnAlign` | `"left" \| "center" \| "right" \| "justify" \| ("left" \| "center" \| "right" \| "justify")[]` | `left` | An array that specifies the alignment of each column. For instance, ['left', 'right', 'center'] would align the first column to the left, the second column to the right, and the third column to the center. |
+| `columnWidths` | `string[]` | `undefined` | An array that specifies the width of each column. For instance, ['20%', '30%', '50%'] would give the first column a width of 20%, the second column a width of 30%, and the third column a width of 50%. |
+| `data` | `TableCellValue[][]` | `[]` | A two-dimensional array representing the content of the table. Each inner array represents a row, and each item within this array represents a cell within that row. |
+| `headers` | `string[]` | `[]` | An array of strings that will be used as the table headers. |
+| `maxHeight` | `string` | `undefined` | The maximum height of the table. If the table exceeds this height, it will become scrollable. This is useful if you want to render a table with a large number of rows. This is not virtualized. |
+| `onRowClick` | `((row: TableCellValue[]) => void)` | `undefined` | A function that is called when a user clicks on a row or presses Enter or Space on it. It can be used to provide more interactivity, such as navigating to a different page or opening a modal with more information about the clicked row. Rows are only focusable when this is set. |
+| `pagination` | `boolean` | `false` | A boolean that, if true, will render the table with pagination. This will render a pagination component below the table that allows the user to navigate between pages. |
+| `paginationLabel` | `((page: number, totalPages: number) => string)` | `(page, totalPages) => `Page ${page} of ${totalPages}`` | Builds the text shown between the pagination buttons. Use it to translate the label. |
+| `paginationOptions` | `PaginationOptions` | `{ pageSize: 10, initialPage: 1 }` | An object that specifies the pagination options for the table. If this is not provided, the default pagination options will be used. You need to pass in an object with the following properties: `pageSize` and `initialPage`. |
+| `sortable` | `boolean` | `false` | Enable sorting on the table. This will render a sort icon on the table header. Clicking on the header will sort the table by that column. |
+| `striped` | `boolean` | `false` | A boolean that, if true, applies zebra-striping to the rows of the table. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI styles for the `table` element. |
+
+### Statistics
+
+Display a number with an optional label, prefix, suffix, and icon.
+Supports vertical and horizontal layouts and three sizes.
+
+```tsx
+<Statistics number="1,000" label="Total Users" />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `direction` | `StatisticsVariant` | `vertical` | The direction of the statistic. Can be either horizontal or vertical. |
+| `icon` | `ReactNode` | `undefined` | The icon displayed next to the number. Accepts any React node but is intended to be used with icons. |
+| `label` | `string` |  | The description of the number. |
+| `number` | `string` | `0` | The numeric value of the statistic. |
+| `onClick` | `((event: MouseEvent<HTMLDivElement, MouseEvent>) => void)` | `undefined` | Optional click handler for the entire component. When set, the root is a focusable button that Enter and Space activate. |
+| `prefix` | `string` |  | The prefix text displayed before the number. |
+| `size` | `StatisticsSize` | `medium` | The size of the displayed number. |
+| `suffix` | `string` |  | The suffix text displayed after the number. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+
+### Avatar
+
+Avatars are used to represent a user or entity.
+They can be used to display a user's profile picture, initials or icon.
+
+```tsx
+<Avatar color="success" size="large" variant="circle">
+	AB
+</Avatar>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children` | `string` | `undefined` | The content of the Avatar. |
+| `color` | `AvatarColor` | `primary` | The color of the Avatar. |
+| `rounded` | `boolean` | `false` | Soften the corners on the square variant. Has no effect when `variant="circle"`, which is already round. |
+| `size` | `AvatarSize` | `medium` | The size of the Avatar. |
+| `src` | `string` | `undefined` | The image source of the Avatar. If not provided, a pattern with text will be used. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+| `variant` | `AvatarVariant` | `square` | The shape of the Avatar. `square` is a sunken well, `circle` rounds it. |
+
+### Badge
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `badgeContent` | `string \| number` |  | The value the badge shows, typically a count or short label. The badge is hidden when this is `null`, `undefined`, or `0` unless `showZero` is set. |
+| `children` | `ReactNode` |  | The element the badge anchors to. The badge floats in the top-right corner of this child. Most commonly an icon, button, or avatar. @example <Badge badgeContent={5} color="error"> <Avatar>AB</Avatar> </Badge> |
+| `color` | `ComponentColors \| "highlight"` | `primary` | The color of the Badge. |
+| `pulse` | `boolean` | `false` | Whether the badge should pulsate to draw attention. |
+| `showZero` | `boolean` | `false` | Whether to show the badge when the count is zero. |
+| `size` | `BadgeSize` | `medium` | The size of the Badge. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+
+### Chip
+
+Chips are used to represent small blocks of information. A Chip is drawn
+like a status bar field. Pass the `onClick` or `onKeyDown` prop to make it
+clickable, which draws it like a button.
+
+```tsx
+<Chip color="success">
+	AB
+</Chip>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `color` | `ChipColor` | `greyscale` | The color of the Chip. `greyscale` is the plain grey look, the others fill the Chip with a color of the 16-color Windows palette. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI styles for the root element. |
+
+### Alert
+
+A message box for a status that affects the page or a part of it.
+Render it directly, or control its visibility with the `open` prop.
+
+```tsx
+<Alert color="success" title="Success">
+	Your account has been created.
+</Alert>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `color` | `ComponentColors` | `primary` | The color of the Alert. |
+| `onClose` | `MouseEventHandler<HTMLButtonElement>` | `undefined` | Fires when the close button is clicked. |
+| `open` | `boolean` | `undefined` | Controls a floating alert. When this is set, the Alert renders in a Portal at `position` while `true` and renders nothing while `false`. It does not close itself: set this to `false` from `onClose`. Leave it undefined to render the Alert inline. |
+| `position` | `AlertPosition` | `bottom-left` | The position of the Alert. Only works if `open` is passed. |
+| `showCloseButton` | `boolean` | `false` | Show close button. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+| `title` | `string` |  | The title of the Alert. |
+
+### ProgressBar
+
+Windows 95 style progress bar with an inset border and a diagonal stripe fill.
+Set `animated` to move the stripes (the "barber pole" effect).
+Use the `sx` prop to customize styling.
+
+`id`, `sx`, `aria-label`, `aria-labelledby`, `aria-describedby` and
+`aria-valuetext` go to the inner `progressbar` element. `ref`, `className`
+and all other props go to the wrapper. Give it a label with `aria-label`
+or `aria-labelledby`.
+
+```tsx
+<ProgressBar value={50} />
+<ProgressBar value={75} animated />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `animated` | `boolean` | `false` | Moves the stripes from left to right (the "barber pole" effect). |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+| `value` | `number` | `0` | The value of the Progress Bar (0-100). |
+
+### Spinner
+
+A Windows 95 style loading indicator. The default variant is an hourglass.
+It is a `status` region labelled "Loading". Pass `aria-label` to change
+the label.
+
+```tsx
+<Spinner variant="hourglass" size="medium" />
+<Spinner variant="dots" size="small" />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `size` | `SpinnerSize` | `medium` | The size of the spinner. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+| `variant` | `SpinnerVariant` | `hourglass` | The variant of the spinner. `bar` is an alias of `bars`. |
+
+### Skeleton
+
+A loading placeholder with a sunken 1px edge. The `effect` prop picks the
+fill: dither (the default), scan lines or processing.
+
+```tsx
+<Container>
+		<Skeleton height="20px" effect="scanlines" />
+		<Skeleton height="20px" effect="dither" />
+		<Skeleton height="40px" shape="circle" effect="processing" />
+</Container>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `effect` | `SkeletonEffect` | `dither` | The fill of the skeleton. - dither: still white and grey dither - scanlines: white and grey lines that scroll down - processing: navy progress bar blocks that move to the right |
+| `height` | `string \| number` | `20px` | The height of the skeleton. Numbers are pixels. |
+| `shape` | `SkeletonShape` | `rectangle` | The shape of the skeleton. For a circle, the height will also be used for the width. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+
+### Stepper
+
+Shows progress through a numbered sequence of steps, in Windows 95 style.
+
+Active, completed and inactive steps look different, and connectors
+between them show how far along the process is. Step labels are optional.
+Variants: default, process, warning, success.
+
+```tsx
+// Basic process stepper
+<Stepper
+  variant="process"
+  activeStep={2}
+  steps={["Select Service", "Choose Time", "Confirm Booking", "Complete"]}
+/>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `activeStep (required)` | `number` |  | Zero-based index of the active step. Steps before it are shown as completed. |
+| `showLabels` | `boolean` | `true` | Whether to show labels for each step under the step number. |
+| `steps (required)` | `string[]` |  | The labels of the steps, in order. |
+| `sx` | `ThemeUICSSObject` | `{}` | Theme-ui styling properties |
+| `variant` | `StepperVariant` | `default` | The visual variant of the Stepper. Sets the colour of the current and completed step markers. - default: Navy - process: Teal - warning: Maroon - success: Green |
+
+### Carousel
+
+A slideshow with previous/next buttons and dot indicators.
+
+The carousel resizes to fit the current slide. To avoid layout shifts,
+give the images a fixed size that works on all screen sizes.
+
+```tsx
+<Carousel interval={5000}>
+  <img src="image1.jpg" alt="Slide 1" />
+  <img src="image2.jpg" alt="Slide 2" />
+  <img src="image3.jpg" alt="Slide 3" />
+</Carousel>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `activeIndex` | `number` | `undefined` | Controls the active slide index. When provided, the Carousel is controlled. |
+| `children` | `ReactNode \| ReactNode[]` | `[]` | The slides of the Carousel. |
+| `hideArrows` | `boolean` | `false` | Hide the arrow buttons. |
+| `interval` | `number` | `3000` | The interval between slides, in milliseconds. |
+| `onChange` | `((index: number) => void)` | `undefined` | Callback fired when the active slide index changes. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+
+## Layout
+
+### Box
+
+A container styled like a Windows 95/98 panel. It has four variants:
+- Raised: raised borders, like a button
+- Sunken: inset borders, like a text field or a dialog content area
+- Flat: a plain border
+- Panel: grey face color background with a thin border (default)
+
+```tsx
+// Panel container
+<Box variant="panel">Content area</Box>
+
+// Raised button-like box
+<Box variant="raised">Interactive content</Box>
+
+// Sunken content area
+<Box variant="sunken">Text area content</Box>
+
+// Simple flat box
+<Box variant="flat">Minimal content</Box>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `as` | `ElementType` | `'div'` | Render Box as a different HTML element (`section`, `article`, `aside`, `main`, etc.) for semantic markup. Defaults to `'div'`. |
+| `sx` | `ThemeUICSSObject` |  | Theme-UI sx prop for additional styling |
+| `variant` | `BoxVariants` | `panel` | The visual variant of the Box. - raised: 3D button-like appearance with raised borders - sunken: Inset appearance like dialog content areas - flat: Simple flat box with border - panel: Windows 95 panel with the grey face color background |
+
+### Card
+
+A container with an optional header, image and footer around its content.
+
+```tsx
+<Card header="Hello World" image="getImageUrl()" footer="Goodbye World">
+		Content
+</Card>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `alt` | `string` |  | The alt text of the Card image. |
+| `footer` | `ReactNode` | `undefined` | The footer of the Card. |
+| `header` | `ReactNode` | `undefined` | The header of the Card. |
+| `image` | `string` | `undefined` | The image of the Card. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+
+### Container
+
+The fundamental building block that centers your content horizontally.
+It creates a simple `div` to wrap your content and align within a given viewport.
+Supports `sx` prop from Theme UI.
+
+```tsx
+<Container>
+  <!-- your content here -->
+</Container>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `fluid` | `boolean` | `false` | If `true`, apply `width: 100%`. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Sx prop |
+
+### Accordion
+
+A collapsible panel with a clickable header. Control it with `open` and
+`onToggle`, or let it keep its own state with `defaultOpen`.
+
+Enter or Space on the header toggles it. It also takes a header icon,
+custom expand/collapse icons, and loading and disabled states.
+
+```tsx
+<Accordion
+  title="System Configuration"
+  icon={<SettingsIcon />}
+  defaultOpen={false}
+  onToggle={(isOpen) => console.log('Accordion is', isOpen ? 'open' : 'closed')}
+>
+  <p>Configure your system settings here.</p>
+</Accordion>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `animated` | `boolean` | `true` | Whether to animate the expansion/collapse. |
+| `children` | `ReactNode \| ReactNode[]` | `undefined` | The content of the accordion. |
+| `collapseIcon` | `ReactNode` | `undefined` | Icon shown in the header while the accordion is open. The default is a down-pointing arrow. |
+| `defaultOpen` | `boolean` | `false` | Whether the accordion is initially open. |
+| `disabled` | `boolean` | `false` | Whether the accordion is disabled. |
+| `expandIcon` | `ReactNode` | `undefined` | Icon shown in the header while the accordion is closed. The default is a right-pointing arrow. |
+| `icon` | `ReactNode` | `undefined` | Icon to display in the header (optional). |
+| `loading` | `boolean` | `false` | Whether the accordion is in a loading state. |
+| `onOpenChange` | `((open: boolean) => void)` | `undefined` | Same as `onToggle`, under the name the other components use. If both are given, both run. |
+| `onToggle` | `((isOpen: boolean) => void)` | `undefined` | Callback when accordion state changes. |
+| `open` | `boolean` | `undefined` | Controls the open state of the accordion. When provided, the accordion is controlled. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+| `sxHeader` | `ThemeUICSSObject` | `undefined` | The sx prop for header. |
+| `title` | `string` |  | The title of the accordion. |
+
+### Divider
+
+A divider between sections. It is an etched line by default and a solid or
+gradient bar when the `color` prop is set.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `color` | `ColorGradients` | `undefined` | The color of the divider. Without it the divider is the etched line Windows draws between groups of controls: a grey line with a white one beside it. With it the divider is a 2px bar in that color or gradient. |
+| `flexItem` | `boolean` | `false` | Whether the divider should be a flex item. If `true`, the divider will fit to the width of its container and will not be full width. |
+| `orientation` | `"vertical" \| "horizontal"` | `horizontal` | The orientation of the divider. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+
+### FlexibleLayout
+
+FlexibleLayout with header, footer, sidebar, and content. Used for the main layout of the app. Similar to old school HTML tables.
+Uses CSS Grid and media queries to change the layout at different breakpoints. Use `sx` prop to modify the layout.
+
+Includes `LayoutHeader`, `LayoutFooter`, `LayoutSidebarLeft`, `LayoutSidebarRight`, and `LayoutMain`.
+Must be wrapped in `FlexibleLayout`.
+Each of these components can be used individually. The order of the components does not matter.
+
+```tsx
+<FlexibleLayout>
+	<LayoutHeader>
+  	 Header
+	</LayoutHeader>
+	<LayoutMain>
+		Main Content
+	</LayoutMain>
+<FlexibleLayout>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children (required)` | `ReactNode` | `undefined` | The content of the section. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+
+### LayoutHeader
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children (required)` | `ReactNode` | `undefined` | The content of the section. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+
+### LayoutFooter
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children (required)` | `ReactNode` | `undefined` | The content of the section. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+
+### LayoutSidebarLeft
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children (required)` | `ReactNode` | `undefined` | The content of the section. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+
+### LayoutSidebarRight
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children (required)` | `ReactNode` | `undefined` | The content of the section. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+
+### LayoutMain
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children (required)` | `ReactNode` | `undefined` | The content of the section. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+
+### Group
+
+Group is a simple layout component that provides a way to group and apply layout to its children.
+
+```tsx
+<Group gap="20px" direction="row">
+  <Chip color="success">AB</Chip>
+  <Chip color="error">CD</Chip>
+</Group>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children (required)` | `ReactNode` |  | The content of the group. |
+| `direction` | `"row" \| "column"` | `row` | The direction of the group. Can be either 'row' or 'column'. |
+| `gap` | `string` | `10px` | The gap between each child element. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
+
+## Retro extras
+
+### CRT
+
+Wraps its children in a CRT monitor effect with phosphor glow, scanlines
+and screen curvature.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `children (required)` | `ReactNode` |  | The content to display inside the CRT monitor |
+| `curvature` | `boolean` | `true` | Enable screen curvature effect |
+| `flicker` | `boolean` | `false` | Enable flicker effect |
+| `glowIntensity` | `number` | `0.5` | Intensity of the glow effect (0-1) |
+| `phosphor` | `CRTPhosphor` | `green` | CRT monitor color scheme |
+| `scanlines` | `boolean` | `true` | Enable scanline effect |
+| `sx` | `ThemeUICSSObject` |  | Theme UI style object applied to the root element. |
+
+### Terminal
+
+Terminal component that mimics the old command-line terminals.
+
+```tsx
+<Terminal prompt="$" />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `autoFocus` | `boolean` | `true` | Whether the input takes focus when the terminal mounts. |
+| `getCurrentText` | `((text: string) => void)` |  | A callback function that is invoked whenever the input text changes. The current text in the input is passed as an argument. @example (text) => console.log(`Current text: ${text}`) |
+| `inputLabel` | `string` | `Terminal input` | The accessible name of the command input. |
+| `onCommandSubmit` | `((command: string) => string \| void \| string[])` |  | A callback function that is invoked when a command is submitted by the user. The entered command is passed as an argument. If a string or string array is returned, it is appended to the terminal history as output, so you can display command results. Returning nothing adds no output. Without this prop the terminal echoes the command. @example (cmd) => `Result for: ${cmd}` |
+| `prompt` | `string` | `C:\>` | The prompt symbol displayed at the beginning of the terminal line. |
+| `sx` | `ThemeUICSSObject` |  | Theme UI style object applied to the root element. |
+
+### Pager
+
+A pager (beeper) display that cycles through a list of messages with
+PREV/NEXT buttons.
+
+```tsx
+<Pager
+  variant="terminal"
+  messages={['NEW MESSAGE', 'CALL HOME', 'MEETING @ 3PM']}
+/>
+// Localized
+<Pager
+  messages={mensajes}
+  prevLabel="◀ ANTERIOR"
+  nextLabel="SIGUIENTE ▶"
+  renderPageIndicator={(c, t) => `${c} de ${t}`}
+/>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `deviceLabel` | `ReactNode` | `RETROCOM-90` | The brand label shown above the screen. |
+| `messages (required)` | `string[]` |  | List of messages or notifications to be displayed on the pager screen. |
+| `nextLabel` | `ReactNode` | `NEXT ▶` | Content of the next-message button. Override for localization. |
+| `onButtonPress` | `((currentIndex: number) => void)` |  | Called with the index of the newly shown message after the PREV or NEXT button is pressed. |
+| `prevLabel` | `ReactNode` | `◀ PREV` | Content of the previous-message button. Override for localization. |
+| `renderPageIndicator` | `((current: number, total: number) => ReactNode)` | `(current, total) => `${current} / ${total}`` | Renders the page indicator from the current and total counts. Override for localization. |
+| `sx` | `ThemeUICSSObject` |  | Theme UI style object applied to the root element. |
+| `variant` | `PagerVariant` | `default` | The visual variant of the Pager. The case is always grey. The variant sets the screen colours. - default: Dark green screen with green text - terminal: Near-black screen with bright green text - retro: Navy screen with blue text - amber: Brown screen with amber text |
+
+### WordArt
+
+Decorative text in the style of 90s desktop publishing WordArt. Combine a
+color `variant` with an `artStyle` such as beveled, shadowed, outlined,
+pixelated or rainbow.
+
+```tsx
+// Beveled text
+<WordArt variant="primary" artStyle="beveled">
+	RETRO COMPUTING
+</WordArt>
+
+// Terminal-style text
+<WordArt variant="terminal" artStyle="outlined">
+	SYSTEM READY
+</WordArt>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `artStyle` | `WordArtStyle` | `classic` | The art style of the WordArt. - classic: Plain retro text - beveled: Raised 3D effect with borders - shadowed: Drop shadow effect - outlined: Outlined text with retro colors - retro3d: 3D text effect - pixelated: Bitmap-style text - rainbow: Rainbow gradient - wavy: Wavy text transformation - curved: 3D perspective curved effect - arch: Arched text with each letter positioned on its own. Needs a string child and shapes the first 20 characters. - extruded: Thick 3D dimensional text with deep shadow layers - perspective: 3D perspective transformation - inflate: Inflated bubble-like effect `rainbow`, `wavy`, `curved`, `arch` and `extruded` have their own colours and ignore `variant`. |
+| `rotation` | `number` | `0` | The rotation of the WordArt in degrees. |
+| `size` | `WordArtSize` | `medium` | The size of the WordArt. |
+| `sx` | `ThemeUICSSObject` |  | Theme UI style object applied to the root element. |
+| `variant` | `WordArtVariant` | `primary` | The visual variant of the WordArt. - primary: Blue - secondary: Gray - success: Green - warning: Orange - retro: Rainbow colors - terminal: Green terminal text style |
+
+### Marquee
+
+Scrolls its children horizontally in a loop. The content is rendered twice
+so the loop has no gap, and the second copy is hidden from assistive
+technology. With `prefers-reduced-motion` the text stays still and the
+marquee scrolls by hand instead.
+
+```tsx
+<Marquee size="large" color="#ffffff" speed="10s">
+	Hello World!
+</Marquee>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `color` | `string` | `#000000` | The text color of the Marquee. Accepts any CSS color. |
+| `gap` | `string` | `1rem` | Space between the two copies of the content, as a CSS length. |
+| `pauseOnHover` | `boolean` | `false` | If true, the Marquee pauses while it is hovered or holds keyboard focus. |
+| `size` | `MarqueeSize` | `medium` | The size of the Marquee. |
+| `speed` | `string` | `10s` | The duration of one full scroll as a CSS time value. A lower value scrolls faster. |
+| `sx` | `ThemeUICSSObject` |  | Theme UI style object applied to the root element. |
+
+### TypewriterText
+
+Types its text out one character at a time in a monospace font, with a
+blinking terminal cursor. The typing speed is configurable, and `repeat`
+erases the text and types it again. With `prefers-reduced-motion` the full
+text is shown at once and the cursor does not blink.
+
+```tsx
+// Basic typing effect
+<TypewriterText text="Hello, World!" />
+
+// Repeating with custom timing
+<TypewriterText
+  text="Welcome to the retro terminal..."
+  repeat
+  typingSpeed={80}
+  erasingSpeed={40}
+/>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `align` | `TextAlign` | `'left'` | The alignment of the Text. |
+| `bevel` | `boolean` | `false` | Add a two-step text shadow that makes the text look raised. |
+| `blink` | `boolean` | `false` | Make the Text blink once a second. It does not blink with `prefers-reduced-motion`. |
+| `color` | `Color` | `#000000` | The color of the text. |
+| `cursor` | `string` | `|` | The cursor character to display. |
+| `erasingSpeed` | `number` | `50` | The erasing speed in milliseconds. Determines how quickly the text is erased when repeating. |
+| `pauseDuration` | `number` | `2000` | Pause duration in milliseconds after typing is complete before erasing (when repeat is true). |
+| `repeat` | `boolean` | `false` | Repeatedly type the text. When true, text will be typed, paused, erased, and repeated. |
+| `restartPause` | `number` | `1000` | Pause duration in milliseconds after erasing is complete before starting again (when repeat is true). |
+| `showCursor` | `boolean` | `true` | Show a blinking cursor at the end of the text. |
+| `sx` | `ThemeUICSSObject` |  | Theme UI style object applied to the root element. Merged over the component's own font and white-space styles. |
+| `text (required)` | `string` |  | The text to be displayed as typewriter text. |
+| `typingSpeed` | `number` | `100` | The typing speed in milliseconds. Determines how quickly the text is typed. |
+| `variant` | `TextVariant` | `'paragraph'` | The variant of the Text. `h1` to `h6` render the matching heading element in bold. The other variants render a `p` and differ in font size. |
+
+### SevenSegmentDisplay
+
+A seven segment display component. Useful for displaying visitor counts, scores, etc.
+Does not use font files, so it is compatible with all browsers.
+
+```tsx
+<SevenSegmentDisplay value={1946} color="black" segmentThickness="none" />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `color` | `string` | `black` | The color of the seven segment display. Accepts any color from the library color scheme or a hex color. |
+| `digits` | `number` | `undefined` | Pad the whole-number part of the value with leading zeros up to this many digits. If the value has more digits than this, all digits render. |
+| `segmentThickness` | `"none" \| "thin" \| "thick"` | `none` | Extra thickness added to the segments as a border. |
+| `size` | `"small" \| "medium" \| "large"` | `medium` | The size of each digit: 16, 32 or 64 pixels wide and twice as tall. |
+| `sx` | `ThemeUICSSObject` |  | Theme UI style object applied to the root element. |
+| `value` | `number` | `0` | The value to display on the seven segment display. A negative value gets a minus sign and a fractional value gets a decimal point. Anything that is not a finite number shows as 0. |
+
+### StarField
+
+A starfield component used similarly to the `<Background />` component. It renders a `canvas` element that animates a starfield. It is recommended to wrap this component in a `<Container />` component.
+Since this component uses a canvas element, it is recommended to use this component sparingly.
+The canvas is decorative and hidden from assistive technology unless you pass
+`aria-label`, `aria-labelledby` or `role`. With
+`prefers-reduced-motion` the stars are drawn once and do not move.
+
+```tsx
+```tsx
+<Container sx={{ width: '100%', height: '500px', position: 'relative' }}>
+	<StarField />
+</Container>
+```
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `numStars` | `number` | `100` | The number of stars to render. Changing this or any other prop regenerates the stars. |
+| `size` | `number` | `2` | The width and height of each star in pixels. |
+| `speed` | `number` | `1` | The speed of the stars in pixels per frame. Each star moves at between 0.5 and 1.5 times this value. |
+| `starColor` | `Color` | `white` | The color of the stars. |
+| `style` | `CSSProperties` | `undefined` | Inline style for the canvas, merged over the default `width: 100%` and `height: 100%`. Used instead of the `sx` prop. |
+
+### MouseTrail
+
+A component that renders a trail of particles that follow the mouse cursor around the screen when the mouse is moved.
+Will render only inside of a container where the component is placed. For entire screen coverage, place inside of a root container.
+
+`IMPORTANT:` Make sure to set the parent container to `position: relative`.
+
+The trail is decorative: it ignores pointer events, is hidden from assistive
+technology and draws nothing with `prefers-reduced-motion`.
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `offset` | `{ x: number; y: number; }` | `{ x: 0, y: 0 }` | The offset of the particles from the mouse cursor. For example, if you want the particles to be at the bottom of the standard cursor, set offsetY to 15 and offsetX to 5. |
+| `particleColor` | `ColorGradients` | `rainbow` | The named palette the particle colors are picked from. |
+| `particleSize` | `number` | `5` | The base size of each particle in pixels. Particles vary between half and one and a half times this size. |
+| `sx` | `ThemeUICSSObject` |  | Theme UI style object applied to the root element. |
+
+### PixelatedImage
+
+A component that pixelates an image. The image is drawn on a canvas element resulting in a pixelated image.
+It is not a standard img element and does not support the same props.
+
+```tsx
+<PixelatedImage src="https://picsum.photos/id/91/600/600" blockSize={5} width={600} height={600} />
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `alt` | `string` | `undefined` | Text alternative for the image. Leave empty for decorative images. |
+| `blockSize` | `number` | `20` | The size of the pixelation blocks as a percentage of the image dimensions. A higher value results in a image with more pixels (higher resolution). Recommended range: 1 to 50. |
+| `height` | `number` | `600` | The height of the image. You have to explicitly set this value since it controls the canvas height. |
+| `src (required)` | `string` |  | The image source. It is loaded with `crossOrigin="anonymous"`, so an image from another origin needs CORS headers or it will not be drawn. |
+| `style` | `CSSProperties` | `undefined` | The style of the image. Used instead of the `sx` prop. |
+| `width` | `number` | `600` | The width of the image. You have to explicitly set this value since it controls the canvas width. |
+
+### Background
+
+The Background component is used to display a background.
+It can be used to display a background image or a background color.
+It accepts `children` prop that will be displayed on top of the background.
+Background will take the full width and height of its parent.
+
+```tsx
+<Background color="darkseagreen" backgroundImage="/images/background.jpg" backgroundRepeat="no-repeat" backgroundSize="cover" backgroundPosition="center center">
+	<Container>
+		<Text>Hello World</Text>
+	</Container>
+</Background>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `backgroundImage` | `string` |  | URL of the background image. The image stays fixed to the viewport while the content scrolls. |
+| `backgroundPosition` | `"inherit" \| "initial" \| "unset" \| "left top" \| "left center" \| "left bottom" \| "right top" \| "right center" \| "right bottom" \| "center top" \| "center center" \| "center bottom"` |  | The background position property of the Background. |
+| `backgroundRepeat` | `"inherit" \| "initial" \| "unset" \| "repeat" \| "no-repeat" \| "repeat-x" \| "repeat-y"` |  | The background repeat property of the Background. |
+| `backgroundSize` | `"inherit" \| "initial" \| "unset" \| "auto" \| "cover" \| "contain"` |  | The background size property of the Background. |
+| `color` | `Color` | `#000000` | The background color of the Background. Accepts any CSS color. |
+| `sx` | `ThemeUICSSObject` |  | Theme UI style object applied to the root element. |
+
+### Text
+
+Text with different variants. Used instead of HTML tags. Has bevel and blink effects.
+Each variant has a fixed font size. Use `paragraph` variant for generic text blocks.
+
+You can target the `Text` component with the global class `.text-root` in order to change the font family.
+
+```tsx
+<Text variant="h1">
+	Heading 1
+</Text>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `align` | `TextAlign` | `left` | The alignment of the Text. |
+| `bevel` | `boolean` | `false` | Add a two-step text shadow that makes the text look raised. |
+| `blink` | `boolean` | `false` | Make the Text blink once a second. It does not blink with `prefers-reduced-motion`. |
+| `color` | `TextColor` | `#000000` | The color of the Text. Supports css color property and theme colors from library. Colors included in theme are: `primary`, `secondary`, `success`, `error`, `warn`, `greyscale` and `rainbow`. |
+| `sx` | `ThemeUICSSObject` |  | Theme UI style object applied to the root element. |
+| `variant` | `TextVariant` | `paragraph` | The variant of the Text. `h1` to `h6` render the matching heading element in bold. The other variants render a `p` and differ in font size. |

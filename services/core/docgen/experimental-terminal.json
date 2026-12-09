@@ -1,0 +1,234 @@
+{
+  "components": {
+    "experimental-terminal": {
+      "id": "experimental-terminal",
+      "path": "./src/components/terminal/__stories__/Terminal.stories.tsx",
+      "name": "Terminal",
+      "description": "Terminal component that mimics the old command-line terminals.",
+      "jsDocTags": {
+        "example": [
+          "<Terminal prompt=\"$\" />"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Terminal",
+        "exportName": "Terminal",
+        "filePath": "src/components/terminal/index.tsx",
+        "props": {
+          "prompt": {
+            "name": "prompt",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The prompt symbol displayed at the beginning of the terminal line.",
+            "defaultValue": {
+              "value": "'C:\\\\>'"
+            },
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "onCommandSubmit": {
+            "name": "onCommandSubmit",
+            "required": false,
+            "type": {
+              "name": "(command: string) => string | void | string[]"
+            },
+            "description": "A callback function that is invoked when a command is submitted by the user.\nThe entered command is passed as an argument.\n\nIf a string or string array is returned, it is appended to the terminal\nhistory as output, so you can display command results. Returning nothing\nadds no output. Without this prop the terminal echoes the command.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object applied to the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "getCurrentText": {
+            "name": "getCurrentText",
+            "required": false,
+            "type": {
+              "name": "(text: string) => void"
+            },
+            "description": "A callback function that is invoked whenever the input text changes.\nThe current text in the input is passed as an argument.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "autoFocus": {
+            "name": "autoFocus",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the input takes focus when the terminal mounts.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/terminal/Terminal.tsx"
+              }
+            ]
+          },
+          "inputLabel": {
+            "name": "inputLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The accessible name of the command input.",
+            "defaultValue": {
+              "value": "'Terminal input'"
+            },
+            "parent": {
+              "name": "TerminalProps",
+              "fileName": "src/components/terminal/Terminal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TerminalProps",
+                "fileName": "src/components/terminal/Terminal.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "prompt": {
+          "name": "prompt",
+          "description": "The prompt symbol displayed at the beginning of the terminal line.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'C:\\\\>'"
+            }
+          }
+        },
+        "onCommandSubmit": {
+          "name": "onCommandSubmit",
+          "description": "A callback function that is invoked when a command is submitted by the user.\nThe entered command is passed as an argument.\n\nIf a string or string array is returned, it is appended to the terminal\nhistory as output, so you can display command results. Returning nothing\nadds no output. Without this prop the terminal echoes the command.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(command: string) => string | void | string[]"
+          },
+          "table": {
+            "type": {
+              "summary": "(command: string) => string | void | string[]"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object applied to the root element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        },
+        "getCurrentText": {
+          "name": "getCurrentText",
+          "description": "A callback function that is invoked whenever the input text changes.\nThe current text in the input is passed as an argument.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(text: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(text: string) => void"
+            }
+          }
+        },
+        "autoFocus": {
+          "name": "autoFocus",
+          "description": "Whether the input takes focus when the terminal mounts.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "inputLabel": {
+          "name": "inputLabel",
+          "description": "The accessible name of the command input.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Terminal input'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

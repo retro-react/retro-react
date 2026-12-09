@@ -1,0 +1,211 @@
+{
+  "components": {
+    "components-divider": {
+      "id": "components-divider",
+      "path": "./src/components/divider/__stories__/Divider.stories.tsx",
+      "name": "Divider",
+      "description": "A divider between sections. It is an etched line by default and a solid or\ngradient bar when the `color` prop is set.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "Divider",
+        "exportName": "Divider",
+        "filePath": "src/components/divider/index.tsx",
+        "props": {
+          "orientation": {
+            "name": "orientation",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"vertical\" | \"horizontal\"",
+              "value": [
+                {
+                  "value": "\"vertical\""
+                },
+                {
+                  "value": "\"horizontal\""
+                }
+              ]
+            },
+            "description": "The orientation of the divider.",
+            "defaultValue": {
+              "value": "'horizontal'"
+            },
+            "parent": {
+              "name": "DividerProps",
+              "fileName": "src/components/divider/Divider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividerProps",
+                "fileName": "src/components/divider/Divider.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"rainbow\" | \"neon\" | \"pastel\" | \"grayscale\" | \"retro\" | \"primary\" | \"secondary\"",
+              "value": [
+                {
+                  "value": "\"rainbow\""
+                },
+                {
+                  "value": "\"neon\""
+                },
+                {
+                  "value": "\"pastel\""
+                },
+                {
+                  "value": "\"grayscale\""
+                },
+                {
+                  "value": "\"retro\""
+                },
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                }
+              ]
+            },
+            "description": "The color of the divider. Without it the divider is the etched line\nWindows draws between groups of controls: a grey line with a white one\nbeside it. With it the divider is a 2px bar in that color or gradient.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DividerProps",
+              "fileName": "src/components/divider/Divider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividerProps",
+                "fileName": "src/components/divider/Divider.tsx"
+              }
+            ]
+          },
+          "flexItem": {
+            "name": "flexItem",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the divider should be a flex item. If `true`, the divider will fit to the width of its container and will not be full width.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DividerProps",
+              "fileName": "src/components/divider/Divider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividerProps",
+                "fileName": "src/components/divider/Divider.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object. Applied after the component's own styles.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DividerProps",
+              "fileName": "src/components/divider/Divider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DividerProps",
+                "fileName": "src/components/divider/Divider.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "orientation": {
+          "name": "orientation",
+          "description": "The orientation of the divider.",
+          "type": {
+            "required": false,
+            "raw": "\"vertical\" | \"horizontal\"",
+            "name": "enum",
+            "value": [
+              "vertical",
+              "horizontal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"vertical\" | \"horizontal\""
+            },
+            "defaultValue": {
+              "summary": "'horizontal'"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The color of the divider. Without it the divider is the etched line\nWindows draws between groups of controls: a grey line with a white one\nbeside it. With it the divider is a 2px bar in that color or gradient.",
+          "type": {
+            "required": false,
+            "raw": "\"rainbow\" | \"neon\" | \"pastel\" | \"grayscale\" | \"retro\" | \"primary\" | \"secondary\"",
+            "name": "enum",
+            "value": [
+              "rainbow",
+              "neon",
+              "pastel",
+              "grayscale",
+              "retro",
+              "primary",
+              "secondary"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"rainbow\" | \"neon\" | \"pastel\" | \"grayscale\" | \"retro\" | \"primary\" | \"secondary\""
+            }
+          }
+        },
+        "flexItem": {
+          "name": "flexItem",
+          "description": "Whether the divider should be a flex item. If `true`, the divider will fit to the width of its container and will not be full width.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object. Applied after the component's own styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

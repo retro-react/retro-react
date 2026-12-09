@@ -1,0 +1,242 @@
+{
+  "components": {
+    "components-modal": {
+      "id": "components-modal",
+      "path": "./src/components/modal/__stories__/Modal.stories.tsx",
+      "name": "Modal",
+      "description": "Modals are used to display content in a layer above the app.\nThey are centered on the screen and can be triggered by a button.\n\nFocus moves into the Modal when it opens, Tab stays inside it and focus\nreturns to the previously focused element when it closes. Pressing\n`Escape` calls `onClose`.",
+      "jsDocTags": {
+        "example": [
+          "<Modal open={open} onClose={handleClose} title=\"Dialog\">\n\t\tContent\n</Modal>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Modal",
+        "exportName": "Modal",
+        "filePath": "src/components/modal/index.tsx",
+        "props": {
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The library color or hex color of the title bar.",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/modal/Modal.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the Modal is open or not.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/modal/Modal.tsx"
+              }
+            ]
+          },
+          "backdrop": {
+            "name": "backdrop",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Renders an invisible layer behind the Modal that blocks clicks on the\npage and asks to close when clicked. The page is not dimmed.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/modal/Modal.tsx"
+              }
+            ]
+          },
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The title of the modal (displayed in title bar).",
+            "defaultValue": {
+              "value": "'Dialog'"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/modal/Modal.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "(event: Event | MouseEvent<Element, MouseEvent> | KeyboardEvent) => void"
+            },
+            "description": "Called when the Modal asks to close: on Escape, on the title bar close\nbutton and on a backdrop click. The Modal does not close itself, so set\n`open` to `false` here.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/modal/Modal.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/modal/Modal.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "color": {
+          "name": "color",
+          "description": "The library color or hex color of the title bar.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Whether the Modal is open or not.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "backdrop": {
+          "name": "backdrop",
+          "description": "Renders an invisible layer behind the Modal that blocks clicks on the\npage and asks to close when clicked. The page is not dimmed.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "title": {
+          "name": "title",
+          "description": "The title of the modal (displayed in title bar).",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Dialog'"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "Called when the Modal asks to close: on Escape, on the title bar close\nbutton and on a backdrop click. The Modal does not close itself, so set\n`open` to `false` here.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(event: Event | MouseEvent<Element, MouseEvent> | KeyboardEvent) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(event: Event | MouseEvent<Element, MouseEvent> | KeyboardEvent) => void"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

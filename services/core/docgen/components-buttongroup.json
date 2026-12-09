@@ -1,0 +1,147 @@
+{
+  "components": {
+    "components-buttongroup": {
+      "id": "components-buttongroup",
+      "path": "./src/components/buttongroup/__stories__/ButtonGroup.stories.tsx",
+      "name": "ButtonGroup",
+      "description": "ButtonGroup is a component used to group related buttons.\nIt's recommended to pass Button components as children.\nArrow Left and Arrow Right move focus between the enabled buttons.",
+      "jsDocTags": {
+        "example": [
+          "<ButtonGroup>\n\t<Button variant=\"success\">Submit</Button>\n\t<Button variant=\"primary\">Cancel</Button>\n</ButtonGroup>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ButtonGroup",
+        "exportName": "ButtonGroup",
+        "filePath": "src/components/buttongroup/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The children of the ButtonGroup, ideally Button components.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/buttongroup/ButtonGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonGroupProps",
+                "fileName": "src/components/buttongroup/ButtonGroup.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "The size of the Buttons in the ButtonGroup. It replaces the `size` of\neach Button child.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/buttongroup/ButtonGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonGroupProps",
+                "fileName": "src/components/buttongroup/ButtonGroup.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ButtonGroupProps",
+              "fileName": "src/components/buttongroup/ButtonGroup.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonGroupProps",
+                "fileName": "src/components/buttongroup/ButtonGroup.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The children of the ButtonGroup, ideally Button components.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the Buttons in the ButtonGroup. It replaces the `size` of\neach Button child.",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

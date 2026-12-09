@@ -1,0 +1,18 @@
+{
+  "components": {
+    "css-select--docs": {
+      "id": "css-select--docs",
+      "name": "css-select--docs",
+      "docs": {
+        "css-select--docs": {
+          "id": "css-select--docs",
+          "name": "Docs",
+          "path": "./src/components/select/__stories__/Select.mdx",
+          "title": "CSS/Select",
+          "content": "import {\n\tHeading,\n\tMarkdown,\n\tMeta,\n\tSource,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\n\n<Meta title=\"CSS/Select\" />\n\n## Select CSS\n\n<Markdown>\n{`\nTarget these class names from the sx prop or from your own stylesheet.\n\n| Class name            | Description                          |\n| --------------------- | ------------------------------------ |\n| 'select-root'         | The root element of the select       |\n| 'select-label'        | The label element of the select      |\n| 'select-input'        | The input element of the select      |\n| 'select-clear-button' | The button that clears the selection |\n| 'select-error'        | The error message below the select   |\n\n`}\n\n</Markdown>\n\n## Examples\n\n<Source\n\tdark\n\tlanguage=\"tsx\"\n\tcode={`\n    <Select \n    sx={{\n      '& .select-input': {\n        backgroundColor: 'red',\n        color: 'blue',\n      },\n    }}\n    >\n    ...\n</Select>\n  `}\n/>\n",
+          "summary": "## Select CSS ## Examples"
+        }
+      }
+    }
+  }
+}

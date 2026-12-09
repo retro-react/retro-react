@@ -1,0 +1,387 @@
+{
+  "components": {
+    "components-text": {
+      "id": "components-text",
+      "path": "./src/components/text/__stories__/Text.stories.tsx",
+      "name": "Text",
+      "description": "Text with different variants. Used instead of HTML tags. Has bevel and blink effects.\nEach variant has a fixed font size. Use `paragraph` variant for generic text blocks.\n\nYou can target the `Text` component with the global class `.text-root` in order to change the font family.",
+      "jsDocTags": {
+        "example": [
+          "<Text variant=\"h1\">\n\tHeading 1\n</Text>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Text",
+        "exportName": "Text",
+        "filePath": "src/components/text/index.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"body1\" | \"body2\" | \"paragraph\" | \"small\"",
+              "value": [
+                {
+                  "value": "\"h1\""
+                },
+                {
+                  "value": "\"h2\""
+                },
+                {
+                  "value": "\"h3\""
+                },
+                {
+                  "value": "\"h4\""
+                },
+                {
+                  "value": "\"h5\""
+                },
+                {
+                  "value": "\"h6\""
+                },
+                {
+                  "value": "\"body1\""
+                },
+                {
+                  "value": "\"body2\""
+                },
+                {
+                  "value": "\"paragraph\""
+                },
+                {
+                  "value": "\"small\""
+                }
+              ]
+            },
+            "description": "The variant of the Text. `h1` to `h6` render the matching heading\nelement in bold. The other variants render a `p` and differ in font size.",
+            "defaultValue": {
+              "value": "'paragraph'"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/text/Text.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "TextColor"
+            },
+            "description": "The color of the Text. Supports css color property and theme colors from library.\nColors included in theme are: `primary`, `secondary`, `success`, `error`, `warn`, `greyscale` and `rainbow`.",
+            "defaultValue": {
+              "value": "'#000000'"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/text/Text.tsx"
+              }
+            ]
+          },
+          "bevel": {
+            "name": "bevel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Add a two-step text shadow that makes the text look raised.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/text/Text.tsx"
+              }
+            ]
+          },
+          "blink": {
+            "name": "blink",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Make the Text blink once a second. It does not blink with\n`prefers-reduced-motion`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/text/Text.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"-khtml-center\" | \"-khtml-left\" | \"-khtml-right\" | \"-moz-center\" | \"-moz-initial\" | \"-moz-left\" | \"-moz-right\" | \"-webkit-center\" | \"-webkit-left\" | \"-webkit-match-parent\" | \"-webkit-right\" | \"center\" | \"end\" | \"inherit\" | \"initial\" | \"justify\" | \"left\" | \"match-parent\" | \"revert\" | \"revert-layer\" | \"right\" | \"start\" | \"unset\"",
+              "value": [
+                {
+                  "value": "\"-khtml-center\""
+                },
+                {
+                  "value": "\"-khtml-left\""
+                },
+                {
+                  "value": "\"-khtml-right\""
+                },
+                {
+                  "value": "\"-moz-center\""
+                },
+                {
+                  "value": "\"-moz-initial\""
+                },
+                {
+                  "value": "\"-moz-left\""
+                },
+                {
+                  "value": "\"-moz-right\""
+                },
+                {
+                  "value": "\"-webkit-center\""
+                },
+                {
+                  "value": "\"-webkit-left\""
+                },
+                {
+                  "value": "\"-webkit-match-parent\""
+                },
+                {
+                  "value": "\"-webkit-right\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"inherit\""
+                },
+                {
+                  "value": "\"initial\""
+                },
+                {
+                  "value": "\"justify\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"match-parent\""
+                },
+                {
+                  "value": "\"revert\""
+                },
+                {
+                  "value": "\"revert-layer\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"unset\""
+                }
+              ]
+            },
+            "description": "The alignment of the Text.",
+            "defaultValue": {
+              "value": "'left'"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/text/Text.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object applied to the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/text/Text.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "The variant of the Text. `h1` to `h6` render the matching heading\nelement in bold. The other variants render a `p` and differ in font size.",
+          "type": {
+            "required": false,
+            "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"body1\" | \"body2\" | \"paragraph\" | \"small\"",
+            "name": "enum",
+            "value": [
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "h5",
+              "h6",
+              "body1",
+              "body2",
+              "paragraph",
+              "small"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"body1\" | \"body2\" | \"paragraph\" | \"small\""
+            },
+            "defaultValue": {
+              "summary": "'paragraph'"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The color of the Text. Supports css color property and theme colors from library.\nColors included in theme are: `primary`, `secondary`, `success`, `error`, `warn`, `greyscale` and `rainbow`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "TextColor"
+          },
+          "table": {
+            "type": {
+              "summary": "TextColor"
+            },
+            "defaultValue": {
+              "summary": "'#000000'"
+            }
+          }
+        },
+        "bevel": {
+          "name": "bevel",
+          "description": "Add a two-step text shadow that makes the text look raised.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "blink": {
+          "name": "blink",
+          "description": "Make the Text blink once a second. It does not blink with\n`prefers-reduced-motion`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "The alignment of the Text.",
+          "type": {
+            "required": false,
+            "raw": "\"-khtml-center\" | \"-khtml-left\" | \"-khtml-right\" | \"-moz-center\" | \"-moz-initial\" | \"-moz-left\" | \"-moz-right\" | \"-webkit-center\" | \"-webkit-left\" | \"-webkit-match-parent\" | \"-webkit-right\" | \"center\" | \"end\" | \"inherit\" | \"initial\" | \"justify\" | \"left\" | \"match-parent\" | \"revert\" | \"revert-layer\" | \"right\" | \"start\" | \"unset\"",
+            "name": "enum",
+            "value": [
+              "-khtml-center",
+              "-khtml-left",
+              "-khtml-right",
+              "-moz-center",
+              "-moz-initial",
+              "-moz-left",
+              "-moz-right",
+              "-webkit-center",
+              "-webkit-left",
+              "-webkit-match-parent",
+              "-webkit-right",
+              "center",
+              "end",
+              "inherit",
+              "initial",
+              "justify",
+              "left",
+              "match-parent",
+              "revert",
+              "revert-layer",
+              "right",
+              "start",
+              "unset"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"-khtml-center\" | \"-khtml-left\" | \"-khtml-right\" | \"-moz-center\" | \"-moz-initial\" | \"-moz-left\" | \"-moz-right\" | \"-webkit-center\" | \"-webkit-left\" | \"-webkit-match-parent\" | \"-webkit-right\" | \"center\" | \"end\" | \"inherit\" | \"initial\" | \"justify\" | \"left\" | \"match-parent\" | \"revert\" | \"revert-layer\" | \"right\" | \"start\" | \"unset\""
+            },
+            "defaultValue": {
+              "summary": "'left'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object applied to the root element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "components": {
+    "components-groupbox": {
+      "id": "components-groupbox",
+      "path": "./src/components/groupbox/__stories__/GroupBox.stories.tsx",
+      "name": "GroupBox",
+      "description": "An etched frame with a caption, used to group related controls in a\ndialog. It has no background of its own and shows the surface behind it.",
+      "jsDocTags": {
+        "example": [
+          "<GroupBox label=\"Wallpaper\">\n\t<Radio name=\"wallpaper\" label=\"Tile\" />\n\t<Radio name=\"wallpaper\" label=\"Center\" />\n</GroupBox>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "GroupBox",
+        "exportName": "GroupBox",
+        "filePath": "src/components/groupbox/index.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Caption that sits on the top edge of the frame. Rendered as the\nfieldset's `legend`, so it also names the group for assistive tech.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "GroupBoxProps",
+              "fileName": "src/components/groupbox/GroupBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupBoxProps",
+                "fileName": "src/components/groupbox/GroupBox.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables every form control inside the group and greys out the label.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "GroupBoxProps",
+              "fileName": "src/components/groupbox/GroupBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupBoxProps",
+                "fileName": "src/components/groupbox/GroupBox.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "GroupBoxProps",
+              "fileName": "src/components/groupbox/GroupBox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupBoxProps",
+                "fileName": "src/components/groupbox/GroupBox.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "Caption that sits on the top edge of the frame. Rendered as the\nfieldset's `legend`, so it also names the group for assistive tech.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables every form control inside the group and greys out the label.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

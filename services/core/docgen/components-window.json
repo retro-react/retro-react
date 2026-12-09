@@ -1,0 +1,854 @@
+{
+  "components": {
+    "components-window": {
+      "id": "components-window",
+      "path": "./src/components/window/__stories__/Window.stories.tsx",
+      "name": "Window",
+      "description": "A Windows 95 style window with a title bar. It can be dragged by the title\nbar, resized from the bottom-right corner and closed with its close button\nor Escape. Position, size and active state each work controlled or\nuncontrolled.",
+      "jsDocTags": {
+        "example": [
+          "<Window title=\"Notepad\" defaultPosition={{ x: 80, y: 60 }} onClose={close}>\n\tWindow content\n</Window>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Window",
+        "exportName": "Window",
+        "filePath": "src/components/window/index.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The title shown in the title bar.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Optional icon rendered to the left of the title.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Title bar background color when the window is active.",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "defaultPosition": {
+            "name": "defaultPosition",
+            "required": false,
+            "type": {
+              "name": "WindowPosition"
+            },
+            "description": "Initial position when uncontrolled. Only read on first render.",
+            "defaultValue": {
+              "value": "{ x: 40, y: 40 }"
+            },
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "WindowPosition"
+            },
+            "description": "Controlled window position.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "onPositionChange": {
+            "name": "onPositionChange",
+            "required": false,
+            "type": {
+              "name": "(position: WindowPosition) => void"
+            },
+            "description": "Fires when the user drags the window.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "defaultSize": {
+            "name": "defaultSize",
+            "required": false,
+            "type": {
+              "name": "WindowSize"
+            },
+            "description": "Initial size when uncontrolled and resizable.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "WindowSize"
+            },
+            "description": "Controlled window size. Requires `resizable` and `onSizeChange`.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "onSizeChange": {
+            "name": "onSizeChange",
+            "required": false,
+            "type": {
+              "name": "(size: WindowSize) => void"
+            },
+            "description": "Fires when the user resizes the window.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "minSize": {
+            "name": "minSize",
+            "required": false,
+            "type": {
+              "name": "WindowSize"
+            },
+            "description": "Smallest size the window can be resized to.",
+            "defaultValue": {
+              "value": "{ width: 160, height: 80 }"
+            },
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "maxSize": {
+            "name": "maxSize",
+            "required": false,
+            "type": {
+              "name": "WindowSize"
+            },
+            "description": "Largest size the window can be resized to.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "bounds": {
+            "name": "bounds",
+            "required": false,
+            "type": {
+              "name": "WindowBounds | undefined"
+            },
+            "description": "Constrain dragging.\n- `'viewport'` keeps the window inside the browser viewport.\n- `'parent'` keeps the window inside its offset parent.\n- `false` disables clamping.",
+            "defaultValue": {
+              "value": "'viewport'"
+            },
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "draggable": {
+            "name": "draggable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Allow dragging the window by its title bar.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "resizable": {
+            "name": "resizable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show a resize handle in the bottom-right corner.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "closable": {
+            "name": "closable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the close button in the title bar.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "onClose": {
+            "name": "onClose",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Fires when the user clicks the close button or presses Escape.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "active": {
+            "name": "active",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Marks the window as the active one. The title bar darkens and z-index\ndrops when inactive. Pass it to control the active state.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "defaultActive": {
+            "name": "defaultActive",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Initial active state when uncontrolled.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "onActivate": {
+            "name": "onActivate",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Fires when the user interacts with an inactive window.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "onDragStart": {
+            "name": "onDragStart",
+            "required": false,
+            "type": {
+              "name": "(position: WindowPosition) => void"
+            },
+            "description": "Fires when a drag gesture begins.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "onDragEnd": {
+            "name": "onDragEnd",
+            "required": false,
+            "type": {
+              "name": "(position: WindowPosition) => void"
+            },
+            "description": "Fires when a drag gesture ends.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "onResizeStart": {
+            "name": "onResizeStart",
+            "required": false,
+            "type": {
+              "name": "(size: WindowSize) => void"
+            },
+            "description": "Fires when a resize gesture begins.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "onResizeEnd": {
+            "name": "onResizeEnd",
+            "required": false,
+            "type": {
+              "name": "(size: WindowSize) => void"
+            },
+            "description": "Fires when a resize gesture ends.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "The title shown in the title bar.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Optional icon rendered to the left of the title.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Title bar background color when the window is active.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "defaultPosition": {
+          "name": "defaultPosition",
+          "description": "Initial position when uncontrolled. Only read on first render.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WindowPosition"
+          },
+          "table": {
+            "type": {
+              "summary": "WindowPosition"
+            },
+            "defaultValue": {
+              "summary": "{ x: 40, y: 40 }"
+            }
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "Controlled window position.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WindowPosition"
+          },
+          "table": {
+            "type": {
+              "summary": "WindowPosition"
+            }
+          }
+        },
+        "onPositionChange": {
+          "name": "onPositionChange",
+          "description": "Fires when the user drags the window.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(position: WindowPosition) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(position: WindowPosition) => void"
+            }
+          }
+        },
+        "defaultSize": {
+          "name": "defaultSize",
+          "description": "Initial size when uncontrolled and resizable.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WindowSize"
+          },
+          "table": {
+            "type": {
+              "summary": "WindowSize"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Controlled window size. Requires `resizable` and `onSizeChange`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WindowSize"
+          },
+          "table": {
+            "type": {
+              "summary": "WindowSize"
+            }
+          }
+        },
+        "onSizeChange": {
+          "name": "onSizeChange",
+          "description": "Fires when the user resizes the window.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(size: WindowSize) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(size: WindowSize) => void"
+            }
+          }
+        },
+        "minSize": {
+          "name": "minSize",
+          "description": "Smallest size the window can be resized to.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WindowSize"
+          },
+          "table": {
+            "type": {
+              "summary": "WindowSize"
+            },
+            "defaultValue": {
+              "summary": "{ width: 160, height: 80 }"
+            }
+          }
+        },
+        "maxSize": {
+          "name": "maxSize",
+          "description": "Largest size the window can be resized to.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WindowSize"
+          },
+          "table": {
+            "type": {
+              "summary": "WindowSize"
+            }
+          }
+        },
+        "bounds": {
+          "name": "bounds",
+          "description": "Constrain dragging.\n- `'viewport'` keeps the window inside the browser viewport.\n- `'parent'` keeps the window inside its offset parent.\n- `false` disables clamping.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WindowBounds | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "WindowBounds | undefined"
+            },
+            "defaultValue": {
+              "summary": "'viewport'"
+            }
+          }
+        },
+        "draggable": {
+          "name": "draggable",
+          "description": "Allow dragging the window by its title bar.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "resizable": {
+          "name": "resizable",
+          "description": "Show a resize handle in the bottom-right corner.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "closable": {
+          "name": "closable",
+          "description": "Show the close button in the title bar.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "onClose": {
+          "name": "onClose",
+          "description": "Fires when the user clicks the close button or presses Escape.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "active": {
+          "name": "active",
+          "description": "Marks the window as the active one. The title bar darkens and z-index\ndrops when inactive. Pass it to control the active state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultActive": {
+          "name": "defaultActive",
+          "description": "Initial active state when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "onActivate": {
+          "name": "onActivate",
+          "description": "Fires when the user interacts with an inactive window.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "onDragStart": {
+          "name": "onDragStart",
+          "description": "Fires when a drag gesture begins.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(position: WindowPosition) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(position: WindowPosition) => void"
+            }
+          }
+        },
+        "onDragEnd": {
+          "name": "onDragEnd",
+          "description": "Fires when a drag gesture ends.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(position: WindowPosition) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(position: WindowPosition) => void"
+            }
+          }
+        },
+        "onResizeStart": {
+          "name": "onResizeStart",
+          "description": "Fires when a resize gesture begins.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(size: WindowSize) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(size: WindowSize) => void"
+            }
+          }
+        },
+        "onResizeEnd": {
+          "name": "onResizeEnd",
+          "description": "Fires when a resize gesture ends.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(size: WindowSize) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(size: WindowSize) => void"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

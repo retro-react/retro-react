@@ -1,0 +1,480 @@
+{
+  "components": {
+    "forms-switch": {
+      "id": "forms-switch",
+      "path": "./src/components/switch/__stories__/Switch.stories.tsx",
+      "name": "Switch",
+      "description": "Switches are used to toggle between two states. The ref, `id`,\n`className` and any extra props go to the root `label`. The native\ncheckbox inside it has `role=\"switch\"`.",
+      "jsDocTags": {
+        "example": [
+          "<Switch toggled={toggled} onChange={handleToggle} />"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Switch",
+        "exportName": "Switch",
+        "filePath": "src/components/switch/index.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"rounded\" | \"square\"",
+              "value": [
+                {
+                  "value": "\"rounded\""
+                },
+                {
+                  "value": "\"square\""
+                }
+              ]
+            },
+            "description": "The variant of the Switch.",
+            "defaultValue": {
+              "value": "'square'"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/switch/Switch.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "\nThe size of the Switch.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/switch/Switch.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warn\""
+                },
+                {
+                  "value": "\"greyscale\""
+                }
+              ]
+            },
+            "description": "\nThe color of the Switch.",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/switch/Switch.tsx"
+              }
+            ]
+          },
+          "toggled": {
+            "name": "toggled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "\nThe controlled state of the Switch.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/switch/Switch.tsx"
+              }
+            ]
+          },
+          "defaultToggled": {
+            "name": "defaultToggled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "\nThe initial state of the Switch when uncontrolled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/switch/Switch.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Is the Switch disabled?",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/switch/Switch.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "ChangeEventHandler<HTMLInputElement, Element>"
+            },
+            "description": "\nThe onChange event handler of the Switch.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/switch/Switch.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The name of the underlying input, forwarded for form usage.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/switch/Switch.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The value of the underlying input, forwarded for form usage.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/switch/Switch.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The accessible label of the Switch.",
+            "defaultValue": {
+              "value": "'Toggle switch'"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/switch/Switch.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties, applied to the root label.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SwitchProps",
+              "fileName": "src/components/switch/Switch.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SwitchProps",
+                "fileName": "src/components/switch/Switch.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "The variant of the Switch.",
+          "type": {
+            "required": false,
+            "raw": "\"rounded\" | \"square\"",
+            "name": "enum",
+            "value": [
+              "rounded",
+              "square"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"rounded\" | \"square\""
+            },
+            "defaultValue": {
+              "summary": "'square'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "\nThe size of the Switch.",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "\nThe color of the Switch.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "success",
+              "error",
+              "warn",
+              "greyscale"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\""
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "toggled": {
+          "name": "toggled",
+          "description": "\nThe controlled state of the Switch.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultToggled": {
+          "name": "defaultToggled",
+          "description": "\nThe initial state of the Switch when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Is the Switch disabled?",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "\nThe onChange event handler of the Switch.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ChangeEventHandler<HTMLInputElement, Element>"
+          },
+          "table": {
+            "type": {
+              "summary": "ChangeEventHandler<HTMLInputElement, Element>"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The name of the underlying input, forwarded for form usage.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The value of the underlying input, forwarded for form usage.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "The accessible label of the Switch.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Toggle switch'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties, applied to the root label.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

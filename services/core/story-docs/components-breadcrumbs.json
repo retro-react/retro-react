@@ -1,0 +1,242 @@
+{
+  "components": {
+    "components-breadcrumbs": {
+      "id": "components-breadcrumbs",
+      "name": "Breadcrumbs",
+      "path": "./src/components/breadcrumbs/__stories__/Breadcrumbs.stories.tsx",
+      "import": "import { Breadcrumbs, ComputerIcon, DocumentIcon, FolderIcon, SettingsIcon } from 'retro-react';",
+      "stories": {
+        "components-breadcrumbs--default": {
+          "id": "components-breadcrumbs--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Breadcrumbs\n    items={[\n    \t{ text: 'Home', href: '#', icon: <ComputerIcon size={16} /> },\n    \t{ text: 'Products', href: '#', icon: <FolderIcon size={16} /> },\n    \t{ text: 'Software', href: '#', icon: <FolderIcon size={16} /> },\n    \t{ text: 'Utilities', active: true, icon: <SettingsIcon size={16} /> },\n    ]}\n    separator=\"arrow\"\n    showCopyButton\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Breadcrumbs",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n    \t{ text: 'Home', href: '#', icon: <ComputerIcon size={16} /> },\n    \t{ text: 'Products', href: '#', icon: <FolderIcon size={16} /> },\n    \t{ text: 'Software', href: '#', icon: <FolderIcon size={16} /> },\n    \t{ text: 'Utilities', active: true, icon: <SettingsIcon size={16} /> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "separator",
+              "text": "\n    separator=\"arrow\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCopyButton",
+              "text": "\n    showCopyButton",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "separator",
+                "showCopyButton"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-breadcrumbs--separators": {
+          "id": "components-breadcrumbs--separators",
+          "name": "Separators",
+          "snippet": "const Separators = () => <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n\t<Breadcrumbs\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}\n\t  separator=\"arrow\"\n\t/>\n\t<Breadcrumbs\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}\n\t  separator=\"backslash\"\n\t/>\n\t<Breadcrumbs\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}\n\t  separator=\"dot\"\n\t/>\n\t<Breadcrumbs\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}\n\t  separator=\"pipe\"\n\t/>\n</div>;",
+          "template": [
+            "const Separators = () => <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n\t<Breadcrumbs",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "separator",
+                "items"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t  separator=\"arrow\"\n\t/>\n\t<Breadcrumbs",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "separator",
+                "items"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t  separator=\"backslash\"\n\t/>\n\t<Breadcrumbs",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "separator",
+                "items"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t  separator=\"dot\"\n\t/>\n\t<Breadcrumbs",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "separator",
+                "items"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t  separator=\"pipe\"\n\t/>\n</div>;"
+          ]
+        },
+        "components-breadcrumbs--file-path": {
+          "id": "components-breadcrumbs--file-path",
+          "name": "File Path",
+          "snippet": "const FilePath = () => (\n  <Breadcrumbs\n    items={[\n    \t{ text: 'C:\\\\', href: '#', icon: <ComputerIcon size={16} /> },\n    \t{ text: 'Windows', href: '#', icon: <FolderIcon size={16} /> },\n    \t{ text: 'System32', href: '#', icon: <FolderIcon size={16} /> },\n    \t{ text: 'drivers', active: true, icon: <FolderIcon size={16} /> },\n    ]}\n    separator=\"backslash\"\n    showCopyButton\n  />\n);",
+          "template": [
+            "const FilePath = () => (\n  <Breadcrumbs",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n    \t{ text: 'C:\\\\', href: '#', icon: <ComputerIcon size={16} /> },\n    \t{ text: 'Windows', href: '#', icon: <FolderIcon size={16} /> },\n    \t{ text: 'System32', href: '#', icon: <FolderIcon size={16} /> },\n    \t{ text: 'drivers', active: true, icon: <FolderIcon size={16} /> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "separator",
+              "text": "\n    separator=\"backslash\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "showCopyButton",
+              "text": "\n    showCopyButton",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "separator",
+                "showCopyButton"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-breadcrumbs--truncated": {
+          "id": "components-breadcrumbs--truncated",
+          "name": "Truncated",
+          "snippet": "const Truncated = () => (\n  <Breadcrumbs\n    items={[\n    \t{ text: 'Root', href: '#' },\n    \t{ text: 'Category', href: '#' },\n    \t{ text: 'Subcategory', href: '#' },\n    \t{ text: 'Section', href: '#' },\n    \t{ text: 'Subsection', href: '#' },\n    \t{ text: 'Current Page', active: true },\n    ]}\n    maxItems={4}\n    separator=\"arrow\"\n  />\n);",
+          "template": [
+            "const Truncated = () => (\n  <Breadcrumbs",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n    \t{ text: 'Root', href: '#' },\n    \t{ text: 'Category', href: '#' },\n    \t{ text: 'Subcategory', href: '#' },\n    \t{ text: 'Section', href: '#' },\n    \t{ text: 'Subsection', href: '#' },\n    \t{ text: 'Current Page', active: true },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "maxItems",
+              "text": "\n    maxItems={4}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "separator",
+              "text": "\n    separator=\"arrow\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "maxItems",
+                "separator"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-breadcrumbs--with-disabled-item": {
+          "id": "components-breadcrumbs--with-disabled-item",
+          "name": "With Disabled Item",
+          "snippet": "const WithDisabledItem = () => (\n  <Breadcrumbs\n    items={[\n    \t{ text: 'Home', href: '#', icon: <ComputerIcon size={16} /> },\n    \t{ text: 'Restricted', disabled: true, icon: <FolderIcon size={16} /> },\n    \t{ text: 'Documents', href: '#', icon: <FolderIcon size={16} /> },\n    \t{ text: 'Current', active: true, icon: <DocumentIcon size={16} /> },\n    ]}\n    separator=\"arrow\"\n  />\n);",
+          "template": [
+            "const WithDisabledItem = () => (\n  <Breadcrumbs",
+            {
+              "kind": "attr",
+              "arg": "items",
+              "text": "\n    items={[\n    \t{ text: 'Home', href: '#', icon: <ComputerIcon size={16} /> },\n    \t{ text: 'Restricted', disabled: true, icon: <FolderIcon size={16} /> },\n    \t{ text: 'Documents', href: '#', icon: <FolderIcon size={16} /> },\n    \t{ text: 'Current', active: true, icon: <DocumentIcon size={16} /> },\n    ]}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "separator",
+              "text": "\n    separator=\"arrow\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "items",
+                "separator"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

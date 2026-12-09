@@ -1,0 +1,276 @@
+{
+  "components": {
+    "components-drawer": {
+      "id": "components-drawer",
+      "path": "./src/components/drawer/__stories__/Drawer.stories.tsx",
+      "name": "Drawer",
+      "description": "A panel that slides in from the left or right edge of the screen.\n`isOpen` controls whether it is visible, and the Drawer calls `setIsOpen` to close itself.\n`direction` sets the side it slides in from.\n\nPressing `Escape` closes the Drawer.",
+      "jsDocTags": {
+        "example": [
+          "const [isOpen, setIsOpen] = useState(false);\n\n<Drawer isOpen={isOpen} setIsOpen={setIsOpen} direction=\"right\">\n    Drawer Content\n</Drawer>\n<button onClick={() => setIsOpen(true)}>Open Drawer</button>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Drawer",
+        "exportName": "Drawer",
+        "filePath": "src/components/drawer/Drawer.tsx",
+        "props": {
+          "isOpen": {
+            "name": "isOpen",
+            "required": true,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the drawer is visible or not.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "setIsOpen": {
+            "name": "setIsOpen",
+            "required": false,
+            "type": {
+              "name": "Dispatch<SetStateAction<boolean>>"
+            },
+            "description": "A function to set the visibility of the drawer.\nCompatible with `useState` setters.\n\nPrefer `onOpenChange` for non-`useState` integrations\n(Zustand, Redux, controlled parents). If both are provided, both run.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Callback fired when the drawer's open state should change.\nReceives the next open value.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "The direction from which the drawer will appear.",
+            "defaultValue": {
+              "value": "'right'"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\" | \"greyscale-dark\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warn\""
+                },
+                {
+                  "value": "\"greyscale\""
+                },
+                {
+                  "value": "\"greyscale-dark\""
+                }
+              ]
+            },
+            "description": "Background colour of the panel. Without it the Drawer is a grey\n`#c0c0c0` panel with black text.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/drawer/Drawer.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DrawerProps",
+              "fileName": "src/components/drawer/Drawer.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DrawerProps",
+                "fileName": "src/components/drawer/Drawer.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "isOpen": {
+          "name": "isOpen",
+          "description": "Whether the drawer is visible or not.",
+          "type": {
+            "required": true,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "setIsOpen": {
+          "name": "setIsOpen",
+          "description": "A function to set the visibility of the drawer.\nCompatible with `useState` setters.\n\nPrefer `onOpenChange` for non-`useState` integrations\n(Zustand, Redux, controlled parents). If both are provided, both run.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Dispatch<SetStateAction<boolean>>"
+          },
+          "table": {
+            "type": {
+              "summary": "Dispatch<SetStateAction<boolean>>"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Callback fired when the drawer's open state should change.\nReceives the next open value.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "direction": {
+          "name": "direction",
+          "description": "The direction from which the drawer will appear.",
+          "type": {
+            "required": false,
+            "raw": "\"left\" | \"right\"",
+            "name": "enum",
+            "value": [
+              "left",
+              "right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"left\" | \"right\""
+            },
+            "defaultValue": {
+              "summary": "'right'"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "Background colour of the panel. Without it the Drawer is a grey\n`#c0c0c0` panel with black text.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\" | \"greyscale-dark\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "success",
+              "error",
+              "warn",
+              "greyscale",
+              "greyscale-dark"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\" | \"greyscale-dark\""
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "components": {
+    "components-wordart": {
+      "id": "components-wordart",
+      "path": "./src/components/wordart/__stories__/WordArt.stories.tsx",
+      "name": "WordArt",
+      "description": "Decorative text in the style of 90s desktop publishing WordArt. Combine a\ncolor `variant` with an `artStyle` such as beveled, shadowed, outlined,\npixelated or rainbow.",
+      "jsDocTags": {
+        "example": [
+          "// Beveled text\n<WordArt variant=\"primary\" artStyle=\"beveled\">\n\tRETRO COMPUTING\n</WordArt>\n\n// Terminal-style text\n<WordArt variant=\"terminal\" artStyle=\"outlined\">\n\tSYSTEM READY\n</WordArt>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "WordArt",
+        "exportName": "WordArt",
+        "filePath": "src/components/wordart/index.tsx",
+        "props": {
+          "artStyle": {
+            "name": "artStyle",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"classic\" | \"beveled\" | \"shadowed\" | \"outlined\" | \"retro3d\" | \"pixelated\" | \"rainbow\" | \"wavy\" | \"curved\" | \"arch\" | \"extruded\" | \"perspective\" | \"inflate\"",
+              "value": [
+                {
+                  "value": "\"classic\""
+                },
+                {
+                  "value": "\"beveled\""
+                },
+                {
+                  "value": "\"shadowed\""
+                },
+                {
+                  "value": "\"outlined\""
+                },
+                {
+                  "value": "\"retro3d\""
+                },
+                {
+                  "value": "\"pixelated\""
+                },
+                {
+                  "value": "\"rainbow\""
+                },
+                {
+                  "value": "\"wavy\""
+                },
+                {
+                  "value": "\"curved\""
+                },
+                {
+                  "value": "\"arch\""
+                },
+                {
+                  "value": "\"extruded\""
+                },
+                {
+                  "value": "\"perspective\""
+                },
+                {
+                  "value": "\"inflate\""
+                }
+              ]
+            },
+            "description": "The art style of the WordArt.\n- classic: Plain retro text\n- beveled: Raised 3D effect with borders\n- shadowed: Drop shadow effect\n- outlined: Outlined text with retro colors\n- retro3d: 3D text effect\n- pixelated: Bitmap-style text\n- rainbow: Rainbow gradient\n- wavy: Wavy text transformation\n- curved: 3D perspective curved effect\n- arch: Arched text with each letter positioned on its own. Needs a\n  string child and shapes the first 20 characters.\n- extruded: Thick 3D dimensional text with deep shadow layers\n- perspective: 3D perspective transformation\n- inflate: Inflated bubble-like effect\n\n`rainbow`, `wavy`, `curved`, `arch` and `extruded` have their own colours\nand ignore `variant`.",
+            "defaultValue": {
+              "value": "'classic'"
+            },
+            "parent": {
+              "name": "WordArtProps",
+              "fileName": "src/components/wordart/WordArt.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WordArtProps",
+                "fileName": "src/components/wordart/WordArt.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"success\" | \"warning\" | \"retro\" | \"terminal\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"retro\""
+                },
+                {
+                  "value": "\"terminal\""
+                }
+              ]
+            },
+            "description": "The visual variant of the WordArt.\n- primary: Blue\n- secondary: Gray\n- success: Green\n- warning: Orange\n- retro: Rainbow colors\n- terminal: Green terminal text style",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "WordArtProps",
+              "fileName": "src/components/wordart/WordArt.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WordArtProps",
+                "fileName": "src/components/wordart/WordArt.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\" | \"xlarge\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                },
+                {
+                  "value": "\"xlarge\""
+                }
+              ]
+            },
+            "description": "The size of the WordArt.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "WordArtProps",
+              "fileName": "src/components/wordart/WordArt.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WordArtProps",
+                "fileName": "src/components/wordart/WordArt.tsx"
+              }
+            ]
+          },
+          "rotation": {
+            "name": "rotation",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The rotation of the WordArt in degrees.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "WordArtProps",
+              "fileName": "src/components/wordart/WordArt.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WordArtProps",
+                "fileName": "src/components/wordart/WordArt.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object applied to the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WordArtProps",
+              "fileName": "src/components/wordart/WordArt.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WordArtProps",
+                "fileName": "src/components/wordart/WordArt.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "artStyle": {
+          "name": "artStyle",
+          "description": "The art style of the WordArt.\n- classic: Plain retro text\n- beveled: Raised 3D effect with borders\n- shadowed: Drop shadow effect\n- outlined: Outlined text with retro colors\n- retro3d: 3D text effect\n- pixelated: Bitmap-style text\n- rainbow: Rainbow gradient\n- wavy: Wavy text transformation\n- curved: 3D perspective curved effect\n- arch: Arched text with each letter positioned on its own. Needs a\n  string child and shapes the first 20 characters.\n- extruded: Thick 3D dimensional text with deep shadow layers\n- perspective: 3D perspective transformation\n- inflate: Inflated bubble-like effect\n\n`rainbow`, `wavy`, `curved`, `arch` and `extruded` have their own colours\nand ignore `variant`.",
+          "type": {
+            "required": false,
+            "raw": "\"classic\" | \"beveled\" | \"shadowed\" | \"outlined\" | \"retro3d\" | \"pixelated\" | \"rainbow\" | \"wavy\" | \"curved\" | \"arch\" | \"extruded\" | \"perspective\" | \"inflate\"",
+            "name": "enum",
+            "value": [
+              "classic",
+              "beveled",
+              "shadowed",
+              "outlined",
+              "retro3d",
+              "pixelated",
+              "rainbow",
+              "wavy",
+              "curved",
+              "arch",
+              "extruded",
+              "perspective",
+              "inflate"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"classic\" | \"beveled\" | \"shadowed\" | \"outlined\" | \"retro3d\" | \"pixelated\" | \"rainbow\" | \"wavy\" | \"curved\" | \"arch\" | \"extruded\" | \"perspective\" | \"inflate\""
+            },
+            "defaultValue": {
+              "summary": "'classic'"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The visual variant of the WordArt.\n- primary: Blue\n- secondary: Gray\n- success: Green\n- warning: Orange\n- retro: Rainbow colors\n- terminal: Green terminal text style",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"success\" | \"warning\" | \"retro\" | \"terminal\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "success",
+              "warning",
+              "retro",
+              "terminal"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"success\" | \"warning\" | \"retro\" | \"terminal\""
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the WordArt.",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\" | \"xlarge\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large",
+              "xlarge"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\" | \"xlarge\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "rotation": {
+          "name": "rotation",
+          "description": "The rotation of the WordArt in degrees.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object applied to the root element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

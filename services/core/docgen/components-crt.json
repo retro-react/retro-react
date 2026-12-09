@@ -1,0 +1,293 @@
+{
+  "components": {
+    "components-crt": {
+      "id": "components-crt",
+      "path": "./src/components/crt/__stories__/CRT.stories.tsx",
+      "name": "CRT",
+      "description": "Wraps its children in a CRT monitor effect with phosphor glow, scanlines\nand screen curvature.",
+      "jsDocTags": {},
+      "reactComponentMeta": {
+        "displayName": "CRT",
+        "exportName": "CRT",
+        "filePath": "src/components/crt/CRT.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The content to display inside the CRT monitor",
+            "defaultValue": null,
+            "parent": {
+              "name": "CRTProps",
+              "fileName": "src/components/crt/CRT.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CRTProps",
+                "fileName": "src/components/crt/CRT.tsx"
+              }
+            ]
+          },
+          "phosphor": {
+            "name": "phosphor",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"green\" | \"amber\" | \"white\" | \"blue\"",
+              "value": [
+                {
+                  "value": "\"green\""
+                },
+                {
+                  "value": "\"amber\""
+                },
+                {
+                  "value": "\"white\""
+                },
+                {
+                  "value": "\"blue\""
+                }
+              ]
+            },
+            "description": "CRT monitor color scheme",
+            "defaultValue": {
+              "value": "'green'"
+            },
+            "parent": {
+              "name": "CRTProps",
+              "fileName": "src/components/crt/CRT.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CRTProps",
+                "fileName": "src/components/crt/CRT.tsx"
+              }
+            ]
+          },
+          "scanlines": {
+            "name": "scanlines",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Enable scanline effect",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "CRTProps",
+              "fileName": "src/components/crt/CRT.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CRTProps",
+                "fileName": "src/components/crt/CRT.tsx"
+              }
+            ]
+          },
+          "curvature": {
+            "name": "curvature",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Enable screen curvature effect",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "CRTProps",
+              "fileName": "src/components/crt/CRT.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CRTProps",
+                "fileName": "src/components/crt/CRT.tsx"
+              }
+            ]
+          },
+          "flicker": {
+            "name": "flicker",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Enable flicker effect",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CRTProps",
+              "fileName": "src/components/crt/CRT.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CRTProps",
+                "fileName": "src/components/crt/CRT.tsx"
+              }
+            ]
+          },
+          "glowIntensity": {
+            "name": "glowIntensity",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Intensity of the glow effect (0-1)",
+            "defaultValue": {
+              "value": "0.5"
+            },
+            "parent": {
+              "name": "CRTProps",
+              "fileName": "src/components/crt/CRT.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CRTProps",
+                "fileName": "src/components/crt/CRT.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object applied to the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "CRTProps",
+              "fileName": "src/components/crt/CRT.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CRTProps",
+                "fileName": "src/components/crt/CRT.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The content to display inside the CRT monitor",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "phosphor": {
+          "name": "phosphor",
+          "description": "CRT monitor color scheme",
+          "type": {
+            "required": false,
+            "raw": "\"green\" | \"amber\" | \"white\" | \"blue\"",
+            "name": "enum",
+            "value": [
+              "green",
+              "amber",
+              "white",
+              "blue"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"green\" | \"amber\" | \"white\" | \"blue\""
+            },
+            "defaultValue": {
+              "summary": "'green'"
+            }
+          }
+        },
+        "scanlines": {
+          "name": "scanlines",
+          "description": "Enable scanline effect",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "curvature": {
+          "name": "curvature",
+          "description": "Enable screen curvature effect",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "flicker": {
+          "name": "flicker",
+          "description": "Enable flicker effect",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "glowIntensity": {
+          "name": "glowIntensity",
+          "description": "Intensity of the glow effect (0-1)",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0.5"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object applied to the root element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

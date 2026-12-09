@@ -1,0 +1,117 @@
+{
+  "components": {
+    "components-togglebuttongroup": {
+      "id": "components-togglebuttongroup",
+      "name": "ToggleButtonGroup",
+      "path": "./src/components/togglebutton/__stories__/ToggleButton.stories.tsx",
+      "import": "import { ToggleButton, ToggleButtonGroup } from 'retro-react';",
+      "stories": {
+        "components-togglebuttongroup--default": {
+          "id": "components-togglebuttongroup--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ToggleButtonGroup\n  size=\"medium\"\n  color=\"greyscale\"\n  multiple={false}\n>\n\t<ToggleButton value=\"left\">Left</ToggleButton>\n\t<ToggleButton value=\"center\">Center</ToggleButton>\n\t<ToggleButton value=\"right\">Right</ToggleButton>\n</ToggleButtonGroup>;",
+          "template": [
+            "const Default = () => <ToggleButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"medium\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n  color=\"greyscale\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "multiple",
+              "text": "\n  multiple={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "color",
+                "multiple",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n\t<ToggleButton value=\"left\">Left</ToggleButton>\n\t<ToggleButton value=\"center\">Center</ToggleButton>\n\t<ToggleButton value=\"right\">Right</ToggleButton>\n</ToggleButtonGroup>;"
+          ]
+        },
+        "components-togglebuttongroup--multiple": {
+          "id": "components-togglebuttongroup--multiple",
+          "name": "Multiple",
+          "snippet": "const Multiple = () => <ToggleButtonGroup\n  size=\"medium\"\n  color=\"primary\"\n  multiple\n>\n\t<ToggleButton value=\"bold\">B</ToggleButton>\n\t<ToggleButton value=\"italic\">I</ToggleButton>\n\t<ToggleButton value=\"underline\">U</ToggleButton>\n</ToggleButtonGroup>;",
+          "template": [
+            "const Multiple = () => <ToggleButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"medium\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n  color=\"primary\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "multiple",
+              "text": "\n  multiple",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "color",
+                "multiple",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n\t<ToggleButton value=\"bold\">B</ToggleButton>\n\t<ToggleButton value=\"italic\">I</ToggleButton>\n\t<ToggleButton value=\"underline\">U</ToggleButton>\n</ToggleButtonGroup>;"
+          ]
+        },
+        "components-togglebuttongroup--sizes": {
+          "id": "components-togglebuttongroup--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n\t\t<ToggleButtonGroup size=\"small\">\n\t\t\t<ToggleButton value=\"a\">A</ToggleButton>\n\t\t\t<ToggleButton value=\"b\">B</ToggleButton>\n\t\t\t<ToggleButton value=\"c\">C</ToggleButton>\n\t\t</ToggleButtonGroup>\n\t\t<ToggleButtonGroup size=\"medium\">\n\t\t\t<ToggleButton value=\"a\">A</ToggleButton>\n\t\t\t<ToggleButton value=\"b\">B</ToggleButton>\n\t\t\t<ToggleButton value=\"c\">C</ToggleButton>\n\t\t</ToggleButtonGroup>\n\t\t<ToggleButtonGroup size=\"large\">\n\t\t\t<ToggleButton value=\"a\">A</ToggleButton>\n\t\t\t<ToggleButton value=\"b\">B</ToggleButton>\n\t\t\t<ToggleButton value=\"c\">C</ToggleButton>\n\t\t</ToggleButtonGroup>\n\t</div>\n);",
+          "template": [
+            "const Sizes = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n\t\t<ToggleButtonGroup size=\"small\">\n\t\t\t<ToggleButton value=\"a\">A</ToggleButton>\n\t\t\t<ToggleButton value=\"b\">B</ToggleButton>\n\t\t\t<ToggleButton value=\"c\">C</ToggleButton>\n\t\t</ToggleButtonGroup>\n\t\t<ToggleButtonGroup size=\"medium\">\n\t\t\t<ToggleButton value=\"a\">A</ToggleButton>\n\t\t\t<ToggleButton value=\"b\">B</ToggleButton>\n\t\t\t<ToggleButton value=\"c\">C</ToggleButton>\n\t\t</ToggleButtonGroup>\n\t\t<ToggleButtonGroup size=\"large\">\n\t\t\t<ToggleButton value=\"a\">A</ToggleButton>\n\t\t\t<ToggleButton value=\"b\">B</ToggleButton>\n\t\t\t<ToggleButton value=\"c\">C</ToggleButton>\n\t\t</ToggleButtonGroup>\n\t</div>\n);"
+          ]
+        },
+        "components-togglebuttongroup--controlled": {
+          "id": "components-togglebuttongroup--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n\tconst [value, setValue] = useState<string[]>(['left']);\n\treturn (\n\t\t<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n\t\t\t<ToggleButtonGroup\n\t\t\t\tvalue={value}\n\t\t\t\tonValueChange={setValue}\n\t\t\t\taria-label=\"Text alignment\"\n\t\t\t>\n\t\t\t\t<ToggleButton value=\"left\">Left</ToggleButton>\n\t\t\t\t<ToggleButton value=\"center\">Center</ToggleButton>\n\t\t\t\t<ToggleButton value=\"right\">Right</ToggleButton>\n\t\t\t</ToggleButtonGroup>\n\t\t\t<span>Selected: {value.join(', ')}</span>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const Controlled = () => {\n\tconst [value, setValue] = useState<string[]>(['left']);\n\treturn (\n\t\t<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n\t\t\t<ToggleButtonGroup\n\t\t\t\tvalue={value}\n\t\t\t\tonValueChange={setValue}\n\t\t\t\taria-label=\"Text alignment\"\n\t\t\t>\n\t\t\t\t<ToggleButton value=\"left\">Left</ToggleButton>\n\t\t\t\t<ToggleButton value=\"center\">Center</ToggleButton>\n\t\t\t\t<ToggleButton value=\"right\">Right</ToggleButton>\n\t\t\t</ToggleButtonGroup>\n\t\t\t<span>Selected: {value.join(', ')}</span>\n\t\t</div>\n\t);\n};"
+          ]
+        },
+        "components-togglebuttongroup--disabled": {
+          "id": "components-togglebuttongroup--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n\t<ToggleButtonGroup value={['a']}>\n\t\t<ToggleButton value=\"a\" disabled>\n\t\t\tA\n\t\t</ToggleButton>\n\t\t<ToggleButton value=\"b\" disabled>\n\t\t\tB\n\t\t</ToggleButton>\n\t\t<ToggleButton value=\"c\">C</ToggleButton>\n\t</ToggleButtonGroup>\n);",
+          "template": [
+            "const Disabled = () => (\n\t<ToggleButtonGroup value={['a']}>\n\t\t<ToggleButton value=\"a\" disabled>\n\t\t\tA\n\t\t</ToggleButton>\n\t\t<ToggleButton value=\"b\" disabled>\n\t\t\tB\n\t\t</ToggleButton>\n\t\t<ToggleButton value=\"c\">C</ToggleButton>\n\t</ToggleButtonGroup>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

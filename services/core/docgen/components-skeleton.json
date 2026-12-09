@@ -1,0 +1,203 @@
+{
+  "components": {
+    "components-skeleton": {
+      "id": "components-skeleton",
+      "path": "./src/components/skeleton/__stories__/Skeleton.stories.tsx",
+      "name": "Skeleton",
+      "description": "A loading placeholder with a sunken 1px edge. The `effect` prop picks the\nfill: dither (the default), scan lines or processing.",
+      "jsDocTags": {
+        "example": [
+          "<Container>\n\t\t<Skeleton height=\"20px\" effect=\"scanlines\" />\n\t\t<Skeleton height=\"20px\" effect=\"dither\" />\n\t\t<Skeleton height=\"40px\" shape=\"circle\" effect=\"processing\" />\n</Container>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Skeleton",
+        "exportName": "Skeleton",
+        "filePath": "src/components/skeleton/index.tsx",
+        "props": {
+          "height": {
+            "name": "height",
+            "required": false,
+            "type": {
+              "name": "string | number | undefined"
+            },
+            "description": "The height of the skeleton. Numbers are pixels.",
+            "defaultValue": {
+              "value": "'20px'"
+            },
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/components/skeleton/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonProps",
+                "fileName": "src/components/skeleton/Skeleton.tsx"
+              }
+            ]
+          },
+          "shape": {
+            "name": "shape",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"rectangle\" | \"circle\"",
+              "value": [
+                {
+                  "value": "\"rectangle\""
+                },
+                {
+                  "value": "\"circle\""
+                }
+              ]
+            },
+            "description": "The shape of the skeleton. For a circle, the height will also be used for the width.",
+            "defaultValue": {
+              "value": "'rectangle'"
+            },
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/components/skeleton/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonProps",
+                "fileName": "src/components/skeleton/Skeleton.tsx"
+              }
+            ]
+          },
+          "effect": {
+            "name": "effect",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"scanlines\" | \"dither\" | \"processing\"",
+              "value": [
+                {
+                  "value": "\"scanlines\""
+                },
+                {
+                  "value": "\"dither\""
+                },
+                {
+                  "value": "\"processing\""
+                }
+              ]
+            },
+            "description": "The fill of the skeleton.\n- dither: still white and grey dither\n- scanlines: white and grey lines that scroll down\n- processing: navy progress bar blocks that move to the right",
+            "defaultValue": {
+              "value": "'dither'"
+            },
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/components/skeleton/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonProps",
+                "fileName": "src/components/skeleton/Skeleton.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object. Applied after the component's own styles.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SkeletonProps",
+              "fileName": "src/components/skeleton/Skeleton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SkeletonProps",
+                "fileName": "src/components/skeleton/Skeleton.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "height": {
+          "name": "height",
+          "description": "The height of the skeleton. Numbers are pixels.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | number | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | number | undefined"
+            },
+            "defaultValue": {
+              "summary": "'20px'"
+            }
+          }
+        },
+        "shape": {
+          "name": "shape",
+          "description": "The shape of the skeleton. For a circle, the height will also be used for the width.",
+          "type": {
+            "required": false,
+            "raw": "\"rectangle\" | \"circle\"",
+            "name": "enum",
+            "value": [
+              "rectangle",
+              "circle"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"rectangle\" | \"circle\""
+            },
+            "defaultValue": {
+              "summary": "'rectangle'"
+            }
+          }
+        },
+        "effect": {
+          "name": "effect",
+          "description": "The fill of the skeleton.\n- dither: still white and grey dither\n- scanlines: white and grey lines that scroll down\n- processing: navy progress bar blocks that move to the right",
+          "type": {
+            "required": false,
+            "raw": "\"scanlines\" | \"dither\" | \"processing\"",
+            "name": "enum",
+            "value": [
+              "scanlines",
+              "dither",
+              "processing"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"scanlines\" | \"dither\" | \"processing\""
+            },
+            "defaultValue": {
+              "summary": "'dither'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object. Applied after the component's own styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

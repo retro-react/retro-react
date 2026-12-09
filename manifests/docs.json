@@ -1,0 +1,167 @@
+{
+  "v": 1,
+  "docs": {
+    "css-accordion--docs": {
+      "id": "css-accordion--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-accordion--docs.json#/components/css-accordion--docs/docs/css-accordion--docs"
+      },
+      "title": "CSS/Accordion",
+      "summary": "## Accordion CSS ## Examples"
+    },
+    "css-alert--docs": {
+      "id": "css-alert--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-alert--docs.json#/components/css-alert--docs/docs/css-alert--docs"
+      },
+      "title": "CSS/Alert",
+      "summary": "## Alert CSS ## Examples"
+    },
+    "css-breadcrumbs--docs": {
+      "id": "css-breadcrumbs--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-breadcrumbs--docs.json#/components/css-breadcrumbs--docs/docs/css-breadcrumbs--docs"
+      },
+      "title": "CSS/Breadcrumbs",
+      "summary": "## Breadcrumbs CSS ## Examples"
+    },
+    "css-card--docs": {
+      "id": "css-card--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-card--docs.json#/components/css-card--docs/docs/css-card--docs"
+      },
+      "title": "CSS/Card",
+      "summary": "## Card CSS ## Examples"
+    },
+    "css-carousel--docs": {
+      "id": "css-carousel--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-carousel--docs.json#/components/css-carousel--docs/docs/css-carousel--docs"
+      },
+      "title": "CSS/Carousel",
+      "summary": "## CSS The Carousel and its parts have the class names below. Use them from the `sx` prop ..."
+    },
+    "css-flexiblelayout--docs": {
+      "id": "css-flexiblelayout--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-flexiblelayout--docs.json#/components/css-flexiblelayout--docs/docs/css-flexiblelayout--docs"
+      },
+      "title": "CSS/FlexibleLayout",
+      "summary": "## FlexibleLayout CSS ## Examples"
+    },
+    "css-marquee--docs": {
+      "id": "css-marquee--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-marquee--docs.json#/components/css-marquee--docs/docs/css-marquee--docs"
+      },
+      "title": "CSS/Marquee",
+      "summary": "## Marquee CSS ## Examples"
+    },
+    "css-modal--docs": {
+      "id": "css-modal--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-modal--docs.json#/components/css-modal--docs/docs/css-modal--docs"
+      },
+      "title": "CSS/Modal",
+      "summary": "## Modal CSS ## Examples"
+    },
+    "css-popover--docs": {
+      "id": "css-popover--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-popover--docs.json#/components/css-popover--docs/docs/css-popover--docs"
+      },
+      "title": "CSS/Popover",
+      "summary": "## Popover CSS ## Examples"
+    },
+    "css-select--docs": {
+      "id": "css-select--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-select--docs.json#/components/css-select--docs/docs/css-select--docs"
+      },
+      "title": "CSS/Select",
+      "summary": "## Select CSS ## Examples"
+    },
+    "css-statistics--docs": {
+      "id": "css-statistics--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-statistics--docs.json#/components/css-statistics--docs/docs/css-statistics--docs"
+      },
+      "title": "CSS/Statistics",
+      "summary": "## Statistics CSS ## Examples"
+    },
+    "css-switch--docs": {
+      "id": "css-switch--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-switch--docs.json#/components/css-switch--docs/docs/css-switch--docs"
+      },
+      "title": "CSS/Switch",
+      "summary": "## Switch CSS ## Examples"
+    },
+    "css-table--docs": {
+      "id": "css-table--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-table--docs.json#/components/css-table--docs/docs/css-table--docs"
+      },
+      "title": "CSS/Table",
+      "summary": "## Table CSS ## Examples"
+    },
+    "css-tabs--docs": {
+      "id": "css-tabs--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-tabs--docs.json#/components/css-tabs--docs/docs/css-tabs--docs"
+      },
+      "title": "CSS/Tabs",
+      "summary": "## Tabs CSS ## Examples"
+    },
+    "css-tree--docs": {
+      "id": "css-tree--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-tree--docs.json#/components/css-tree--docs/docs/css-tree--docs"
+      },
+      "title": "CSS/Tree",
+      "summary": "## Tree CSS ## Examples"
+    },
+    "css-general--docs": {
+      "id": "css-general--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/css-general--docs.json#/components/css-general--docs/docs/css-general--docs"
+      },
+      "title": "CSS/General",
+      "summary": "# Class names and custom CSS Every component renders with two stable class hooks: - `retro..."
+    },
+    "overview-global-styles--docs": {
+      "id": "overview-global-styles--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/overview-global-styles--docs.json#/components/overview-global-styles--docs/docs/overview-global-styles--docs"
+      },
+      "title": "Overview/Global Styles",
+      "summary": "# Global styles and theming retro-react is built on [Theme UI](https://theme-ui.com) and [..."
+    },
+    "overview-introduction--docs": {
+      "id": "overview-introduction--docs",
+      "name": "Docs",
+      "mdx": {
+        "$ref": "../services/addon-docs/mdx/overview-introduction--docs.json#/components/overview-introduction--docs/docs/overview-introduction--docs"
+      },
+      "title": "Overview/Introduction",
+      "summary": "# retro-react React components that look like Windows 95 and 98: grey bevels, navy title b..."
+    }
+  }
+}

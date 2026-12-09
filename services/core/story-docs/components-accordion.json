@@ -1,0 +1,130 @@
+{
+  "components": {
+    "components-accordion": {
+      "id": "components-accordion",
+      "name": "Accordion",
+      "path": "./src/components/accordion/__stories__/Accordion.stories.tsx",
+      "import": "import {\n  Accordion,\n  ComputerIcon,\n  Container,\n  DocumentIcon,\n  FolderIcon,\n  RunIcon,\n  SettingsIcon,\n  Text,\n} from 'retro-react';",
+      "stories": {
+        "components-accordion--default": {
+          "id": "components-accordion--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Accordion\n    title=\"System Configuration\"\n    icon={<SettingsIcon size={16} />}\n    defaultOpen\n  >\n    <Text variant=\"paragraph\">\n    \tConfigure display drivers, sound cards, and network protocols for your\n    \tsystem.\n    </Text>\n  </Accordion>\n);",
+          "template": [
+            "const Default = () => (\n  <Accordion",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"System Configuration\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon={<SettingsIcon size={16} />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultOpen",
+              "text": "\n    defaultOpen",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "icon",
+                "defaultOpen",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text variant=\"paragraph\">\n    \tConfigure display drivers, sound cards, and network protocols for your\n    \tsystem.\n    </Text>",
+              "space": "\n    "
+            },
+            "\n  </Accordion>\n);"
+          ]
+        },
+        "components-accordion--states": {
+          "id": "components-accordion--states",
+          "name": "States",
+          "snippet": "const States = () => (\n\t<Container\n\t\tsx={{ display: 'flex', flexDirection: 'column', gap: 2, maxWidth: 500 }}\n\t>\n\t\t<Accordion\n\t\t\ttitle=\"Open by default\"\n\t\t\ticon={<FolderIcon size={16} />}\n\t\t\tdefaultOpen\n\t\t>\n\t\t\t<Text variant=\"paragraph\">This panel starts expanded.</Text>\n\t\t</Accordion>\n\t\t<Accordion\n\t\t\ttitle=\"Loading state\"\n\t\t\ticon={<ComputerIcon size={16} />}\n\t\t\tloading\n\t\t\tdefaultOpen\n\t\t/>\n\t\t<Accordion title=\"Disabled\" icon={<DocumentIcon size={16} />} disabled>\n\t\t\t<Text variant=\"paragraph\">Cannot be opened.</Text>\n\t\t</Accordion>\n\t</Container>\n);",
+          "template": [
+            "const States = () => (\n\t<Container\n\t\tsx={{ display: 'flex', flexDirection: 'column', gap: 2, maxWidth: 500 }}\n\t>\n\t\t<Accordion\n\t\t\ttitle=\"Open by default\"\n\t\t\ticon={<FolderIcon size={16} />}\n\t\t\tdefaultOpen\n\t\t>\n\t\t\t<Text variant=\"paragraph\">This panel starts expanded.</Text>\n\t\t</Accordion>\n\t\t<Accordion\n\t\t\ttitle=\"Loading state\"\n\t\t\ticon={<ComputerIcon size={16} />}\n\t\t\tloading\n\t\t\tdefaultOpen\n\t\t/>\n\t\t<Accordion title=\"Disabled\" icon={<DocumentIcon size={16} />} disabled>\n\t\t\t<Text variant=\"paragraph\">Cannot be opened.</Text>\n\t\t</Accordion>\n\t</Container>\n);"
+          ]
+        },
+        "components-accordion--custom-icons": {
+          "id": "components-accordion--custom-icons",
+          "name": "Custom Icons",
+          "snippet": "const CustomIcons = () => (\n  <Accordion\n    title=\"Advanced Options\"\n    icon={<SettingsIcon size={16} />}\n    expandIcon=\"⊞\"\n    collapseIcon=\"⊟\"\n  >\n    <Text variant=\"paragraph\">\n    \tOverride the default arrow with custom expand/collapse icons.\n    </Text>\n  </Accordion>\n);",
+          "template": [
+            "const CustomIcons = () => (\n  <Accordion",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n    title=\"Advanced Options\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon={<SettingsIcon size={16} />}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "expandIcon",
+              "text": "\n    expandIcon=\"⊞\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "collapseIcon",
+              "text": "\n    collapseIcon=\"⊟\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "icon",
+                "expandIcon",
+                "collapseIcon",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    <Text variant=\"paragraph\">\n    \tOverride the default arrow with custom expand/collapse icons.\n    </Text>",
+              "space": "\n    "
+            },
+            "\n  </Accordion>\n);"
+          ]
+        },
+        "components-accordion--controlled": {
+          "id": "components-accordion--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n\tconst [open, setOpen] = React.useState(false);\n\treturn (\n\t\t<Accordion\n\t\t\ttitle={`Toggled: ${open ? 'open' : 'closed'}`}\n\t\t\ticon={<RunIcon size={16} />}\n\t\t\topen={open}\n\t\t\tonToggle={setOpen}\n\t\t>\n\t\t\t<Text variant=\"paragraph\">\n\t\t\t\tPass `open` and `onToggle` to fully control the accordion state.\n\t\t\t</Text>\n\t\t</Accordion>\n\t);\n};",
+          "template": [
+            "const Controlled = () => {\n\tconst [open, setOpen] = React.useState(false);\n\treturn (\n\t\t<Accordion\n\t\t\ttitle={`Toggled: ${open ? 'open' : 'closed'}`}\n\t\t\ticon={<RunIcon size={16} />}\n\t\t\topen={open}\n\t\t\tonToggle={setOpen}\n\t\t>\n\t\t\t<Text variant=\"paragraph\">\n\t\t\t\tPass `open` and `onToggle` to fully control the accordion state.\n\t\t\t</Text>\n\t\t</Accordion>\n\t);\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

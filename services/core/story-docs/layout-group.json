@@ -1,0 +1,79 @@
+{
+  "components": {
+    "layout-group": {
+      "id": "layout-group",
+      "name": "Group",
+      "path": "./src/components/group/__stories__/Group.stories.tsx",
+      "import": "import { Chip, Group } from 'retro-react';",
+      "stories": {
+        "layout-group--default": {
+          "id": "layout-group--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Group gap=\"10px\" direction=\"row\">\n\t<Chip color=\"primary\">Pizza</Chip>\n\t<Chip color=\"secondary\">Sushi</Chip>\n\t<Chip color=\"success\">Burgers</Chip>\n\t<Chip color=\"warn\">Tacos</Chip>\n</Group>;",
+          "template": [
+            "const Default = () => <Group",
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"10px\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": " direction=\"row\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "gap",
+                "direction",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<Chip color=\"primary\">Pizza</Chip>\n\t<Chip color=\"secondary\">Sushi</Chip>\n\t<Chip color=\"success\">Burgers</Chip>\n\t<Chip color=\"warn\">Tacos</Chip>\n</Group>;"
+          ]
+        },
+        "layout-group--column": {
+          "id": "layout-group--column",
+          "name": "Column",
+          "snippet": "const Column = () => <Group gap=\"8px\" direction=\"column\">\n\t<Chip color=\"primary\">Step 1</Chip>\n\t<Chip color=\"primary\">Step 2</Chip>\n\t<Chip color=\"primary\">Step 3</Chip>\n</Group>;",
+          "template": [
+            "const Column = () => <Group",
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"8px\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": " direction=\"column\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "gap",
+                "direction",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<Chip color=\"primary\">Step 1</Chip>\n\t<Chip color=\"primary\">Step 2</Chip>\n\t<Chip color=\"primary\">Step 3</Chip>\n</Group>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

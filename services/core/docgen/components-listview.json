@@ -1,0 +1,525 @@
+{
+  "components": {
+    "components-listview": {
+      "id": "components-listview",
+      "path": "./src/components/listview/__stories__/ListView.stories.tsx",
+      "name": "ListView",
+      "description": "An Explorer style list of items with icons, list and details views. It is a\nlistbox in icons and list view and a grid in details view. Give it an\n`aria-label`.",
+      "jsDocTags": {
+        "example": [
+          "<ListView\n\taria-label=\"Files\"\n\tview=\"details\"\n\titems={[{ id: 'a', label: 'readme.txt', values: { size: '2 KB' } }]}\n\tcolumns={[{ key: 'name', label: 'Name' }, { key: 'size', label: 'Size' }]}\n\tonOpen={(item) => open(item.id)}\n/>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ListView",
+        "exportName": "ListView",
+        "filePath": "src/components/listview/index.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": true,
+            "type": {
+              "name": "ListViewItem[]",
+              "element": {
+                "name": "ListViewItem"
+              }
+            },
+            "description": "The items to show.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ListViewProps",
+              "fileName": "src/components/listview/ListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListViewProps",
+                "fileName": "src/components/listview/ListView.tsx"
+              }
+            ]
+          },
+          "view": {
+            "name": "view",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"icons\" | \"list\" | \"details\"",
+              "value": [
+                {
+                  "value": "\"icons\""
+                },
+                {
+                  "value": "\"list\""
+                },
+                {
+                  "value": "\"details\""
+                }
+              ]
+            },
+            "description": "Layout of the items.\n- icons: large icons in a wrapping grid\n- list: small icons in columns\n- details: one row per item with column headers",
+            "defaultValue": {
+              "value": "'icons'"
+            },
+            "parent": {
+              "name": "ListViewProps",
+              "fileName": "src/components/listview/ListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListViewProps",
+                "fileName": "src/components/listview/ListView.tsx"
+              }
+            ]
+          },
+          "columns": {
+            "name": "columns",
+            "required": false,
+            "type": {
+              "name": "ListViewColumn[]",
+              "element": {
+                "name": "ListViewColumn"
+              }
+            },
+            "description": "Columns of the details view. The first column always shows the item's\nicon and label, the others show `item.values[column.key]`.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "ListViewProps",
+              "fileName": "src/components/listview/ListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListViewProps",
+                "fileName": "src/components/listview/ListView.tsx"
+              }
+            ]
+          },
+          "selectionMode": {
+            "name": "selectionMode",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"single\" | \"multiple\"",
+              "value": [
+                {
+                  "value": "\"single\""
+                },
+                {
+                  "value": "\"multiple\""
+                }
+              ]
+            },
+            "description": "Whether one or several items can be selected.",
+            "defaultValue": {
+              "value": "'single'"
+            },
+            "parent": {
+              "name": "ListViewProps",
+              "fileName": "src/components/listview/ListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListViewProps",
+                "fileName": "src/components/listview/ListView.tsx"
+              }
+            ]
+          },
+          "selectedIds": {
+            "name": "selectedIds",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Controlled selection.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ListViewProps",
+              "fileName": "src/components/listview/ListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListViewProps",
+                "fileName": "src/components/listview/ListView.tsx"
+              }
+            ]
+          },
+          "defaultSelectedIds": {
+            "name": "defaultSelectedIds",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "Initial selection when uncontrolled.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "ListViewProps",
+              "fileName": "src/components/listview/ListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListViewProps",
+                "fileName": "src/components/listview/ListView.tsx"
+              }
+            ]
+          },
+          "onSelectionChange": {
+            "name": "onSelectionChange",
+            "required": false,
+            "type": {
+              "name": "(selectedIds: string[]) => void"
+            },
+            "description": "Fires with the selected ids, in item order.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ListViewProps",
+              "fileName": "src/components/listview/ListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListViewProps",
+                "fileName": "src/components/listview/ListView.tsx"
+              }
+            ]
+          },
+          "onOpen": {
+            "name": "onOpen",
+            "required": false,
+            "type": {
+              "name": "(item: ListViewItem) => void"
+            },
+            "description": "Fires on double click and on Enter.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ListViewProps",
+              "fileName": "src/components/listview/ListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListViewProps",
+                "fileName": "src/components/listview/ListView.tsx"
+              }
+            ]
+          },
+          "onSort": {
+            "name": "onSort",
+            "required": false,
+            "type": {
+              "name": "(key: string) => void"
+            },
+            "description": "Fires with the column key when a header is clicked. Headers are only\nbuttons when this is set. Sorting the items is up to the consumer.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ListViewProps",
+              "fileName": "src/components/listview/ListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListViewProps",
+                "fileName": "src/components/listview/ListView.tsx"
+              }
+            ]
+          },
+          "sortKey": {
+            "name": "sortKey",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Key of the column the items are sorted by. Shows the sort arrow.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ListViewProps",
+              "fileName": "src/components/listview/ListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListViewProps",
+                "fileName": "src/components/listview/ListView.tsx"
+              }
+            ]
+          },
+          "sortDirection": {
+            "name": "sortDirection",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"ascending\" | \"descending\"",
+              "value": [
+                {
+                  "value": "\"ascending\""
+                },
+                {
+                  "value": "\"descending\""
+                }
+              ]
+            },
+            "description": "Direction of the current sort.",
+            "defaultValue": {
+              "value": "'ascending'"
+            },
+            "parent": {
+              "name": "ListViewProps",
+              "fileName": "src/components/listview/ListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListViewProps",
+                "fileName": "src/components/listview/ListView.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object. Applied after the component's own styles.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ListViewProps",
+              "fileName": "src/components/listview/ListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListViewProps",
+                "fileName": "src/components/listview/ListView.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "The items to show.",
+          "type": {
+            "required": true,
+            "raw": "ListViewItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ListViewItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ListViewItem[]"
+            }
+          }
+        },
+        "view": {
+          "name": "view",
+          "description": "Layout of the items.\n- icons: large icons in a wrapping grid\n- list: small icons in columns\n- details: one row per item with column headers",
+          "type": {
+            "required": false,
+            "raw": "\"icons\" | \"list\" | \"details\"",
+            "name": "enum",
+            "value": [
+              "icons",
+              "list",
+              "details"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"icons\" | \"list\" | \"details\""
+            },
+            "defaultValue": {
+              "summary": "'icons'"
+            }
+          }
+        },
+        "columns": {
+          "name": "columns",
+          "description": "Columns of the details view. The first column always shows the item's\nicon and label, the others show `item.values[column.key]`.",
+          "type": {
+            "required": false,
+            "raw": "ListViewColumn[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "ListViewColumn"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "ListViewColumn[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "selectionMode": {
+          "name": "selectionMode",
+          "description": "Whether one or several items can be selected.",
+          "type": {
+            "required": false,
+            "raw": "\"single\" | \"multiple\"",
+            "name": "enum",
+            "value": [
+              "single",
+              "multiple"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"single\" | \"multiple\""
+            },
+            "defaultValue": {
+              "summary": "'single'"
+            }
+          }
+        },
+        "selectedIds": {
+          "name": "selectedIds",
+          "description": "Controlled selection.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "defaultSelectedIds": {
+          "name": "defaultSelectedIds",
+          "description": "Initial selection when uncontrolled.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "onSelectionChange": {
+          "name": "onSelectionChange",
+          "description": "Fires with the selected ids, in item order.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(selectedIds: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(selectedIds: string[]) => void"
+            }
+          }
+        },
+        "onOpen": {
+          "name": "onOpen",
+          "description": "Fires on double click and on Enter.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: ListViewItem) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: ListViewItem) => void"
+            }
+          }
+        },
+        "onSort": {
+          "name": "onSort",
+          "description": "Fires with the column key when a header is clicked. Headers are only\nbuttons when this is set. Sorting the items is up to the consumer.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(key: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(key: string) => void"
+            }
+          }
+        },
+        "sortKey": {
+          "name": "sortKey",
+          "description": "Key of the column the items are sorted by. Shows the sort arrow.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "sortDirection": {
+          "name": "sortDirection",
+          "description": "Direction of the current sort.",
+          "type": {
+            "required": false,
+            "raw": "\"ascending\" | \"descending\"",
+            "name": "enum",
+            "value": [
+              "ascending",
+              "descending"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"ascending\" | \"descending\""
+            },
+            "defaultValue": {
+              "summary": "'ascending'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object. Applied after the component's own styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

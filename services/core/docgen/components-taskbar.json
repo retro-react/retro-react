@@ -1,0 +1,114 @@
+{
+  "components": {
+    "components-taskbar": {
+      "id": "components-taskbar",
+      "path": "./src/components/taskbar/__stories__/Taskbar.stories.tsx",
+      "name": "Taskbar",
+      "description": "The Windows 95 taskbar. Holds a `StartMenu` or `StartButton`,\n`TaskbarButton`s for open windows and a `TaskbarTray`.",
+      "jsDocTags": {
+        "example": [
+          "<Taskbar>\n\t<StartMenu banner=\"Retro 98\">\n\t\t<StartMenuItem>Programs</StartMenuItem>\n\t</StartMenu>\n\t<TaskbarButton active>Notepad</TaskbarButton>\n\t<TaskbarTray>\n\t\t<TaskbarClock />\n\t</TaskbarTray>\n</Taskbar>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Taskbar",
+        "exportName": "Taskbar",
+        "filePath": "src/components/taskbar/index.tsx",
+        "props": {
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"fixed\" | \"absolute\" | \"static\"",
+              "value": [
+                {
+                  "value": "\"fixed\""
+                },
+                {
+                  "value": "\"absolute\""
+                },
+                {
+                  "value": "\"static\""
+                }
+              ]
+            },
+            "description": "How the bar is docked to the bottom edge.\n- fixed: bottom of the viewport\n- absolute: bottom of the nearest positioned ancestor\n- static: stays in normal document flow",
+            "defaultValue": {
+              "value": "'fixed'"
+            },
+            "parent": {
+              "name": "TaskbarProps",
+              "fileName": "src/components/taskbar/Taskbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TaskbarProps",
+                "fileName": "src/components/taskbar/Taskbar.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TaskbarProps",
+              "fileName": "src/components/taskbar/Taskbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TaskbarProps",
+                "fileName": "src/components/taskbar/Taskbar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "position": {
+          "name": "position",
+          "description": "How the bar is docked to the bottom edge.\n- fixed: bottom of the viewport\n- absolute: bottom of the nearest positioned ancestor\n- static: stays in normal document flow",
+          "type": {
+            "required": false,
+            "raw": "\"fixed\" | \"absolute\" | \"static\"",
+            "name": "enum",
+            "value": [
+              "fixed",
+              "absolute",
+              "static"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"fixed\" | \"absolute\" | \"static\""
+            },
+            "defaultValue": {
+              "summary": "'fixed'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

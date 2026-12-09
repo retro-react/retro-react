@@ -1,0 +1,99 @@
+{
+  "components": {
+    "components-progressbar": {
+      "id": "components-progressbar",
+      "name": "ProgressBar",
+      "path": "./src/components/progress_bar/__stories__/ProgressBar.stories.tsx",
+      "import": "import { Button, ProgressBar, Text } from 'retro-react';",
+      "stories": {
+        "components-progressbar--default": {
+          "id": "components-progressbar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <div style={{ width: 320 }}>\n\t<Text sx={{ ...label, mb: 2, fontWeight: 'bold' }}>\n\t\tFile Download Progress\n\t</Text>\n\t<ProgressBar value={65} animated={false} />\n\t<Text sx={{ ...label, mt: 2 }}>{65}% complete</Text>\n</div>;",
+          "template": [
+            "const Default = () => <div style={{ width: 320 }}>\n\t<Text sx={{ ...label, mb: 2, fontWeight: 'bold' }}>\n\t\tFile Download Progress\n\t</Text>\n\t<ProgressBar",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={65}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "animated",
+              "text": " animated={false}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "animated"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n\t<Text sx={{ ...label, mt: 2 }}>",
+            {
+              "kind": "text",
+              "arg": "value",
+              "text": "{65}"
+            },
+            "% complete</Text>\n</div>;"
+          ]
+        },
+        "components-progressbar--animated": {
+          "id": "components-progressbar--animated",
+          "name": "Animated",
+          "snippet": "const Animated = () => <div style={{ width: 320 }}>\n\t<Text sx={{ ...label, mb: 2, fontWeight: 'bold' }}>\n\t\tInstalling Program Manager...\n\t</Text>\n\t<ProgressBar value={45} animated />\n</div>;",
+          "template": [
+            "const Animated = () => <div style={{ width: 320 }}>\n\t<Text sx={{ ...label, mb: 2, fontWeight: 'bold' }}>\n\t\tInstalling Program Manager...\n\t</Text>\n\t<ProgressBar",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": " value={45}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "animated",
+              "text": " animated",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "animated"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</div>;"
+          ]
+        },
+        "components-progressbar--steps": {
+          "id": "components-progressbar--steps",
+          "name": "Steps",
+          "snippet": "const Steps = () => (\n\t<div\n\t\tstyle={{ width: 320, display: 'flex', flexDirection: 'column', gap: 16 }}\n\t>\n\t\t{[0, 25, 50, 75, 100].map((v) => (\n\t\t\t<div key={v}>\n\t\t\t\t<Text sx={{ ...label, mb: 1 }}>{v}%</Text>\n\t\t\t\t<ProgressBar value={v} />\n\t\t\t</div>\n\t\t))}\n\t</div>\n);",
+          "template": [
+            "const Steps = () => (\n\t<div\n\t\tstyle={{ width: 320, display: 'flex', flexDirection: 'column', gap: 16 }}\n\t>\n\t\t{[0, 25, 50, 75, 100].map((v) => (\n\t\t\t<div key={v}>\n\t\t\t\t<Text sx={{ ...label, mb: 1 }}>{v}%</Text>\n\t\t\t\t<ProgressBar value={v} />\n\t\t\t</div>\n\t\t))}\n\t</div>\n);"
+          ]
+        },
+        "components-progressbar--interactive": {
+          "id": "components-progressbar--interactive",
+          "name": "Interactive",
+          "snippet": "const Interactive = () => {\n\tconst [progress, setProgress] = useState(0);\n\tconst [isRunning, setIsRunning] = useState(false);\n\n\tuseEffect(() => {\n\t\tif (!isRunning || progress >= 100) return;\n\t\tconst interval = setInterval(() => {\n\t\t\tsetProgress((p) => {\n\t\t\t\tif (p + 1 >= 100) {\n\t\t\t\t\tsetIsRunning(false);\n\t\t\t\t\treturn 100;\n\t\t\t\t}\n\t\t\t\treturn p + 1;\n\t\t\t});\n\t\t}, 50);\n\t\treturn () => clearInterval(interval);\n\t}, [isRunning, progress]);\n\n\treturn (\n\t\t<div style={{ width: 360 }}>\n\t\t\t<Text sx={{ ...label, mb: 2, fontWeight: 'bold' }}>\n\t\t\t\tCopying files... {progress}%\n\t\t\t</Text>\n\t\t\t<ProgressBar value={progress} animated={isRunning} />\n\t\t\t<div style={{ display: 'flex', gap: 8, marginTop: 12 }}>\n\t\t\t\t<Button\n\t\t\t\t\tonClick={() => {\n\t\t\t\t\t\tif (progress >= 100) setProgress(0);\n\t\t\t\t\t\tsetIsRunning(true);\n\t\t\t\t\t}}\n\t\t\t\t\tdisabled={isRunning}\n\t\t\t\t>\n\t\t\t\t\t{progress >= 100 ? 'Restart' : 'Start'}\n\t\t\t\t</Button>\n\t\t\t\t<Button onClick={() => setIsRunning(false)} disabled={!isRunning}>\n\t\t\t\t\tPause\n\t\t\t\t</Button>\n\t\t\t\t<Button\n\t\t\t\t\tonClick={() => {\n\t\t\t\t\t\tsetProgress(0);\n\t\t\t\t\t\tsetIsRunning(false);\n\t\t\t\t\t}}\n\t\t\t\t>\n\t\t\t\t\tReset\n\t\t\t\t</Button>\n\t\t\t</div>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const Interactive = () => {\n\tconst [progress, setProgress] = useState(0);\n\tconst [isRunning, setIsRunning] = useState(false);\n\n\tuseEffect(() => {\n\t\tif (!isRunning || progress >= 100) return;\n\t\tconst interval = setInterval(() => {\n\t\t\tsetProgress((p) => {\n\t\t\t\tif (p + 1 >= 100) {\n\t\t\t\t\tsetIsRunning(false);\n\t\t\t\t\treturn 100;\n\t\t\t\t}\n\t\t\t\treturn p + 1;\n\t\t\t});\n\t\t}, 50);\n\t\treturn () => clearInterval(interval);\n\t}, [isRunning, progress]);\n\n\treturn (\n\t\t<div style={{ width: 360 }}>\n\t\t\t<Text sx={{ ...label, mb: 2, fontWeight: 'bold' }}>\n\t\t\t\tCopying files... {progress}%\n\t\t\t</Text>\n\t\t\t<ProgressBar value={progress} animated={isRunning} />\n\t\t\t<div style={{ display: 'flex', gap: 8, marginTop: 12 }}>\n\t\t\t\t<Button\n\t\t\t\t\tonClick={() => {\n\t\t\t\t\t\tif (progress >= 100) setProgress(0);\n\t\t\t\t\t\tsetIsRunning(true);\n\t\t\t\t\t}}\n\t\t\t\t\tdisabled={isRunning}\n\t\t\t\t>\n\t\t\t\t\t{progress >= 100 ? 'Restart' : 'Start'}\n\t\t\t\t</Button>\n\t\t\t\t<Button onClick={() => setIsRunning(false)} disabled={!isRunning}>\n\t\t\t\t\tPause\n\t\t\t\t</Button>\n\t\t\t\t<Button\n\t\t\t\t\tonClick={() => {\n\t\t\t\t\t\tsetProgress(0);\n\t\t\t\t\t\tsetIsRunning(false);\n\t\t\t\t\t}}\n\t\t\t\t>\n\t\t\t\t\tReset\n\t\t\t\t</Button>\n\t\t\t</div>\n\t\t</div>\n\t);\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

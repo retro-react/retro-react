@@ -1,0 +1,130 @@
+{
+  "components": {
+    "components-chip": {
+      "id": "components-chip",
+      "path": "./src/components/chip/__stories__/Chip.stories.tsx",
+      "name": "Chip",
+      "description": "Chips are used to represent small blocks of information. A Chip is drawn\nlike a status bar field. Pass the `onClick` or `onKeyDown` prop to make it\nclickable, which draws it like a button.",
+      "jsDocTags": {
+        "example": [
+          "<Chip color=\"success\">\n\tAB\n</Chip>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Chip",
+        "exportName": "Chip",
+        "filePath": "src/components/chip/index.tsx",
+        "props": {
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\" | \"highlight\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warn\""
+                },
+                {
+                  "value": "\"greyscale\""
+                },
+                {
+                  "value": "\"highlight\""
+                }
+              ]
+            },
+            "description": "The color of the Chip. `greyscale` is the plain grey look, the others\nfill the Chip with a color of the 16-color Windows palette.",
+            "defaultValue": {
+              "value": "'greyscale'"
+            },
+            "parent": {
+              "name": "ChipProps",
+              "fileName": "src/components/chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChipProps",
+                "fileName": "src/components/chip/Chip.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI styles for the root element.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ChipProps",
+              "fileName": "src/components/chip/Chip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ChipProps",
+                "fileName": "src/components/chip/Chip.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "color": {
+          "name": "color",
+          "description": "The color of the Chip. `greyscale` is the plain grey look, the others\nfill the Chip with a color of the 16-color Windows palette.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\" | \"highlight\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "success",
+              "error",
+              "warn",
+              "greyscale",
+              "highlight"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\" | \"highlight\""
+            },
+            "defaultValue": {
+              "summary": "'greyscale'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI styles for the root element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

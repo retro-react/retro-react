@@ -1,0 +1,275 @@
+{
+  "components": {
+    "components-sevensegmentdisplay": {
+      "id": "components-sevensegmentdisplay",
+      "path": "./src/components/sevensegmentdisplay/__stories__/SevenSegmentDisplay.stories.tsx",
+      "name": "SevenSegmentDisplay",
+      "description": "A seven segment display component. Useful for displaying visitor counts, scores, etc.\nDoes not use font files, so it is compatible with all browsers.",
+      "jsDocTags": {
+        "example": [
+          "<SevenSegmentDisplay value={1946} color=\"black\" segmentThickness=\"none\" />"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "SevenSegmentDisplay",
+        "exportName": "SevenSegmentDisplay",
+        "filePath": "src/components/sevensegmentdisplay/index.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "The value to display on the seven segment display. A negative value\ngets a minus sign and a fractional value gets a decimal point. Anything\nthat is not a finite number shows as 0.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "SevenSegmentDisplayProps",
+              "fileName": "src/components/sevensegmentdisplay/SevenSegmentDisplay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SevenSegmentDisplayProps",
+                "fileName": "src/components/sevensegmentdisplay/SevenSegmentDisplay.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The color of the seven segment display. Accepts any color from the library color scheme or a hex color.",
+            "defaultValue": {
+              "value": "'black'"
+            },
+            "parent": {
+              "name": "SevenSegmentDisplayProps",
+              "fileName": "src/components/sevensegmentdisplay/SevenSegmentDisplay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SevenSegmentDisplayProps",
+                "fileName": "src/components/sevensegmentdisplay/SevenSegmentDisplay.tsx"
+              }
+            ]
+          },
+          "segmentThickness": {
+            "name": "segmentThickness",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"none\" | \"thin\" | \"thick\"",
+              "value": [
+                {
+                  "value": "\"none\""
+                },
+                {
+                  "value": "\"thin\""
+                },
+                {
+                  "value": "\"thick\""
+                }
+              ]
+            },
+            "description": "Extra thickness added to the segments as a border.",
+            "defaultValue": {
+              "value": "'none'"
+            },
+            "parent": {
+              "name": "SevenSegmentDisplayProps",
+              "fileName": "src/components/sevensegmentdisplay/SevenSegmentDisplay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SevenSegmentDisplayProps",
+                "fileName": "src/components/sevensegmentdisplay/SevenSegmentDisplay.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "The size of each digit: 16, 32 or 64 pixels wide and twice as tall.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "SevenSegmentDisplayProps",
+              "fileName": "src/components/sevensegmentdisplay/SevenSegmentDisplay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SevenSegmentDisplayProps",
+                "fileName": "src/components/sevensegmentdisplay/SevenSegmentDisplay.tsx"
+              }
+            ]
+          },
+          "digits": {
+            "name": "digits",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Pad the whole-number part of the value with leading zeros up to this\nmany digits. If the value has more digits than this, all digits render.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SevenSegmentDisplayProps",
+              "fileName": "src/components/sevensegmentdisplay/SevenSegmentDisplay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SevenSegmentDisplayProps",
+                "fileName": "src/components/sevensegmentdisplay/SevenSegmentDisplay.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object applied to the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "SevenSegmentDisplayProps",
+              "fileName": "src/components/sevensegmentdisplay/SevenSegmentDisplay.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SevenSegmentDisplayProps",
+                "fileName": "src/components/sevensegmentdisplay/SevenSegmentDisplay.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The value to display on the seven segment display. A negative value\ngets a minus sign and a fractional value gets a decimal point. Anything\nthat is not a finite number shows as 0.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The color of the seven segment display. Accepts any color from the library color scheme or a hex color.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'black'"
+            }
+          }
+        },
+        "segmentThickness": {
+          "name": "segmentThickness",
+          "description": "Extra thickness added to the segments as a border.",
+          "type": {
+            "required": false,
+            "raw": "\"none\" | \"thin\" | \"thick\"",
+            "name": "enum",
+            "value": [
+              "none",
+              "thin",
+              "thick"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"none\" | \"thin\" | \"thick\""
+            },
+            "defaultValue": {
+              "summary": "'none'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of each digit: 16, 32 or 64 pixels wide and twice as tall.",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "digits": {
+          "name": "digits",
+          "description": "Pad the whole-number part of the value with leading zeros up to this\nmany digits. If the value has more digits than this, all digits render.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object applied to the root element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

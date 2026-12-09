@@ -1,0 +1,281 @@
+{
+  "components": {
+    "components-tooltip": {
+      "id": "components-tooltip",
+      "path": "./src/components/tooltip/__stories__/Tooltip.stories.tsx",
+      "name": "Tooltip",
+      "description": "A tooltip styled like the Windows 95/98 help bubbles. It has four variants:\n- Default: Yellow info bubble (like Windows help tooltips)\n- Help: Question mark style help tooltip\n- Warning: Alert style warning tooltip\n- Info: Blue informational tooltip",
+      "jsDocTags": {
+        "example": [
+          "// Yellow Windows tooltip\n<Tooltip label=\"This is a help tooltip\">\n\t<Button>Hover me</Button>\n</Tooltip>\n\n// Warning tooltip\n<Tooltip label=\"This action cannot be undone\" variant=\"warning\">\n\t<Button>Delete</Button>\n</Tooltip>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Tooltip",
+        "exportName": "Tooltip",
+        "filePath": "src/components/tooltip/Tooltip.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The label for the Tooltip.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TooltipProps",
+                "fileName": "src/components/tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+            },
+            "description": "The element the Tooltip describes. It must be a single element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TooltipProps",
+                "fileName": "src/components/tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"help\" | \"warning\" | \"info\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"help\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"info\""
+                }
+              ]
+            },
+            "description": "The visual variant of the Tooltip.\n- default: Standard yellow info tooltip (Windows 95/98 style)\n- help: Help tooltip with question mark styling\n- warning: Warning tooltip with alert styling\n- info: Info tooltip with blue styling",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TooltipProps",
+                "fileName": "src/components/tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"right\""
+                }
+              ]
+            },
+            "description": "The position of the Tooltip.",
+            "defaultValue": {
+              "value": "'top'"
+            },
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TooltipProps",
+                "fileName": "src/components/tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "delay": {
+            "name": "delay",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The delay in milliseconds before the Tooltip appears on hover. Keyboard\nfocus shows it at once.",
+            "defaultValue": {
+              "value": "500"
+            },
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TooltipProps",
+                "fileName": "src/components/tooltip/Tooltip.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties for the tooltip bubble.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TooltipProps",
+              "fileName": "src/components/tooltip/Tooltip.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TooltipProps",
+                "fileName": "src/components/tooltip/Tooltip.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "The label for the Tooltip.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The element the Tooltip describes. It must be a single element.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>>"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The visual variant of the Tooltip.\n- default: Standard yellow info tooltip (Windows 95/98 style)\n- help: Help tooltip with question mark styling\n- warning: Warning tooltip with alert styling\n- info: Info tooltip with blue styling",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"help\" | \"warning\" | \"info\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "help",
+              "warning",
+              "info"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"help\" | \"warning\" | \"info\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "The position of the Tooltip.",
+          "type": {
+            "required": false,
+            "raw": "\"top\" | \"bottom\" | \"left\" | \"right\"",
+            "name": "enum",
+            "value": [
+              "top",
+              "bottom",
+              "left",
+              "right"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top\" | \"bottom\" | \"left\" | \"right\""
+            },
+            "defaultValue": {
+              "summary": "'top'"
+            }
+          }
+        },
+        "delay": {
+          "name": "delay",
+          "description": "The delay in milliseconds before the Tooltip appears on hover. Keyboard\nfocus shows it at once.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "500"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties for the tooltip bubble.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

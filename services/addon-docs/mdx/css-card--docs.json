@@ -1,0 +1,18 @@
+{
+  "components": {
+    "css-card--docs": {
+      "id": "css-card--docs",
+      "name": "css-card--docs",
+      "docs": {
+        "css-card--docs": {
+          "id": "css-card--docs",
+          "name": "Docs",
+          "path": "./src/components/card/__stories__/Card.mdx",
+          "title": "CSS/Card",
+          "content": "import {\n\tHeading,\n\tMarkdown,\n\tMeta,\n\tSource,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\n\n<Meta title=\"CSS/Card\" />\n\n## Card CSS\n\n<Markdown>\n{`\nTarget these class names from the sx prop or from your own stylesheet.\n\n| Class name           | Description                            |\n| -------------------- | -------------------------------------- |\n| 'card-root'          | The root element of the card.          |\n| 'card-header'        | The header element of the card.        |\n| 'card-image-wrapper' | The image wrapper element of the card. |\n| 'card-image'         | The image element of the card.         |\n| 'card-content'       | The content element of the card.       |\n| 'card-footer'        | The footer element of the card.        |\n\n`}\n\n</Markdown>\n\n## Examples\n\n<Source\n\tdark\n\tlanguage=\"tsx\"\n\tcode={`\n    <Card \n    sx={{\n      '& .card-root': {\n        backgroundColor: 'red',\n        color: 'blue',\n      },\n    }}\n    >\n    ...\n</Card>\n  `}\n/>\n",
+          "summary": "## Card CSS ## Examples"
+        }
+      }
+    }
+  }
+}

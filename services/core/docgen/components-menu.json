@@ -1,0 +1,127 @@
+{
+  "components": {
+    "components-menu": {
+      "id": "components-menu",
+      "path": "./src/components/menu/__stories__/Menu.stories.tsx",
+      "name": "Menu",
+      "description": "Menu component for displaying a list of items. Can be used for navigation or dropdowns. Uses the `Menu` and `MenuItem` components for implementation.\n\nUp and Down move between the enabled items and wrap around, Home and End\njump to the first and last one, Enter and Space activate the focused item.",
+      "jsDocTags": {
+        "example": [
+          "<Menu>\n\t<MenuItem>Item 1</MenuItem>\n\t<MenuItem>Item 2</MenuItem>\n\t<MenuItem>Item 3</MenuItem>\n</Menu>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Menu",
+        "exportName": "Menu",
+        "filePath": "src/components/menu/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Children elements, ideally MenuItem components.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/menu/Menu.tsx"
+              }
+            ]
+          },
+          "separators": {
+            "name": "separators",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Draws a separator line between every pair of items. Leave it off and\nplace `MenuSeparator` yourself to group items the way Windows menus do.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/menu/Menu.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": null,
+            "parent": {
+              "name": "MenuProps",
+              "fileName": "src/components/menu/Menu.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenuProps",
+                "fileName": "src/components/menu/Menu.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "Children elements, ideally MenuItem components.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "separators": {
+          "name": "separators",
+          "description": "Draws a separator line between every pair of items. Leave it off and\nplace `MenuSeparator` yourself to group items the way Windows menus do.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

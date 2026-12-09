@@ -1,0 +1,182 @@
+{
+  "components": {
+    "components-sevensegmentdisplay": {
+      "id": "components-sevensegmentdisplay",
+      "name": "SevenSegmentDisplay",
+      "path": "./src/components/sevensegmentdisplay/__stories__/SevenSegmentDisplay.stories.tsx",
+      "import": "import { SevenSegmentDisplay } from 'retro-react';",
+      "stories": {
+        "components-sevensegmentdisplay--default": {
+          "id": "components-sevensegmentdisplay--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <SevenSegmentDisplay\n    value={1946}\n    color=\"black\"\n    size=\"medium\"\n    segmentThickness=\"none\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <SevenSegmentDisplay",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={1946}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color=\"black\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"medium\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "segmentThickness",
+              "text": "\n    segmentThickness=\"none\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "color",
+                "size",
+                "segmentThickness"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-sevensegmentdisplay--on-black-background": {
+          "id": "components-sevensegmentdisplay--on-black-background",
+          "name": "On Black Background",
+          "snippet": "const OnBlackBackground = () => <div\n\tstyle={{\n\t\tbackground: 'black',\n\t\tpadding: '2rem',\n\t\tdisplay: 'inline-block',\n\t}}\n>\n\t<SevenSegmentDisplay\n\t  value={8088}\n\t  color=\"#ff3333\"\n\t  size=\"large\"\n\t  segmentThickness=\"none\"\n\t/>\n</div>;",
+          "template": [
+            "const OnBlackBackground = () => <div\n\tstyle={{\n\t\tbackground: 'black',\n\t\tpadding: '2rem',\n\t\tdisplay: 'inline-block',\n\t}}\n>\n\t<SevenSegmentDisplay",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n\t  value={8088}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n\t  color=\"#ff3333\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n\t  size=\"large\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "segmentThickness",
+              "text": "\n\t  segmentThickness=\"none\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "color",
+                "size",
+                "segmentThickness"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t/>\n</div>;"
+          ]
+        },
+        "components-sevensegmentdisplay--sizes": {
+          "id": "components-sevensegmentdisplay--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n\t<div style={{ display: 'flex', alignItems: 'flex-end', gap: 24 }}>\n\t\t<SevenSegmentDisplay value={123} size=\"small\" />\n\t\t<SevenSegmentDisplay value={123} size=\"medium\" />\n\t\t<SevenSegmentDisplay value={123} size=\"large\" />\n\t</div>\n);",
+          "template": [
+            "const Sizes = () => (\n\t<div style={{ display: 'flex', alignItems: 'flex-end', gap: 24 }}>\n\t\t<SevenSegmentDisplay value={123} size=\"small\" />\n\t\t<SevenSegmentDisplay value={123} size=\"medium\" />\n\t\t<SevenSegmentDisplay value={123} size=\"large\" />\n\t</div>\n);"
+          ]
+        },
+        "components-sevensegmentdisplay--leading-zeros": {
+          "id": "components-sevensegmentdisplay--leading-zeros",
+          "name": "Leading Zeros",
+          "snippet": "const LeadingZeros = () => (\n  <SevenSegmentDisplay\n    value={42}\n    color=\"black\"\n    size=\"medium\"\n    segmentThickness=\"none\"\n    digits={6}\n  />\n);",
+          "template": [
+            "const LeadingZeros = () => (\n  <SevenSegmentDisplay",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n    value={42}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color=\"black\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"medium\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "segmentThickness",
+              "text": "\n    segmentThickness=\"none\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "digits",
+              "text": "\n    digits={6}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "color",
+                "size",
+                "segmentThickness",
+                "digits"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-sevensegmentdisplay--negative-and-decimal": {
+          "id": "components-sevensegmentdisplay--negative-and-decimal",
+          "name": "Negative And Decimal",
+          "snippet": "const NegativeAndDecimal = () => (\n\t<div style={{ display: 'flex', alignItems: 'flex-end', gap: 24 }}>\n\t\t<SevenSegmentDisplay value={-12} />\n\t\t<SevenSegmentDisplay value={3.14} />\n\t\t<SevenSegmentDisplay value={-0.5} />\n\t</div>\n);",
+          "template": [
+            "const NegativeAndDecimal = () => (\n\t<div style={{ display: 'flex', alignItems: 'flex-end', gap: 24 }}>\n\t\t<SevenSegmentDisplay value={-12} />\n\t\t<SevenSegmentDisplay value={3.14} />\n\t\t<SevenSegmentDisplay value={-0.5} />\n\t</div>\n);"
+          ]
+        },
+        "components-sevensegmentdisplay--thickness": {
+          "id": "components-sevensegmentdisplay--thickness",
+          "name": "Thickness",
+          "snippet": "const Thickness = () => (\n\t<div style={{ display: 'flex', alignItems: 'flex-end', gap: 24 }}>\n\t\t<SevenSegmentDisplay value={88} segmentThickness=\"none\" />\n\t\t<SevenSegmentDisplay value={88} segmentThickness=\"thin\" />\n\t\t<SevenSegmentDisplay value={88} segmentThickness=\"thick\" />\n\t</div>\n);",
+          "template": [
+            "const Thickness = () => (\n\t<div style={{ display: 'flex', alignItems: 'flex-end', gap: 24 }}>\n\t\t<SevenSegmentDisplay value={88} segmentThickness=\"none\" />\n\t\t<SevenSegmentDisplay value={88} segmentThickness=\"thin\" />\n\t\t<SevenSegmentDisplay value={88} segmentThickness=\"thick\" />\n\t</div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

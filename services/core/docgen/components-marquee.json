@@ -1,0 +1,260 @@
+{
+  "components": {
+    "components-marquee": {
+      "id": "components-marquee",
+      "path": "./src/components/marquee/__stories__/Marquee.stories.tsx",
+      "name": "Marquee",
+      "description": "Scrolls its children horizontally in a loop. The content is rendered twice\nso the loop has no gap, and the second copy is hidden from assistive\ntechnology. With `prefers-reduced-motion` the text stays still and the\nmarquee scrolls by hand instead.",
+      "jsDocTags": {
+        "example": [
+          "<Marquee size=\"large\" color=\"#ffffff\" speed=\"10s\">\n\tHello World!\n</Marquee>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Marquee",
+        "exportName": "Marquee",
+        "filePath": "src/components/marquee/index.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "The size of the Marquee.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarqueeProps",
+                "fileName": "src/components/marquee/Marquee.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The text color of the Marquee. Accepts any CSS color.",
+            "defaultValue": {
+              "value": "'#000000'"
+            },
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarqueeProps",
+                "fileName": "src/components/marquee/Marquee.tsx"
+              }
+            ]
+          },
+          "speed": {
+            "name": "speed",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The duration of one full scroll as a CSS time value. A lower value\nscrolls faster.",
+            "defaultValue": {
+              "value": "'10s'"
+            },
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarqueeProps",
+                "fileName": "src/components/marquee/Marquee.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Space between the two copies of the content, as a CSS length.",
+            "defaultValue": {
+              "value": "'1rem'"
+            },
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarqueeProps",
+                "fileName": "src/components/marquee/Marquee.tsx"
+              }
+            ]
+          },
+          "pauseOnHover": {
+            "name": "pauseOnHover",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, the Marquee pauses while it is hovered or holds keyboard focus.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarqueeProps",
+                "fileName": "src/components/marquee/Marquee.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object applied to the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "MarqueeProps",
+              "fileName": "src/components/marquee/Marquee.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MarqueeProps",
+                "fileName": "src/components/marquee/Marquee.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "The size of the Marquee.",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The text color of the Marquee. Accepts any CSS color.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'#000000'"
+            }
+          }
+        },
+        "speed": {
+          "name": "speed",
+          "description": "The duration of one full scroll as a CSS time value. A lower value\nscrolls faster.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'10s'"
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "Space between the two copies of the content, as a CSS length.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'1rem'"
+            }
+          }
+        },
+        "pauseOnHover": {
+          "name": "pauseOnHover",
+          "description": "If true, the Marquee pauses while it is hovered or holds keyboard focus.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object applied to the root element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

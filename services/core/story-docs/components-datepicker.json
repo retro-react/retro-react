@@ -1,0 +1,288 @@
+{
+  "components": {
+    "components-datepicker": {
+      "id": "components-datepicker",
+      "name": "DatePicker",
+      "path": "./src/components/datepicker/__stories__/DatePicker.stories.tsx",
+      "import": "import { DatePicker } from 'retro-react';\nimport { action } from 'storybook/actions';",
+      "stories": {
+        "components-datepicker--default": {
+          "id": "components-datepicker--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DatePicker\n    onChange={action('onChange')}\n    defaultValue={new Date(1998, 5, 25)}\n    aria-label=\"Date\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <DatePicker",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={action('onChange')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={new Date(1998, 5, 25)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Date\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "defaultValue",
+                "aria-label"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-datepicker--monday-first": {
+          "id": "components-datepicker--monday-first",
+          "name": "Monday First",
+          "snippet": "const MondayFirst = () => (\n  <DatePicker\n    onChange={action('onChange')}\n    defaultValue={new Date(1998, 5, 25)}\n    weekStartsOn={1}\n  />\n);",
+          "template": [
+            "const MondayFirst = () => (\n  <DatePicker",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={action('onChange')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={new Date(1998, 5, 25)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weekStartsOn",
+              "text": "\n    weekStartsOn={1}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "defaultValue",
+                "weekStartsOn"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-datepicker--min-and-max": {
+          "id": "components-datepicker--min-and-max",
+          "name": "Min And Max",
+          "snippet": "const MinAndMax = () => (\n  <DatePicker\n    onChange={action('onChange')}\n    defaultValue={new Date(1998, 5, 25)}\n    min={new Date(1998, 5, 10)}\n    max={new Date(1998, 7, 20)}\n  />\n);",
+          "template": [
+            "const MinAndMax = () => (\n  <DatePicker",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={action('onChange')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={new Date(1998, 5, 25)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n    min={new Date(1998, 5, 10)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n    max={new Date(1998, 7, 20)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "defaultValue",
+                "min",
+                "max"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-datepicker--localized": {
+          "id": "components-datepicker--localized",
+          "name": "Localized",
+          "snippet": "const Localized = () => (\n  <DatePicker\n    onChange={action('onChange')}\n    defaultValue={new Date(1998, 5, 25)}\n    locale=\"de-DE\"\n    weekStartsOn={1}\n    monthLabel=\"Monat\"\n    yearLabel=\"Jahr\"\n  />\n);",
+          "template": [
+            "const Localized = () => (\n  <DatePicker",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={action('onChange')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={new Date(1998, 5, 25)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "locale",
+              "text": "\n    locale=\"de-DE\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "weekStartsOn",
+              "text": "\n    weekStartsOn={1}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "monthLabel",
+              "text": "\n    monthLabel=\"Monat\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "yearLabel",
+              "text": "\n    yearLabel=\"Jahr\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "defaultValue",
+                "locale",
+                "weekStartsOn",
+                "monthLabel",
+                "yearLabel"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-datepicker--controlled": {
+          "id": "components-datepicker--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n\tconst [date, setDate] = useState<Date | null>(new Date(1999, 11, 31));\n\treturn (\n\t\t<div style={{ fontFamily: \"'MS Sans Serif', Tahoma, sans-serif\" }}>\n\t\t\t<DatePicker value={date} onChange={setDate} />\n\t\t\t<p style={{ fontSize: 11 }}>\n\t\t\t\tSelected: {date ? date.toDateString() : 'none'}\n\t\t\t</p>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const Controlled = () => {\n\tconst [date, setDate] = useState<Date | null>(new Date(1999, 11, 31));\n\treturn (\n\t\t<div style={{ fontFamily: \"'MS Sans Serif', Tahoma, sans-serif\" }}>\n\t\t\t<DatePicker",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "value",
+                "onChange"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " value={date} onChange={setDate} />\n\t\t\t<p style={{ fontSize: 11 }}>\n\t\t\t\tSelected: {date ? date.toDateString() : 'none'}\n\t\t\t</p>\n\t\t</div>\n\t);\n};"
+          ]
+        },
+        "components-datepicker--no-selection": {
+          "id": "components-datepicker--no-selection",
+          "name": "No Selection",
+          "snippet": "const NoSelection = () => (\n  <DatePicker onChange={action('onChange')} defaultValue={null} />\n);",
+          "template": [
+            "const NoSelection = () => (\n  <DatePicker",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": " onChange={action('onChange')}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue={null}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "defaultValue"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-datepicker--disabled": {
+          "id": "components-datepicker--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <DatePicker\n    onChange={action('onChange')}\n    defaultValue={new Date(1998, 5, 25)}\n    disabled\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <DatePicker",
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={action('onChange')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={new Date(1998, 5, 25)}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "defaultValue",
+                "disabled"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,164 @@
+{
+  "components": {
+    "components-desktopicon": {
+      "id": "components-desktopicon",
+      "name": "DesktopIcon",
+      "path": "./src/components/desktopicon/__stories__/DesktopIcon.stories.tsx",
+      "import": "import { BinIcon, ComputerIcon, DesktopIcon, FolderIcon } from 'retro-react';",
+      "stories": {
+        "components-desktopicon--default": {
+          "id": "components-desktopicon--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <DesktopIcon icon={<ComputerIcon />} label=\"My Computer\" />\n);",
+          "template": [
+            "const Default = () => (\n  <DesktopIcon",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon={<ComputerIcon />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"My Computer\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-desktopicon--selected": {
+          "id": "components-desktopicon--selected",
+          "name": "Selected",
+          "snippet": "const Selected = () => (\n  <DesktopIcon icon={<FolderIcon />} label=\"My Documents\" selected />\n);",
+          "template": [
+            "const Selected = () => (\n  <DesktopIcon",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon={<FolderIcon />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"My Documents\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "selected",
+              "text": " selected",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "label",
+                "selected"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-desktopicon--long-label": {
+          "id": "components-desktopicon--long-label",
+          "name": "Long Label",
+          "snippet": "const LongLabel = () => (\n  <DesktopIcon icon={<FolderIcon />} label=\"Shortcut to Holiday Photos 1998\" />\n);",
+          "template": [
+            "const LongLabel = () => (\n  <DesktopIcon",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon={<FolderIcon />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Shortcut to Holiday Photos 1998\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "label"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-desktopicon--disabled": {
+          "id": "components-desktopicon--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <DesktopIcon icon={<BinIcon />} label=\"Recycle Bin\" disabled />\n);",
+          "template": [
+            "const Disabled = () => (\n  <DesktopIcon",
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": " icon={<BinIcon />}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": " label=\"Recycle Bin\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "icon",
+                "label",
+                "disabled"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n);"
+          ]
+        },
+        "components-desktopicon--group": {
+          "id": "components-desktopicon--group",
+          "name": "Group",
+          "snippet": "const Group = () => {\n\tconst [selectedId, setSelectedId] = useState<string | null>(null);\n\tconst [opened, setOpened] = useState('nothing yet');\n\treturn (\n\t\t<>\n\t\t\t{shortcuts.map((shortcut) => (\n\t\t\t\t<DesktopIcon\n\t\t\t\t\tkey={shortcut.id}\n\t\t\t\t\ticon={shortcut.icon}\n\t\t\t\t\tlabel={shortcut.label}\n\t\t\t\t\tselected={selectedId === shortcut.id}\n\t\t\t\t\tonSelectionChange={(selected) =>\n\t\t\t\t\t\tsetSelectedId((current) =>\n\t\t\t\t\t\t\tselected\n\t\t\t\t\t\t\t\t? shortcut.id\n\t\t\t\t\t\t\t\t: current === shortcut.id\n\t\t\t\t\t\t\t\t\t? null\n\t\t\t\t\t\t\t\t\t: current,\n\t\t\t\t\t\t)\n\t\t\t\t\t}\n\t\t\t\t\tonOpen={() => setOpened(shortcut.label)}\n\t\t\t\t/>\n\t\t\t))}\n\t\t\t<span style={{ color: '#fff', font: '11px sans-serif' }}>\n\t\t\t\tOpened: {opened}\n\t\t\t</span>\n\t\t</>\n\t);\n};",
+          "template": [
+            "const Group = () => {\n\tconst [selectedId, setSelectedId] = useState<string | null>(null);\n\tconst [opened, setOpened] = useState('nothing yet');\n\treturn (\n\t\t<>\n\t\t\t{shortcuts.map((shortcut) => (\n\t\t\t\t<DesktopIcon\n\t\t\t\t\tkey={shortcut.id}\n\t\t\t\t\ticon={shortcut.icon}\n\t\t\t\t\tlabel={shortcut.label}\n\t\t\t\t\tselected={selectedId === shortcut.id}\n\t\t\t\t\tonSelectionChange={(selected) =>\n\t\t\t\t\t\tsetSelectedId((current) =>\n\t\t\t\t\t\t\tselected\n\t\t\t\t\t\t\t\t? shortcut.id\n\t\t\t\t\t\t\t\t: current === shortcut.id\n\t\t\t\t\t\t\t\t\t? null\n\t\t\t\t\t\t\t\t\t: current,\n\t\t\t\t\t\t)\n\t\t\t\t\t}\n\t\t\t\t\tonOpen={() => setOpened(shortcut.label)}\n\t\t\t\t/>\n\t\t\t))}\n\t\t\t<span style={{ color: '#fff', font: '11px sans-serif' }}>\n\t\t\t\tOpened: {opened}\n\t\t\t</span>\n\t\t</>\n\t);\n};"
+          ],
+          "description": "One selection shared by a group of icons. Double click or press Enter to\nopen one."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

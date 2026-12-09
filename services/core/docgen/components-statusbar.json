@@ -1,0 +1,166 @@
+{
+  "components": {
+    "components-statusbar": {
+      "id": "components-statusbar",
+      "path": "./src/components/statusbar/__stories__/StatusBar.stories.tsx",
+      "name": "StatusBar",
+      "description": "The strip of sunken fields along the bottom of a window. It is a labelled\nregion and not a live region: add `role=\"status\"` to the one field whose\nchanges should be announced.",
+      "jsDocTags": {
+        "example": [
+          "<StatusBar>\n\t<StatusBarField grow>3 object(s)</StatusBarField>\n\t<StatusBarField>1.2 MB</StatusBarField>\n</StatusBar>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "StatusBar",
+        "exportName": "StatusBar",
+        "filePath": "src/components/statusbar/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "`StatusBarField` elements.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StatusBarProps",
+              "fileName": "src/components/statusbar/StatusBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusBarProps",
+                "fileName": "src/components/statusbar/StatusBar.tsx"
+              }
+            ]
+          },
+          "aria-label": {
+            "name": "aria-label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the region.",
+            "defaultValue": {
+              "value": "'Status bar'"
+            },
+            "parent": {
+              "name": "StatusBarProps",
+              "fileName": "src/components/statusbar/StatusBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusBarProps",
+                "fileName": "src/components/statusbar/StatusBar.tsx"
+              }
+            ]
+          },
+          "sizeGrip": {
+            "name": "sizeGrip",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Draws the diagonal size grip in the bottom right corner, as the status\nbar of a resizable window has. The grip is decoration only.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "StatusBarProps",
+              "fileName": "src/components/statusbar/StatusBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusBarProps",
+                "fileName": "src/components/statusbar/StatusBar.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "StatusBarProps",
+              "fileName": "src/components/statusbar/StatusBar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StatusBarProps",
+                "fileName": "src/components/statusbar/StatusBar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "`StatusBarField` elements.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "aria-label": {
+          "name": "aria-label",
+          "description": "Accessible name of the region.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Status bar'"
+            }
+          }
+        },
+        "sizeGrip": {
+          "name": "sizeGrip",
+          "description": "Draws the diagonal size grip in the bottom right corner, as the status\nbar of a resizable window has. The grip is decoration only.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

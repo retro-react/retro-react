@@ -1,0 +1,78 @@
+{
+  "components": {
+    "components-popover": {
+      "id": "components-popover",
+      "name": "Popover",
+      "path": "./src/components/popover/__stories__/Popover.stories.tsx",
+      "import": "import { Modal, Popover, PopoverButton, PopoverContent, Text } from 'retro-react';",
+      "stories": {
+        "components-popover--default": {
+          "id": "components-popover--default",
+          "name": "Default",
+          "snippet": "const Default = () => <div style={{ display: 'flex', justifyContent: 'center', padding: 80 }}>\n\t<Popover position=\"bottom\" closeOnClickOutside>\n\t\t<PopoverButton>Open Popover</PopoverButton>\n\t\t<PopoverContent>\n\t\t\t<Text\n\t\t\t\tvariant=\"paragraph\"\n\t\t\t\tsx={{ margin: 0, fontSize: '11px', lineHeight: 1.3 }}\n\t\t\t>\n\t\t\t\tThis popover renders in a portal.\n\t\t\t</Text>\n\t\t</PopoverContent>\n\t</Popover>\n</div>;",
+          "template": [
+            "const Default = () => <div style={{ display: 'flex', justifyContent: 'center', padding: 80 }}>\n\t<Popover",
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": " position=\"bottom\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "closeOnClickOutside",
+              "text": " closeOnClickOutside",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "position",
+                "closeOnClickOutside",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t\t<PopoverButton>Open Popover</PopoverButton>\n\t\t<PopoverContent>\n\t\t\t<Text\n\t\t\t\tvariant=\"paragraph\"\n\t\t\t\tsx={{ margin: 0, fontSize: '11px', lineHeight: 1.3 }}\n\t\t\t>\n\t\t\t\tThis popover renders in a portal.\n\t\t\t</Text>\n\t\t</PopoverContent>\n\t</Popover>\n</div>;"
+          ]
+        },
+        "components-popover--positions": {
+          "id": "components-popover--positions",
+          "name": "Positions",
+          "snippet": "const Positions = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'grid',\n\t\t\tgridTemplateColumns: 'repeat(2, 1fr)',\n\t\t\tgap: 80,\n\t\t\tpadding: 80,\n\t\t\tjustifyItems: 'center',\n\t\t}}\n\t>\n\t\t{(['top', 'right', 'bottom', 'left'] as const).map((position) => (\n\t\t\t<Popover key={position} position={position}>\n\t\t\t\t<PopoverButton>{position}</PopoverButton>\n\t\t\t\t<PopoverContent>\n\t\t\t\t\t<Text sx={{ margin: 0, fontSize: '11px' }}>\n\t\t\t\t\t\tPosition: {position}\n\t\t\t\t\t</Text>\n\t\t\t\t</PopoverContent>\n\t\t\t</Popover>\n\t\t))}\n\t</div>\n);",
+          "template": [
+            "const Positions = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'grid',\n\t\t\tgridTemplateColumns: 'repeat(2, 1fr)',\n\t\t\tgap: 80,\n\t\t\tpadding: 80,\n\t\t\tjustifyItems: 'center',\n\t\t}}\n\t>\n\t\t{(['top', 'right', 'bottom', 'left'] as const).map((position) => (\n\t\t\t<Popover key={position} position={position}>\n\t\t\t\t<PopoverButton>{position}</PopoverButton>\n\t\t\t\t<PopoverContent>\n\t\t\t\t\t<Text sx={{ margin: 0, fontSize: '11px' }}>\n\t\t\t\t\t\tPosition: {position}\n\t\t\t\t\t</Text>\n\t\t\t\t</PopoverContent>\n\t\t\t</Popover>\n\t\t))}\n\t</div>\n);"
+          ]
+        },
+        "components-popover--default-open": {
+          "id": "components-popover--default-open",
+          "name": "Default Open",
+          "snippet": "const DefaultOpen = () => (\n\t<div style={{ display: 'flex', justifyContent: 'center', padding: 80 }}>\n\t\t<Popover defaultOpen>\n\t\t\t<PopoverButton>Open Popover</PopoverButton>\n\t\t\t<PopoverContent>\n\t\t\t\t<Text sx={{ margin: 0, fontSize: '11px' }}>Open from the start.</Text>\n\t\t\t</PopoverContent>\n\t\t</Popover>\n\t</div>\n);",
+          "template": [
+            "const DefaultOpen = () => (\n\t<div style={{ display: 'flex', justifyContent: 'center', padding: 80 }}>\n\t\t<Popover defaultOpen>\n\t\t\t<PopoverButton>Open Popover</PopoverButton>\n\t\t\t<PopoverContent>\n\t\t\t\t<Text sx={{ margin: 0, fontSize: '11px' }}>Open from the start.</Text>\n\t\t\t</PopoverContent>\n\t\t</Popover>\n\t</div>\n);"
+          ]
+        },
+        "components-popover--controlled": {
+          "id": "components-popover--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => <ControlledPopover />;",
+          "template": [
+            "const Controlled = () => <ControlledPopover />;"
+          ]
+        },
+        "components-popover--inside-modal": {
+          "id": "components-popover--inside-modal",
+          "name": "Inside Modal",
+          "snippet": "const InsideModal = () => <PopoverInModal />;",
+          "template": [
+            "const InsideModal = () => <PopoverInModal />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

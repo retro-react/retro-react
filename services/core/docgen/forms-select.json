@@ -1,0 +1,387 @@
+{
+  "components": {
+    "forms-select": {
+      "id": "forms-select",
+      "path": "./src/components/select/__stories__/Select.stories.tsx",
+      "name": "Select",
+      "description": "A select dropdown with four variants:\n- Classic: sunken white Windows 95/98 drop-down list (default)\n- Filled: raised grey, like a button\n- Outlined: flat white, with a plain 1px border\n- Terminal: dark background with green text",
+      "jsDocTags": {
+        "example": [
+          "// Sunken Windows 95 drop-down list (default)\n<Select label=\"Choose option\">\n  <option value=\"1\">Option 1</option>\n</Select>\n\n// Raised select\n<Select variant=\"filled\" label=\"Select car\">\n  <option value=\"camaro\">Camaro</option>\n</Select>\n\n// Flat outlined style\n<Select variant=\"outlined\" label=\"Filter by\">\n  <option value=\"all\">All</option>\n</Select>\n\n// Terminal style\n<Select variant=\"terminal\" label=\"System\">\n  <option value=\"dos\">MS-DOS</option>\n</Select>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Select",
+        "exportName": "Select",
+        "filePath": "src/components/select/index.tsx",
+        "props": {
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The label for the Select.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/select/Select.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"outlined\" | \"filled\" | \"terminal\" | \"classic\"",
+              "value": [
+                {
+                  "value": "\"outlined\""
+                },
+                {
+                  "value": "\"filled\""
+                },
+                {
+                  "value": "\"terminal\""
+                },
+                {
+                  "value": "\"classic\""
+                }
+              ]
+            },
+            "description": "The variant of the Select.\n- classic: sunken white Windows 95/98 drop-down list with an arrow button\n- filled: raised grey, like a button\n- outlined: flat white, with a plain 1px border and an arrow button\n- terminal: dark background with green text",
+            "defaultValue": {
+              "value": "'classic'"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/select/Select.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "The size of the Select.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/select/Select.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If disabled is passed, the Select will be disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/select/Select.tsx"
+              }
+            ]
+          },
+          "required": {
+            "name": "required",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If required is passed, the Select will be required.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/select/Select.tsx"
+              }
+            ]
+          },
+          "clearable": {
+            "name": "clearable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows a button that clears the selection.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/select/Select.tsx"
+              }
+            ]
+          },
+          "errorMessage": {
+            "name": "errorMessage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The error message shown below the Select after a warning sign. It also\nmarks the Select invalid for assistive technology.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/select/Select.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The options of the Select.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/select/Select.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties, applied to the root wrapper.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SelectProps",
+              "fileName": "src/components/select/Select.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SelectProps",
+                "fileName": "src/components/select/Select.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "label": {
+          "name": "label",
+          "description": "The label for the Select.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The variant of the Select.\n- classic: sunken white Windows 95/98 drop-down list with an arrow button\n- filled: raised grey, like a button\n- outlined: flat white, with a plain 1px border and an arrow button\n- terminal: dark background with green text",
+          "type": {
+            "required": false,
+            "raw": "\"outlined\" | \"filled\" | \"terminal\" | \"classic\"",
+            "name": "enum",
+            "value": [
+              "outlined",
+              "filled",
+              "terminal",
+              "classic"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"outlined\" | \"filled\" | \"terminal\" | \"classic\""
+            },
+            "defaultValue": {
+              "summary": "'classic'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the Select.",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "If disabled is passed, the Select will be disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "required": {
+          "name": "required",
+          "description": "If required is passed, the Select will be required.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "clearable": {
+          "name": "clearable",
+          "description": "Shows a button that clears the selection.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "errorMessage": {
+          "name": "errorMessage",
+          "description": "The error message shown below the Select after a warning sign. It also\nmarks the Select invalid for assistive technology.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The options of the Select.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties, applied to the root wrapper.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

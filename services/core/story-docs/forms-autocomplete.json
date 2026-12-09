@@ -1,0 +1,307 @@
+{
+  "components": {
+    "forms-autocomplete": {
+      "id": "forms-autocomplete",
+      "name": "Autocomplete",
+      "path": "./src/components/autocomplete/__stories__/Autocomplete.stories.tsx",
+      "import": "import { Autocomplete } from 'retro-react';",
+      "stories": {
+        "forms-autocomplete--default": {
+          "id": "forms-autocomplete--default",
+          "name": "Default",
+          "snippet": "const Default = () => <div style={{ width: 300, minHeight: 400 }}>\n\t<Autocomplete\n\t  suggestions={[\n\t  \t'Bell-bottom jeans',\n\t  \t'Vinyl records',\n\t  \t'Polaroid cameras',\n\t  \t'Disco balls',\n\t  \t'Roller skates',\n\t  \t'Jukeboxes',\n\t  \t'Cassette tapes',\n\t  \t'Tube televisions',\n\t  \t'Rotary phones',\n\t  \t'Typewriters',\n\t  ]}\n\t  placeholder=\"Search retro items...\"\n\t  variant=\"filled\"\n\t  size=\"medium\"\n\t  clearable\n\t/>\n</div>;",
+          "template": [
+            "const Default = () => <div style={{ width: 300, minHeight: 400 }}>\n\t<Autocomplete",
+            {
+              "kind": "attr",
+              "arg": "suggestions",
+              "text": "\n\t  suggestions={[\n\t  \t'Bell-bottom jeans',\n\t  \t'Vinyl records',\n\t  \t'Polaroid cameras',\n\t  \t'Disco balls',\n\t  \t'Roller skates',\n\t  \t'Jukeboxes',\n\t  \t'Cassette tapes',\n\t  \t'Tube televisions',\n\t  \t'Rotary phones',\n\t  \t'Typewriters',\n\t  ]}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n\t  placeholder=\"Search retro items...\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n\t  variant=\"filled\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n\t  size=\"medium\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "clearable",
+              "text": "\n\t  clearable",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "suggestions",
+                "placeholder",
+                "variant",
+                "size",
+                "clearable"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t/>\n</div>;"
+          ]
+        },
+        "forms-autocomplete--outlined": {
+          "id": "forms-autocomplete--outlined",
+          "name": "Outlined",
+          "snippet": "const Outlined = () => <div style={{ width: 300, minHeight: 400 }}>\n\t<Autocomplete\n\t  suggestions={[\n\t  \t'Bell-bottom jeans',\n\t  \t'Vinyl records',\n\t  \t'Polaroid cameras',\n\t  \t'Disco balls',\n\t  \t'Roller skates',\n\t  \t'Jukeboxes',\n\t  \t'Cassette tapes',\n\t  \t'Tube televisions',\n\t  \t'Rotary phones',\n\t  \t'Typewriters',\n\t  ]}\n\t  placeholder=\"Search retro items...\"\n\t  variant=\"outlined\"\n\t  size=\"medium\"\n\t  clearable\n\t/>\n</div>;",
+          "template": [
+            "const Outlined = () => <div style={{ width: 300, minHeight: 400 }}>\n\t<Autocomplete",
+            {
+              "kind": "attr",
+              "arg": "suggestions",
+              "text": "\n\t  suggestions={[\n\t  \t'Bell-bottom jeans',\n\t  \t'Vinyl records',\n\t  \t'Polaroid cameras',\n\t  \t'Disco balls',\n\t  \t'Roller skates',\n\t  \t'Jukeboxes',\n\t  \t'Cassette tapes',\n\t  \t'Tube televisions',\n\t  \t'Rotary phones',\n\t  \t'Typewriters',\n\t  ]}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n\t  placeholder=\"Search retro items...\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n\t  variant=\"outlined\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n\t  size=\"medium\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "clearable",
+              "text": "\n\t  clearable",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "suggestions",
+                "placeholder",
+                "variant",
+                "size",
+                "clearable"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t/>\n</div>;"
+          ]
+        },
+        "forms-autocomplete--disabled": {
+          "id": "forms-autocomplete--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <div style={{ width: 300, minHeight: 400 }}>\n\t<Autocomplete\n\t  suggestions={[\n\t  \t'Bell-bottom jeans',\n\t  \t'Vinyl records',\n\t  \t'Polaroid cameras',\n\t  \t'Disco balls',\n\t  \t'Roller skates',\n\t  \t'Jukeboxes',\n\t  \t'Cassette tapes',\n\t  \t'Tube televisions',\n\t  \t'Rotary phones',\n\t  \t'Typewriters',\n\t  ]}\n\t  placeholder=\"Disabled\"\n\t  variant=\"filled\"\n\t  size=\"medium\"\n\t  clearable\n\t  disabled\n\t/>\n</div>;",
+          "template": [
+            "const Disabled = () => <div style={{ width: 300, minHeight: 400 }}>\n\t<Autocomplete",
+            {
+              "kind": "attr",
+              "arg": "suggestions",
+              "text": "\n\t  suggestions={[\n\t  \t'Bell-bottom jeans',\n\t  \t'Vinyl records',\n\t  \t'Polaroid cameras',\n\t  \t'Disco balls',\n\t  \t'Roller skates',\n\t  \t'Jukeboxes',\n\t  \t'Cassette tapes',\n\t  \t'Tube televisions',\n\t  \t'Rotary phones',\n\t  \t'Typewriters',\n\t  ]}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n\t  placeholder=\"Disabled\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n\t  variant=\"filled\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n\t  size=\"medium\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "clearable",
+              "text": "\n\t  clearable",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n\t  disabled",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "suggestions",
+                "placeholder",
+                "variant",
+                "size",
+                "clearable",
+                "disabled"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t/>\n</div>;"
+          ]
+        },
+        "forms-autocomplete--sizes": {
+          "id": "forms-autocomplete--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n\t<div style={{ display: 'grid', gap: 12, width: 300, minHeight: 400 }}>\n\t\t<Autocomplete suggestions={suggestions} size=\"small\" placeholder=\"Small\" />\n\t\t<Autocomplete\n\t\t\tsuggestions={suggestions}\n\t\t\tsize=\"medium\"\n\t\t\tplaceholder=\"Medium\"\n\t\t/>\n\t\t<Autocomplete suggestions={suggestions} size=\"large\" placeholder=\"Large\" />\n\t</div>\n);",
+          "template": [
+            "const Sizes = () => (\n\t<div style={{ display: 'grid', gap: 12, width: 300, minHeight: 400 }}>\n\t\t<Autocomplete suggestions={suggestions} size=\"small\" placeholder=\"Small\" />\n\t\t<Autocomplete\n\t\t\tsuggestions={suggestions}\n\t\t\tsize=\"medium\"\n\t\t\tplaceholder=\"Medium\"\n\t\t/>\n\t\t<Autocomplete suggestions={suggestions} size=\"large\" placeholder=\"Large\" />\n\t</div>\n);"
+          ]
+        },
+        "forms-autocomplete--with-default-value": {
+          "id": "forms-autocomplete--with-default-value",
+          "name": "With Default Value",
+          "snippet": "const WithDefaultValue = () => <div style={{ width: 300, minHeight: 400 }}>\n\t<Autocomplete\n\t  suggestions={[\n\t  \t'Bell-bottom jeans',\n\t  \t'Vinyl records',\n\t  \t'Polaroid cameras',\n\t  \t'Disco balls',\n\t  \t'Roller skates',\n\t  \t'Jukeboxes',\n\t  \t'Cassette tapes',\n\t  \t'Tube televisions',\n\t  \t'Rotary phones',\n\t  \t'Typewriters',\n\t  ]}\n\t  placeholder=\"Search retro items...\"\n\t  variant=\"filled\"\n\t  size=\"medium\"\n\t  clearable\n\t  defaultValue=\"Vinyl records\"\n\t/>\n</div>;",
+          "template": [
+            "const WithDefaultValue = () => <div style={{ width: 300, minHeight: 400 }}>\n\t<Autocomplete",
+            {
+              "kind": "attr",
+              "arg": "suggestions",
+              "text": "\n\t  suggestions={[\n\t  \t'Bell-bottom jeans',\n\t  \t'Vinyl records',\n\t  \t'Polaroid cameras',\n\t  \t'Disco balls',\n\t  \t'Roller skates',\n\t  \t'Jukeboxes',\n\t  \t'Cassette tapes',\n\t  \t'Tube televisions',\n\t  \t'Rotary phones',\n\t  \t'Typewriters',\n\t  ]}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n\t  placeholder=\"Search retro items...\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n\t  variant=\"filled\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n\t  size=\"medium\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "clearable",
+              "text": "\n\t  clearable",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n\t  defaultValue=\"Vinyl records\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "suggestions",
+                "placeholder",
+                "variant",
+                "size",
+                "clearable",
+                "defaultValue"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t/>\n</div>;"
+          ]
+        },
+        "forms-autocomplete--not-clearable": {
+          "id": "forms-autocomplete--not-clearable",
+          "name": "Not Clearable",
+          "snippet": "const NotClearable = () => <div style={{ width: 300, minHeight: 400 }}>\n\t<Autocomplete\n\t  suggestions={[\n\t  \t'Bell-bottom jeans',\n\t  \t'Vinyl records',\n\t  \t'Polaroid cameras',\n\t  \t'Disco balls',\n\t  \t'Roller skates',\n\t  \t'Jukeboxes',\n\t  \t'Cassette tapes',\n\t  \t'Tube televisions',\n\t  \t'Rotary phones',\n\t  \t'Typewriters',\n\t  ]}\n\t  placeholder=\"Search retro items...\"\n\t  variant=\"filled\"\n\t  size=\"medium\"\n\t  clearable={false}\n\t  defaultValue=\"Jukeboxes\"\n\t/>\n</div>;",
+          "template": [
+            "const NotClearable = () => <div style={{ width: 300, minHeight: 400 }}>\n\t<Autocomplete",
+            {
+              "kind": "attr",
+              "arg": "suggestions",
+              "text": "\n\t  suggestions={[\n\t  \t'Bell-bottom jeans',\n\t  \t'Vinyl records',\n\t  \t'Polaroid cameras',\n\t  \t'Disco balls',\n\t  \t'Roller skates',\n\t  \t'Jukeboxes',\n\t  \t'Cassette tapes',\n\t  \t'Tube televisions',\n\t  \t'Rotary phones',\n\t  \t'Typewriters',\n\t  ]}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n\t  placeholder=\"Search retro items...\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n\t  variant=\"filled\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n\t  size=\"medium\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "clearable",
+              "text": "\n\t  clearable={false}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n\t  defaultValue=\"Jukeboxes\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "suggestions",
+                "placeholder",
+                "variant",
+                "size",
+                "clearable",
+                "defaultValue"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t/>\n</div>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

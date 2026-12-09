@@ -1,0 +1,91 @@
+{
+  "components": {
+    "components-mousetrail": {
+      "id": "components-mousetrail",
+      "name": "MouseTrail",
+      "path": "./src/components/mousetrail/__stories__/MouseTrail.stories.tsx",
+      "import": "import { MouseTrail } from 'retro-react';",
+      "stories": {
+        "components-mousetrail--default": {
+          "id": "components-mousetrail--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Stage>\n\t<MouseTrail particleSize={6} particleColor=\"rainbow\" offset={{ x: 0, y: 0 }} />\n</Stage>;",
+          "template": [
+            "const Default = () => <Stage>\n\t<MouseTrail",
+            {
+              "kind": "attr",
+              "arg": "particleSize",
+              "text": " particleSize={6}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "particleColor",
+              "text": " particleColor=\"rainbow\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "offset",
+              "text": " offset={{ x: 0, y: 0 }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "particleSize",
+                "particleColor",
+                "offset"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />\n</Stage>;"
+          ]
+        },
+        "components-mousetrail--large-particles": {
+          "id": "components-mousetrail--large-particles",
+          "name": "Large Particles",
+          "snippet": "const LargeParticles = () => <Stage>\n\t<MouseTrail\n\t  particleSize={14}\n\t  particleColor=\"primary\"\n\t  offset={{ x: 0, y: 0 }}\n\t/>\n</Stage>;",
+          "template": [
+            "const LargeParticles = () => <Stage>\n\t<MouseTrail",
+            {
+              "kind": "attr",
+              "arg": "particleSize",
+              "text": "\n\t  particleSize={14}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "particleColor",
+              "text": "\n\t  particleColor=\"primary\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "offset",
+              "text": "\n\t  offset={{ x: 0, y: 0 }}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "particleSize",
+                "particleColor",
+                "offset"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t/>\n</Stage>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

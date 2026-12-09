@@ -1,0 +1,523 @@
+{
+  "components": {
+    "components-accordion": {
+      "id": "components-accordion",
+      "path": "./src/components/accordion/__stories__/Accordion.stories.tsx",
+      "name": "Accordion",
+      "description": "A collapsible panel with a clickable header. Control it with `open` and\n`onToggle`, or let it keep its own state with `defaultOpen`.\n\nEnter or Space on the header toggles it. It also takes a header icon,\ncustom expand/collapse icons, and loading and disabled states.",
+      "jsDocTags": {
+        "example": [
+          "<Accordion\n  title=\"System Configuration\"\n  icon={<SettingsIcon />}\n  defaultOpen={false}\n  onToggle={(isOpen) => console.log('Accordion is', isOpen ? 'open' : 'closed')}\n>\n  <p>Configure your system settings here.</p>\n</Accordion>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Accordion",
+        "exportName": "Accordion",
+        "filePath": "src/components/accordion/index.tsx",
+        "props": {
+          "title": {
+            "name": "title",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The title of the accordion.",
+            "defaultValue": {
+              "value": "''"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Icon to display in the header (optional).",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode | ReactNode[]"
+            },
+            "description": "The content of the accordion.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the accordion is initially open.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "open": {
+            "name": "open",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controls the open state of the accordion. When provided, the accordion is controlled.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the accordion is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "loading": {
+            "name": "loading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the accordion is in a loading state.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "onToggle": {
+            "name": "onToggle",
+            "required": false,
+            "type": {
+              "name": "(isOpen: boolean) => void"
+            },
+            "description": "Callback when accordion state changes.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Same as `onToggle`, under the name the other components use. If both\nare given, both run.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "animated": {
+            "name": "animated",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to animate the expansion/collapse.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "expandIcon": {
+            "name": "expandIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Icon shown in the header while the accordion is closed. The default is\na right-pointing arrow.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "collapseIcon": {
+            "name": "collapseIcon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Icon shown in the header while the accordion is open. The default is a\ndown-pointing arrow.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "sxHeader": {
+            "name": "sxHeader",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "The sx prop for header.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/accordion/Accordion.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AccordionProps",
+              "fileName": "src/components/accordion/Accordion.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AccordionProps",
+                "fileName": "src/components/accordion/Accordion.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "title": {
+          "name": "title",
+          "description": "The title of the accordion.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "''"
+            }
+          }
+        },
+        "icon": {
+          "name": "icon",
+          "description": "Icon to display in the header (optional).",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The content of the accordion.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | ReactNode[]"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | ReactNode[]"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the accordion is initially open.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "open": {
+          "name": "open",
+          "description": "Controls the open state of the accordion. When provided, the accordion is controlled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Whether the accordion is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "loading": {
+          "name": "loading",
+          "description": "Whether the accordion is in a loading state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onToggle": {
+          "name": "onToggle",
+          "description": "Callback when accordion state changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(isOpen: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(isOpen: boolean) => void"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Same as `onToggle`, under the name the other components use. If both\nare given, both run.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "animated": {
+          "name": "animated",
+          "description": "Whether to animate the expansion/collapse.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "expandIcon": {
+          "name": "expandIcon",
+          "description": "Icon shown in the header while the accordion is closed. The default is\na right-pointing arrow.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "collapseIcon": {
+          "name": "collapseIcon",
+          "description": "Icon shown in the header while the accordion is open. The default is a\ndown-pointing arrow.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sxHeader": {
+          "name": "sxHeader",
+          "description": "The sx prop for header.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

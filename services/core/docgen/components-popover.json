@@ -1,0 +1,294 @@
+{
+  "components": {
+    "components-popover": {
+      "id": "components-popover",
+      "path": "./src/components/popover/__stories__/Popover.stories.tsx",
+      "name": "Popover",
+      "description": "A popover. The content is rendered in a Portal. Use `sx` to style the popover container.\n\nIt closes on Escape and, unless `closeOnClickOutside` is off, on a click\noutside. Escape is not passed on, so a Modal or Window around the popover\nstays open.",
+      "jsDocTags": {
+        "example": [
+          "<Popover>\n\t<PopoverButton>Open Popover</PopoverButton>\n\t<PopoverContent>\n\t\t<Text>This is the content of the popover.</Text>\n\t</PopoverContent>\n</Popover>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Popover",
+        "exportName": "Popover",
+        "filePath": "src/components/popover/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactElement<unknown, string | JSXElementConstructor<any>> | ReactElement<unknown, string | JSXElementConstructor<any>>[]"
+            },
+            "description": "The content and trigger of the popover. Use `PopoverButton` and `PopoverContent` to render the trigger and content.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "src/components/popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "src/components/popover/Popover.tsx"
+              }
+            ]
+          },
+          "position": {
+            "name": "position",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+              "value": [
+                {
+                  "value": "\"top\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"bottom\""
+                },
+                {
+                  "value": "\"left\""
+                }
+              ]
+            },
+            "description": "Position of the popover relative to the trigger.",
+            "defaultValue": {
+              "value": "'bottom'"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "src/components/popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "src/components/popover/Popover.tsx"
+              }
+            ]
+          },
+          "closeOnClickOutside": {
+            "name": "closeOnClickOutside",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Close the popover when clicking outside of it.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "src/components/popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "src/components/popover/Popover.tsx"
+              }
+            ]
+          },
+          "isOpen": {
+            "name": "isOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controls the open state of the popover. When provided, the popover is controlled.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "src/components/popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "src/components/popover/Popover.tsx"
+              }
+            ]
+          },
+          "defaultOpen": {
+            "name": "defaultOpen",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether the popover starts open when uncontrolled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "src/components/popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "src/components/popover/Popover.tsx"
+              }
+            ]
+          },
+          "onOpenChange": {
+            "name": "onOpenChange",
+            "required": false,
+            "type": {
+              "name": "(open: boolean) => void"
+            },
+            "description": "Callback fired when the open state should change.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "src/components/popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "src/components/popover/Popover.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "PopoverProps",
+              "fileName": "src/components/popover/Popover.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PopoverProps",
+                "fileName": "src/components/popover/Popover.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The content and trigger of the popover. Use `PopoverButton` and `PopoverContent` to render the trigger and content.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactElement<unknown, string | JSXElementConstructor<any>> | ReactElement<unknown, string | JSXElementConstructor<any>>[]"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactElement<unknown, string | JSXElementConstructor<any>> | ReactElement<unknown, string | JSXElementConstructor<any>>[]"
+            }
+          }
+        },
+        "position": {
+          "name": "position",
+          "description": "Position of the popover relative to the trigger.",
+          "type": {
+            "required": false,
+            "raw": "\"top\" | \"right\" | \"bottom\" | \"left\"",
+            "name": "enum",
+            "value": [
+              "top",
+              "right",
+              "bottom",
+              "left"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"top\" | \"right\" | \"bottom\" | \"left\""
+            },
+            "defaultValue": {
+              "summary": "'bottom'"
+            }
+          }
+        },
+        "closeOnClickOutside": {
+          "name": "closeOnClickOutside",
+          "description": "Close the popover when clicking outside of it.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "isOpen": {
+          "name": "isOpen",
+          "description": "Controls the open state of the popover. When provided, the popover is controlled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultOpen": {
+          "name": "defaultOpen",
+          "description": "Whether the popover starts open when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onOpenChange": {
+          "name": "onOpenChange",
+          "description": "Callback fired when the open state should change.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(open: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(open: boolean) => void"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

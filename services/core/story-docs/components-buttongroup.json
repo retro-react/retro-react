@@ -1,0 +1,73 @@
+{
+  "components": {
+    "components-buttongroup": {
+      "id": "components-buttongroup",
+      "name": "ButtonGroup",
+      "path": "./src/components/buttongroup/__stories__/ButtonGroup.stories.tsx",
+      "import": "import { Button, ButtonGroup } from 'retro-react';",
+      "stories": {
+        "components-buttongroup--default": {
+          "id": "components-buttongroup--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ButtonGroup size=\"medium\">\n\t<Button>Save</Button>\n\t<Button>Edit</Button>\n\t<Button>Delete</Button>\n</ButtonGroup>;",
+          "template": [
+            "const Default = () => <ButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"medium\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<Button>Save</Button>\n\t<Button>Edit</Button>\n\t<Button>Delete</Button>\n</ButtonGroup>;"
+          ]
+        },
+        "components-buttongroup--outline": {
+          "id": "components-buttongroup--outline",
+          "name": "Outline",
+          "snippet": "const Outline = () => <ButtonGroup size=\"medium\">\n\t<Button variant=\"outline\">Left</Button>\n\t<Button variant=\"outline\">Center</Button>\n\t<Button variant=\"outline\">Right</Button>\n</ButtonGroup>;",
+          "template": [
+            "const Outline = () => <ButtonGroup",
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"medium\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "size",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<Button variant=\"outline\">Left</Button>\n\t<Button variant=\"outline\">Center</Button>\n\t<Button variant=\"outline\">Right</Button>\n</ButtonGroup>;"
+          ]
+        },
+        "components-buttongroup--sizes": {
+          "id": "components-buttongroup--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n\t\t<ButtonGroup size=\"small\">\n\t\t\t<Button>One</Button>\n\t\t\t<Button>Two</Button>\n\t\t\t<Button>Three</Button>\n\t\t</ButtonGroup>\n\t\t<ButtonGroup size=\"medium\">\n\t\t\t<Button>One</Button>\n\t\t\t<Button>Two</Button>\n\t\t\t<Button>Three</Button>\n\t\t</ButtonGroup>\n\t\t<ButtonGroup size=\"large\">\n\t\t\t<Button>One</Button>\n\t\t\t<Button>Two</Button>\n\t\t\t<Button>Three</Button>\n\t\t</ButtonGroup>\n\t</div>\n);",
+          "template": [
+            "const Sizes = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n\t\t<ButtonGroup size=\"small\">\n\t\t\t<Button>One</Button>\n\t\t\t<Button>Two</Button>\n\t\t\t<Button>Three</Button>\n\t\t</ButtonGroup>\n\t\t<ButtonGroup size=\"medium\">\n\t\t\t<Button>One</Button>\n\t\t\t<Button>Two</Button>\n\t\t\t<Button>Three</Button>\n\t\t</ButtonGroup>\n\t\t<ButtonGroup size=\"large\">\n\t\t\t<Button>One</Button>\n\t\t\t<Button>Two</Button>\n\t\t\t<Button>Three</Button>\n\t\t</ButtonGroup>\n\t</div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

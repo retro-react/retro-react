@@ -1,0 +1,196 @@
+{
+  "components": {
+    "components-marquee": {
+      "id": "components-marquee",
+      "name": "Marquee",
+      "path": "./src/components/marquee/__stories__/Marquee.stories.tsx",
+      "import": "import { Marquee } from 'retro-react';",
+      "stories": {
+        "components-marquee--default": {
+          "id": "components-marquee--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Marquee\n    color=\"#000000\"\n    speed=\"20s\"\n    size=\"medium\"\n    gap=\"2rem\"\n    pauseOnHover={false}\n  >\n    ★ Breaking news, retro is back! ★ Tune in for more updates.\n  </Marquee>\n);",
+          "template": [
+            "const Default = () => (\n  <Marquee",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color=\"#000000\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "speed",
+              "text": "\n    speed=\"20s\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"medium\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap=\"2rem\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "pauseOnHover",
+              "text": "\n    pauseOnHover={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "speed",
+                "size",
+                "gap",
+                "pauseOnHover",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    ★ Breaking news, retro is back! ★ Tune in for more updates.",
+              "space": "\n    "
+            },
+            "\n  </Marquee>\n);"
+          ]
+        },
+        "components-marquee--pause-on-hover": {
+          "id": "components-marquee--pause-on-hover",
+          "name": "Pause On Hover",
+          "snippet": "const PauseOnHover = () => (\n  <Marquee color=\"#000000\" speed=\"20s\" size=\"medium\" gap=\"2rem\" pauseOnHover>\n    Hover me to pause the scroll →\n  </Marquee>\n);",
+          "template": [
+            "const PauseOnHover = () => (\n  <Marquee",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"#000000\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "speed",
+              "text": " speed=\"20s\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": " size=\"medium\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": " gap=\"2rem\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "pauseOnHover",
+              "text": " pauseOnHover",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "speed",
+                "size",
+                "gap",
+                "pauseOnHover",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Hover me to pause the scroll →",
+              "space": "\n    "
+            },
+            "\n  </Marquee>\n);"
+          ]
+        },
+        "components-marquee--fast": {
+          "id": "components-marquee--fast",
+          "name": "Fast",
+          "snippet": "const Fast = () => (\n  <Marquee\n    color=\"#d2042d\"\n    speed=\"6s\"\n    size=\"large\"\n    gap=\"2rem\"\n    pauseOnHover={false}\n  >\n    ⚠ URGENT BULLETIN ⚠\n  </Marquee>\n);",
+          "template": [
+            "const Fast = () => (\n  <Marquee",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n    color=\"#d2042d\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "speed",
+              "text": "\n    speed=\"6s\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"large\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "gap",
+              "text": "\n    gap=\"2rem\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "pauseOnHover",
+              "text": "\n    pauseOnHover={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "speed",
+                "size",
+                "gap",
+                "pauseOnHover",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    ⚠ URGENT BULLETIN ⚠",
+              "space": "\n    "
+            },
+            "\n  </Marquee>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

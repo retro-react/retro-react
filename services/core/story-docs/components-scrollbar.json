@@ -1,0 +1,29 @@
+{
+  "components": {
+    "components-scrollbar": {
+      "id": "components-scrollbar",
+      "name": "Scrollbar",
+      "path": "./src/components/scrollbar/__stories__/Scrollbar.stories.tsx",
+      "import": "import { Scrollbar } from 'retro-react';",
+      "stories": {
+        "components-scrollbar--default": {
+          "id": "components-scrollbar--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => <ScrollBox variant={args.variant ?? 'default'} />;",
+          "template": [
+            "const Default = (args) => <ScrollBox variant={args.variant ?? 'default'} />;"
+          ]
+        },
+        "components-scrollbar--variants": {
+          "id": "components-scrollbar--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>\n\t\t{(['default', 'windows', 'terminal', 'amber'] as const).map((v) => (\n\t\t\t<div key={v}>\n\t\t\t\t<div\n\t\t\t\t\tstyle={{\n\t\t\t\t\t\tfontFamily: \"'MS Sans Serif', Tahoma, sans-serif\",\n\t\t\t\t\t\tfontSize: 11,\n\t\t\t\t\t\tmarginBottom: 6,\n\t\t\t\t\t}}\n\t\t\t\t>\n\t\t\t\t\t{v}\n\t\t\t\t</div>\n\t\t\t\t<ScrollBox variant={v} />\n\t\t\t</div>\n\t\t))}\n\t</div>\n);",
+          "template": [
+            "const Variants = () => (\n\t<div style={{ display: 'flex', gap: '1.5rem', flexWrap: 'wrap' }}>\n\t\t{(['default', 'windows', 'terminal', 'amber'] as const).map((v) => (\n\t\t\t<div key={v}>\n\t\t\t\t<div\n\t\t\t\t\tstyle={{\n\t\t\t\t\t\tfontFamily: \"'MS Sans Serif', Tahoma, sans-serif\",\n\t\t\t\t\t\tfontSize: 11,\n\t\t\t\t\t\tmarginBottom: 6,\n\t\t\t\t\t}}\n\t\t\t\t>\n\t\t\t\t\t{v}\n\t\t\t\t</div>\n\t\t\t\t<ScrollBox variant={v} />\n\t\t\t</div>\n\t\t))}\n\t</div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,341 @@
+{
+  "components": {
+    "components-pager": {
+      "id": "components-pager",
+      "path": "./src/components/pager/__stories__/Pager.stories.tsx",
+      "name": "Pager",
+      "description": "A pager (beeper) display that cycles through a list of messages with\nPREV/NEXT buttons.",
+      "jsDocTags": {
+        "example": [
+          "<Pager\n  variant=\"terminal\"\n  messages={['NEW MESSAGE', 'CALL HOME', 'MEETING @ 3PM']}\n/>",
+          "// Localized\n<Pager\n  messages={mensajes}\n  prevLabel=\"◀ ANTERIOR\"\n  nextLabel=\"SIGUIENTE ▶\"\n  renderPageIndicator={(c, t) => `${c} de ${t}`}\n/>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Pager",
+        "exportName": "Pager",
+        "filePath": "src/components/pager/index.tsx",
+        "props": {
+          "messages": {
+            "name": "messages",
+            "required": true,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "List of messages or notifications to be displayed on the pager screen.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "src/components/pager/Pager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "src/components/pager/Pager.tsx"
+              }
+            ]
+          },
+          "onButtonPress": {
+            "name": "onButtonPress",
+            "required": false,
+            "type": {
+              "name": "(currentIndex: number) => void"
+            },
+            "description": "Called with the index of the newly shown message after the PREV or NEXT\nbutton is pressed.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "src/components/pager/Pager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "src/components/pager/Pager.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"terminal\" | \"retro\" | \"amber\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"terminal\""
+                },
+                {
+                  "value": "\"retro\""
+                },
+                {
+                  "value": "\"amber\""
+                }
+              ]
+            },
+            "description": "The visual variant of the Pager.\nThe case is always grey. The variant sets the screen colours.\n- default: Dark green screen with green text\n- terminal: Near-black screen with bright green text\n- retro: Navy screen with blue text\n- amber: Brown screen with amber text",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "src/components/pager/Pager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "src/components/pager/Pager.tsx"
+              }
+            ]
+          },
+          "deviceLabel": {
+            "name": "deviceLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The brand label shown above the screen.",
+            "defaultValue": {
+              "value": "'RETROCOM-90'"
+            },
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "src/components/pager/Pager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "src/components/pager/Pager.tsx"
+              }
+            ]
+          },
+          "prevLabel": {
+            "name": "prevLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of the previous-message button. Override for localization.",
+            "defaultValue": {
+              "value": "'◀ PREV'"
+            },
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "src/components/pager/Pager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "src/components/pager/Pager.tsx"
+              }
+            ]
+          },
+          "nextLabel": {
+            "name": "nextLabel",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Content of the next-message button. Override for localization.",
+            "defaultValue": {
+              "value": "'NEXT ▶'"
+            },
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "src/components/pager/Pager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "src/components/pager/Pager.tsx"
+              }
+            ]
+          },
+          "renderPageIndicator": {
+            "name": "renderPageIndicator",
+            "required": false,
+            "type": {
+              "name": "(current: number, total: number) => ReactNode"
+            },
+            "description": "Renders the page indicator from the current and total counts.\nOverride for localization.",
+            "defaultValue": {
+              "value": "(current, total) => `${current} / ${total}`"
+            },
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "src/components/pager/Pager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "src/components/pager/Pager.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object applied to the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "PagerProps",
+              "fileName": "src/components/pager/Pager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "PagerProps",
+                "fileName": "src/components/pager/Pager.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "messages": {
+          "name": "messages",
+          "description": "List of messages or notifications to be displayed on the pager screen.",
+          "type": {
+            "required": true,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "onButtonPress": {
+          "name": "onButtonPress",
+          "description": "Called with the index of the newly shown message after the PREV or NEXT\nbutton is pressed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(currentIndex: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(currentIndex: number) => void"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The visual variant of the Pager.\nThe case is always grey. The variant sets the screen colours.\n- default: Dark green screen with green text\n- terminal: Near-black screen with bright green text\n- retro: Navy screen with blue text\n- amber: Brown screen with amber text",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"terminal\" | \"retro\" | \"amber\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "terminal",
+              "retro",
+              "amber"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"terminal\" | \"retro\" | \"amber\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "deviceLabel": {
+          "name": "deviceLabel",
+          "description": "The brand label shown above the screen.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "'RETROCOM-90'"
+            }
+          }
+        },
+        "prevLabel": {
+          "name": "prevLabel",
+          "description": "Content of the previous-message button. Override for localization.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "'◀ PREV'"
+            }
+          }
+        },
+        "nextLabel": {
+          "name": "nextLabel",
+          "description": "Content of the next-message button. Override for localization.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            },
+            "defaultValue": {
+              "summary": "'NEXT ▶'"
+            }
+          }
+        },
+        "renderPageIndicator": {
+          "name": "renderPageIndicator",
+          "description": "Renders the page indicator from the current and total counts.\nOverride for localization.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(current: number, total: number) => ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "(current: number, total: number) => ReactNode"
+            },
+            "defaultValue": {
+              "summary": "(current, total) => `${ current } / ${ total }`"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object applied to the root element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

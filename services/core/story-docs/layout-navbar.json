@@ -1,0 +1,37 @@
+{
+  "components": {
+    "layout-navbar": {
+      "id": "layout-navbar",
+      "name": "Navbar",
+      "path": "./src/components/navbar/__stories__/Navbar.stories.tsx",
+      "import": "import { Container, MenuItem, Navbar, NavItem, NavLogo, NavMenu, Text } from 'retro-react';",
+      "stories": {
+        "layout-navbar--default": {
+          "id": "layout-navbar--default",
+          "name": "Default",
+          "snippet": "const Default = (args) =>\n\tframe(\n\t\t<Navbar {...args}>\n\t\t\t<NavLogo>\n\t\t\t\t<Text variant=\"body2\" sx={{ fontWeight: 'bold' }}>\n\t\t\t\t\tRetroApp\n\t\t\t\t</Text>\n\t\t\t</NavLogo>\n\t\t\t<NavItem>\n\t\t\t\t<a href=\"#\" onClick={(e) => e.preventDefault()}>\n\t\t\t\t\tHome\n\t\t\t\t</a>\n\t\t\t</NavItem>\n\t\t\t<NavItem>\n\t\t\t\t<a href=\"#\" onClick={(e) => e.preventDefault()}>\n\t\t\t\t\tProducts\n\t\t\t\t</a>\n\t\t\t</NavItem>\n\t\t\t<NavItem>\n\t\t\t\t<a href=\"#\" onClick={(e) => e.preventDefault()}>\n\t\t\t\t\tAbout\n\t\t\t\t</a>\n\t\t\t</NavItem>\n\t\t\t<NavItem>\n\t\t\t\t<a href=\"#\" onClick={(e) => e.preventDefault()}>\n\t\t\t\t\tContact\n\t\t\t\t</a>\n\t\t\t</NavItem>\n\t\t</Navbar>,\n\t);",
+          "template": [
+            "const Default = (args) =>\n\tframe(\n\t\t<Navbar {...args}>\n\t\t\t<NavLogo>\n\t\t\t\t<Text variant=\"body2\" sx={{ fontWeight: 'bold' }}>\n\t\t\t\t\tRetroApp\n\t\t\t\t</Text>\n\t\t\t</NavLogo>\n\t\t\t<NavItem>\n\t\t\t\t<a href=\"#\" onClick={(e) => e.preventDefault()}>\n\t\t\t\t\tHome\n\t\t\t\t</a>\n\t\t\t</NavItem>\n\t\t\t<NavItem>\n\t\t\t\t<a href=\"#\" onClick={(e) => e.preventDefault()}>\n\t\t\t\t\tProducts\n\t\t\t\t</a>\n\t\t\t</NavItem>\n\t\t\t<NavItem>\n\t\t\t\t<a href=\"#\" onClick={(e) => e.preventDefault()}>\n\t\t\t\t\tAbout\n\t\t\t\t</a>\n\t\t\t</NavItem>\n\t\t\t<NavItem>\n\t\t\t\t<a href=\"#\" onClick={(e) => e.preventDefault()}>\n\t\t\t\t\tContact\n\t\t\t\t</a>\n\t\t\t</NavItem>\n\t\t</Navbar>,\n\t);"
+          ]
+        },
+        "layout-navbar--menu-bar": {
+          "id": "layout-navbar--menu-bar",
+          "name": "Menu Bar",
+          "snippet": "const MenuBar = (args) =>\n\tframe(\n\t\t<Navbar {...args}>\n\t\t\t<NavMenu label=\"File\">\n\t\t\t\t<MenuItem>New</MenuItem>\n\t\t\t\t<MenuItem>Open...</MenuItem>\n\t\t\t\t<MenuItem>Save</MenuItem>\n\t\t\t\t<MenuItem>Exit</MenuItem>\n\t\t\t</NavMenu>\n\t\t\t<NavMenu label=\"Edit\">\n\t\t\t\t<MenuItem>Undo</MenuItem>\n\t\t\t\t<MenuItem>Cut</MenuItem>\n\t\t\t\t<MenuItem>Copy</MenuItem>\n\t\t\t\t<MenuItem>Paste</MenuItem>\n\t\t\t</NavMenu>\n\t\t\t<NavMenu label=\"View\">\n\t\t\t\t<MenuItem>Normal</MenuItem>\n\t\t\t\t<MenuItem>Zoom...</MenuItem>\n\t\t\t</NavMenu>\n\t\t\t<NavMenu label=\"Help\">\n\t\t\t\t<MenuItem>Contents</MenuItem>\n\t\t\t\t<MenuItem>About</MenuItem>\n\t\t\t</NavMenu>\n\t\t</Navbar>,\n\t);",
+          "template": [
+            "const MenuBar = (args) =>\n\tframe(\n\t\t<Navbar {...args}>\n\t\t\t<NavMenu label=\"File\">\n\t\t\t\t<MenuItem>New</MenuItem>\n\t\t\t\t<MenuItem>Open...</MenuItem>\n\t\t\t\t<MenuItem>Save</MenuItem>\n\t\t\t\t<MenuItem>Exit</MenuItem>\n\t\t\t</NavMenu>\n\t\t\t<NavMenu label=\"Edit\">\n\t\t\t\t<MenuItem>Undo</MenuItem>\n\t\t\t\t<MenuItem>Cut</MenuItem>\n\t\t\t\t<MenuItem>Copy</MenuItem>\n\t\t\t\t<MenuItem>Paste</MenuItem>\n\t\t\t</NavMenu>\n\t\t\t<NavMenu label=\"View\">\n\t\t\t\t<MenuItem>Normal</MenuItem>\n\t\t\t\t<MenuItem>Zoom...</MenuItem>\n\t\t\t</NavMenu>\n\t\t\t<NavMenu label=\"Help\">\n\t\t\t\t<MenuItem>Contents</MenuItem>\n\t\t\t\t<MenuItem>About</MenuItem>\n\t\t\t</NavMenu>\n\t\t</Navbar>,\n\t);"
+          ]
+        },
+        "layout-navbar--status-bar": {
+          "id": "layout-navbar--status-bar",
+          "name": "Status Bar",
+          "snippet": "const StatusBar = (args) =>\n\tframe(\n\t\t<Navbar {...args}>\n\t\t\t<NavItem>Ready</NavItem>\n\t\t\t<NavItem>Line 1, Col 1</NavItem>\n\t\t\t<NavItem>NUM</NavItem>\n\t\t\t<NavItem>CAPS</NavItem>\n\t\t</Navbar>,\n\t);",
+          "template": [
+            "const StatusBar = (args) =>\n\tframe(\n\t\t<Navbar {...args}>\n\t\t\t<NavItem>Ready</NavItem>\n\t\t\t<NavItem>Line 1, Col 1</NavItem>\n\t\t\t<NavItem>NUM</NavItem>\n\t\t\t<NavItem>CAPS</NavItem>\n\t\t</Navbar>,\n\t);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

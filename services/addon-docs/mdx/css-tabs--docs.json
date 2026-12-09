@@ -1,0 +1,18 @@
+{
+  "components": {
+    "css-tabs--docs": {
+      "id": "css-tabs--docs",
+      "name": "css-tabs--docs",
+      "docs": {
+        "css-tabs--docs": {
+          "id": "css-tabs--docs",
+          "name": "Docs",
+          "path": "./src/components/tabs/__stories__/Tabs.mdx",
+          "title": "CSS/Tabs",
+          "content": "import {\n\tHeading,\n\tMarkdown,\n\tMeta,\n\tSource,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\n\n<Meta title=\"CSS/Tabs\" />\n\n## Tabs CSS\n\n<Markdown>\n{`\nTarget these class names from the sx prop or from your own stylesheet.\n\n| Class name    | Description                                          |\n| ------------- | ---------------------------------------------------- |\n| 'tabs-root'   | The root element of the Tabs component.              |\n| 'tabs-header' | The header element of the Tabs component.            |\n| 'tab-root'    | The tab element of the Tab component.                |\n| 'tab-content' | The tab content element of the TabContent component. |\n\n`}\n\n</Markdown>\n\n## Examples\n\n<Source\n\tdark\n\tlanguage=\"tsx\"\n\tcode={`\n    <Tabs \n    sx={{\n      '& .tabs-header': {\n        backgroundColor: 'red',\n        color: 'blue',\n      },\n    }}\n    >\n    ...\n</Tabs>\n  `}\n/>\n",
+          "summary": "## Tabs CSS ## Examples"
+        }
+      }
+    }
+  }
+}

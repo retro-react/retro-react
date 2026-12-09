@@ -1,0 +1,176 @@
+{
+  "components": {
+    "components-contextmenu": {
+      "id": "components-contextmenu",
+      "name": "ContextMenu",
+      "path": "./src/components/contextmenu/__stories__/ContextMenu.stories.tsx",
+      "import": "import { Button, ContextMenu, MenuItem } from 'retro-react';\nimport { action } from 'storybook/actions';",
+      "stories": {
+        "components-contextmenu--default": {
+          "id": "components-contextmenu--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ContextMenu\n  menu={[\n  \t<MenuItem key=\"arrange\" onClick={() => pick('Arrange Icons')}>\n  \t\tArrange Icons\n  \t</MenuItem>,\n  \t<MenuItem key=\"line-up\" onClick={() => pick('Line up Icons')}>\n  \t\tLine up Icons\n  \t</MenuItem>,\n  \t<MenuItem key=\"paste\" disabled>\n  \t\tPaste\n  \t</MenuItem>,\n  \t<MenuItem key=\"new\" onClick={() => pick('New')}>\n  \t\tNew\n  \t</MenuItem>,\n  \t<MenuItem key=\"properties\" onClick={() => pick('Properties')}>\n  \t\tProperties\n  \t</MenuItem>,\n  ]}\n  onOpenChange={action('onOpenChange')}\n  tabIndex={0}\n  aria-label=\"Desktop\"\n  style={desktop}\n>\n\tRight click anywhere on the desktop, or focus it and press Shift+F10.\n</ContextMenu>;",
+          "template": [
+            "const Default = () => <ContextMenu",
+            {
+              "kind": "attr",
+              "arg": "menu",
+              "text": "\n  menu={[\n  \t<MenuItem key=\"arrange\" onClick={() => pick('Arrange Icons')}>\n  \t\tArrange Icons\n  \t</MenuItem>,\n  \t<MenuItem key=\"line-up\" onClick={() => pick('Line up Icons')}>\n  \t\tLine up Icons\n  \t</MenuItem>,\n  \t<MenuItem key=\"paste\" disabled>\n  \t\tPaste\n  \t</MenuItem>,\n  \t<MenuItem key=\"new\" onClick={() => pick('New')}>\n  \t\tNew\n  \t</MenuItem>,\n  \t<MenuItem key=\"properties\" onClick={() => pick('Properties')}>\n  \t\tProperties\n  \t</MenuItem>,\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={action('onOpenChange')}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "tabIndex",
+              "text": "\n  tabIndex={0}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n  aria-label=\"Desktop\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "menu",
+                "onOpenChange",
+                "tabIndex",
+                "aria-label",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  style={desktop}\n>\n\tRight click anywhere on the desktop, or focus it and press Shift+F10.\n</ContextMenu>;"
+          ],
+          "warning": "Incomplete snippet: `pick` could not be resolved statically."
+        },
+        "components-contextmenu--on-a-button": {
+          "id": "components-contextmenu--on-a-button",
+          "name": "On A Button",
+          "snippet": "const OnAButton = () => <div style={{ padding: 16, background: '#c0c0c0', minHeight: 240 }}>\n\t<ContextMenu\n\t  menu={[\n\t  \t<MenuItem key=\"arrange\" onClick={() => pick('Arrange Icons')}>\n\t  \t\tArrange Icons\n\t  \t</MenuItem>,\n\t  \t<MenuItem key=\"line-up\" onClick={() => pick('Line up Icons')}>\n\t  \t\tLine up Icons\n\t  \t</MenuItem>,\n\t  \t<MenuItem key=\"paste\" disabled>\n\t  \t\tPaste\n\t  \t</MenuItem>,\n\t  \t<MenuItem key=\"new\" onClick={() => pick('New')}>\n\t  \t\tNew\n\t  \t</MenuItem>,\n\t  \t<MenuItem key=\"properties\" onClick={() => pick('Properties')}>\n\t  \t\tProperties\n\t  \t</MenuItem>,\n\t  ]}\n\t  onOpenChange={action('onOpenChange')}\n\t  style={{ display: 'inline-block' }}\n\t>\n\t\t<Button variant=\"secondary\" type=\"button\">\n\t\t\tMy Computer\n\t\t</Button>\n\t</ContextMenu>\n</div>;",
+          "template": [
+            "const OnAButton = () => <div style={{ padding: 16, background: '#c0c0c0', minHeight: 240 }}>\n\t<ContextMenu",
+            {
+              "kind": "attr",
+              "arg": "menu",
+              "text": "\n\t  menu={[\n\t  \t<MenuItem key=\"arrange\" onClick={() => pick('Arrange Icons')}>\n\t  \t\tArrange Icons\n\t  \t</MenuItem>,\n\t  \t<MenuItem key=\"line-up\" onClick={() => pick('Line up Icons')}>\n\t  \t\tLine up Icons\n\t  \t</MenuItem>,\n\t  \t<MenuItem key=\"paste\" disabled>\n\t  \t\tPaste\n\t  \t</MenuItem>,\n\t  \t<MenuItem key=\"new\" onClick={() => pick('New')}>\n\t  \t\tNew\n\t  \t</MenuItem>,\n\t  \t<MenuItem key=\"properties\" onClick={() => pick('Properties')}>\n\t  \t\tProperties\n\t  \t</MenuItem>,\n\t  ]}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n\t  onOpenChange={action('onOpenChange')}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "menu",
+                "onOpenChange",
+                "children"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t  style={{ display: 'inline-block' }}\n\t>\n\t\t<Button variant=\"secondary\" type=\"button\">\n\t\t\tMy Computer\n\t\t</Button>\n\t</ContextMenu>\n</div>;"
+          ],
+          "warning": "Incomplete snippet: `pick` could not be resolved statically."
+        },
+        "components-contextmenu--near-the-edge": {
+          "id": "components-contextmenu--near-the-edge",
+          "name": "Near The Edge",
+          "snippet": "const NearTheEdge = () => <div style={{ ...desktop, display: 'flex', justifyContent: 'flex-end' }}>\n\t<ContextMenu\n\t\tmenu={[\n\t\t\t<MenuItem key=\"arrange\" onClick={() => pick('Arrange Icons')}>\n\t\t\t\tArrange Icons\n\t\t\t</MenuItem>,\n\t\t\t<MenuItem key=\"line-up\" onClick={() => pick('Line up Icons')}>\n\t\t\t\tLine up Icons\n\t\t\t</MenuItem>,\n\t\t\t<MenuItem key=\"paste\" disabled>\n\t\t\t\tPaste\n\t\t\t</MenuItem>,\n\t\t\t<MenuItem key=\"new\" onClick={() => pick('New')}>\n\t\t\t\tNew\n\t\t\t</MenuItem>,\n\t\t\t<MenuItem key=\"properties\" onClick={() => pick('Properties')}>\n\t\t\t\tProperties\n\t\t\t</MenuItem>,\n\t\t]} onOpenChange={action('onOpenChange')}\n\t\ttabIndex={0}\n\t\taria-label=\"Tray\"\n\t\tstyle={{ alignSelf: 'flex-end', marginTop: 260, padding: 8 }}\n\t>\n\t\tRight click here: the menu opens up and to the left.\n\t</ContextMenu>\n</div>;",
+          "template": [
+            "const NearTheEdge = () => <div style={{ ...desktop, display: 'flex', justifyContent: 'flex-end' }}>\n\t<ContextMenu",
+            {
+              "kind": "attr",
+              "arg": "menu",
+              "text": "\n\t\tmenu={[\n\t\t\t<MenuItem key=\"arrange\" onClick={() => pick('Arrange Icons')}>\n\t\t\t\tArrange Icons\n\t\t\t</MenuItem>,\n\t\t\t<MenuItem key=\"line-up\" onClick={() => pick('Line up Icons')}>\n\t\t\t\tLine up Icons\n\t\t\t</MenuItem>,\n\t\t\t<MenuItem key=\"paste\" disabled>\n\t\t\t\tPaste\n\t\t\t</MenuItem>,\n\t\t\t<MenuItem key=\"new\" onClick={() => pick('New')}>\n\t\t\t\tNew\n\t\t\t</MenuItem>,\n\t\t\t<MenuItem key=\"properties\" onClick={() => pick('Properties')}>\n\t\t\t\tProperties\n\t\t\t</MenuItem>,\n\t\t]}",
+              "space": "\n\t\t"
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": " onOpenChange={action('onOpenChange')}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "tabIndex",
+                "aria-label",
+                "style",
+                "menu",
+                "onOpenChange",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            "\n\t\ttabIndex={0}\n\t\taria-label=\"Tray\"\n\t\tstyle={{ alignSelf: 'flex-end', marginTop: 260, padding: 8 }}\n\t>\n\t\tRight click here: the menu opens up and to the left.\n\t</ContextMenu>\n</div>;"
+          ],
+          "warning": "Incomplete snippet: `pick` could not be resolved statically."
+        },
+        "components-contextmenu--disabled": {
+          "id": "components-contextmenu--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <ContextMenu\n  menu={[\n  \t<MenuItem key=\"arrange\" onClick={() => pick('Arrange Icons')}>\n  \t\tArrange Icons\n  \t</MenuItem>,\n  \t<MenuItem key=\"line-up\" onClick={() => pick('Line up Icons')}>\n  \t\tLine up Icons\n  \t</MenuItem>,\n  \t<MenuItem key=\"paste\" disabled>\n  \t\tPaste\n  \t</MenuItem>,\n  \t<MenuItem key=\"new\" onClick={() => pick('New')}>\n  \t\tNew\n  \t</MenuItem>,\n  \t<MenuItem key=\"properties\" onClick={() => pick('Properties')}>\n  \t\tProperties\n  \t</MenuItem>,\n  ]}\n  onOpenChange={action('onOpenChange')}\n  disabled\n  style={desktop}\n>\n\tDisabled: the browser menu appears instead.\n</ContextMenu>;",
+          "template": [
+            "const Disabled = () => <ContextMenu",
+            {
+              "kind": "attr",
+              "arg": "menu",
+              "text": "\n  menu={[\n  \t<MenuItem key=\"arrange\" onClick={() => pick('Arrange Icons')}>\n  \t\tArrange Icons\n  \t</MenuItem>,\n  \t<MenuItem key=\"line-up\" onClick={() => pick('Line up Icons')}>\n  \t\tLine up Icons\n  \t</MenuItem>,\n  \t<MenuItem key=\"paste\" disabled>\n  \t\tPaste\n  \t</MenuItem>,\n  \t<MenuItem key=\"new\" onClick={() => pick('New')}>\n  \t\tNew\n  \t</MenuItem>,\n  \t<MenuItem key=\"properties\" onClick={() => pick('Properties')}>\n  \t\tProperties\n  \t</MenuItem>,\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={action('onOpenChange')}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n  disabled",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "menu",
+                "onOpenChange",
+                "disabled",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  style={desktop}\n>\n\tDisabled: the browser menu appears instead.\n</ContextMenu>;"
+          ],
+          "warning": "Incomplete snippet: `pick` could not be resolved statically."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

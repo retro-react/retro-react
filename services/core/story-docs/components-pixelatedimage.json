@@ -1,0 +1,67 @@
+{
+  "components": {
+    "components-pixelatedimage": {
+      "id": "components-pixelatedimage",
+      "name": "PixelatedImage",
+      "path": "./src/components/pixelatedimage/__stories__/PixelatedImage.stories.tsx",
+      "import": "import { PixelatedImage } from 'retro-react';",
+      "stories": {
+        "components-pixelatedimage--default": {
+          "id": "components-pixelatedimage--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <PixelatedImage\n    src=\"https://picsum.photos/id/91/600/600\"\n    blockSize={5}\n    width={400}\n    height={400}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <PixelatedImage",
+            {
+              "kind": "attr",
+              "arg": "src",
+              "text": "\n    src=\"https://picsum.photos/id/91/600/600\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "blockSize",
+              "text": "\n    blockSize={5}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "width",
+              "text": "\n    width={400}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "height",
+              "text": "\n    height={400}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "src",
+                "blockSize",
+                "width",
+                "height"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-pixelatedimage--comparison": {
+          "id": "components-pixelatedimage--comparison",
+          "name": "Comparison",
+          "snippet": "const Comparison = () => (\n\t<div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>\n\t\t{[3, 10, 25, 50].map((blockSize) => (\n\t\t\t<div key={blockSize} style={{ textAlign: 'center' }}>\n\t\t\t\t<PixelatedImage\n\t\t\t\t\tsrc=\"https://picsum.photos/id/91/600/600\"\n\t\t\t\t\tblockSize={blockSize}\n\t\t\t\t\twidth={200}\n\t\t\t\t\theight={200}\n\t\t\t\t/>\n\t\t\t\t<div style={{ fontFamily: 'MS Sans Serif', fontSize: 11 }}>\n\t\t\t\t\tblockSize={blockSize}\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);",
+          "template": [
+            "const Comparison = () => (\n\t<div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>\n\t\t{[3, 10, 25, 50].map((blockSize) => (\n\t\t\t<div key={blockSize} style={{ textAlign: 'center' }}>\n\t\t\t\t<PixelatedImage\n\t\t\t\t\tsrc=\"https://picsum.photos/id/91/600/600\"\n\t\t\t\t\tblockSize={blockSize}\n\t\t\t\t\twidth={200}\n\t\t\t\t\theight={200}\n\t\t\t\t/>\n\t\t\t\t<div style={{ fontFamily: 'MS Sans Serif', fontSize: 11 }}>\n\t\t\t\t\tblockSize={blockSize}\n\t\t\t\t</div>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

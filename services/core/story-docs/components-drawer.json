@@ -1,0 +1,63 @@
+{
+  "components": {
+    "components-drawer": {
+      "id": "components-drawer",
+      "name": "Drawer",
+      "path": "./src/components/drawer/__stories__/Drawer.stories.tsx",
+      "import": "import { Button, Drawer, Text } from 'retro-react';",
+      "stories": {
+        "components-drawer--default": {
+          "id": "components-drawer--default",
+          "name": "Default",
+          "snippet": "const Default = () => <DrawerDemo direction=\"right\" />;",
+          "template": [
+            "const Default = () => <DrawerDemo",
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": " direction=\"right\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "direction"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        },
+        "components-drawer--left-side": {
+          "id": "components-drawer--left-side",
+          "name": "Left Side",
+          "snippet": "const LeftSide = () => <DrawerDemo direction=\"left\" />;",
+          "template": [
+            "const LeftSide = () => <DrawerDemo",
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": " direction=\"left\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "direction"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

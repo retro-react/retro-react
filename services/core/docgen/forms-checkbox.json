@@ -1,0 +1,202 @@
+{
+  "components": {
+    "forms-checkbox": {
+      "id": "forms-checkbox",
+      "path": "./src/components/checkbox/__stories__/Checkbox.stories.tsx",
+      "name": "Checkbox",
+      "description": "Checkboxes are used to select one or more options from a list of options.",
+      "jsDocTags": {
+        "example": [
+          "<Checkbox color=\"primary\" />\n<Checkbox color=\"primary\" checked />\n<Checkbox color=\"primary\" disabled />"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Checkbox",
+        "exportName": "Checkbox",
+        "filePath": "src/components/checkbox/index.tsx",
+        "props": {
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\" | \"greyscale-dark\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warn\""
+                },
+                {
+                  "value": "\"greyscale\""
+                },
+                {
+                  "value": "\"greyscale-dark\""
+                }
+              ]
+            },
+            "description": "The color of the tick. The default draws the black Windows 95 tick. Any\nother value tints it.",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The label next to the Checkbox. With a label, `className` goes to the\nwrapper around the input and the label. Without one it goes to the input.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "indeterminate": {
+            "name": "indeterminate",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Puts the checkbox in an indeterminate state.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/checkbox/Checkbox.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties, applied to the native input.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "CheckboxProps",
+              "fileName": "src/components/checkbox/Checkbox.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CheckboxProps",
+                "fileName": "src/components/checkbox/Checkbox.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "color": {
+          "name": "color",
+          "description": "The color of the tick. The default draws the black Windows 95 tick. Any\nother value tints it.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\" | \"greyscale-dark\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "success",
+              "error",
+              "warn",
+              "greyscale",
+              "greyscale-dark"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\" | \"greyscale-dark\""
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "The label next to the Checkbox. With a label, `className` goes to the\nwrapper around the input and the label. Without one it goes to the input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "indeterminate": {
+          "name": "indeterminate",
+          "description": "Puts the checkbox in an indeterminate state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties, applied to the native input.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

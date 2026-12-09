@@ -1,0 +1,180 @@
+{
+  "components": {
+    "layout-group": {
+      "id": "layout-group",
+      "path": "./src/components/group/__stories__/Group.stories.tsx",
+      "name": "Group",
+      "description": "Group is a simple layout component that provides a way to group and apply layout to its children.",
+      "jsDocTags": {
+        "example": [
+          "<Group gap=\"20px\" direction=\"row\">\n  <Chip color=\"success\">AB</Chip>\n  <Chip color=\"error\">CD</Chip>\n</Group>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Group",
+        "exportName": "Group",
+        "filePath": "src/components/group/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The content of the group.",
+            "defaultValue": null,
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "src/components/group/Group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupProps",
+                "fileName": "src/components/group/Group.tsx"
+              }
+            ]
+          },
+          "gap": {
+            "name": "gap",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The gap between each child element.",
+            "defaultValue": {
+              "value": "'10px'"
+            },
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "src/components/group/Group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupProps",
+                "fileName": "src/components/group/Group.tsx"
+              }
+            ]
+          },
+          "direction": {
+            "name": "direction",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"row\" | \"column\"",
+              "value": [
+                {
+                  "value": "\"row\""
+                },
+                {
+                  "value": "\"column\""
+                }
+              ]
+            },
+            "description": "The direction of the group.\nCan be either 'row' or 'column'.",
+            "defaultValue": {
+              "value": "'row'"
+            },
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "src/components/group/Group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupProps",
+                "fileName": "src/components/group/Group.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object. Applied after the component's own styles.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "GroupProps",
+              "fileName": "src/components/group/Group.tsx"
+            },
+            "declarations": [
+              {
+                "name": "GroupProps",
+                "fileName": "src/components/group/Group.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The content of the group.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "gap": {
+          "name": "gap",
+          "description": "The gap between each child element.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'10px'"
+            }
+          }
+        },
+        "direction": {
+          "name": "direction",
+          "description": "The direction of the group.\nCan be either 'row' or 'column'.",
+          "type": {
+            "required": false,
+            "raw": "\"row\" | \"column\"",
+            "name": "enum",
+            "value": [
+              "row",
+              "column"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"row\" | \"column\""
+            },
+            "defaultValue": {
+              "summary": "'row'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object. Applied after the component's own styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

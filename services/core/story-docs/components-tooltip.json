@@ -1,0 +1,76 @@
+{
+  "components": {
+    "components-tooltip": {
+      "id": "components-tooltip",
+      "name": "Tooltip",
+      "path": "./src/components/tooltip/__stories__/Tooltip.stories.tsx",
+      "import": "import { Button, Tooltip } from 'retro-react';",
+      "stories": {
+        "components-tooltip--default": {
+          "id": "components-tooltip--default",
+          "name": "Default",
+          "snippet": "const Default = () => <div style={{ padding: 80, display: 'flex', justifyContent: 'center' }}>\n\t<Tooltip\n\t  label=\"Save the current document (Ctrl+S)\"\n\t  variant=\"default\"\n\t  position=\"top\"\n\t  delay={100}\n\t>\n\t\t<Button>Save</Button>\n\t</Tooltip>\n</div>;",
+          "template": [
+            "const Default = () => <div style={{ padding: 80, display: 'flex', justifyContent: 'center' }}>\n\t<Tooltip",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n\t  label=\"Save the current document (Ctrl+S)\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n\t  variant=\"default\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": "\n\t  position=\"top\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "delay",
+              "text": "\n\t  delay={100}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "variant",
+                "position",
+                "delay",
+                "children"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t>\n\t\t<Button>Save</Button>\n\t</Tooltip>\n</div>;"
+          ]
+        },
+        "components-tooltip--variants": {
+          "id": "components-tooltip--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<div\n\t\tstyle={{\n\t\t\tpadding: 80,\n\t\t\tdisplay: 'flex',\n\t\t\tgap: 32,\n\t\t\tjustifyContent: 'center',\n\t\t}}\n\t>\n\t\t<Tooltip label=\"Default help bubble\" variant=\"default\" delay={100}>\n\t\t\t<Button size=\"small\">Default</Button>\n\t\t</Tooltip>\n\t\t<Tooltip label=\"Need assistance?\" variant=\"help\" delay={100}>\n\t\t\t<Button size=\"small\">Help</Button>\n\t\t</Tooltip>\n\t\t<Tooltip\n\t\t\tlabel=\"This action cannot be undone\"\n\t\t\tvariant=\"warning\"\n\t\t\tdelay={100}\n\t\t>\n\t\t\t<Button size=\"small\">Warning</Button>\n\t\t</Tooltip>\n\t\t<Tooltip label=\"Additional information\" variant=\"info\" delay={100}>\n\t\t\t<Button size=\"small\">Info</Button>\n\t\t</Tooltip>\n\t</div>\n);",
+          "template": [
+            "const Variants = () => (\n\t<div\n\t\tstyle={{\n\t\t\tpadding: 80,\n\t\t\tdisplay: 'flex',\n\t\t\tgap: 32,\n\t\t\tjustifyContent: 'center',\n\t\t}}\n\t>\n\t\t<Tooltip label=\"Default help bubble\" variant=\"default\" delay={100}>\n\t\t\t<Button size=\"small\">Default</Button>\n\t\t</Tooltip>\n\t\t<Tooltip label=\"Need assistance?\" variant=\"help\" delay={100}>\n\t\t\t<Button size=\"small\">Help</Button>\n\t\t</Tooltip>\n\t\t<Tooltip\n\t\t\tlabel=\"This action cannot be undone\"\n\t\t\tvariant=\"warning\"\n\t\t\tdelay={100}\n\t\t>\n\t\t\t<Button size=\"small\">Warning</Button>\n\t\t</Tooltip>\n\t\t<Tooltip label=\"Additional information\" variant=\"info\" delay={100}>\n\t\t\t<Button size=\"small\">Info</Button>\n\t\t</Tooltip>\n\t</div>\n);"
+          ]
+        },
+        "components-tooltip--positions": {
+          "id": "components-tooltip--positions",
+          "name": "Positions",
+          "snippet": "const Positions = () => (\n\t<div\n\t\tstyle={{\n\t\t\tpadding: 96,\n\t\t\tdisplay: 'grid',\n\t\t\tgridTemplateColumns: 'repeat(2, 1fr)',\n\t\t\tgap: 48,\n\t\t\tjustifyItems: 'center',\n\t\t}}\n\t>\n\t\t<Tooltip label=\"Tooltip on top\" position=\"top\" delay={100}>\n\t\t\t<Button>Top</Button>\n\t\t</Tooltip>\n\t\t<Tooltip label=\"Tooltip on right\" position=\"right\" delay={100}>\n\t\t\t<Button>Right</Button>\n\t\t</Tooltip>\n\t\t<Tooltip label=\"Tooltip on bottom\" position=\"bottom\" delay={100}>\n\t\t\t<Button>Bottom</Button>\n\t\t</Tooltip>\n\t\t<Tooltip label=\"Tooltip on left\" position=\"left\" delay={100}>\n\t\t\t<Button>Left</Button>\n\t\t</Tooltip>\n\t</div>\n);",
+          "template": [
+            "const Positions = () => (\n\t<div\n\t\tstyle={{\n\t\t\tpadding: 96,\n\t\t\tdisplay: 'grid',\n\t\t\tgridTemplateColumns: 'repeat(2, 1fr)',\n\t\t\tgap: 48,\n\t\t\tjustifyItems: 'center',\n\t\t}}\n\t>\n\t\t<Tooltip label=\"Tooltip on top\" position=\"top\" delay={100}>\n\t\t\t<Button>Top</Button>\n\t\t</Tooltip>\n\t\t<Tooltip label=\"Tooltip on right\" position=\"right\" delay={100}>\n\t\t\t<Button>Right</Button>\n\t\t</Tooltip>\n\t\t<Tooltip label=\"Tooltip on bottom\" position=\"bottom\" delay={100}>\n\t\t\t<Button>Bottom</Button>\n\t\t</Tooltip>\n\t\t<Tooltip label=\"Tooltip on left\" position=\"left\" delay={100}>\n\t\t\t<Button>Left</Button>\n\t\t</Tooltip>\n\t</div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

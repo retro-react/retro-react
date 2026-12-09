@@ -1,0 +1,595 @@
+{
+  "components": {
+    "data-display-table": {
+      "id": "data-display-table",
+      "path": "./src/components/table/__stories__/Table.stories.tsx",
+      "name": "Table",
+      "description": "A table component that can be used to display data in a tabular format. It supports pagination, zebra-striping, and row click events.\n\nServer-side pagination is currently not supported. If you need to use server-side pagination, you should use a different table component.",
+      "jsDocTags": {
+        "example": [
+          "<Table\n\theaders={['Name', 'Age', 'City']}\n\tdata={[\n\t\t['John', '30', 'New York'],\n\t\t['Jane', '25', 'London'],\n\t\t['Jack', '20', 'Paris'],\n]}\n\tcolumnWidths={['20%', '30%', '50%']}\n\tcolumnAlign={['left', 'center', 'right']}\n/>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Table",
+        "exportName": "Table",
+        "filePath": "src/components/table/index.tsx",
+        "props": {
+          "headers": {
+            "name": "headers",
+            "required": true,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "An array of strings that will be used as the table headers.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/table/Table.tsx"
+              }
+            ]
+          },
+          "data": {
+            "name": "data",
+            "required": true,
+            "type": {
+              "name": "TableCellValue[][]",
+              "element": {
+                "name": "TableCellValue[]",
+                "element": {
+                  "name": "TableCellValue"
+                }
+              }
+            },
+            "description": "A two-dimensional array representing the content of the table. Each inner array represents a row, and each item within this array represents a\ncell within that row.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/table/Table.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warn\""
+                },
+                {
+                  "value": "\"greyscale\""
+                }
+              ]
+            },
+            "description": "The color of the table. Accepts library colors. If this is not provided, the `greyscale` color will be used.",
+            "defaultValue": {
+              "value": "'greyscale'"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/table/Table.tsx"
+              }
+            ]
+          },
+          "striped": {
+            "name": "striped",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A boolean that, if true, applies zebra-striping to the rows of the table.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/table/Table.tsx"
+              }
+            ]
+          },
+          "bordered": {
+            "name": "bordered",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A boolean that, if true, adds borders around the cells of the table.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/table/Table.tsx"
+              }
+            ]
+          },
+          "onRowClick": {
+            "name": "onRowClick",
+            "required": false,
+            "type": {
+              "name": "(row: TableCellValue[]) => void"
+            },
+            "description": "A function that is called when a user clicks on a row or presses Enter or Space on it. It can be used to provide more interactivity, such as\nnavigating to a different page or opening a modal with more information about the clicked row. Rows are only focusable when this is set.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/table/Table.tsx"
+              }
+            ]
+          },
+          "columnWidths": {
+            "name": "columnWidths",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "An array that specifies the width of each column. For instance, ['20%', '30%', '50%'] would give the first column a width of 20%, the second\ncolumn a width of 30%, and the third column a width of 50%.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/table/Table.tsx"
+              }
+            ]
+          },
+          "columnAlign": {
+            "name": "columnAlign",
+            "required": false,
+            "type": {
+              "name": "\"center\" | \"left\" | \"right\" | \"justify\" | (\"center\" | \"left\" | \"right\" | \"justify\")[] | undefined"
+            },
+            "description": "An array that specifies the alignment of each column. For instance, ['left', 'right', 'center'] would align the first column to the left, the\nsecond column to the right, and the third column to the center.",
+            "defaultValue": {
+              "value": "'left'"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/table/Table.tsx"
+              }
+            ]
+          },
+          "paginationOptions": {
+            "name": "paginationOptions",
+            "required": false,
+            "type": {
+              "name": "PaginationOptions"
+            },
+            "description": "An object that specifies the pagination options for the table. If this is not provided, the default pagination options will be used.\n\nYou need to pass in an object with the following properties: `pageSize` and `initialPage`.",
+            "defaultValue": {
+              "value": "{ pageSize: 10, initialPage: 1 }"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/table/Table.tsx"
+              }
+            ]
+          },
+          "pagination": {
+            "name": "pagination",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "A boolean that, if true, will render the table with pagination. This will render a pagination component below the table that allows the user to\n navigate between pages.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/table/Table.tsx"
+              }
+            ]
+          },
+          "maxHeight": {
+            "name": "maxHeight",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The maximum height of the table. If the table exceeds this height, it will become scrollable. This is useful if you want to render a table with a\nlarge number of rows. This is not virtualized.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/table/Table.tsx"
+              }
+            ]
+          },
+          "sortable": {
+            "name": "sortable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Enable sorting on the table. This will render a sort icon on the table header. Clicking on the header will sort the table by that column.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/table/Table.tsx"
+              }
+            ]
+          },
+          "paginationLabel": {
+            "name": "paginationLabel",
+            "required": false,
+            "type": {
+              "name": "(page: number, totalPages: number) => string"
+            },
+            "description": "Builds the text shown between the pagination buttons. Use it to translate the label.",
+            "defaultValue": {
+              "value": "(page, totalPages) => `Page ${page} of ${totalPages}`"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/table/Table.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI styles for the `table` element.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "TableProps",
+              "fileName": "src/components/table/Table.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TableProps",
+                "fileName": "src/components/table/Table.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "headers": {
+          "name": "headers",
+          "description": "An array of strings that will be used as the table headers.",
+          "type": {
+            "required": true,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "data": {
+          "name": "data",
+          "description": "A two-dimensional array representing the content of the table. Each inner array represents a row, and each item within this array represents a\ncell within that row.",
+          "type": {
+            "required": true,
+            "raw": "TableCellValue[][]",
+            "name": "array",
+            "value": {
+              "raw": "TableCellValue[]",
+              "name": "array",
+              "value": {
+                "name": "other",
+                "value": "TableCellValue"
+              }
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "TableCellValue[][]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The color of the table. Accepts library colors. If this is not provided, the `greyscale` color will be used.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "success",
+              "error",
+              "warn",
+              "greyscale"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\""
+            },
+            "defaultValue": {
+              "summary": "'greyscale'"
+            }
+          }
+        },
+        "striped": {
+          "name": "striped",
+          "description": "A boolean that, if true, applies zebra-striping to the rows of the table.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "bordered": {
+          "name": "bordered",
+          "description": "A boolean that, if true, adds borders around the cells of the table.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "onRowClick": {
+          "name": "onRowClick",
+          "description": "A function that is called when a user clicks on a row or presses Enter or Space on it. It can be used to provide more interactivity, such as\nnavigating to a different page or opening a modal with more information about the clicked row. Rows are only focusable when this is set.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(row: TableCellValue[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(row: TableCellValue[]) => void"
+            }
+          }
+        },
+        "columnWidths": {
+          "name": "columnWidths",
+          "description": "An array that specifies the width of each column. For instance, ['20%', '30%', '50%'] would give the first column a width of 20%, the second\ncolumn a width of 30%, and the third column a width of 50%.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "columnAlign": {
+          "name": "columnAlign",
+          "description": "An array that specifies the alignment of each column. For instance, ['left', 'right', 'center'] would align the first column to the left, the\nsecond column to the right, and the third column to the center.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "\"center\" | \"left\" | \"right\" | \"justify\" | (\"center\" | \"left\" | \"right\" | \"justify\")[] | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "\"center\" | \"left\" | \"right\" | \"justify\" | (\"center\" | \"left\" | \"right\" | \"justify\")[] | undefined"
+            },
+            "defaultValue": {
+              "summary": "'left'"
+            }
+          }
+        },
+        "paginationOptions": {
+          "name": "paginationOptions",
+          "description": "An object that specifies the pagination options for the table. If this is not provided, the default pagination options will be used.\n\nYou need to pass in an object with the following properties: `pageSize` and `initialPage`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "PaginationOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "PaginationOptions"
+            },
+            "defaultValue": {
+              "summary": "{ pageSize: 10, initialPage: 1 }"
+            }
+          }
+        },
+        "pagination": {
+          "name": "pagination",
+          "description": "A boolean that, if true, will render the table with pagination. This will render a pagination component below the table that allows the user to\n navigate between pages.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "maxHeight": {
+          "name": "maxHeight",
+          "description": "The maximum height of the table. If the table exceeds this height, it will become scrollable. This is useful if you want to render a table with a\nlarge number of rows. This is not virtualized.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "sortable": {
+          "name": "sortable",
+          "description": "Enable sorting on the table. This will render a sort icon on the table header. Clicking on the header will sort the table by that column.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "paginationLabel": {
+          "name": "paginationLabel",
+          "description": "Builds the text shown between the pagination buttons. Use it to translate the label.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(page: number, totalPages: number) => string"
+          },
+          "table": {
+            "type": {
+              "summary": "(page: number, totalPages: number) => string"
+            },
+            "defaultValue": {
+              "summary": "func",
+              "detail": "(page, totalPages) => `Page ${ page } of ${ totalPages }`"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI styles for the `table` element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,259 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "path": "./src/components/button/__stories__/Button.stories.tsx",
+      "name": "Button",
+      "description": "Buttons are used to trigger an action or event, such as submitting a form, opening a dialog, canceling an action, or performing a delete operation.\nSet `aria-busy` to show a loading indicator. The native `type` is not set,\nso inside a form the button submits unless you pass `type=\"button\"`.",
+      "jsDocTags": {
+        "example": [
+          "<Button variant=\"success\">\n\tSubmit\n</Button>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Button",
+        "exportName": "Button",
+        "filePath": "src/components/button/index.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"success\" | \"warning\" | \"error\" | \"outline\" | \"flat\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"outline\""
+                },
+                {
+                  "value": "\"flat\""
+                }
+              ]
+            },
+            "description": "The visual style of the Button.\n- secondary: Grey Windows 95 button\n- primary: Navy button with white text\n- success: Green button\n- warning: Yellow button\n- error: Red button\n- outline: Grey button with a flat black border\n- flat: No edge until hovered or focused, like a toolbar button",
+            "defaultValue": {
+              "value": "'secondary'"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/button/Button.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "The size of the Button.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/button/Button.tsx"
+              }
+            ]
+          },
+          "disableClickEffect": {
+            "name": "disableClickEffect",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true the button does not draw its pressed state while held.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/button/Button.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/button/Button.tsx"
+              }
+            ]
+          },
+          "isButtonGroup": {
+            "name": "isButtonGroup",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ButtonProps",
+              "fileName": "src/components/button/Button.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ButtonProps",
+                "fileName": "src/components/button/Button.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "The visual style of the Button.\n- secondary: Grey Windows 95 button\n- primary: Navy button with white text\n- success: Green button\n- warning: Yellow button\n- error: Red button\n- outline: Grey button with a flat black border\n- flat: No edge until hovered or focused, like a toolbar button",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"success\" | \"warning\" | \"error\" | \"outline\" | \"flat\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "success",
+              "warning",
+              "error",
+              "outline",
+              "flat"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"success\" | \"warning\" | \"error\" | \"outline\" | \"flat\""
+            },
+            "defaultValue": {
+              "summary": "'secondary'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the Button.",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "disableClickEffect": {
+          "name": "disableClickEffect",
+          "description": "If true the button does not draw its pressed state while held.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        },
+        "isButtonGroup": {
+          "name": "isButtonGroup",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

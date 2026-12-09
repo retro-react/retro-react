@@ -1,0 +1,234 @@
+{
+  "components": {
+    "forms-documentupload": {
+      "id": "forms-documentupload",
+      "path": "./src/components/documentupload/__stories__/DocumentUpload.stories.tsx",
+      "name": "DocumentUpload",
+      "description": "A file upload field for a single file. Pick a file or drop one on it.\nIt shows the selected file with a remove button, and calls `onChange`\nwith the file (or `null` when it is removed). The ref and any extra props\ngo to the native file input. `className` and `sx` go to the drop zone.",
+      "jsDocTags": {
+        "example": [
+          "<DocumentUpload accept=\".pdf,.doc\" onChange={(file) => setFile(file)} />"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "DocumentUpload",
+        "exportName": "DocumentUpload",
+        "filePath": "src/components/documentupload/index.tsx",
+        "props": {
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\" | \"greyscale-dark\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warn\""
+                },
+                {
+                  "value": "\"greyscale\""
+                },
+                {
+                  "value": "\"greyscale-dark\""
+                }
+              ]
+            },
+            "description": "The color of the dotted rectangle shown while a file is dragged over\nthe well. The default draws it black.",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "DocumentUploadProps",
+              "fileName": "src/components/documentupload/DocumentUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentUploadProps",
+                "fileName": "src/components/documentupload/DocumentUpload.tsx"
+              }
+            ]
+          },
+          "accept": {
+            "name": "accept",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The file types that the DocumentUpload accepts.",
+            "defaultValue": null,
+            "parent": {
+              "name": "DocumentUploadProps",
+              "fileName": "src/components/documentupload/DocumentUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentUploadProps",
+                "fileName": "src/components/documentupload/DocumentUpload.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties, applied to the root drop zone.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DocumentUploadProps",
+              "fileName": "src/components/documentupload/DocumentUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentUploadProps",
+                "fileName": "src/components/documentupload/DocumentUpload.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(file: File | null) => void"
+            },
+            "description": "Called with the file when one is picked or dropped, and with `null`\nwhen it is removed.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DocumentUploadProps",
+              "fileName": "src/components/documentupload/DocumentUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentUploadProps",
+                "fileName": "src/components/documentupload/DocumentUpload.tsx"
+              }
+            ]
+          },
+          "isUploading": {
+            "name": "isUploading",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows an indeterminate progress bar in place of the prompt or the file.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DocumentUploadProps",
+              "fileName": "src/components/documentupload/DocumentUpload.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DocumentUploadProps",
+                "fileName": "src/components/documentupload/DocumentUpload.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "color": {
+          "name": "color",
+          "description": "The color of the dotted rectangle shown while a file is dragged over\nthe well. The default draws it black.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\" | \"greyscale-dark\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "success",
+              "error",
+              "warn",
+              "greyscale",
+              "greyscale-dark"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\" | \"greyscale-dark\""
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "accept": {
+          "name": "accept",
+          "description": "The file types that the DocumentUpload accepts.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties, applied to the root drop zone.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Called with the file when one is picked or dropped, and with `null`\nwhen it is removed.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(file: File | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(file: File | null) => void"
+            }
+          }
+        },
+        "isUploading": {
+          "name": "isUploading",
+          "description": "Shows an indeterminate progress bar in place of the prompt or the file.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        }
+      }
+    }
+  }
+}

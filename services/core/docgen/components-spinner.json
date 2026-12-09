@@ -1,0 +1,177 @@
+{
+  "components": {
+    "components-spinner": {
+      "id": "components-spinner",
+      "path": "./src/components/spinner/__stories__/Spinner.stories.tsx",
+      "name": "Spinner",
+      "description": "A Windows 95 style loading indicator. The default variant is an hourglass.\nIt is a `status` region labelled \"Loading\". Pass `aria-label` to change\nthe label.",
+      "jsDocTags": {
+        "example": [
+          "<Spinner variant=\"hourglass\" size=\"medium\" />\n<Spinner variant=\"dots\" size=\"small\" />"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Spinner",
+        "exportName": "Spinner",
+        "filePath": "src/components/spinner/index.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"hourglass\" | \"dots\" | \"bars\" | \"bar\" | \"rotating\"",
+              "value": [
+                {
+                  "value": "\"hourglass\""
+                },
+                {
+                  "value": "\"dots\""
+                },
+                {
+                  "value": "\"bars\""
+                },
+                {
+                  "value": "\"bar\""
+                },
+                {
+                  "value": "\"rotating\""
+                }
+              ]
+            },
+            "description": "The variant of the spinner. `bar` is an alias of `bars`.",
+            "defaultValue": {
+              "value": "'hourglass'"
+            },
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/spinner/Spinner.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "The size of the spinner.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/spinner/Spinner.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object. Applied after the component's own styles.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SpinnerProps",
+              "fileName": "src/components/spinner/Spinner.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SpinnerProps",
+                "fileName": "src/components/spinner/Spinner.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "The variant of the spinner. `bar` is an alias of `bars`.",
+          "type": {
+            "required": false,
+            "raw": "\"hourglass\" | \"dots\" | \"bars\" | \"bar\" | \"rotating\"",
+            "name": "enum",
+            "value": [
+              "hourglass",
+              "dots",
+              "bars",
+              "bar",
+              "rotating"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"hourglass\" | \"dots\" | \"bars\" | \"bar\" | \"rotating\""
+            },
+            "defaultValue": {
+              "summary": "'hourglass'"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the spinner.",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object. Applied after the component's own styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

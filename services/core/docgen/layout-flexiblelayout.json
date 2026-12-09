@@ -1,0 +1,94 @@
+{
+  "components": {
+    "layout-flexiblelayout": {
+      "id": "layout-flexiblelayout",
+      "path": "./src/components/flexiblelayout/__stories__/FlexibleLayout.stories.tsx",
+      "name": "FlexibleLayout",
+      "description": "FlexibleLayout with header, footer, sidebar, and content. Used for the main layout of the app. Similar to old school HTML tables.\nUses CSS Grid and media queries to change the layout at different breakpoints. Use `sx` prop to modify the layout.\n\nIncludes `LayoutHeader`, `LayoutFooter`, `LayoutSidebarLeft`, `LayoutSidebarRight`, and `LayoutMain`.\nMust be wrapped in `FlexibleLayout`.\nEach of these components can be used individually. The order of the components does not matter.",
+      "jsDocTags": {
+        "example": [
+          "<FlexibleLayout>\n\t<LayoutHeader>\n  \t Header\n\t</LayoutHeader>\n\t<LayoutMain>\n\t\tMain Content\n\t</LayoutMain>\n<FlexibleLayout>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "FlexibleLayout",
+        "exportName": "FlexibleLayout",
+        "filePath": "src/components/flexiblelayout/FlexibleLayout.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": true,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The content of the section.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "src/components/flexiblelayout/FlexibleLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "src/components/flexiblelayout/FlexibleLayout.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object. Applied after the component's own styles.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "CommonProps",
+              "fileName": "src/components/flexiblelayout/FlexibleLayout.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CommonProps",
+                "fileName": "src/components/flexiblelayout/FlexibleLayout.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The content of the section.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object. Applied after the component's own styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,240 @@
+{
+  "components": {
+    "components-carousel": {
+      "id": "components-carousel",
+      "path": "./src/components/carousel/__stories__/Carousel.stories.tsx",
+      "name": "Carousel",
+      "description": "A slideshow with previous/next buttons and dot indicators.\n\nThe carousel resizes to fit the current slide. To avoid layout shifts,\ngive the images a fixed size that works on all screen sizes.",
+      "jsDocTags": {
+        "example": [
+          "<Carousel interval={5000}>\n  <img src=\"image1.jpg\" alt=\"Slide 1\" />\n  <img src=\"image2.jpg\" alt=\"Slide 2\" />\n  <img src=\"image3.jpg\" alt=\"Slide 3\" />\n</Carousel>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Carousel",
+        "exportName": "Carousel",
+        "filePath": "src/components/carousel/index.tsx",
+        "props": {
+          "interval": {
+            "name": "interval",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The interval between slides, in milliseconds.",
+            "defaultValue": {
+              "value": "3000"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselProps",
+                "fileName": "src/components/carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode | ReactNode[]"
+            },
+            "description": "The slides of the Carousel.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselProps",
+                "fileName": "src/components/carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "hideArrows": {
+            "name": "hideArrows",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Hide the arrow buttons.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselProps",
+                "fileName": "src/components/carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "activeIndex": {
+            "name": "activeIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Controls the active slide index. When provided, the Carousel is controlled.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselProps",
+                "fileName": "src/components/carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(index: number) => void"
+            },
+            "description": "Callback fired when the active slide index changes.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselProps",
+                "fileName": "src/components/carousel/Carousel.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object. Applied after the component's own styles.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "CarouselProps",
+              "fileName": "src/components/carousel/Carousel.tsx"
+            },
+            "declarations": [
+              {
+                "name": "CarouselProps",
+                "fileName": "src/components/carousel/Carousel.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "interval": {
+          "name": "interval",
+          "description": "The interval between slides, in milliseconds.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "3000"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The slides of the Carousel.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode | ReactNode[]"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode | ReactNode[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "hideArrows": {
+          "name": "hideArrows",
+          "description": "Hide the arrow buttons.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "activeIndex": {
+          "name": "activeIndex",
+          "description": "Controls the active slide index. When provided, the Carousel is controlled.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback fired when the active slide index changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(index: number) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(index: number) => void"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object. Applied after the component's own styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

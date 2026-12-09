@@ -1,0 +1,154 @@
+{
+  "components": {
+    "components-box": {
+      "id": "components-box",
+      "path": "./src/components/box/__stories__/Box.stories.tsx",
+      "name": "Box",
+      "description": "A container styled like a Windows 95/98 panel. It has four variants:\n- Raised: raised borders, like a button\n- Sunken: inset borders, like a text field or a dialog content area\n- Flat: a plain border\n- Panel: grey face color background with a thin border (default)",
+      "jsDocTags": {
+        "example": [
+          "// Panel container\n<Box variant=\"panel\">Content area</Box>\n\n// Raised button-like box\n<Box variant=\"raised\">Interactive content</Box>\n\n// Sunken content area\n<Box variant=\"sunken\">Text area content</Box>\n\n// Simple flat box\n<Box variant=\"flat\">Minimal content</Box>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Box",
+        "exportName": "Box",
+        "filePath": "src/components/box/index.tsx",
+        "props": {
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"raised\" | \"sunken\" | \"flat\" | \"panel\"",
+              "value": [
+                {
+                  "value": "\"raised\""
+                },
+                {
+                  "value": "\"sunken\""
+                },
+                {
+                  "value": "\"flat\""
+                },
+                {
+                  "value": "\"panel\""
+                }
+              ]
+            },
+            "description": "The visual variant of the Box.\n- raised: 3D button-like appearance with raised borders\n- sunken: Inset appearance like dialog content areas\n- flat: Simple flat box with border\n- panel: Windows 95 panel with the grey face color background",
+            "defaultValue": {
+              "value": "'panel'"
+            },
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BoxProps",
+                "fileName": "src/components/box/Box.tsx"
+              }
+            ]
+          },
+          "as": {
+            "name": "as",
+            "required": false,
+            "type": {
+              "name": "ElementType | undefined"
+            },
+            "description": "Render Box as a different HTML element (`section`, `article`, `aside`, `main`, etc.)\nfor semantic markup. Defaults to `'div'`.",
+            "defaultValue": {
+              "value": "'div'"
+            },
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BoxProps",
+                "fileName": "src/components/box/Box.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-UI sx prop for additional styling",
+            "defaultValue": null,
+            "parent": {
+              "name": "BoxProps",
+              "fileName": "src/components/box/Box.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BoxProps",
+                "fileName": "src/components/box/Box.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "variant": {
+          "name": "variant",
+          "description": "The visual variant of the Box.\n- raised: 3D button-like appearance with raised borders\n- sunken: Inset appearance like dialog content areas\n- flat: Simple flat box with border\n- panel: Windows 95 panel with the grey face color background",
+          "type": {
+            "required": false,
+            "raw": "\"raised\" | \"sunken\" | \"flat\" | \"panel\"",
+            "name": "enum",
+            "value": [
+              "raised",
+              "sunken",
+              "flat",
+              "panel"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"raised\" | \"sunken\" | \"flat\" | \"panel\""
+            },
+            "defaultValue": {
+              "summary": "'panel'"
+            }
+          }
+        },
+        "as": {
+          "name": "as",
+          "description": "Render Box as a different HTML element (`section`, `article`, `aside`, `main`, etc.)\nfor semantic markup. Defaults to `'div'`.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ElementType | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "ElementType | undefined"
+            },
+            "defaultValue": {
+              "summary": "'div'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-UI sx prop for additional styling",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

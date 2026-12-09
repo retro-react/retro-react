@@ -1,0 +1,153 @@
+{
+  "components": {
+    "components-card": {
+      "id": "components-card",
+      "name": "Card",
+      "path": "./src/components/card/__stories__/Card.stories.tsx",
+      "import": "import { Card, Text } from 'retro-react';",
+      "stories": {
+        "components-card--default": {
+          "id": "components-card--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Card\n  header=\"System Information\"\n  image=\"https://picsum.photos/seed/retro/320/180\"\n  alt=\"Vintage computer setup\"\n  footer=\"Retro UI v1.0\"\n  sx={{ maxWidth: 360 }}\n>\n  <Text variant=\"paragraph\">\n  \tA complete retro card with header, image, content, and footer.\n  </Text>\n</Card>;",
+          "template": [
+            "const Default = () => <Card",
+            {
+              "kind": "attr",
+              "arg": "header",
+              "text": "\n  header=\"System Information\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "image",
+              "text": "\n  image=\"https://picsum.photos/seed/retro/320/180\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "alt",
+              "text": "\n  alt=\"Vintage computer setup\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "footer",
+              "text": "\n  footer=\"Retro UI v1.0\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n  sx={{ maxWidth: 360 }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "header",
+                "image",
+                "alt",
+                "footer",
+                "sx",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  <Text variant=\"paragraph\">\n  \tA complete retro card with header, image, content, and footer.\n  </Text>",
+              "space": "\n  "
+            },
+            "\n</Card>;"
+          ]
+        },
+        "components-card--content-only": {
+          "id": "components-card--content-only",
+          "name": "Content Only",
+          "snippet": "const ContentOnly = () => <Card sx={{ maxWidth: 320 }}><Text variant=\"paragraph\">\n\tA minimal card with just body content, useful for inline information\n\tpanels.\n</Text></Card>;",
+          "template": [
+            "const ContentOnly = () => <Card",
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": " sx={{ maxWidth: 320 }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sx",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "<Text variant=\"paragraph\">\n\tA minimal card with just body content, useful for inline information\n\tpanels.\n</Text>"
+            },
+            "</Card>;"
+          ]
+        },
+        "components-card--with-header-and-footer": {
+          "id": "components-card--with-header-and-footer",
+          "name": "With Header And Footer",
+          "snippet": "const WithHeaderAndFooter = () => <Card\n  header=\"File Manager\"\n  footer=\"3 files · 13,035 bytes\"\n  sx={{ maxWidth: 360 }}\n>\n  <div style={{ fontFamily: 'monospace', fontSize: 11 }}>\n  \t<div>RETRO.EXE&nbsp;&nbsp;12,345&nbsp;&nbsp;07-20-25</div>\n  \t<div>CONFIG.SYS&nbsp;&nbsp;&nbsp;&nbsp;234&nbsp;&nbsp;07-20-25</div>\n  \t<div>AUTOEXEC.BAT&nbsp;&nbsp;456&nbsp;&nbsp;07-20-25</div>\n  </div>\n</Card>;",
+          "template": [
+            "const WithHeaderAndFooter = () => <Card",
+            {
+              "kind": "attr",
+              "arg": "header",
+              "text": "\n  header=\"File Manager\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "footer",
+              "text": "\n  footer=\"3 files · 13,035 bytes\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n  sx={{ maxWidth: 360 }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "header",
+                "footer",
+                "sx",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  <div style={{ fontFamily: 'monospace', fontSize: 11 }}>\n  \t<div>RETRO.EXE&nbsp;&nbsp;12,345&nbsp;&nbsp;07-20-25</div>\n  \t<div>CONFIG.SYS&nbsp;&nbsp;&nbsp;&nbsp;234&nbsp;&nbsp;07-20-25</div>\n  \t<div>AUTOEXEC.BAT&nbsp;&nbsp;456&nbsp;&nbsp;07-20-25</div>\n  </div>",
+              "space": "\n  "
+            },
+            "\n</Card>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

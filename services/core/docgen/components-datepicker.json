@@ -1,0 +1,565 @@
+{
+  "components": {
+    "components-datepicker": {
+      "id": "components-datepicker",
+      "path": "./src/components/datepicker/__stories__/DatePicker.stories.tsx",
+      "name": "DatePicker",
+      "description": "An inline month calendar in the style of the Windows 98 Date/Time\nProperties dialog: a month list and a year field above a grid of days.\n\nIn the grid the arrow keys move by day and week, Home and End go to the\nends of the week, Page Up and Page Down change the month (with Shift, the\nyear) and Enter or Space choose the focused day.",
+      "jsDocTags": {
+        "example": [
+          "<DatePicker\n\tvalue={date}\n\tonChange={setDate}\n\tmin={new Date(1998, 0, 1)}\n\tweekStartsOn={1}\n/>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "DatePicker",
+        "exportName": "DatePicker",
+        "filePath": "src/components/datepicker/index.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "Date | null | undefined"
+            },
+            "description": "The selected day, or `null` for none. Pass it to control the component.\nOnly the year, month and day are used.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/datepicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/datepicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "Date | null | undefined"
+            },
+            "description": "The day selected at first when uncontrolled.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/datepicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/datepicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(date: Date | null) => void"
+            },
+            "description": "Called with the chosen day at local midnight.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/datepicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/datepicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "Earliest day that can be chosen.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/datepicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/datepicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "Latest day that can be chosen.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/datepicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/datepicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "weekStartsOn": {
+            "name": "weekStartsOn",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+              "value": [
+                {
+                  "value": "0"
+                },
+                {
+                  "value": "1"
+                },
+                {
+                  "value": "2"
+                },
+                {
+                  "value": "3"
+                },
+                {
+                  "value": "4"
+                },
+                {
+                  "value": "5"
+                },
+                {
+                  "value": "6"
+                }
+              ]
+            },
+            "description": "First column of the grid: 0 for Sunday, 1 for Monday, up to 6.",
+            "defaultValue": {
+              "value": "0"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/datepicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/datepicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "locale": {
+            "name": "locale",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "BCP 47 locale for the month and weekday names.",
+            "defaultValue": {
+              "value": "'en-US'"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/datepicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/datepicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the month list, the year field and every day.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/datepicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/datepicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "monthLabel": {
+            "name": "monthLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the month list.",
+            "defaultValue": {
+              "value": "'Month'"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/datepicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/datepicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "yearLabel": {
+            "name": "yearLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the year field.",
+            "defaultValue": {
+              "value": "'Year'"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/datepicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/datepicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "nextYearLabel": {
+            "name": "nextYearLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the button that moves to the next year.",
+            "defaultValue": {
+              "value": "'Next year'"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/datepicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/datepicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "previousYearLabel": {
+            "name": "previousYearLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the button that moves to the previous year.",
+            "defaultValue": {
+              "value": "'Previous year'"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/datepicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/datepicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "today": {
+            "name": "today",
+            "required": false,
+            "type": {
+              "name": "Date"
+            },
+            "description": "The day marked as today, and the month shown when there is no value.\nPass it when rendering on a server so the markup does not depend on the\nserver's clock.",
+            "defaultValue": {
+              "value": "new Date()"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/datepicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/datepicker/DatePicker.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DatePickerProps",
+              "fileName": "src/components/datepicker/DatePicker.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DatePickerProps",
+                "fileName": "src/components/datepicker/DatePicker.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The selected day, or `null` for none. Pass it to control the component.\nOnly the year, month and day are used.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Date | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "The day selected at first when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Date | null | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Called with the chosen day at local midnight.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(date: Date | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(date: Date | null) => void"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Earliest day that can be chosen.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Latest day that can be chosen.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            }
+          }
+        },
+        "weekStartsOn": {
+          "name": "weekStartsOn",
+          "description": "First column of the grid: 0 for Sunday, 1 for Monday, up to 6.",
+          "type": {
+            "required": false,
+            "raw": "0 | 1 | 2 | 3 | 4 | 5 | 6",
+            "name": "enum",
+            "value": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "0 | 1 | 2 | 3 | 4 | 5 | 6"
+            },
+            "defaultValue": {
+              "summary": "0"
+            }
+          }
+        },
+        "locale": {
+          "name": "locale",
+          "description": "BCP 47 locale for the month and weekday names.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'en-US'"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables the month list, the year field and every day.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "monthLabel": {
+          "name": "monthLabel",
+          "description": "Accessible name of the month list.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Month'"
+            }
+          }
+        },
+        "yearLabel": {
+          "name": "yearLabel",
+          "description": "Accessible name of the year field.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Year'"
+            }
+          }
+        },
+        "nextYearLabel": {
+          "name": "nextYearLabel",
+          "description": "Accessible name of the button that moves to the next year.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Next year'"
+            }
+          }
+        },
+        "previousYearLabel": {
+          "name": "previousYearLabel",
+          "description": "Accessible name of the button that moves to the previous year.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Previous year'"
+            }
+          }
+        },
+        "today": {
+          "name": "today",
+          "description": "The day marked as today, and the month shown when there is no value.\nPass it when rendering on a server so the markup does not depend on the\nserver's clock.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Date"
+          },
+          "table": {
+            "type": {
+              "summary": "Date"
+            },
+            "defaultValue": {
+              "summary": "new Date()"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

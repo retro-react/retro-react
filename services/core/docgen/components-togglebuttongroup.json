@@ -1,0 +1,258 @@
+{
+  "components": {
+    "components-togglebuttongroup": {
+      "id": "components-togglebuttongroup",
+      "path": "./src/components/togglebutton/__stories__/ToggleButton.stories.tsx",
+      "name": "ToggleButtonGroup",
+      "description": "A group of toggle buttons. It can be used to select one or multiple values.\nPass `value` to control it, or leave it out and listen to `onValueChange`.\n`ToggleButton` renders a `Button`, so it accepts the `Button` props.",
+      "jsDocTags": {
+        "example": [
+          "```tsx\n\n<ToggleButtonGroup\n\tvalue={selectedValues}\n\tonValueChange={(value) => setSelectedValues(value)}\n\tmultiple\n>\n\t<ToggleButton value=\"first\">A</ToggleButton>\n\t<ToggleButton value=\"second\">B</ToggleButton>\n</ToggleButtonGroup>\n```"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ToggleButtonGroup",
+        "exportName": "ToggleButtonGroup",
+        "filePath": "src/components/togglebutton/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The children of this component, typically `ToggleButton` components.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleButtonGroupProps",
+              "fileName": "src/components/togglebutton/ToggleButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleButtonGroupProps",
+                "fileName": "src/components/togglebutton/ToggleButton.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "The size of the buttons. It will be passed to the `ToggleButton` children.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "ToggleButtonGroupProps",
+              "fileName": "src/components/togglebutton/ToggleButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleButtonGroupProps",
+                "fileName": "src/components/togglebutton/ToggleButton.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "An array of values of the selected buttons in this group.\nIt can be used to control the selection (controlled component).\nWithout it the group keeps its own selection, which starts empty.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ToggleButtonGroupProps",
+              "fileName": "src/components/togglebutton/ToggleButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleButtonGroupProps",
+                "fileName": "src/components/togglebutton/ToggleButton.tsx"
+              }
+            ]
+          },
+          "onValueChange": {
+            "name": "onValueChange",
+            "required": false,
+            "type": {
+              "name": "(value: string[]) => void"
+            },
+            "description": "A callback function that is called when the selected value changes.\nThe new selection (array of values of the selected buttons) is passed as argument.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ToggleButtonGroupProps",
+              "fileName": "src/components/togglebutton/ToggleButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleButtonGroupProps",
+                "fileName": "src/components/togglebutton/ToggleButton.tsx"
+              }
+            ]
+          },
+          "multiple": {
+            "name": "multiple",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If true, multiple buttons can be selected.\nIf false (default), only one button can be selected, and clicking the\nselected button leaves it selected.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ToggleButtonGroupProps",
+              "fileName": "src/components/togglebutton/ToggleButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleButtonGroupProps",
+                "fileName": "src/components/togglebutton/ToggleButton.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Additional style that should be applied to the group.\nIt's a style object defined by Theme UI.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToggleButtonGroupProps",
+              "fileName": "src/components/togglebutton/ToggleButton.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToggleButtonGroupProps",
+                "fileName": "src/components/togglebutton/ToggleButton.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "The children of this component, typically `ToggleButton` components.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "The size of the buttons. It will be passed to the `ToggleButton` children.",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "An array of values of the selected buttons in this group.\nIt can be used to control the selection (controlled component).\nWithout it the group keeps its own selection, which starts empty.",
+          "type": {
+            "required": false,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "onValueChange": {
+          "name": "onValueChange",
+          "description": "A callback function that is called when the selected value changes.\nThe new selection (array of values of the selected buttons) is passed as argument.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: string[]) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: string[]) => void"
+            }
+          }
+        },
+        "multiple": {
+          "name": "multiple",
+          "description": "If true, multiple buttons can be selected.\nIf false (default), only one button can be selected, and clicking the\nselected button leaves it selected.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Additional style that should be applied to the group.\nIt's a style object defined by Theme UI.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

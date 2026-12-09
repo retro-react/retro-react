@@ -1,0 +1,341 @@
+{
+  "components": {
+    "components-background": {
+      "id": "components-background",
+      "path": "./src/components/background/__stories__/Background.stories.tsx",
+      "name": "Background",
+      "description": "The Background component is used to display a background.\nIt can be used to display a background image or a background color.\nIt accepts `children` prop that will be displayed on top of the background.\nBackground will take the full width and height of its parent.",
+      "jsDocTags": {
+        "example": [
+          "<Background color=\"darkseagreen\" backgroundImage=\"/images/background.jpg\" backgroundRepeat=\"no-repeat\" backgroundSize=\"cover\" backgroundPosition=\"center center\">\n\t<Container>\n\t\t<Text>Hello World</Text>\n\t</Container>\n</Background>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Background",
+        "exportName": "Background",
+        "filePath": "src/components/background/index.tsx",
+        "props": {
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "Color | undefined"
+            },
+            "description": "The background color of the Background. Accepts any CSS color.",
+            "defaultValue": {
+              "value": "'#000000'"
+            },
+            "parent": {
+              "name": "BackgroundProps",
+              "fileName": "src/components/background/Background.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackgroundProps",
+                "fileName": "src/components/background/Background.tsx"
+              }
+            ]
+          },
+          "backgroundImage": {
+            "name": "backgroundImage",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "URL of the background image. The image stays fixed to the viewport while\nthe content scrolls.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BackgroundProps",
+              "fileName": "src/components/background/Background.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackgroundProps",
+                "fileName": "src/components/background/Background.tsx"
+              }
+            ]
+          },
+          "backgroundRepeat": {
+            "name": "backgroundRepeat",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"repeat\" | \"no-repeat\" | \"repeat-x\" | \"repeat-y\" | \"inherit\" | \"initial\" | \"unset\"",
+              "value": [
+                {
+                  "value": "\"repeat\""
+                },
+                {
+                  "value": "\"no-repeat\""
+                },
+                {
+                  "value": "\"repeat-x\""
+                },
+                {
+                  "value": "\"repeat-y\""
+                },
+                {
+                  "value": "\"inherit\""
+                },
+                {
+                  "value": "\"initial\""
+                },
+                {
+                  "value": "\"unset\""
+                }
+              ]
+            },
+            "description": "The background repeat property of the Background.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BackgroundProps",
+              "fileName": "src/components/background/Background.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackgroundProps",
+                "fileName": "src/components/background/Background.tsx"
+              }
+            ]
+          },
+          "backgroundSize": {
+            "name": "backgroundSize",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"auto\" | \"cover\" | \"contain\" | \"inherit\" | \"initial\" | \"unset\"",
+              "value": [
+                {
+                  "value": "\"auto\""
+                },
+                {
+                  "value": "\"cover\""
+                },
+                {
+                  "value": "\"contain\""
+                },
+                {
+                  "value": "\"inherit\""
+                },
+                {
+                  "value": "\"initial\""
+                },
+                {
+                  "value": "\"unset\""
+                }
+              ]
+            },
+            "description": "The background size property of the Background.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BackgroundProps",
+              "fileName": "src/components/background/Background.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackgroundProps",
+                "fileName": "src/components/background/Background.tsx"
+              }
+            ]
+          },
+          "backgroundPosition": {
+            "name": "backgroundPosition",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"left top\" | \"left center\" | \"left bottom\" | \"right top\" | \"right center\" | \"right bottom\" | \"center top\" | \"center center\" | \"center bottom\" | \"inherit\" | \"initial\" | \"unset\"",
+              "value": [
+                {
+                  "value": "\"left top\""
+                },
+                {
+                  "value": "\"left center\""
+                },
+                {
+                  "value": "\"left bottom\""
+                },
+                {
+                  "value": "\"right top\""
+                },
+                {
+                  "value": "\"right center\""
+                },
+                {
+                  "value": "\"right bottom\""
+                },
+                {
+                  "value": "\"center top\""
+                },
+                {
+                  "value": "\"center center\""
+                },
+                {
+                  "value": "\"center bottom\""
+                },
+                {
+                  "value": "\"inherit\""
+                },
+                {
+                  "value": "\"initial\""
+                },
+                {
+                  "value": "\"unset\""
+                }
+              ]
+            },
+            "description": "The background position property of the Background.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BackgroundProps",
+              "fileName": "src/components/background/Background.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackgroundProps",
+                "fileName": "src/components/background/Background.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object applied to the root element.",
+            "defaultValue": null,
+            "parent": {
+              "name": "BackgroundProps",
+              "fileName": "src/components/background/Background.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BackgroundProps",
+                "fileName": "src/components/background/Background.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "color": {
+          "name": "color",
+          "description": "The background color of the Background. Accepts any CSS color.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Color | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Color | undefined"
+            },
+            "defaultValue": {
+              "summary": "'#000000'"
+            }
+          }
+        },
+        "backgroundImage": {
+          "name": "backgroundImage",
+          "description": "URL of the background image. The image stays fixed to the viewport while\nthe content scrolls.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "backgroundRepeat": {
+          "name": "backgroundRepeat",
+          "description": "The background repeat property of the Background.",
+          "type": {
+            "required": false,
+            "raw": "\"repeat\" | \"no-repeat\" | \"repeat-x\" | \"repeat-y\" | \"inherit\" | \"initial\" | \"unset\"",
+            "name": "enum",
+            "value": [
+              "repeat",
+              "no-repeat",
+              "repeat-x",
+              "repeat-y",
+              "inherit",
+              "initial",
+              "unset"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"repeat\" | \"no-repeat\" | \"repeat-x\" | \"repeat-y\" | \"inherit\" | \"initial\" | \"unset\""
+            }
+          }
+        },
+        "backgroundSize": {
+          "name": "backgroundSize",
+          "description": "The background size property of the Background.",
+          "type": {
+            "required": false,
+            "raw": "\"auto\" | \"cover\" | \"contain\" | \"inherit\" | \"initial\" | \"unset\"",
+            "name": "enum",
+            "value": [
+              "auto",
+              "cover",
+              "contain",
+              "inherit",
+              "initial",
+              "unset"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"auto\" | \"cover\" | \"contain\" | \"inherit\" | \"initial\" | \"unset\""
+            }
+          }
+        },
+        "backgroundPosition": {
+          "name": "backgroundPosition",
+          "description": "The background position property of the Background.",
+          "type": {
+            "required": false,
+            "raw": "\"left top\" | \"left center\" | \"left bottom\" | \"right top\" | \"right center\" | \"right bottom\" | \"center top\" | \"center center\" | \"center bottom\" | \"inherit\" | \"initial\" | \"unset\"",
+            "name": "enum",
+            "value": [
+              "left top",
+              "left center",
+              "left bottom",
+              "right top",
+              "right center",
+              "right bottom",
+              "center top",
+              "center center",
+              "center bottom",
+              "inherit",
+              "initial",
+              "unset"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"left top\" | \"left center\" | \"left bottom\" | \"right top\" | \"right center\" | \"right bottom\" | \"center top\" | \"center center\" | \"center bottom\" | \"inherit\" | \"initial\" | \"unset\""
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object applied to the root element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

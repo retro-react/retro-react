@@ -1,0 +1,275 @@
+{
+  "components": {
+    "components-textarea": {
+      "id": "components-textarea",
+      "name": "TextArea",
+      "path": "./src/components/textarea/__stories__/TextArea.stories.tsx",
+      "import": "import { TextArea } from 'retro-react';\nimport { action } from 'storybook/actions';",
+      "stories": {
+        "components-textarea--default": {
+          "id": "components-textarea--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <TextArea\n    label=\"Comments\"\n    placeholder=\"Type your comments here\"\n    onChange={action('onChange')}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <TextArea",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Comments\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Type your comments here\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={action('onChange')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "placeholder",
+                "onChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-textarea--with-scrollbars": {
+          "id": "components-textarea--with-scrollbars",
+          "name": "With Scrollbars",
+          "snippet": "const WithScrollbars = () => (\n  <TextArea\n    label=\"Readme.txt\"\n    defaultValue={[\n    \t'Welcome to Microsoft Windows 98.',\n    \t'',\n    \t'This document contains important information that was not',\n    \t'available when the printed manual went to press.',\n    \t'',\n    \t'HOW TO USE THIS DOCUMENT',\n    \t'To view Readme.txt on screen in Notepad, maximize the window.',\n    \t'To print it, open it in Notepad and click Print on the File menu.',\n    ].join('\\n')}\n    rows={7}\n    wrap=\"off\"\n    sx={{ width: 300 }}\n  />\n);",
+          "template": [
+            "const WithScrollbars = () => (\n  <TextArea",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Readme.txt\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={[\n    \t'Welcome to Microsoft Windows 98.',\n    \t'',\n    \t'This document contains important information that was not',\n    \t'available when the printed manual went to press.',\n    \t'',\n    \t'HOW TO USE THIS DOCUMENT',\n    \t'To view Readme.txt on screen in Notepad, maximize the window.',\n    \t'To print it, open it in Notepad and click Print on the File menu.',\n    ].join('\\n')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={7}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "wrap",
+              "text": "\n    wrap=\"off\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n    sx={{ width: 300 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "defaultValue",
+                "rows",
+                "wrap",
+                "sx"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-textarea--with-helper-text": {
+          "id": "components-textarea--with-helper-text",
+          "name": "With Helper Text",
+          "snippet": "const WithHelperText = () => (\n  <TextArea\n    label=\"Description\"\n    helperText=\"Shown next to the shortcut on the desktop.\"\n  />\n);",
+          "template": [
+            "const WithHelperText = () => (\n  <TextArea",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Description\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperText",
+              "text": "\n    helperText=\"Shown next to the shortcut on the desktop.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "helperText"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-textarea--error": {
+          "id": "components-textarea--error",
+          "name": "Error",
+          "snippet": "const Error = () => (\n  <TextArea\n    label=\"Description\"\n    required\n    error\n    helperText=\"A description is required.\"\n  />\n);",
+          "template": [
+            "const Error = () => (\n  <TextArea",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Description\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "required",
+              "text": "\n    required",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperText",
+              "text": "\n    helperText=\"A description is required.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "required",
+                "error",
+                "helperText"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-textarea--disabled": {
+          "id": "components-textarea--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n  <TextArea\n    label=\"Comments\"\n    disabled\n    defaultValue=\"This field cannot be edited.\"\n  />\n);",
+          "template": [
+            "const Disabled = () => (\n  <TextArea",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Comments\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n    disabled",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"This field cannot be edited.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "disabled",
+                "defaultValue"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-textarea--read-only": {
+          "id": "components-textarea--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => (\n  <TextArea\n    label=\"License agreement\"\n    readOnly\n    resize=\"none\"\n    defaultValue={[\n    \t'Welcome to Microsoft Windows 98.',\n    \t'',\n    \t'This document contains important information that was not',\n    \t'available when the printed manual went to press.',\n    \t'',\n    \t'HOW TO USE THIS DOCUMENT',\n    \t'To view Readme.txt on screen in Notepad, maximize the window.',\n    \t'To print it, open it in Notepad and click Print on the File menu.',\n    ].join('\\n')}\n    sx={{ width: 300 }}\n  />\n);",
+          "template": [
+            "const ReadOnly = () => (\n  <TextArea",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"License agreement\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readOnly",
+              "text": "\n    readOnly",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "resize",
+              "text": "\n    resize=\"none\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue={[\n    \t'Welcome to Microsoft Windows 98.',\n    \t'',\n    \t'This document contains important information that was not',\n    \t'available when the printed manual went to press.',\n    \t'',\n    \t'HOW TO USE THIS DOCUMENT',\n    \t'To view Readme.txt on screen in Notepad, maximize the window.',\n    \t'To print it, open it in Notepad and click Print on the File menu.',\n    ].join('\\n')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n    sx={{ width: 300 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "readOnly",
+                "resize",
+                "defaultValue",
+                "sx"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

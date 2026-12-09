@@ -1,0 +1,577 @@
+{
+  "components": {
+    "components-numberinput": {
+      "id": "components-numberinput",
+      "path": "./src/components/numberinput/__stories__/NumberInput.stories.tsx",
+      "name": "NumberInput",
+      "description": "A numeric field with a pair of spin buttons. Arrow Up and Arrow Down\nchange the number by one step, Page Up and Page Down by ten, Home and End\njump to `min` and `max`. Holding a spin button repeats the step. The ref\nand any extra props go to the native `input`.",
+      "jsDocTags": {
+        "example": [
+          "<NumberInput label=\"Copies\" defaultValue={1} min={1} max={99} />"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "NumberInput",
+        "exportName": "NumberInput",
+        "filePath": "src/components/numberinput/index.tsx",
+        "props": {
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "number | null | undefined"
+            },
+            "description": "The number in the field, or `null` when it is empty. Pass it to control\nthe component.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/numberinput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/numberinput/NumberInput.tsx"
+              }
+            ]
+          },
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "number | null | undefined"
+            },
+            "description": "Starting number when the component is uncontrolled.",
+            "defaultValue": {
+              "value": "null"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/numberinput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/numberinput/NumberInput.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(value: number | null) => void"
+            },
+            "description": "Called with the new number, or `null` when the field is emptied.\nTyped numbers are reported as typed and clamped when the field loses\nfocus.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/numberinput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/numberinput/NumberInput.tsx"
+              }
+            ]
+          },
+          "min": {
+            "name": "min",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Smallest allowed number.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/numberinput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/numberinput/NumberInput.tsx"
+              }
+            ]
+          },
+          "max": {
+            "name": "max",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Largest allowed number.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/numberinput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/numberinput/NumberInput.tsx"
+              }
+            ]
+          },
+          "step": {
+            "name": "step",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Amount added or removed by the arrow keys and the spin buttons.\nPage Up and Page Down move by ten steps.",
+            "defaultValue": {
+              "value": "1"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/numberinput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/numberinput/NumberInput.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Label rendered above the field.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/numberinput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/numberinput/NumberInput.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "Height and text size of the field.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/numberinput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/numberinput/NumberInput.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Disables the field and both spin buttons.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/numberinput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/numberinput/NumberInput.tsx"
+              }
+            ]
+          },
+          "readOnly": {
+            "name": "readOnly",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Shows the number but blocks typing and stepping.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/numberinput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/numberinput/NumberInput.tsx"
+              }
+            ]
+          },
+          "helperText": {
+            "name": "helperText",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Helper text rendered below the field. Shown in the error colour when\n`error` is set.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/numberinput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/numberinput/NumberInput.tsx"
+              }
+            ]
+          },
+          "error": {
+            "name": "error",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Renders the field in an error state and marks it invalid.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/numberinput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/numberinput/NumberInput.tsx"
+              }
+            ]
+          },
+          "incrementLabel": {
+            "name": "incrementLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the button that steps up.",
+            "defaultValue": {
+              "value": "'Increase'"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/numberinput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/numberinput/NumberInput.tsx"
+              }
+            ]
+          },
+          "decrementLabel": {
+            "name": "decrementLabel",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Accessible name of the button that steps down.",
+            "defaultValue": {
+              "value": "'Decrease'"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/numberinput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/numberinput/NumberInput.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties, applied to the root wrapper.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "NumberInputProps",
+              "fileName": "src/components/numberinput/NumberInput.tsx"
+            },
+            "declarations": [
+              {
+                "name": "NumberInputProps",
+                "fileName": "src/components/numberinput/NumberInput.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "value": {
+          "name": "value",
+          "description": "The number in the field, or `null` when it is empty. Pass it to control\nthe component.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null | undefined"
+            }
+          }
+        },
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Starting number when the component is uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "number | null | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "number | null | undefined"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Called with the new number, or `null` when the field is emptied.\nTyped numbers are reported as typed and clamped when the field loses\nfocus.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(value: number | null) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(value: number | null) => void"
+            }
+          }
+        },
+        "min": {
+          "name": "min",
+          "description": "Smallest allowed number.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "max": {
+          "name": "max",
+          "description": "Largest allowed number.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "step": {
+          "name": "step",
+          "description": "Amount added or removed by the arrow keys and the spin buttons.\nPage Up and Page Down move by ten steps.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Label rendered above the field.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Height and text size of the field.",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Disables the field and both spin buttons.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "readOnly": {
+          "name": "readOnly",
+          "description": "Shows the number but blocks typing and stepping.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "helperText": {
+          "name": "helperText",
+          "description": "Helper text rendered below the field. Shown in the error colour when\n`error` is set.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "error": {
+          "name": "error",
+          "description": "Renders the field in an error state and marks it invalid.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "incrementLabel": {
+          "name": "incrementLabel",
+          "description": "Accessible name of the button that steps up.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Increase'"
+            }
+          }
+        },
+        "decrementLabel": {
+          "name": "decrementLabel",
+          "description": "Accessible name of the button that steps down.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'Decrease'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties, applied to the root wrapper.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

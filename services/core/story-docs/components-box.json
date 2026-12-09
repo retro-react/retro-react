@@ -1,0 +1,62 @@
+{
+  "components": {
+    "components-box": {
+      "id": "components-box",
+      "name": "Box",
+      "path": "./src/components/box/__stories__/Box.stories.tsx",
+      "import": "import { Box, Text } from 'retro-react';",
+      "stories": {
+        "components-box--default": {
+          "id": "components-box--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Box variant=\"panel\" sx={{ width: 400, padding: '12px' }}>\n\t<Text>\n\t\tA Windows-style container box. Put any content inside: text, form fields,\n\t\tlists or other components.\n\t</Text>\n</Box>;",
+          "template": [
+            "const Default = () => <Box",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"panel\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": " sx={{ width: 400, padding: '12px' }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "sx",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<Text>\n\t\tA Windows-style container box. Put any content inside: text, form fields,\n\t\tlists or other components.\n\t</Text>\n</Box>;"
+          ]
+        },
+        "components-box--variants": {
+          "id": "components-box--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'grid',\n\t\t\tgridTemplateColumns: 'repeat(2, minmax(220px, 1fr))',\n\t\t\tgap: '1rem',\n\t\t}}\n\t>\n\t\t<Box variant=\"panel\" sx={{ padding: '12px' }}>\n\t\t\t<Text>Panel, face color background, subtle border.</Text>\n\t\t</Box>\n\t\t<Box variant=\"raised\" sx={{ padding: '12px' }}>\n\t\t\t<Text>Raised, 3D outset, button-like surface.</Text>\n\t\t</Box>\n\t\t<Box variant=\"sunken\" sx={{ padding: '12px' }}>\n\t\t\t<Text>Sunken, inset, like input fields.</Text>\n\t\t</Box>\n\t\t<Box variant=\"flat\" sx={{ padding: '12px' }}>\n\t\t\t<Text>Flat, minimal single border.</Text>\n\t\t</Box>\n\t</div>\n);",
+          "template": [
+            "const Variants = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'grid',\n\t\t\tgridTemplateColumns: 'repeat(2, minmax(220px, 1fr))',\n\t\t\tgap: '1rem',\n\t\t}}\n\t>\n\t\t<Box variant=\"panel\" sx={{ padding: '12px' }}>\n\t\t\t<Text>Panel, face color background, subtle border.</Text>\n\t\t</Box>\n\t\t<Box variant=\"raised\" sx={{ padding: '12px' }}>\n\t\t\t<Text>Raised, 3D outset, button-like surface.</Text>\n\t\t</Box>\n\t\t<Box variant=\"sunken\" sx={{ padding: '12px' }}>\n\t\t\t<Text>Sunken, inset, like input fields.</Text>\n\t\t</Box>\n\t\t<Box variant=\"flat\" sx={{ padding: '12px' }}>\n\t\t\t<Text>Flat, minimal single border.</Text>\n\t\t</Box>\n\t</div>\n);"
+          ]
+        },
+        "components-box--nested": {
+          "id": "components-box--nested",
+          "name": "Nested",
+          "snippet": "const Nested = () => (\n\t<Box variant=\"panel\" sx={{ padding: '12px', width: 360 }}>\n\t\t<Text>System Information</Text>\n\t\t<Box variant=\"sunken\" sx={{ padding: '8px', marginTop: '8px' }}>\n\t\t\t<Text>OS: Windows 95</Text>\n\t\t\t<br />\n\t\t\t<Text>Memory: 16 MB</Text>\n\t\t</Box>\n\t</Box>\n);",
+          "template": [
+            "const Nested = () => (\n\t<Box variant=\"panel\" sx={{ padding: '12px', width: 360 }}>\n\t\t<Text>System Information</Text>\n\t\t<Box variant=\"sunken\" sx={{ padding: '8px', marginTop: '8px' }}>\n\t\t\t<Text>OS: Windows 95</Text>\n\t\t\t<br />\n\t\t\t<Text>Memory: 16 MB</Text>\n\t\t</Box>\n\t</Box>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

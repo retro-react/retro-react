@@ -1,0 +1,113 @@
+{
+  "components": {
+    "components-stepper": {
+      "id": "components-stepper",
+      "name": "Stepper",
+      "path": "./src/components/stepper/__stories__/Stepper.stories.tsx",
+      "import": "import { Container, Stepper } from 'retro-react';",
+      "stories": {
+        "components-stepper--default": {
+          "id": "components-stepper--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Container sx={{ width: '100%', maxWidth: 700 }}>\n\t<Stepper\n\t  variant=\"default\"\n\t  showLabels\n\t  activeStep={1}\n\t  steps={['Cart', 'Address', 'Payment', 'Confirm']}\n\t/>\n</Container>;",
+          "template": [
+            "const Default = () => <Container sx={{ width: '100%', maxWidth: 700 }}>\n\t<Stepper",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n\t  variant=\"default\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLabels",
+              "text": "\n\t  showLabels",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeStep",
+              "text": "\n\t  activeStep={1}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "steps",
+              "text": "\n\t  steps={['Cart', 'Address', 'Payment', 'Confirm']}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "showLabels",
+                "activeStep",
+                "steps"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t/>\n</Container>;"
+          ]
+        },
+        "components-stepper--variants": {
+          "id": "components-stepper--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>\n\t\t<Stepper\n\t\t\tvariant=\"default\"\n\t\t\tactiveStep={1}\n\t\t\tsteps={['Cart', 'Address', 'Payment', 'Confirm']}\n\t\t/>\n\t\t<Stepper\n\t\t\tvariant=\"process\"\n\t\t\tactiveStep={2}\n\t\t\tsteps={['Queued', 'Building', 'Deploying', 'Live']}\n\t\t/>\n\t\t<Stepper\n\t\t\tvariant=\"warning\"\n\t\t\tactiveStep={1}\n\t\t\tsteps={['Detected', 'Review', 'Mitigate', 'Resolved']}\n\t\t/>\n\t\t<Stepper\n\t\t\tvariant=\"success\"\n\t\t\tactiveStep={3}\n\t\t\tsteps={['Upload', 'Scan', 'Verify', 'Done']}\n\t\t/>\n\t</div>\n);",
+          "template": [
+            "const Variants = () => (\n\t<div style={{ display: 'flex', flexDirection: 'column', gap: 24 }}>\n\t\t<Stepper\n\t\t\tvariant=\"default\"\n\t\t\tactiveStep={1}\n\t\t\tsteps={['Cart', 'Address', 'Payment', 'Confirm']}\n\t\t/>\n\t\t<Stepper\n\t\t\tvariant=\"process\"\n\t\t\tactiveStep={2}\n\t\t\tsteps={['Queued', 'Building', 'Deploying', 'Live']}\n\t\t/>\n\t\t<Stepper\n\t\t\tvariant=\"warning\"\n\t\t\tactiveStep={1}\n\t\t\tsteps={['Detected', 'Review', 'Mitigate', 'Resolved']}\n\t\t/>\n\t\t<Stepper\n\t\t\tvariant=\"success\"\n\t\t\tactiveStep={3}\n\t\t\tsteps={['Upload', 'Scan', 'Verify', 'Done']}\n\t\t/>\n\t</div>\n);"
+          ]
+        },
+        "components-stepper--without-labels": {
+          "id": "components-stepper--without-labels",
+          "name": "Without Labels",
+          "snippet": "const WithoutLabels = () => <Container sx={{ width: '100%', maxWidth: 400 }}>\n\t<Stepper\n\t  variant=\"default\"\n\t  showLabels={false}\n\t  activeStep={2}\n\t  steps={['1', '2', '3', '4', '5']}\n\t/>\n</Container>;",
+          "template": [
+            "const WithoutLabels = () => <Container sx={{ width: '100%', maxWidth: 400 }}>\n\t<Stepper",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n\t  variant=\"default\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "showLabels",
+              "text": "\n\t  showLabels={false}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "activeStep",
+              "text": "\n\t  activeStep={2}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "steps",
+              "text": "\n\t  steps={['1', '2', '3', '4', '5']}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "showLabels",
+                "activeStep",
+                "steps"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t/>\n</Container>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

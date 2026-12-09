@@ -1,0 +1,213 @@
+{
+  "components": {
+    "data-display-statistics": {
+      "id": "data-display-statistics",
+      "name": "Statistics",
+      "path": "./src/components/statistics/__stories__/Statistics.stories.tsx",
+      "import": "import { Flex } from 'theme-ui';\nimport { Statistics } from 'retro-react';",
+      "stories": {
+        "data-display-statistics--default": {
+          "id": "data-display-statistics--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Statistics\n    number=\"42,500\"\n    label=\"Total Revenue\"\n    prefix=\"$\"\n    size=\"medium\"\n    direction=\"vertical\"\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Statistics",
+            {
+              "kind": "attr",
+              "arg": "number",
+              "text": "\n    number=\"42,500\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Total Revenue\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "prefix",
+              "text": "\n    prefix=\"$\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"medium\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": "\n    direction=\"vertical\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "number",
+                "label",
+                "prefix",
+                "size",
+                "direction"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "data-display-statistics--dashboard": {
+          "id": "data-display-statistics--dashboard",
+          "name": "Dashboard",
+          "snippet": "const Dashboard = () => (\n\t<Flex sx={{ gap: 4 }}>\n\t\t<Statistics number=\"42,500\" label=\"Total Revenue\" prefix=\"$\" />\n\t\t<Statistics number=\"1,284\" label=\"New Customers\" />\n\t\t<Statistics number=\"98.6\" label=\"Uptime\" suffix=\"%\" />\n\t</Flex>\n);",
+          "template": [
+            "const Dashboard = () => (\n\t<Flex sx={{ gap: 4 }}>\n\t\t<Statistics number=\"42,500\" label=\"Total Revenue\" prefix=\"$\" />\n\t\t<Statistics number=\"1,284\" label=\"New Customers\" />\n\t\t<Statistics number=\"98.6\" label=\"Uptime\" suffix=\"%\" />\n\t</Flex>\n);"
+          ]
+        },
+        "data-display-statistics--with-icon": {
+          "id": "data-display-statistics--with-icon",
+          "name": "With Icon",
+          "snippet": "const WithIcon = () => (\n  <Statistics\n    number=\"1,000\"\n    label=\"Total Investments\"\n    prefix=\"$\"\n    icon={<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" height=\"1em\" width=\"1em\">\n    \t<path fill=\"none\" d=\"M0 0h24v24H0z\" />\n    \t<path d=\"M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 100-16 8 8 0 000 16zm-3.5-6H14a.5.5 0 100-1h-4a2.5 2.5 0 110-5h1V6h2v2h2.5v2H10a.5.5 0 100 1h4a2.5 2.5 0 110 5h-1v2h-2v-2H8.5v-2z\" />\n    </svg>}\n  />\n);",
+          "template": [
+            "const WithIcon = () => (\n  <Statistics",
+            {
+              "kind": "attr",
+              "arg": "number",
+              "text": "\n    number=\"1,000\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Total Investments\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "prefix",
+              "text": "\n    prefix=\"$\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon={<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" height=\"1em\" width=\"1em\">\n    \t<path fill=\"none\" d=\"M0 0h24v24H0z\" />\n    \t<path d=\"M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 100-16 8 8 0 000 16zm-3.5-6H14a.5.5 0 100-1h-4a2.5 2.5 0 110-5h1V6h2v2h2.5v2H10a.5.5 0 100 1h4a2.5 2.5 0 110 5h-1v2h-2v-2H8.5v-2z\" />\n    </svg>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "number",
+                "label",
+                "prefix",
+                "icon"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "data-display-statistics--horizontal": {
+          "id": "data-display-statistics--horizontal",
+          "name": "Horizontal",
+          "snippet": "const Horizontal = () => (\n  <Statistics\n    number=\"256\"\n    label=\"Active Users\"\n    direction=\"horizontal\"\n    icon={<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" height=\"1em\" width=\"1em\">\n    \t<path fill=\"none\" d=\"M0 0h24v24H0z\" />\n    \t<path d=\"M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 100-16 8 8 0 000 16zm-3.5-6H14a.5.5 0 100-1h-4a2.5 2.5 0 110-5h1V6h2v2h2.5v2H10a.5.5 0 100 1h4a2.5 2.5 0 110 5h-1v2h-2v-2H8.5v-2z\" />\n    </svg>}\n  />\n);",
+          "template": [
+            "const Horizontal = () => (\n  <Statistics",
+            {
+              "kind": "attr",
+              "arg": "number",
+              "text": "\n    number=\"256\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Active Users\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "direction",
+              "text": "\n    direction=\"horizontal\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "icon",
+              "text": "\n    icon={<svg viewBox=\"0 0 24 24\" fill=\"currentColor\" height=\"1em\" width=\"1em\">\n    \t<path fill=\"none\" d=\"M0 0h24v24H0z\" />\n    \t<path d=\"M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 100-16 8 8 0 000 16zm-3.5-6H14a.5.5 0 100-1h-4a2.5 2.5 0 110-5h1V6h2v2h2.5v2H10a.5.5 0 100 1h4a2.5 2.5 0 110 5h-1v2h-2v-2H8.5v-2z\" />\n    </svg>}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "number",
+                "label",
+                "direction",
+                "icon"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "data-display-statistics--sizes": {
+          "id": "data-display-statistics--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n\t<Flex sx={{ gap: 4, alignItems: 'center' }}>\n\t\t<Statistics number=\"120\" label=\"Small\" size=\"small\" />\n\t\t<Statistics number=\"120\" label=\"Medium\" size=\"medium\" />\n\t\t<Statistics number=\"120\" label=\"Large\" size=\"large\" />\n\t</Flex>\n);",
+          "template": [
+            "const Sizes = () => (\n\t<Flex sx={{ gap: 4, alignItems: 'center' }}>\n\t\t<Statistics number=\"120\" label=\"Small\" size=\"small\" />\n\t\t<Statistics number=\"120\" label=\"Medium\" size=\"medium\" />\n\t\t<Statistics number=\"120\" label=\"Large\" size=\"large\" />\n\t</Flex>\n);"
+          ]
+        },
+        "data-display-statistics--clickable": {
+          "id": "data-display-statistics--clickable",
+          "name": "Clickable",
+          "snippet": "const Clickable = () => (\n  <Statistics\n    number=\"17\"\n    label=\"Unread messages\"\n    onClick={() => alert('Opening inbox')}\n  />\n);",
+          "template": [
+            "const Clickable = () => (\n  <Statistics",
+            {
+              "kind": "attr",
+              "arg": "number",
+              "text": "\n    number=\"17\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Unread messages\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n    onClick={() => alert('Opening inbox')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "number",
+                "label",
+                "onClick"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

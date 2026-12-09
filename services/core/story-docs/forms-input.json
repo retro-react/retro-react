@@ -1,0 +1,324 @@
+{
+  "components": {
+    "forms-input": {
+      "id": "forms-input",
+      "name": "Input",
+      "path": "./src/components/input/__stories__/Input.stories.tsx",
+      "import": "import { Autocomplete, Button, Input, NumberInput, PasswordInput, Select } from 'retro-react';\nimport { action } from 'storybook/actions';",
+      "stories": {
+        "forms-input--default": {
+          "id": "forms-input--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Input\n    placeholder=\"Enter your username\"\n    variant=\"classic\"\n    size=\"medium\"\n    sx={{ width: 260 }}\n    onChange={action('onChange')}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Enter your username\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"classic\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n    size=\"medium\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n    sx={{ width: 260 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "onChange",
+              "text": "\n    onChange={action('onChange')}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "placeholder",
+                "variant",
+                "size",
+                "sx",
+                "onChange"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "forms-input--with-label": {
+          "id": "forms-input--with-label",
+          "name": "With Label",
+          "snippet": "const WithLabel = () => (\n  <Input\n    label=\"Email address\"\n    helperText=\"We'll never share your email.\"\n    placeholder=\"you@example.com\"\n    variant=\"classic\"\n    sx={{ width: 260 }}\n  />\n);",
+          "template": [
+            "const WithLabel = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Email address\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperText",
+              "text": "\n    helperText=\"We'll never share your email.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"you@example.com\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"classic\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n    sx={{ width: 260 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "helperText",
+                "placeholder",
+                "variant",
+                "sx"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "forms-input--error": {
+          "id": "forms-input--error",
+          "name": "Error",
+          "snippet": "const Error = () => (\n  <Input\n    label=\"Password\"\n    type=\"password\"\n    error\n    helperText=\"Password must be at least 8 characters.\"\n    defaultValue=\"abc\"\n    variant=\"classic\"\n    sx={{ width: 260 }}\n  />\n);",
+          "template": [
+            "const Error = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Password\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "type",
+              "text": "\n    type=\"password\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "error",
+              "text": "\n    error",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "helperText",
+              "text": "\n    helperText=\"Password must be at least 8 characters.\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"abc\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"classic\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n    sx={{ width: 260 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "type",
+                "error",
+                "helperText",
+                "defaultValue",
+                "variant",
+                "sx"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "forms-input--variants": {
+          "id": "forms-input--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<div style={{ display: 'grid', gap: 12, width: 320 }}>\n\t\t<Input variant=\"classic\" placeholder=\"Classic, sunken white\" />\n\t\t<Input variant=\"filled\" placeholder=\"Filled, raised grey\" />\n\t\t<Input variant=\"outlined\" placeholder=\"Outlined, flat border\" />\n\t\t<Input variant=\"terminal\" placeholder=\"Terminal, C:\\> _\" />\n\t</div>\n);",
+          "template": [
+            "const Variants = () => (\n\t<div style={{ display: 'grid', gap: 12, width: 320 }}>\n\t\t<Input variant=\"classic\" placeholder=\"Classic, sunken white\" />\n\t\t<Input variant=\"filled\" placeholder=\"Filled, raised grey\" />\n\t\t<Input variant=\"outlined\" placeholder=\"Outlined, flat border\" />\n\t\t<Input variant=\"terminal\" placeholder=\"Terminal, C:\\> _\" />\n\t</div>\n);"
+          ]
+        },
+        "forms-input--multiline": {
+          "id": "forms-input--multiline",
+          "name": "Multiline",
+          "snippet": "const Multiline = () => (\n  <Input\n    multiline\n    rows={4}\n    placeholder=\"Write a longer message...\"\n    variant=\"classic\"\n    sx={{ width: 320 }}\n  />\n);",
+          "template": [
+            "const Multiline = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "multiline",
+              "text": "\n    multiline",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "rows",
+              "text": "\n    rows={4}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "placeholder",
+              "text": "\n    placeholder=\"Write a longer message...\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"classic\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n    sx={{ width: 320 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "multiline",
+                "rows",
+                "placeholder",
+                "variant",
+                "sx"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "forms-input--sizes": {
+          "id": "forms-input--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n\t<div style={{ display: 'grid', gap: 12, width: 320 }}>\n\t\t<Input variant=\"classic\" size=\"small\" placeholder=\"Small, 21px\" />\n\t\t<Input variant=\"classic\" size=\"medium\" placeholder=\"Medium, 23px\" />\n\t\t<Input variant=\"classic\" size=\"large\" placeholder=\"Large, 26px\" />\n\t</div>\n);",
+          "template": [
+            "const Sizes = () => (\n\t<div style={{ display: 'grid', gap: 12, width: 320 }}>\n\t\t<Input variant=\"classic\" size=\"small\" placeholder=\"Small, 21px\" />\n\t\t<Input variant=\"classic\" size=\"medium\" placeholder=\"Medium, 23px\" />\n\t\t<Input variant=\"classic\" size=\"large\" placeholder=\"Large, 26px\" />\n\t</div>\n);"
+          ]
+        },
+        "forms-input--disabled": {
+          "id": "forms-input--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n\t<div style={{ display: 'grid', gap: 12, width: 320 }}>\n\t\t<Input variant=\"classic\" disabled defaultValue=\"Classic\" />\n\t\t<Input variant=\"filled\" disabled defaultValue=\"Filled\" />\n\t\t<Input variant=\"outlined\" disabled defaultValue=\"Outlined\" />\n\t\t<Input variant=\"terminal\" disabled defaultValue=\"Terminal\" />\n\t</div>\n);",
+          "template": [
+            "const Disabled = () => (\n\t<div style={{ display: 'grid', gap: 12, width: 320 }}>\n\t\t<Input variant=\"classic\" disabled defaultValue=\"Classic\" />\n\t\t<Input variant=\"filled\" disabled defaultValue=\"Filled\" />\n\t\t<Input variant=\"outlined\" disabled defaultValue=\"Outlined\" />\n\t\t<Input variant=\"terminal\" disabled defaultValue=\"Terminal\" />\n\t</div>\n);"
+          ]
+        },
+        "forms-input--read-only": {
+          "id": "forms-input--read-only",
+          "name": "Read Only",
+          "snippet": "const ReadOnly = () => (\n  <Input\n    label=\"Computer name\"\n    readOnly\n    defaultValue=\"DESKTOP-95\"\n    variant=\"classic\"\n    sx={{ width: 260 }}\n  />\n);",
+          "template": [
+            "const ReadOnly = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Computer name\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readOnly",
+              "text": "\n    readOnly",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"DESKTOP-95\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"classic\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n    sx={{ width: 260 }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "readOnly",
+                "defaultValue",
+                "variant",
+                "sx"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "forms-input--in-a-row": {
+          "id": "forms-input--in-a-row",
+          "name": "In A Row",
+          "snippet": "const InARow = () => (\n\t<div style={{ display: 'grid', gap: 8 }}>\n\t\t{(['small', 'medium', 'large'] as const).map((size) => (\n\t\t\t<div\n\t\t\t\tkey={size}\n\t\t\t\tstyle={{ display: 'flex', alignItems: 'center', gap: 6 }}\n\t\t\t>\n\t\t\t\t<Input\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"Input\"\n\t\t\t\t\tsx={{ minWidth: 90, width: 90 }}\n\t\t\t\t/>\n\t\t\t\t<PasswordInput\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"secret\"\n\t\t\t\t\tsx={{ input: { minWidth: 90, width: 90 } }}\n\t\t\t\t/>\n\t\t\t\t<Select\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"a\"\n\t\t\t\t\tclearable={false}\n\t\t\t\t\tsx={{ select: { minWidth: 90 } }}\n\t\t\t\t>\n\t\t\t\t\t<option value=\"a\">Select</option>\n\t\t\t\t</Select>\n\t\t\t\t<Autocomplete\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"Autocomplete\"\n\t\t\t\t\tclearable={false}\n\t\t\t\t\tsx={{ input: { minWidth: 100, width: 100 } }}\n\t\t\t\t/>\n\t\t\t\t<NumberInput size={size} defaultValue={95} sx={{ width: 60 }} />\n\t\t\t\t<Button size={size}>Button</Button>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);",
+          "template": [
+            "const InARow = () => (\n\t<div style={{ display: 'grid', gap: 8 }}>\n\t\t{(['small', 'medium', 'large'] as const).map((size) => (\n\t\t\t<div\n\t\t\t\tkey={size}\n\t\t\t\tstyle={{ display: 'flex', alignItems: 'center', gap: 6 }}\n\t\t\t>\n\t\t\t\t<Input\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"Input\"\n\t\t\t\t\tsx={{ minWidth: 90, width: 90 }}\n\t\t\t\t/>\n\t\t\t\t<PasswordInput\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"secret\"\n\t\t\t\t\tsx={{ input: { minWidth: 90, width: 90 } }}\n\t\t\t\t/>\n\t\t\t\t<Select\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"a\"\n\t\t\t\t\tclearable={false}\n\t\t\t\t\tsx={{ select: { minWidth: 90 } }}\n\t\t\t\t>\n\t\t\t\t\t<option value=\"a\">Select</option>\n\t\t\t\t</Select>\n\t\t\t\t<Autocomplete\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"Autocomplete\"\n\t\t\t\t\tclearable={false}\n\t\t\t\t\tsx={{ input: { minWidth: 100, width: 100 } }}\n\t\t\t\t/>\n\t\t\t\t<NumberInput size={size} defaultValue={95} sx={{ width: 60 }} />\n\t\t\t\t<Button size={size}>Button</Button>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,270 @@
+{
+  "components": {
+    "components-desktopicon": {
+      "id": "components-desktopicon",
+      "path": "./src/components/desktopicon/__stories__/DesktopIcon.stories.tsx",
+      "name": "DesktopIcon",
+      "description": "A desktop shortcut: an icon above a label. A single click selects it and a\ndouble click or Enter opens it. The label is white, as on the Windows 95\ndesktop, so place it on a dark background or set the colour with `sx`.",
+      "jsDocTags": {
+        "example": [
+          "<DesktopIcon icon={<ComputerIcon />} label=\"My Computer\" onOpen={open} />"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "DesktopIcon",
+        "exportName": "DesktopIcon",
+        "filePath": "src/components/desktopicon/index.tsx",
+        "props": {
+          "icon": {
+            "name": "icon",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "The icon image, drawn in a 32px slot.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DesktopIconProps",
+              "fileName": "src/components/desktopicon/DesktopIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DesktopIconProps",
+                "fileName": "src/components/desktopicon/DesktopIcon.tsx"
+              }
+            ]
+          },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text shown under the icon. `children` works as well.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DesktopIconProps",
+              "fileName": "src/components/desktopicon/DesktopIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DesktopIconProps",
+                "fileName": "src/components/desktopicon/DesktopIcon.tsx"
+              }
+            ]
+          },
+          "selected": {
+            "name": "selected",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controlled selected state.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DesktopIconProps",
+              "fileName": "src/components/desktopicon/DesktopIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DesktopIconProps",
+                "fileName": "src/components/desktopicon/DesktopIcon.tsx"
+              }
+            ]
+          },
+          "defaultSelected": {
+            "name": "defaultSelected",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Initial selected state when uncontrolled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "DesktopIconProps",
+              "fileName": "src/components/desktopicon/DesktopIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DesktopIconProps",
+                "fileName": "src/components/desktopicon/DesktopIcon.tsx"
+              }
+            ]
+          },
+          "onSelectionChange": {
+            "name": "onSelectionChange",
+            "required": false,
+            "type": {
+              "name": "(selected: boolean) => void"
+            },
+            "description": "Fires with `true` on click or Space and with `false` when focus leaves\na selected icon.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DesktopIconProps",
+              "fileName": "src/components/desktopicon/DesktopIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DesktopIconProps",
+                "fileName": "src/components/desktopicon/DesktopIcon.tsx"
+              }
+            ]
+          },
+          "onOpen": {
+            "name": "onOpen",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Fires on double click and on Enter.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DesktopIconProps",
+              "fileName": "src/components/desktopicon/DesktopIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DesktopIconProps",
+                "fileName": "src/components/desktopicon/DesktopIcon.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object. Applied after the component's own styles.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "DesktopIconProps",
+              "fileName": "src/components/desktopicon/DesktopIcon.tsx"
+            },
+            "declarations": [
+              {
+                "name": "DesktopIconProps",
+                "fileName": "src/components/desktopicon/DesktopIcon.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "icon": {
+          "name": "icon",
+          "description": "The icon image, drawn in a 32px slot.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Text shown under the icon. `children` works as well.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "selected": {
+          "name": "selected",
+          "description": "Controlled selected state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultSelected": {
+          "name": "defaultSelected",
+          "description": "Initial selected state when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onSelectionChange": {
+          "name": "onSelectionChange",
+          "description": "Fires with `true` on click or Space and with `false` when focus leaves\na selected icon.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(selected: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(selected: boolean) => void"
+            }
+          }
+        },
+        "onOpen": {
+          "name": "onOpen",
+          "description": "Fires on double click and on Enter.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object. Applied after the component's own styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

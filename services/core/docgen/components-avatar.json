@@ -1,0 +1,341 @@
+{
+  "components": {
+    "components-avatar": {
+      "id": "components-avatar",
+      "path": "./src/components/avatar/__stories__/Avatar.stories.tsx",
+      "name": "Avatar",
+      "description": "Avatars are used to represent a user or entity.\nThey can be used to display a user's profile picture, initials or icon.",
+      "jsDocTags": {
+        "example": [
+          "<Avatar color=\"success\" size=\"large\" variant=\"circle\">\n\tAB\n</Avatar>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Avatar",
+        "exportName": "Avatar",
+        "filePath": "src/components/avatar/index.tsx",
+        "props": {
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "The size of the Avatar.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/avatar/Avatar.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"circle\" | \"square\"",
+              "value": [
+                {
+                  "value": "\"circle\""
+                },
+                {
+                  "value": "\"square\""
+                }
+              ]
+            },
+            "description": "The shape of the Avatar. `square` is a sunken well, `circle` rounds it.",
+            "defaultValue": {
+              "value": "'square'"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/avatar/Avatar.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\" | \"greyscale-dark\"",
+              "value": [
+                {
+                  "value": "\"primary\""
+                },
+                {
+                  "value": "\"secondary\""
+                },
+                {
+                  "value": "\"success\""
+                },
+                {
+                  "value": "\"error\""
+                },
+                {
+                  "value": "\"warn\""
+                },
+                {
+                  "value": "\"greyscale\""
+                },
+                {
+                  "value": "\"greyscale-dark\""
+                }
+              ]
+            },
+            "description": "The color of the Avatar.",
+            "defaultValue": {
+              "value": "'primary'"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/avatar/Avatar.tsx"
+              }
+            ]
+          },
+          "rounded": {
+            "name": "rounded",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Soften the corners on the square variant. Has no effect when\n`variant=\"circle\"`, which is already round.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/avatar/Avatar.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The content of the Avatar.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/avatar/Avatar.tsx"
+              }
+            ]
+          },
+          "src": {
+            "name": "src",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The image source of the Avatar. If not provided, a pattern with text will be used.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/avatar/Avatar.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object. Applied after the component's own styles.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "AvatarProps",
+              "fileName": "src/components/avatar/Avatar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "AvatarProps",
+                "fileName": "src/components/avatar/Avatar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "size": {
+          "name": "size",
+          "description": "The size of the Avatar.",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The shape of the Avatar. `square` is a sunken well, `circle` rounds it.",
+          "type": {
+            "required": false,
+            "raw": "\"circle\" | \"square\"",
+            "name": "enum",
+            "value": [
+              "circle",
+              "square"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"circle\" | \"square\""
+            },
+            "defaultValue": {
+              "summary": "'square'"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The color of the Avatar.",
+          "type": {
+            "required": false,
+            "raw": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\" | \"greyscale-dark\"",
+            "name": "enum",
+            "value": [
+              "primary",
+              "secondary",
+              "success",
+              "error",
+              "warn",
+              "greyscale",
+              "greyscale-dark"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"primary\" | \"secondary\" | \"success\" | \"error\" | \"warn\" | \"greyscale\" | \"greyscale-dark\""
+            },
+            "defaultValue": {
+              "summary": "'primary'"
+            }
+          }
+        },
+        "rounded": {
+          "name": "rounded",
+          "description": "Soften the corners on the square variant. Has no effect when\n`variant=\"circle\"`, which is already round.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "The content of the Avatar.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "src": {
+          "name": "src",
+          "description": "The image source of the Avatar. If not provided, a pattern with text will be used.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object. Applied after the component's own styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

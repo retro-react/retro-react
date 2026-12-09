@@ -1,0 +1,147 @@
+{
+  "components": {
+    "components-toolbar": {
+      "id": "components-toolbar",
+      "path": "./src/components/toolbar/__stories__/Toolbar.stories.tsx",
+      "name": "Toolbar",
+      "description": "A Windows 98 style toolbar. The whole bar is one tab stop: Left and Right\narrows, Home and End move between its buttons.",
+      "jsDocTags": {
+        "example": [
+          "<Toolbar aria-label=\"Formatting\">\n\t<ToolbarButton aria-label=\"Bold\" active>B</ToolbarButton>\n\t<ToolbarSeparator />\n\t<ToolbarButton>Print</ToolbarButton>\n</Toolbar>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Toolbar",
+        "exportName": "Toolbar",
+        "filePath": "src/components/toolbar/index.tsx",
+        "props": {
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "`ToolbarButton` and `ToolbarSeparator` elements.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ToolbarProps",
+              "fileName": "src/components/toolbar/Toolbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolbarProps",
+                "fileName": "src/components/toolbar/Toolbar.tsx"
+              }
+            ]
+          },
+          "size": {
+            "name": "size",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"small\" | \"medium\" | \"large\"",
+              "value": [
+                {
+                  "value": "\"small\""
+                },
+                {
+                  "value": "\"medium\""
+                },
+                {
+                  "value": "\"large\""
+                }
+              ]
+            },
+            "description": "Size of the buttons. Use small for 16px icons, large for 32px icons.",
+            "defaultValue": {
+              "value": "'medium'"
+            },
+            "parent": {
+              "name": "ToolbarProps",
+              "fileName": "src/components/toolbar/Toolbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolbarProps",
+                "fileName": "src/components/toolbar/Toolbar.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ToolbarProps",
+              "fileName": "src/components/toolbar/Toolbar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ToolbarProps",
+                "fileName": "src/components/toolbar/Toolbar.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "children": {
+          "name": "children",
+          "description": "`ToolbarButton` and `ToolbarSeparator` elements.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        },
+        "size": {
+          "name": "size",
+          "description": "Size of the buttons. Use small for 16px icons, large for 32px icons.",
+          "type": {
+            "required": false,
+            "raw": "\"small\" | \"medium\" | \"large\"",
+            "name": "enum",
+            "value": [
+              "small",
+              "medium",
+              "large"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"small\" | \"medium\" | \"large\""
+            },
+            "defaultValue": {
+              "summary": "'medium'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "components": {
+    "components-chip": {
+      "id": "components-chip",
+      "name": "Chip",
+      "path": "./src/components/chip/__stories__/Chip.stories.tsx",
+      "import": "import { Chip, Group } from 'retro-react';",
+      "stories": {
+        "components-chip--default": {
+          "id": "components-chip--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Chip color=\"greyscale\">Active</Chip>;",
+          "template": [
+            "const Default = () => <Chip",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"greyscale\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "Active"
+            },
+            "</Chip>;"
+          ]
+        },
+        "components-chip--variants": {
+          "id": "components-chip--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<Group>\n\t\t<Chip color=\"primary\">Primary</Chip>\n\t\t<Chip color=\"secondary\">Secondary</Chip>\n\t\t<Chip color=\"success\">Success</Chip>\n\t\t<Chip color=\"error\">Error</Chip>\n\t\t<Chip color=\"warn\">Warning</Chip>\n\t\t<Chip color=\"greyscale\">Default</Chip>\n\t\t<Chip color=\"highlight\">New</Chip>\n\t</Group>\n);",
+          "template": [
+            "const Variants = () => (\n\t<Group>\n\t\t<Chip color=\"primary\">Primary</Chip>\n\t\t<Chip color=\"secondary\">Secondary</Chip>\n\t\t<Chip color=\"success\">Success</Chip>\n\t\t<Chip color=\"error\">Error</Chip>\n\t\t<Chip color=\"warn\">Warning</Chip>\n\t\t<Chip color=\"greyscale\">Default</Chip>\n\t\t<Chip color=\"highlight\">New</Chip>\n\t</Group>\n);"
+          ]
+        },
+        "components-chip--clickable": {
+          "id": "components-chip--clickable",
+          "name": "Clickable",
+          "snippet": "const Clickable = () => (\n  <Chip color=\"greyscale\" onClick={() => {}}>\n    Clickable Chip\n  </Chip>\n);",
+          "template": [
+            "const Clickable = () => (\n  <Chip",
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": " color=\"greyscale\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": " onClick={() => {}}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "color",
+                "onClick",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Clickable Chip",
+              "space": "\n    "
+            },
+            "\n  </Chip>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,229 @@
+{
+  "components": {
+    "components-stepper": {
+      "id": "components-stepper",
+      "path": "./src/components/stepper/__stories__/Stepper.stories.tsx",
+      "name": "Stepper",
+      "description": "Shows progress through a numbered sequence of steps, in Windows 95 style.\n\nActive, completed and inactive steps look different, and connectors\nbetween them show how far along the process is. Step labels are optional.\nVariants: default, process, warning, success.",
+      "jsDocTags": {
+        "example": [
+          "// Basic process stepper\n<Stepper\n  variant=\"process\"\n  activeStep={2}\n  steps={[\"Select Service\", \"Choose Time\", \"Confirm Booking\", \"Complete\"]}\n/>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Stepper",
+        "exportName": "Stepper",
+        "filePath": "src/components/stepper/index.tsx",
+        "props": {
+          "activeStep": {
+            "name": "activeStep",
+            "required": true,
+            "type": {
+              "name": "number"
+            },
+            "description": "Zero-based index of the active step. Steps before it are shown as\ncompleted.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "steps": {
+            "name": "steps",
+            "required": true,
+            "type": {
+              "name": "string[]",
+              "element": {
+                "name": "string"
+              }
+            },
+            "description": "The labels of the steps, in order.",
+            "defaultValue": null,
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"default\" | \"process\" | \"warning\" | \"success\"",
+              "value": [
+                {
+                  "value": "\"default\""
+                },
+                {
+                  "value": "\"process\""
+                },
+                {
+                  "value": "\"warning\""
+                },
+                {
+                  "value": "\"success\""
+                }
+              ]
+            },
+            "description": "The visual variant of the Stepper.\nSets the colour of the current and completed step markers.\n- default: Navy\n- process: Teal\n- warning: Maroon\n- success: Green",
+            "defaultValue": {
+              "value": "'default'"
+            },
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "showLabels": {
+            "name": "showLabels",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show labels for each step under the step number.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/stepper/Stepper.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "{}"
+            },
+            "parent": {
+              "name": "StepperProps",
+              "fileName": "src/components/stepper/Stepper.tsx"
+            },
+            "declarations": [
+              {
+                "name": "StepperProps",
+                "fileName": "src/components/stepper/Stepper.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "activeStep": {
+          "name": "activeStep",
+          "description": "Zero-based index of the active step. Steps before it are shown as\ncompleted.",
+          "type": {
+            "required": true,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "steps": {
+          "name": "steps",
+          "description": "The labels of the steps, in order.",
+          "type": {
+            "required": true,
+            "raw": "string[]",
+            "name": "array",
+            "value": {
+              "name": "string"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "string[]"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The visual variant of the Stepper.\nSets the colour of the current and completed step markers.\n- default: Navy\n- process: Teal\n- warning: Maroon\n- success: Green",
+          "type": {
+            "required": false,
+            "raw": "\"default\" | \"process\" | \"warning\" | \"success\"",
+            "name": "enum",
+            "value": [
+              "default",
+              "process",
+              "warning",
+              "success"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"default\" | \"process\" | \"warning\" | \"success\""
+            },
+            "defaultValue": {
+              "summary": "'default'"
+            }
+          }
+        },
+        "showLabels": {
+          "name": "showLabels",
+          "description": "Whether to show labels for each step under the step number.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            },
+            "defaultValue": {
+              "summary": "{  }"
+            }
+          }
+        }
+      }
+    }
+  }
+}

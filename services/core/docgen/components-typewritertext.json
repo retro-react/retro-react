@@ -1,0 +1,678 @@
+{
+  "components": {
+    "components-typewritertext": {
+      "id": "components-typewritertext",
+      "path": "./src/components/typewritertext/__stories__/TypewriterText.stories.tsx",
+      "name": "TypewriterText",
+      "description": "Types its text out one character at a time in a monospace font, with a\nblinking terminal cursor. The typing speed is configurable, and `repeat`\nerases the text and types it again. With `prefers-reduced-motion` the full\ntext is shown at once and the cursor does not blink.",
+      "jsDocTags": {
+        "example": [
+          "// Basic typing effect\n<TypewriterText text=\"Hello, World!\" />\n\n// Repeating with custom timing\n<TypewriterText\n  text=\"Welcome to the retro terminal...\"\n  repeat\n  typingSpeed={80}\n  erasingSpeed={40}\n/>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "TypewriterText",
+        "exportName": "TypewriterText",
+        "filePath": "src/components/typewritertext/index.tsx",
+        "props": {
+          "text": {
+            "name": "text",
+            "required": true,
+            "type": {
+              "name": "string"
+            },
+            "description": "The text to be displayed as typewriter text.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypewriterTextProps",
+              "fileName": "src/components/typewritertext/TypewriterText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypewriterTextProps",
+                "fileName": "src/components/typewritertext/TypewriterText.tsx"
+              }
+            ]
+          },
+          "typingSpeed": {
+            "name": "typingSpeed",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The typing speed in milliseconds. Determines how quickly the text is typed.",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "TypewriterTextProps",
+              "fileName": "src/components/typewritertext/TypewriterText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypewriterTextProps",
+                "fileName": "src/components/typewritertext/TypewriterText.tsx"
+              }
+            ]
+          },
+          "erasingSpeed": {
+            "name": "erasingSpeed",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "The erasing speed in milliseconds. Determines how quickly the text is erased when repeating.",
+            "defaultValue": {
+              "value": "50"
+            },
+            "parent": {
+              "name": "TypewriterTextProps",
+              "fileName": "src/components/typewritertext/TypewriterText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypewriterTextProps",
+                "fileName": "src/components/typewritertext/TypewriterText.tsx"
+              }
+            ]
+          },
+          "repeat": {
+            "name": "repeat",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Repeatedly type the text. When true, text will be typed, paused, erased, and repeated.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TypewriterTextProps",
+              "fileName": "src/components/typewritertext/TypewriterText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypewriterTextProps",
+                "fileName": "src/components/typewritertext/TypewriterText.tsx"
+              }
+            ]
+          },
+          "pauseDuration": {
+            "name": "pauseDuration",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Pause duration in milliseconds after typing is complete before erasing (when repeat is true).",
+            "defaultValue": {
+              "value": "2000"
+            },
+            "parent": {
+              "name": "TypewriterTextProps",
+              "fileName": "src/components/typewritertext/TypewriterText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypewriterTextProps",
+                "fileName": "src/components/typewritertext/TypewriterText.tsx"
+              }
+            ]
+          },
+          "restartPause": {
+            "name": "restartPause",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Pause duration in milliseconds after erasing is complete before starting again (when repeat is true).",
+            "defaultValue": {
+              "value": "1000"
+            },
+            "parent": {
+              "name": "TypewriterTextProps",
+              "fileName": "src/components/typewritertext/TypewriterText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypewriterTextProps",
+                "fileName": "src/components/typewritertext/TypewriterText.tsx"
+              }
+            ]
+          },
+          "showCursor": {
+            "name": "showCursor",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show a blinking cursor at the end of the text.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "TypewriterTextProps",
+              "fileName": "src/components/typewritertext/TypewriterText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypewriterTextProps",
+                "fileName": "src/components/typewritertext/TypewriterText.tsx"
+              }
+            ]
+          },
+          "cursor": {
+            "name": "cursor",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The cursor character to display.",
+            "defaultValue": {
+              "value": "'|'"
+            },
+            "parent": {
+              "name": "TypewriterTextProps",
+              "fileName": "src/components/typewritertext/TypewriterText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypewriterTextProps",
+                "fileName": "src/components/typewritertext/TypewriterText.tsx"
+              }
+            ]
+          },
+          "color": {
+            "name": "color",
+            "required": false,
+            "type": {
+              "name": "Color | undefined"
+            },
+            "description": "The color of the text.",
+            "defaultValue": {
+              "value": "'#000000'"
+            },
+            "parent": {
+              "name": "TypewriterTextProps",
+              "fileName": "src/components/typewritertext/TypewriterText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypewriterTextProps",
+                "fileName": "src/components/typewritertext/TypewriterText.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme UI style object applied to the root element. Merged over the\ncomponent's own font and white-space styles.",
+            "defaultValue": null,
+            "parent": {
+              "name": "TypewriterTextProps",
+              "fileName": "src/components/typewritertext/TypewriterText.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TypewriterTextProps",
+                "fileName": "src/components/typewritertext/TypewriterText.tsx"
+              }
+            ]
+          },
+          "variant": {
+            "name": "variant",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"body1\" | \"body2\" | \"paragraph\" | \"small\"",
+              "value": [
+                {
+                  "value": "\"h1\""
+                },
+                {
+                  "value": "\"h2\""
+                },
+                {
+                  "value": "\"h3\""
+                },
+                {
+                  "value": "\"h4\""
+                },
+                {
+                  "value": "\"h5\""
+                },
+                {
+                  "value": "\"h6\""
+                },
+                {
+                  "value": "\"body1\""
+                },
+                {
+                  "value": "\"body2\""
+                },
+                {
+                  "value": "\"paragraph\""
+                },
+                {
+                  "value": "\"small\""
+                }
+              ]
+            },
+            "description": "The variant of the Text. `h1` to `h6` render the matching heading\nelement in bold. The other variants render a `p` and differ in font size.",
+            "defaultValue": {
+              "value": "'paragraph'"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/text/Text.tsx"
+              }
+            ]
+          },
+          "bevel": {
+            "name": "bevel",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Add a two-step text shadow that makes the text look raised.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/text/Text.tsx"
+              }
+            ]
+          },
+          "blink": {
+            "name": "blink",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Make the Text blink once a second. It does not blink with\n`prefers-reduced-motion`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/text/Text.tsx"
+              }
+            ]
+          },
+          "align": {
+            "name": "align",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"-khtml-center\" | \"-khtml-left\" | \"-khtml-right\" | \"-moz-center\" | \"-moz-initial\" | \"-moz-left\" | \"-moz-right\" | \"-webkit-center\" | \"-webkit-left\" | \"-webkit-match-parent\" | \"-webkit-right\" | \"center\" | \"end\" | \"inherit\" | \"initial\" | \"justify\" | \"left\" | \"match-parent\" | \"revert\" | \"revert-layer\" | \"right\" | \"start\" | \"unset\"",
+              "value": [
+                {
+                  "value": "\"-khtml-center\""
+                },
+                {
+                  "value": "\"-khtml-left\""
+                },
+                {
+                  "value": "\"-khtml-right\""
+                },
+                {
+                  "value": "\"-moz-center\""
+                },
+                {
+                  "value": "\"-moz-initial\""
+                },
+                {
+                  "value": "\"-moz-left\""
+                },
+                {
+                  "value": "\"-moz-right\""
+                },
+                {
+                  "value": "\"-webkit-center\""
+                },
+                {
+                  "value": "\"-webkit-left\""
+                },
+                {
+                  "value": "\"-webkit-match-parent\""
+                },
+                {
+                  "value": "\"-webkit-right\""
+                },
+                {
+                  "value": "\"center\""
+                },
+                {
+                  "value": "\"end\""
+                },
+                {
+                  "value": "\"inherit\""
+                },
+                {
+                  "value": "\"initial\""
+                },
+                {
+                  "value": "\"justify\""
+                },
+                {
+                  "value": "\"left\""
+                },
+                {
+                  "value": "\"match-parent\""
+                },
+                {
+                  "value": "\"revert\""
+                },
+                {
+                  "value": "\"revert-layer\""
+                },
+                {
+                  "value": "\"right\""
+                },
+                {
+                  "value": "\"start\""
+                },
+                {
+                  "value": "\"unset\""
+                }
+              ]
+            },
+            "description": "The alignment of the Text.",
+            "defaultValue": {
+              "value": "'left'"
+            },
+            "parent": {
+              "name": "TextProps",
+              "fileName": "src/components/text/Text.tsx"
+            },
+            "declarations": [
+              {
+                "name": "TextProps",
+                "fileName": "src/components/text/Text.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "text": {
+          "name": "text",
+          "description": "The text to be displayed as typewriter text.",
+          "type": {
+            "required": true,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "typingSpeed": {
+          "name": "typingSpeed",
+          "description": "The typing speed in milliseconds. Determines how quickly the text is typed.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "erasingSpeed": {
+          "name": "erasingSpeed",
+          "description": "The erasing speed in milliseconds. Determines how quickly the text is erased when repeating.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "50"
+            }
+          }
+        },
+        "repeat": {
+          "name": "repeat",
+          "description": "Repeatedly type the text. When true, text will be typed, paused, erased, and repeated.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "pauseDuration": {
+          "name": "pauseDuration",
+          "description": "Pause duration in milliseconds after typing is complete before erasing (when repeat is true).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "2000"
+            }
+          }
+        },
+        "restartPause": {
+          "name": "restartPause",
+          "description": "Pause duration in milliseconds after erasing is complete before starting again (when repeat is true).",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "1000"
+            }
+          }
+        },
+        "showCursor": {
+          "name": "showCursor",
+          "description": "Show a blinking cursor at the end of the text.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "cursor": {
+          "name": "cursor",
+          "description": "The cursor character to display.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            },
+            "defaultValue": {
+              "summary": "'|'"
+            }
+          }
+        },
+        "color": {
+          "name": "color",
+          "description": "The color of the text.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Color | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "Color | undefined"
+            },
+            "defaultValue": {
+              "summary": "'#000000'"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme UI style object applied to the root element. Merged over the\ncomponent's own font and white-space styles.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        },
+        "variant": {
+          "name": "variant",
+          "description": "The variant of the Text. `h1` to `h6` render the matching heading\nelement in bold. The other variants render a `p` and differ in font size.",
+          "type": {
+            "required": false,
+            "raw": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"body1\" | \"body2\" | \"paragraph\" | \"small\"",
+            "name": "enum",
+            "value": [
+              "h1",
+              "h2",
+              "h3",
+              "h4",
+              "h5",
+              "h6",
+              "body1",
+              "body2",
+              "paragraph",
+              "small"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"h1\" | \"h2\" | \"h3\" | \"h4\" | \"h5\" | \"h6\" | \"body1\" | \"body2\" | \"paragraph\" | \"small\""
+            },
+            "defaultValue": {
+              "summary": "'paragraph'"
+            }
+          }
+        },
+        "bevel": {
+          "name": "bevel",
+          "description": "Add a two-step text shadow that makes the text look raised.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "blink": {
+          "name": "blink",
+          "description": "Make the Text blink once a second. It does not blink with\n`prefers-reduced-motion`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "align": {
+          "name": "align",
+          "description": "The alignment of the Text.",
+          "type": {
+            "required": false,
+            "raw": "\"-khtml-center\" | \"-khtml-left\" | \"-khtml-right\" | \"-moz-center\" | \"-moz-initial\" | \"-moz-left\" | \"-moz-right\" | \"-webkit-center\" | \"-webkit-left\" | \"-webkit-match-parent\" | \"-webkit-right\" | \"center\" | \"end\" | \"inherit\" | \"initial\" | \"justify\" | \"left\" | \"match-parent\" | \"revert\" | \"revert-layer\" | \"right\" | \"start\" | \"unset\"",
+            "name": "enum",
+            "value": [
+              "-khtml-center",
+              "-khtml-left",
+              "-khtml-right",
+              "-moz-center",
+              "-moz-initial",
+              "-moz-left",
+              "-moz-right",
+              "-webkit-center",
+              "-webkit-left",
+              "-webkit-match-parent",
+              "-webkit-right",
+              "center",
+              "end",
+              "inherit",
+              "initial",
+              "justify",
+              "left",
+              "match-parent",
+              "revert",
+              "revert-layer",
+              "right",
+              "start",
+              "unset"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"-khtml-center\" | \"-khtml-left\" | \"-khtml-right\" | \"-moz-center\" | \"-moz-initial\" | \"-moz-left\" | \"-moz-right\" | \"-webkit-center\" | \"-webkit-left\" | \"-webkit-match-parent\" | \"-webkit-right\" | \"center\" | \"end\" | \"inherit\" | \"initial\" | \"justify\" | \"left\" | \"match-parent\" | \"revert\" | \"revert-layer\" | \"right\" | \"start\" | \"unset\""
+            },
+            "defaultValue": {
+              "summary": "'left'"
+            }
+          }
+        }
+      }
+    }
+  }
+}

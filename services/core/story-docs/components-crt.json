@@ -1,0 +1,379 @@
+{
+  "components": {
+    "components-crt": {
+      "id": "components-crt",
+      "name": "CRT",
+      "path": "./src/components/crt/__stories__/CRT.stories.tsx",
+      "import": "import { CRT } from 'retro-react';",
+      "stories": {
+        "components-crt--default": {
+          "id": "components-crt--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <CRT phosphor=\"green\" scanlines curvature flicker={false} glowIntensity={0.5}>\n    {`> SYSTEM STARTUP...\n> LOADING RETRO INTERFACE v1.0\n> MEMORY: 640K OK\n> GRAPHICS: VGA DETECTED\n>\n> C:\\\\> DIR\n> RETRO.EXE    12,345   07-20-25   3:14p\n> CONFIG.SYS      234   07-20-25   3:14p\n> AUTOEXEC.BAT    456   07-20-25   3:14p\n>\n> C:\\\\> _`}\n  </CRT>\n);",
+          "template": [
+            "const Default = () => (\n  <CRT",
+            {
+              "kind": "attr",
+              "arg": "phosphor",
+              "text": " phosphor=\"green\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "scanlines",
+              "text": " scanlines",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "curvature",
+              "text": " curvature",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flicker",
+              "text": " flicker={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "glowIntensity",
+              "text": " glowIntensity={0.5}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phosphor",
+                "scanlines",
+                "curvature",
+                "flicker",
+                "glowIntensity",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {`> SYSTEM STARTUP...\n> LOADING RETRO INTERFACE v1.0\n> MEMORY: 640K OK\n> GRAPHICS: VGA DETECTED\n>\n> C:\\\\> DIR\n> RETRO.EXE    12,345   07-20-25   3:14p\n> CONFIG.SYS      234   07-20-25   3:14p\n> AUTOEXEC.BAT    456   07-20-25   3:14p\n>\n> C:\\\\> _`}",
+              "space": "\n    "
+            },
+            "\n  </CRT>\n);"
+          ]
+        },
+        "components-crt--amber": {
+          "id": "components-crt--amber",
+          "name": "Amber",
+          "snippet": "const Amber = () => (\n  <CRT phosphor=\"amber\" scanlines curvature flicker={false} glowIntensity={0.6}>\n    {`> SYSTEM STARTUP...\n> LOADING RETRO INTERFACE v1.0\n> MEMORY: 640K OK\n> GRAPHICS: VGA DETECTED\n>\n> C:\\\\> DIR\n> RETRO.EXE    12,345   07-20-25   3:14p\n> CONFIG.SYS      234   07-20-25   3:14p\n> AUTOEXEC.BAT    456   07-20-25   3:14p\n>\n> C:\\\\> _`}\n  </CRT>\n);",
+          "template": [
+            "const Amber = () => (\n  <CRT",
+            {
+              "kind": "attr",
+              "arg": "phosphor",
+              "text": " phosphor=\"amber\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "scanlines",
+              "text": " scanlines",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "curvature",
+              "text": " curvature",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flicker",
+              "text": " flicker={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "glowIntensity",
+              "text": " glowIntensity={0.6}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phosphor",
+                "scanlines",
+                "curvature",
+                "flicker",
+                "glowIntensity",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {`> SYSTEM STARTUP...\n> LOADING RETRO INTERFACE v1.0\n> MEMORY: 640K OK\n> GRAPHICS: VGA DETECTED\n>\n> C:\\\\> DIR\n> RETRO.EXE    12,345   07-20-25   3:14p\n> CONFIG.SYS      234   07-20-25   3:14p\n> AUTOEXEC.BAT    456   07-20-25   3:14p\n>\n> C:\\\\> _`}",
+              "space": "\n    "
+            },
+            "\n  </CRT>\n);"
+          ]
+        },
+        "components-crt--paper-white": {
+          "id": "components-crt--paper-white",
+          "name": "Paper White",
+          "snippet": "const PaperWhite = () => (\n  <CRT phosphor=\"white\" scanlines curvature flicker={false} glowIntensity={0.3}>\n    {`> SYSTEM STARTUP...\n> LOADING RETRO INTERFACE v1.0\n> MEMORY: 640K OK\n> GRAPHICS: VGA DETECTED\n>\n> C:\\\\> DIR\n> RETRO.EXE    12,345   07-20-25   3:14p\n> CONFIG.SYS      234   07-20-25   3:14p\n> AUTOEXEC.BAT    456   07-20-25   3:14p\n>\n> C:\\\\> _`}\n  </CRT>\n);",
+          "template": [
+            "const PaperWhite = () => (\n  <CRT",
+            {
+              "kind": "attr",
+              "arg": "phosphor",
+              "text": " phosphor=\"white\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "scanlines",
+              "text": " scanlines",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "curvature",
+              "text": " curvature",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flicker",
+              "text": " flicker={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "glowIntensity",
+              "text": " glowIntensity={0.3}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phosphor",
+                "scanlines",
+                "curvature",
+                "flicker",
+                "glowIntensity",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {`> SYSTEM STARTUP...\n> LOADING RETRO INTERFACE v1.0\n> MEMORY: 640K OK\n> GRAPHICS: VGA DETECTED\n>\n> C:\\\\> DIR\n> RETRO.EXE    12,345   07-20-25   3:14p\n> CONFIG.SYS      234   07-20-25   3:14p\n> AUTOEXEC.BAT    456   07-20-25   3:14p\n>\n> C:\\\\> _`}",
+              "space": "\n    "
+            },
+            "\n  </CRT>\n);"
+          ]
+        },
+        "components-crt--with-flicker": {
+          "id": "components-crt--with-flicker",
+          "name": "With Flicker",
+          "snippet": "const WithFlicker = () => (\n  <CRT phosphor=\"blue\" scanlines curvature flicker glowIntensity={0.7}>\n    {`> SYSTEM STARTUP...\n> LOADING RETRO INTERFACE v1.0\n> MEMORY: 640K OK\n> GRAPHICS: VGA DETECTED\n>\n> C:\\\\> DIR\n> RETRO.EXE    12,345   07-20-25   3:14p\n> CONFIG.SYS      234   07-20-25   3:14p\n> AUTOEXEC.BAT    456   07-20-25   3:14p\n>\n> C:\\\\> _`}\n  </CRT>\n);",
+          "template": [
+            "const WithFlicker = () => (\n  <CRT",
+            {
+              "kind": "attr",
+              "arg": "phosphor",
+              "text": " phosphor=\"blue\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "scanlines",
+              "text": " scanlines",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "curvature",
+              "text": " curvature",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flicker",
+              "text": " flicker",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "glowIntensity",
+              "text": " glowIntensity={0.7}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phosphor",
+                "scanlines",
+                "curvature",
+                "flicker",
+                "glowIntensity",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {`> SYSTEM STARTUP...\n> LOADING RETRO INTERFACE v1.0\n> MEMORY: 640K OK\n> GRAPHICS: VGA DETECTED\n>\n> C:\\\\> DIR\n> RETRO.EXE    12,345   07-20-25   3:14p\n> CONFIG.SYS      234   07-20-25   3:14p\n> AUTOEXEC.BAT    456   07-20-25   3:14p\n>\n> C:\\\\> _`}",
+              "space": "\n    "
+            },
+            "\n  </CRT>\n);"
+          ]
+        },
+        "components-crt--blue": {
+          "id": "components-crt--blue",
+          "name": "Blue",
+          "snippet": "const Blue = () => (\n  <CRT phosphor=\"blue\" scanlines curvature flicker={false} glowIntensity={0.5}>\n    {`> SYSTEM STARTUP...\n> LOADING RETRO INTERFACE v1.0\n> MEMORY: 640K OK\n> GRAPHICS: VGA DETECTED\n>\n> C:\\\\> DIR\n> RETRO.EXE    12,345   07-20-25   3:14p\n> CONFIG.SYS      234   07-20-25   3:14p\n> AUTOEXEC.BAT    456   07-20-25   3:14p\n>\n> C:\\\\> _`}\n  </CRT>\n);",
+          "template": [
+            "const Blue = () => (\n  <CRT",
+            {
+              "kind": "attr",
+              "arg": "phosphor",
+              "text": " phosphor=\"blue\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "scanlines",
+              "text": " scanlines",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "curvature",
+              "text": " curvature",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "flicker",
+              "text": " flicker={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "glowIntensity",
+              "text": " glowIntensity={0.5}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phosphor",
+                "scanlines",
+                "curvature",
+                "flicker",
+                "glowIntensity",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {`> SYSTEM STARTUP...\n> LOADING RETRO INTERFACE v1.0\n> MEMORY: 640K OK\n> GRAPHICS: VGA DETECTED\n>\n> C:\\\\> DIR\n> RETRO.EXE    12,345   07-20-25   3:14p\n> CONFIG.SYS      234   07-20-25   3:14p\n> AUTOEXEC.BAT    456   07-20-25   3:14p\n>\n> C:\\\\> _`}",
+              "space": "\n    "
+            },
+            "\n  </CRT>\n);"
+          ]
+        },
+        "components-crt--no-screen-effects": {
+          "id": "components-crt--no-screen-effects",
+          "name": "No Screen Effects",
+          "snippet": "const NoScreenEffects = () => (\n  <CRT\n    phosphor=\"green\"\n    scanlines={false}\n    curvature={false}\n    flicker={false}\n    glowIntensity={0}\n  >\n    {`> SYSTEM STARTUP...\n> LOADING RETRO INTERFACE v1.0\n> MEMORY: 640K OK\n> GRAPHICS: VGA DETECTED\n>\n> C:\\\\> DIR\n> RETRO.EXE    12,345   07-20-25   3:14p\n> CONFIG.SYS      234   07-20-25   3:14p\n> AUTOEXEC.BAT    456   07-20-25   3:14p\n>\n> C:\\\\> _`}\n  </CRT>\n);",
+          "template": [
+            "const NoScreenEffects = () => (\n  <CRT",
+            {
+              "kind": "attr",
+              "arg": "phosphor",
+              "text": "\n    phosphor=\"green\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "scanlines",
+              "text": "\n    scanlines={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "curvature",
+              "text": "\n    curvature={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "flicker",
+              "text": "\n    flicker={false}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "glowIntensity",
+              "text": "\n    glowIntensity={0}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "phosphor",
+                "scanlines",
+                "curvature",
+                "flicker",
+                "glowIntensity",
+                "children"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  >",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    {`> SYSTEM STARTUP...\n> LOADING RETRO INTERFACE v1.0\n> MEMORY: 640K OK\n> GRAPHICS: VGA DETECTED\n>\n> C:\\\\> DIR\n> RETRO.EXE    12,345   07-20-25   3:14p\n> CONFIG.SYS      234   07-20-25   3:14p\n> AUTOEXEC.BAT    456   07-20-25   3:14p\n>\n> C:\\\\> _`}",
+              "space": "\n    "
+            },
+            "\n  </CRT>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

@@ -1,0 +1,97 @@
+{
+  "components": {
+    "components-menubar": {
+      "id": "components-menubar",
+      "name": "Menubar",
+      "path": "./src/components/menubar/__stories__/Menubar.stories.tsx",
+      "import": "import { Menubar, MenubarMenu, MenuItem, MenuSeparator, Modal } from 'retro-react';",
+      "stories": {
+        "components-menubar--default": {
+          "id": "components-menubar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Menubar>\n\t<MenubarMenu label=\"File\">\n\t\t<MenuItem onClick={() => pick('New')}>New</MenuItem>\n\t\t<MenuItem onClick={() => pick('Open')}>Open...</MenuItem>\n\t\t<MenuItem onClick={() => pick('Save')}>Save</MenuItem>\n\t\t<MenuItem disabled>Print...</MenuItem>\n\t\t<MenuSeparator />\n\t\t<MenuItem onClick={() => pick('Exit')}>Exit</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Edit\">\n\t\t<MenuItem disabled>Undo</MenuItem>\n\t\t<MenuItem onClick={() => pick('Cut')}>Cut</MenuItem>\n\t\t<MenuItem onClick={() => pick('Copy')}>Copy</MenuItem>\n\t\t<MenuItem onClick={() => pick('Paste')}>Paste</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Search\">\n\t\t<MenuItem onClick={() => pick('Find')}>Find...</MenuItem>\n\t\t<MenuItem onClick={() => pick('Find Next')}>Find Next</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Help\">\n\t\t<MenuItem onClick={() => pick('Help Topics')}>Help Topics</MenuItem>\n\t\t<MenuItem onClick={() => pick('About')}>About Notepad</MenuItem>\n\t</MenubarMenu>\n</Menubar>;",
+          "template": [
+            "const Default = () => <Menubar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<MenubarMenu label=\"File\">\n\t\t<MenuItem onClick={() => pick('New')}>New</MenuItem>\n\t\t<MenuItem onClick={() => pick('Open')}>Open...</MenuItem>\n\t\t<MenuItem onClick={() => pick('Save')}>Save</MenuItem>\n\t\t<MenuItem disabled>Print...</MenuItem>\n\t\t<MenuSeparator />\n\t\t<MenuItem onClick={() => pick('Exit')}>Exit</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Edit\">\n\t\t<MenuItem disabled>Undo</MenuItem>\n\t\t<MenuItem onClick={() => pick('Cut')}>Cut</MenuItem>\n\t\t<MenuItem onClick={() => pick('Copy')}>Copy</MenuItem>\n\t\t<MenuItem onClick={() => pick('Paste')}>Paste</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Search\">\n\t\t<MenuItem onClick={() => pick('Find')}>Find...</MenuItem>\n\t\t<MenuItem onClick={() => pick('Find Next')}>Find Next</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Help\">\n\t\t<MenuItem onClick={() => pick('Help Topics')}>Help Topics</MenuItem>\n\t\t<MenuItem onClick={() => pick('About')}>About Notepad</MenuItem>\n\t</MenubarMenu>\n</Menubar>;"
+          ]
+        },
+        "components-menubar--with-mnemonics": {
+          "id": "components-menubar--with-mnemonics",
+          "name": "With Mnemonics",
+          "snippet": "const WithMnemonics = () => <Menubar>\n\t<MenubarMenu label=\"File\" mnemonic=\"F\">\n\t\t<MenuItem onClick={() => pick('New')}>New</MenuItem>\n\t\t<MenuItem onClick={() => pick('Open')}>Open...</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Edit\" mnemonic=\"E\">\n\t\t<MenuItem onClick={() => pick('Cut')}>Cut</MenuItem>\n\t\t<MenuItem onClick={() => pick('Copy')}>Copy</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Format\" mnemonic=\"o\">\n\t\t<MenuItem onClick={() => pick('Word Wrap')}>Word Wrap</MenuItem>\n\t\t<MenuItem onClick={() => pick('Font')}>Font...</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Help\" mnemonic=\"H\">\n\t\t<MenuItem onClick={() => pick('About')}>About Notepad</MenuItem>\n\t</MenubarMenu>\n</Menubar>;",
+          "template": [
+            "const WithMnemonics = () => <Menubar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<MenubarMenu label=\"File\" mnemonic=\"F\">\n\t\t<MenuItem onClick={() => pick('New')}>New</MenuItem>\n\t\t<MenuItem onClick={() => pick('Open')}>Open...</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Edit\" mnemonic=\"E\">\n\t\t<MenuItem onClick={() => pick('Cut')}>Cut</MenuItem>\n\t\t<MenuItem onClick={() => pick('Copy')}>Copy</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Format\" mnemonic=\"o\">\n\t\t<MenuItem onClick={() => pick('Word Wrap')}>Word Wrap</MenuItem>\n\t\t<MenuItem onClick={() => pick('Font')}>Font...</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Help\" mnemonic=\"H\">\n\t\t<MenuItem onClick={() => pick('About')}>About Notepad</MenuItem>\n\t</MenubarMenu>\n</Menubar>;"
+          ]
+        },
+        "components-menubar--open-by-default": {
+          "id": "components-menubar--open-by-default",
+          "name": "Open By Default",
+          "snippet": "const OpenByDefault = () => <Menubar>\n\t<MenubarMenu label=\"File\" mnemonic=\"F\" defaultOpen>\n\t\t<MenuItem onClick={() => pick('New')}>New</MenuItem>\n\t\t<MenuItem onClick={() => pick('Open')}>Open...</MenuItem>\n\t\t<MenuItem onClick={() => pick('Save')}>Save</MenuItem>\n\t\t<MenuItem disabled>Print...</MenuItem>\n\t\t<MenuSeparator />\n\t\t<MenuItem onClick={() => pick('Exit')}>Exit</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Edit\" mnemonic=\"E\">\n\t\t<MenuItem onClick={() => pick('Cut')}>Cut</MenuItem>\n\t\t<MenuItem onClick={() => pick('Copy')}>Copy</MenuItem>\n\t</MenubarMenu>\n</Menubar>;",
+          "template": [
+            "const OpenByDefault = () => <Menubar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<MenubarMenu label=\"File\" mnemonic=\"F\" defaultOpen>\n\t\t<MenuItem onClick={() => pick('New')}>New</MenuItem>\n\t\t<MenuItem onClick={() => pick('Open')}>Open...</MenuItem>\n\t\t<MenuItem onClick={() => pick('Save')}>Save</MenuItem>\n\t\t<MenuItem disabled>Print...</MenuItem>\n\t\t<MenuSeparator />\n\t\t<MenuItem onClick={() => pick('Exit')}>Exit</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Edit\" mnemonic=\"E\">\n\t\t<MenuItem onClick={() => pick('Cut')}>Cut</MenuItem>\n\t\t<MenuItem onClick={() => pick('Copy')}>Copy</MenuItem>\n\t</MenubarMenu>\n</Menubar>;"
+          ]
+        },
+        "components-menubar--disabled-menu": {
+          "id": "components-menubar--disabled-menu",
+          "name": "Disabled Menu",
+          "snippet": "const DisabledMenu = () => <Menubar>\n\t<MenubarMenu label=\"File\">\n\t\t<MenuItem onClick={() => pick('New')}>New</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Edit\" disabled>\n\t\t<MenuItem>Cut</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Help\">\n\t\t<MenuItem onClick={() => pick('About')}>About Notepad</MenuItem>\n\t</MenubarMenu>\n</Menubar>;",
+          "template": [
+            "const DisabledMenu = () => <Menubar",
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<MenubarMenu label=\"File\">\n\t\t<MenuItem onClick={() => pick('New')}>New</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Edit\" disabled>\n\t\t<MenuItem>Cut</MenuItem>\n\t</MenubarMenu>\n\t<MenubarMenu label=\"Help\">\n\t\t<MenuItem onClick={() => pick('About')}>About Notepad</MenuItem>\n\t</MenubarMenu>\n</Menubar>;"
+          ]
+        },
+        "components-menubar--inside-modal": {
+          "id": "components-menubar--inside-modal",
+          "name": "Inside Modal",
+          "snippet": "const InsideModal = () => <MenubarInModal />;",
+          "template": [
+            "const InsideModal = () => <MenubarInModal />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

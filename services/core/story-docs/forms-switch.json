@@ -1,0 +1,99 @@
+{
+  "components": {
+    "forms-switch": {
+      "id": "forms-switch",
+      "name": "Switch",
+      "path": "./src/components/switch/__stories__/Switch.stories.tsx",
+      "import": "import { Switch } from 'retro-react';",
+      "stories": {
+        "forms-switch--default": {
+          "id": "forms-switch--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n\tconst [, updateArgs] = useArgs();\n\tconst handleToggle = (e: React.ChangeEvent<HTMLInputElement>) => {\n\t\tupdateArgs({ toggled: e.target.checked });\n\t\targs.onChange?.(e);\n\t};\n\treturn <Switch\n\t  variant=\"square\"\n\t  size=\"medium\"\n\t  color=\"primary\"\n\t  toggled={false}\n\t  disabled={false}\n\t  onChange={handleToggle}\n\t/>;\n};",
+          "template": [
+            "const Default = (args) => {\n\tconst [, updateArgs] = useArgs();\n\tconst handleToggle = (e: React.ChangeEvent<HTMLInputElement>) => {\n\t\tupdateArgs({ toggled: e.target.checked });\n\t\targs.onChange?.(e);\n\t};\n\treturn <Switch",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n\t  variant=\"square\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n\t  size=\"medium\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n\t  color=\"primary\"",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "toggled",
+              "text": "\n\t  toggled={false}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n\t  disabled={false}",
+              "space": "\n\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "variant",
+                "size",
+                "color",
+                "toggled",
+                "disabled"
+              ],
+              "separator": "\n\t  ",
+              "text": "",
+              "space": "\n\t  "
+            },
+            "\n\t  onChange={handleToggle}\n\t/>;\n};"
+          ]
+        },
+        "forms-switch--variants": {
+          "id": "forms-switch--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>\n\t\t<Switch variant=\"square\" defaultToggled />\n\t\t<Switch variant=\"rounded\" defaultToggled />\n\t</div>\n);",
+          "template": [
+            "const Variants = () => (\n\t<div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>\n\t\t<Switch variant=\"square\" defaultToggled />\n\t\t<Switch variant=\"rounded\" defaultToggled />\n\t</div>\n);"
+          ]
+        },
+        "forms-switch--sizes": {
+          "id": "forms-switch--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n\t<div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>\n\t\t<Switch size=\"small\" defaultToggled />\n\t\t<Switch size=\"medium\" defaultToggled />\n\t\t<Switch size=\"large\" defaultToggled />\n\t</div>\n);",
+          "template": [
+            "const Sizes = () => (\n\t<div style={{ display: 'flex', gap: 24, alignItems: 'center' }}>\n\t\t<Switch size=\"small\" defaultToggled />\n\t\t<Switch size=\"medium\" defaultToggled />\n\t\t<Switch size=\"large\" defaultToggled />\n\t</div>\n);"
+          ]
+        },
+        "forms-switch--colors": {
+          "id": "forms-switch--colors",
+          "name": "Colors",
+          "snippet": "const Colors = () => (\n\t<div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>\n\t\t<Switch color=\"primary\" defaultToggled />\n\t\t<Switch color=\"secondary\" defaultToggled />\n\t\t<Switch color=\"success\" defaultToggled />\n\t\t<Switch color=\"warn\" defaultToggled />\n\t\t<Switch color=\"error\" defaultToggled />\n\t\t<Switch color=\"greyscale\" defaultToggled />\n\t</div>\n);",
+          "template": [
+            "const Colors = () => (\n\t<div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>\n\t\t<Switch color=\"primary\" defaultToggled />\n\t\t<Switch color=\"secondary\" defaultToggled />\n\t\t<Switch color=\"success\" defaultToggled />\n\t\t<Switch color=\"warn\" defaultToggled />\n\t\t<Switch color=\"error\" defaultToggled />\n\t\t<Switch color=\"greyscale\" defaultToggled />\n\t</div>\n);"
+          ]
+        },
+        "forms-switch--disabled": {
+          "id": "forms-switch--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n\t<div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>\n\t\t<Switch disabled />\n\t\t<Switch disabled defaultToggled />\n\t</div>\n);",
+          "template": [
+            "const Disabled = () => (\n\t<div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>\n\t\t<Switch disabled />\n\t\t<Switch disabled defaultToggled />\n\t</div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

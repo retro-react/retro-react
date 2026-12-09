@@ -1,0 +1,233 @@
+{
+  "components": {
+    "forms-radiogroup": {
+      "id": "forms-radiogroup",
+      "path": "./src/components/radio/__stories__/Radio.stories.tsx",
+      "name": "RadioGroup",
+      "description": "Groups `Radio` buttons so that only one can be selected at a time.",
+      "jsDocTags": {
+        "example": [
+          "<RadioGroup defaultValue=\"playstation\" onChange={setValue}>\n\t<Radio label=\"Super Nintendo\" name=\"console\" value=\"snes\" />\n\t<Radio label=\"Sega Genesis\" name=\"console\" value=\"genesis\" />\n\t<Radio label=\"Sony PlayStation\" name=\"console\" value=\"playstation\" />\n</RadioGroup>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "RadioGroup",
+        "exportName": "RadioGroup",
+        "filePath": "src/components/radio/index.tsx",
+        "props": {
+          "defaultValue": {
+            "name": "defaultValue",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "Value set by default. Must match the value of one of the Radio children.\nUsed when the RadioGroup is uncontrolled.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "src/components/radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "src/components/radio/Radio.tsx"
+              }
+            ]
+          },
+          "value": {
+            "name": "value",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The selected value. When provided, the RadioGroup is controlled.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "src/components/radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "src/components/radio/Radio.tsx"
+              }
+            ]
+          },
+          "name": {
+            "name": "name",
+            "required": false,
+            "type": {
+              "name": "string"
+            },
+            "description": "The shared `name` for the radio inputs. Injected into each child Radio.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "src/components/radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "src/components/radio/Radio.tsx"
+              }
+            ]
+          },
+          "disabled": {
+            "name": "disabled",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controls whether the RadioGroup is disabled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "src/components/radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "src/components/radio/Radio.tsx"
+              }
+            ]
+          },
+          "onChange": {
+            "name": "onChange",
+            "required": false,
+            "type": {
+              "name": "(newValue: string) => void"
+            },
+            "description": "Callback fired when the value changes.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "src/components/radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "src/components/radio/Radio.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "RadioGroupProps",
+              "fileName": "src/components/radio/Radio.tsx"
+            },
+            "declarations": [
+              {
+                "name": "RadioGroupProps",
+                "fileName": "src/components/radio/Radio.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "defaultValue": {
+          "name": "defaultValue",
+          "description": "Value set by default. Must match the value of one of the Radio children.\nUsed when the RadioGroup is uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "value": {
+          "name": "value",
+          "description": "The selected value. When provided, the RadioGroup is controlled.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "name": {
+          "name": "name",
+          "description": "The shared `name` for the radio inputs. Injected into each child Radio.",
+          "type": {
+            "required": false,
+            "name": "string"
+          },
+          "table": {
+            "type": {
+              "summary": "string"
+            }
+          }
+        },
+        "disabled": {
+          "name": "disabled",
+          "description": "Controls whether the RadioGroup is disabled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onChange": {
+          "name": "onChange",
+          "description": "Callback fired when the value changes.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(newValue: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(newValue: string) => void"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

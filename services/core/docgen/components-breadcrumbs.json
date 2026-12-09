@@ -1,0 +1,269 @@
+{
+  "components": {
+    "components-breadcrumbs": {
+      "id": "components-breadcrumbs",
+      "path": "./src/components/breadcrumbs/__stories__/Breadcrumbs.stories.tsx",
+      "name": "Breadcrumbs",
+      "description": "Breadcrumbs show where the current page sits in a hierarchy.\n\nItems can have icons. `maxItems` truncates long paths, `separator` picks\nthe separator style, and `showCopyButton` adds a button that copies the path.",
+      "jsDocTags": {
+        "example": [
+          "<Breadcrumbs\n  items={[\n    { text: 'Home', href: '/', icon: <FolderIcon /> },\n    { text: 'Documents', href: '/docs', icon: <FolderIcon /> },\n    { text: 'Projects', active: true, icon: <FolderIcon /> }\n  ]}\n  separator=\"arrow\"\n  showCopyButton\n  maxItems={4}\n/>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Breadcrumbs",
+        "exportName": "Breadcrumbs",
+        "filePath": "src/components/breadcrumbs/index.tsx",
+        "props": {
+          "items": {
+            "name": "items",
+            "required": false,
+            "type": {
+              "name": "BreadcrumbItem[]",
+              "element": {
+                "name": "BreadcrumbItem"
+              }
+            },
+            "description": "The items of the breadcrumb.",
+            "defaultValue": {
+              "value": "[]"
+            },
+            "parent": {
+              "name": "BreadcrumbsProps",
+              "fileName": "src/components/breadcrumbs/Breadcrumbs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BreadcrumbsProps",
+                "fileName": "src/components/breadcrumbs/Breadcrumbs.tsx"
+              }
+            ]
+          },
+          "maxItems": {
+            "name": "maxItems",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "Maximum number of visible items before truncation. With 3 or more, the\nfirst item, an ellipsis and the last items are shown.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "BreadcrumbsProps",
+              "fileName": "src/components/breadcrumbs/Breadcrumbs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BreadcrumbsProps",
+                "fileName": "src/components/breadcrumbs/Breadcrumbs.tsx"
+              }
+            ]
+          },
+          "separator": {
+            "name": "separator",
+            "required": false,
+            "type": {
+              "name": "enum",
+              "raw": "\"arrow\" | \"backslash\" | \"dot\" | \"pipe\"",
+              "value": [
+                {
+                  "value": "\"arrow\""
+                },
+                {
+                  "value": "\"backslash\""
+                },
+                {
+                  "value": "\"dot\""
+                },
+                {
+                  "value": "\"pipe\""
+                }
+              ]
+            },
+            "description": "Style of separator between breadcrumbs.",
+            "defaultValue": {
+              "value": "'arrow'"
+            },
+            "parent": {
+              "name": "BreadcrumbsProps",
+              "fileName": "src/components/breadcrumbs/Breadcrumbs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BreadcrumbsProps",
+                "fileName": "src/components/breadcrumbs/Breadcrumbs.tsx"
+              }
+            ]
+          },
+          "showCopyButton": {
+            "name": "showCopyButton",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Whether to show a copy path button.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "BreadcrumbsProps",
+              "fileName": "src/components/breadcrumbs/Breadcrumbs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BreadcrumbsProps",
+                "fileName": "src/components/breadcrumbs/Breadcrumbs.tsx"
+              }
+            ]
+          },
+          "onCopy": {
+            "name": "onCopy",
+            "required": false,
+            "type": {
+              "name": "(path: string) => void"
+            },
+            "description": "Callback when path is copied.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "BreadcrumbsProps",
+              "fileName": "src/components/breadcrumbs/Breadcrumbs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BreadcrumbsProps",
+                "fileName": "src/components/breadcrumbs/Breadcrumbs.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-ui styling properties",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "BreadcrumbsProps",
+              "fileName": "src/components/breadcrumbs/Breadcrumbs.tsx"
+            },
+            "declarations": [
+              {
+                "name": "BreadcrumbsProps",
+                "fileName": "src/components/breadcrumbs/Breadcrumbs.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "items": {
+          "name": "items",
+          "description": "The items of the breadcrumb.",
+          "type": {
+            "required": false,
+            "raw": "BreadcrumbItem[]",
+            "name": "array",
+            "value": {
+              "name": "other",
+              "value": "BreadcrumbItem"
+            }
+          },
+          "table": {
+            "type": {
+              "summary": "BreadcrumbItem[]"
+            },
+            "defaultValue": {
+              "summary": "[]"
+            }
+          }
+        },
+        "maxItems": {
+          "name": "maxItems",
+          "description": "Maximum number of visible items before truncation. With 3 or more, the\nfirst item, an ellipsis and the last items are shown.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            }
+          }
+        },
+        "separator": {
+          "name": "separator",
+          "description": "Style of separator between breadcrumbs.",
+          "type": {
+            "required": false,
+            "raw": "\"arrow\" | \"backslash\" | \"dot\" | \"pipe\"",
+            "name": "enum",
+            "value": [
+              "arrow",
+              "backslash",
+              "dot",
+              "pipe"
+            ]
+          },
+          "table": {
+            "type": {
+              "summary": "\"arrow\" | \"backslash\" | \"dot\" | \"pipe\""
+            },
+            "defaultValue": {
+              "summary": "'arrow'"
+            }
+          }
+        },
+        "showCopyButton": {
+          "name": "showCopyButton",
+          "description": "Whether to show a copy path button.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onCopy": {
+          "name": "onCopy",
+          "description": "Callback when path is copied.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(path: string) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(path: string) => void"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-ui styling properties",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

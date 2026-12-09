@@ -1,0 +1,92 @@
+{
+  "components": {
+    "components-button": {
+      "id": "components-button",
+      "name": "Button",
+      "path": "./src/components/button/__stories__/Button.stories.tsx",
+      "import": "import { Button } from 'retro-react';\nimport { action } from 'storybook/actions';",
+      "stories": {
+        "components-button--default": {
+          "id": "components-button--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Button\n  variant=\"secondary\"\n  size=\"medium\"\n  onClick={action('clicked')}\n>\n  Save\n</Button>;",
+          "template": [
+            "const Default = () => <Button",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n  variant=\"secondary\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "size",
+              "text": "\n  size=\"medium\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onClick",
+              "text": "\n  onClick={action('clicked')}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "size",
+                "onClick",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  Save",
+              "space": "\n  "
+            },
+            "\n</Button>;"
+          ]
+        },
+        "components-button--variants": {
+          "id": "components-button--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>\n\t\t<Button variant=\"secondary\">Secondary</Button>\n\t\t<Button variant=\"primary\">Primary</Button>\n\t\t<Button variant=\"success\">Success</Button>\n\t\t<Button variant=\"warning\">Warning</Button>\n\t\t<Button variant=\"error\">Error</Button>\n\t\t<Button variant=\"outline\">Outline</Button>\n\t\t<Button variant=\"flat\">Flat</Button>\n\t</div>\n);",
+          "template": [
+            "const Variants = () => (\n\t<div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>\n\t\t<Button variant=\"secondary\">Secondary</Button>\n\t\t<Button variant=\"primary\">Primary</Button>\n\t\t<Button variant=\"success\">Success</Button>\n\t\t<Button variant=\"warning\">Warning</Button>\n\t\t<Button variant=\"error\">Error</Button>\n\t\t<Button variant=\"outline\">Outline</Button>\n\t\t<Button variant=\"flat\">Flat</Button>\n\t</div>\n);"
+          ]
+        },
+        "components-button--sizes": {
+          "id": "components-button--sizes",
+          "name": "Sizes",
+          "snippet": "const Sizes = () => (\n\t<div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>\n\t\t<Button size=\"small\">Small</Button>\n\t\t<Button size=\"medium\">Medium</Button>\n\t\t<Button size=\"large\">Large</Button>\n\t</div>\n);",
+          "template": [
+            "const Sizes = () => (\n\t<div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>\n\t\t<Button size=\"small\">Small</Button>\n\t\t<Button size=\"medium\">Medium</Button>\n\t\t<Button size=\"large\">Large</Button>\n\t</div>\n);"
+          ]
+        },
+        "components-button--disabled": {
+          "id": "components-button--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => (\n\t<div style={{ display: 'flex', gap: 8 }}>\n\t\t<Button disabled>Secondary</Button>\n\t\t<Button variant=\"primary\" disabled>\n\t\t\tPrimary\n\t\t</Button>\n\t\t<Button variant=\"outline\" disabled>\n\t\t\tOutline\n\t\t</Button>\n\t\t<Button variant=\"flat\" disabled>\n\t\t\tFlat\n\t\t</Button>\n\t</div>\n);",
+          "template": [
+            "const Disabled = () => (\n\t<div style={{ display: 'flex', gap: 8 }}>\n\t\t<Button disabled>Secondary</Button>\n\t\t<Button variant=\"primary\" disabled>\n\t\t\tPrimary\n\t\t</Button>\n\t\t<Button variant=\"outline\" disabled>\n\t\t\tOutline\n\t\t</Button>\n\t\t<Button variant=\"flat\" disabled>\n\t\t\tFlat\n\t\t</Button>\n\t</div>\n);"
+          ]
+        },
+        "components-button--loading": {
+          "id": "components-button--loading",
+          "name": "Loading",
+          "snippet": "const Loading = () => (\n\t<div style={{ display: 'flex', gap: 8 }}>\n\t\t<Button variant=\"secondary\" aria-busy=\"true\">\n\t\t\tSaving\n\t\t</Button>\n\t\t<Button variant=\"primary\" aria-busy=\"true\">\n\t\t\tCopying\n\t\t</Button>\n\t</div>\n);",
+          "template": [
+            "const Loading = () => (\n\t<div style={{ display: 'flex', gap: 8 }}>\n\t\t<Button variant=\"secondary\" aria-busy=\"true\">\n\t\t\tSaving\n\t\t</Button>\n\t\t<Button variant=\"primary\" aria-busy=\"true\">\n\t\t\tCopying\n\t\t</Button>\n\t</div>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

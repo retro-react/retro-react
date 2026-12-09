@@ -1,0 +1,222 @@
+{
+  "components": {
+    "forms-slider": {
+      "id": "forms-slider",
+      "name": "Slider",
+      "path": "./src/components/slider/__stories__/Slider.stories.tsx",
+      "import": "import { Slider, Text } from 'retro-react';",
+      "stories": {
+        "forms-slider--default": {
+          "id": "forms-slider--default",
+          "name": "Default",
+          "snippet": "const Default = () => {\n\tconst [, updateArgs] = useArgs();\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tVolume: {50}%\n\t\t\t</Text>\n\t\t\t<Slider\n\t\t\t  value={50}\n\t\t\t  min={0}\n\t\t\t  max={100}\n\t\t\t  step={1}\n\t\t\t  showTooltip\n\t\t\t  showTicks={false}\n\t\t\t  disabled={false}\n\t\t\t  onChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const Default = () => {\n\tconst [, updateArgs] = useArgs();\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tVolume: ",
+            {
+              "kind": "text",
+              "arg": "value",
+              "text": "{50}"
+            },
+            "%\n\t\t\t</Text>\n\t\t\t<Slider",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n\t\t\t  value={50}",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n\t\t\t  min={0}",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n\t\t\t  max={100}",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "step",
+              "text": "\n\t\t\t  step={1}",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "showTooltip",
+              "text": "\n\t\t\t  showTooltip",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "showTicks",
+              "text": "\n\t\t\t  showTicks={false}",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n\t\t\t  disabled={false}",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "value",
+                "min",
+                "max",
+                "step",
+                "showTooltip",
+                "showTicks",
+                "disabled"
+              ],
+              "separator": "\n\t\t\t  ",
+              "text": "",
+              "space": "\n\t\t\t  "
+            },
+            "\n\t\t\t  onChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
+          ]
+        },
+        "forms-slider--with-ticks": {
+          "id": "forms-slider--with-ticks",
+          "name": "With Ticks",
+          "snippet": "const WithTicks = () => {\n\tconst [, updateArgs] = useArgs();\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tVolume: {30}%\n\t\t\t</Text>\n\t\t\t<Slider\n\t\t\t  value={30}\n\t\t\t  min={0}\n\t\t\t  max={100}\n\t\t\t  step={10}\n\t\t\t  showTooltip\n\t\t\t  showTicks\n\t\t\t  onChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const WithTicks = () => {\n\tconst [, updateArgs] = useArgs();\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tVolume: ",
+            {
+              "kind": "text",
+              "arg": "value",
+              "text": "{30}"
+            },
+            "%\n\t\t\t</Text>\n\t\t\t<Slider",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n\t\t\t  value={30}",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n\t\t\t  min={0}",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n\t\t\t  max={100}",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "step",
+              "text": "\n\t\t\t  step={10}",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "showTooltip",
+              "text": "\n\t\t\t  showTooltip",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "showTicks",
+              "text": "\n\t\t\t  showTicks",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "value",
+                "min",
+                "max",
+                "step",
+                "showTooltip",
+                "showTicks"
+              ],
+              "separator": "\n\t\t\t  ",
+              "text": "",
+              "space": "\n\t\t\t  "
+            },
+            "\n\t\t\t  onChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
+          ]
+        },
+        "forms-slider--with-marks": {
+          "id": "forms-slider--with-marks",
+          "name": "With Marks",
+          "snippet": "const WithMarks = () => {\n\tconst [value, setValue] = React.useState(2);\n\tconst labels = ['Low', 'Medium', 'High', 'Ultra'];\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tGraphics quality: {labels[value]}\n\t\t\t</Text>\n\t\t\t<Slider\n\t\t\t\tvalue={value}\n\t\t\t\tmin={0}\n\t\t\t\tmax={3}\n\t\t\t\tstep={1}\n\t\t\t\tonChange={setValue}\n\t\t\t\tshowTooltip\n\t\t\t\tshowTicks\n\t\t\t\tmarks={{ 0: 'Low', 1: 'Medium', 2: 'High', 3: 'Ultra' }}\n\t\t\t/>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const WithMarks = () => {\n\tconst [value, setValue] = React.useState(2);\n\tconst labels = ['Low', 'Medium', 'High', 'Ultra'];\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tGraphics quality: {labels[value]}\n\t\t\t</Text>\n\t\t\t<Slider\n\t\t\t\tvalue={value}\n\t\t\t\tmin={0}\n\t\t\t\tmax={3}\n\t\t\t\tstep={1}\n\t\t\t\tonChange={setValue}\n\t\t\t\tshowTooltip\n\t\t\t\tshowTicks\n\t\t\t\tmarks={{ 0: 'Low', 1: 'Medium', 2: 'High', 3: 'Ultra' }}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
+          ]
+        },
+        "forms-slider--disabled": {
+          "id": "forms-slider--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => {\n\tconst [, updateArgs] = useArgs();\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tVolume: {25}%\n\t\t\t</Text>\n\t\t\t<Slider\n\t\t\t  value={25}\n\t\t\t  min={0}\n\t\t\t  max={100}\n\t\t\t  disabled\n\t\t\t  showTooltip={false}\n\t\t\t  onChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const Disabled = () => {\n\tconst [, updateArgs] = useArgs();\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tVolume: ",
+            {
+              "kind": "text",
+              "arg": "value",
+              "text": "{25}"
+            },
+            "%\n\t\t\t</Text>\n\t\t\t<Slider",
+            {
+              "kind": "attr",
+              "arg": "value",
+              "text": "\n\t\t\t  value={25}",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "min",
+              "text": "\n\t\t\t  min={0}",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "max",
+              "text": "\n\t\t\t  max={100}",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": "\n\t\t\t  disabled",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attr",
+              "arg": "showTooltip",
+              "text": "\n\t\t\t  showTooltip={false}",
+              "space": "\n\t\t\t  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "value",
+                "min",
+                "max",
+                "disabled",
+                "showTooltip"
+              ],
+              "separator": "\n\t\t\t  ",
+              "text": "",
+              "space": "\n\t\t\t  "
+            },
+            "\n\t\t\t  onChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

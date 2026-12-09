@@ -1,0 +1,141 @@
+{
+  "components": {
+    "forms-radiogroup": {
+      "id": "forms-radiogroup",
+      "name": "RadioGroup",
+      "path": "./src/components/radio/__stories__/Radio.stories.tsx",
+      "import": "import { Radio, RadioGroup, Text } from 'retro-react';",
+      "stories": {
+        "forms-radiogroup--default": {
+          "id": "forms-radiogroup--default",
+          "name": "Default",
+          "snippet": "const Default = (args) => {\n\tconst [value, setValue] = useState(args.defaultValue);\n\treturn (\n\t\t<div style={{ maxWidth: 320 }}>\n\t\t\t<Text sx={{ ...label, mb: 2, fontWeight: 'bold' }}>\n\t\t\t\tChoose payment method:\n\t\t\t</Text>\n\t\t\t<RadioGroup defaultValue=\"card\" onChange={setValue}>\n\t\t\t\t<Radio label=\"Credit card\" name=\"payment\" value=\"card\" />\n\t\t\t\t<Radio label=\"PayPal\" name=\"payment\" value=\"paypal\" />\n\t\t\t\t<Radio label=\"Bank transfer\" name=\"payment\" value=\"bank\" />\n\t\t\t\t<Radio label=\"Cash on delivery\" name=\"payment\" value=\"cod\" />\n\t\t\t</RadioGroup>\n\t\t\t<Text sx={{ ...label, mt: 2 }}>Selected: {value}</Text>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const Default = (args) => {\n\tconst [value, setValue] = useState(args.defaultValue);\n\treturn (\n\t\t<div style={{ maxWidth: 320 }}>\n\t\t\t<Text sx={{ ...label, mb: 2, fontWeight: 'bold' }}>\n\t\t\t\tChoose payment method:\n\t\t\t</Text>\n\t\t\t<RadioGroup",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"card\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "defaultValue",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " onChange={setValue}>\n\t\t\t\t<Radio label=\"Credit card\" name=\"payment\" value=\"card\" />\n\t\t\t\t<Radio label=\"PayPal\" name=\"payment\" value=\"paypal\" />\n\t\t\t\t<Radio label=\"Bank transfer\" name=\"payment\" value=\"bank\" />\n\t\t\t\t<Radio label=\"Cash on delivery\" name=\"payment\" value=\"cod\" />\n\t\t\t</RadioGroup>\n\t\t\t<Text sx={{ ...label, mt: 2 }}>Selected: {value}</Text>\n\t\t</div>\n\t);\n};"
+          ]
+        },
+        "forms-radiogroup--disabled": {
+          "id": "forms-radiogroup--disabled",
+          "name": "Disabled",
+          "snippet": "const Disabled = () => <div style={{ maxWidth: 320 }}>\n\t<Text sx={{ ...label, mb: 2, fontWeight: 'bold' }}>\n\t\tOperating system:\n\t</Text>\n\t<RadioGroup defaultValue=\"windows\" disabled>\n\t\t<Radio label=\"Windows 3.1\" name=\"os\" value=\"windows\" />\n\t\t<Radio label=\"MS-DOS 6.22\" name=\"os\" value=\"msdos\" />\n\t\t<Radio label=\"OS/2 Warp\" name=\"os\" value=\"os2\" />\n\t</RadioGroup>\n</div>;",
+          "template": [
+            "const Disabled = () => <div style={{ maxWidth: 320 }}>\n\t<Text sx={{ ...label, mb: 2, fontWeight: 'bold' }}>\n\t\tOperating system:\n\t</Text>\n\t<RadioGroup",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"windows\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "disabled",
+              "text": " disabled",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "disabled",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t\t<Radio label=\"Windows 3.1\" name=\"os\" value=\"windows\" />\n\t\t<Radio label=\"MS-DOS 6.22\" name=\"os\" value=\"msdos\" />\n\t\t<Radio label=\"OS/2 Warp\" name=\"os\" value=\"os2\" />\n\t</RadioGroup>\n</div>;"
+          ]
+        },
+        "forms-radiogroup--with-long-labels": {
+          "id": "forms-radiogroup--with-long-labels",
+          "name": "With Long Labels",
+          "snippet": "const WithLongLabels = (args) => {\n\tconst [value, setValue] = useState(args.defaultValue);\n\treturn (\n\t\t<div style={{ maxWidth: 420 }}>\n\t\t\t<Text sx={{ ...label, mb: 2, fontWeight: 'bold' }}>Power plan:</Text>\n\t\t\t<RadioGroup defaultValue=\"balanced\" onChange={setValue}>\n\t\t\t\t<Radio\n\t\t\t\t\tlabel=\"High Performance, maximum speed and responsiveness\"\n\t\t\t\t\tname=\"config\"\n\t\t\t\t\tvalue=\"performance\"\n\t\t\t\t/>\n\t\t\t\t<Radio\n\t\t\t\t\tlabel=\"Balanced, good performance with power efficiency\"\n\t\t\t\t\tname=\"config\"\n\t\t\t\t\tvalue=\"balanced\"\n\t\t\t\t/>\n\t\t\t\t<Radio\n\t\t\t\t\tlabel=\"Power Saver, extended battery life on laptops\"\n\t\t\t\t\tname=\"config\"\n\t\t\t\t\tvalue=\"powersaver\"\n\t\t\t\t/>\n\t\t\t</RadioGroup>\n\t\t\t<Text sx={{ ...label, mt: 2 }}>Selected: {value}</Text>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const WithLongLabels = (args) => {\n\tconst [value, setValue] = useState(args.defaultValue);\n\treturn (\n\t\t<div style={{ maxWidth: 420 }}>\n\t\t\t<Text sx={{ ...label, mb: 2, fontWeight: 'bold' }}>Power plan:</Text>\n\t\t\t<RadioGroup",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"balanced\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "onChange",
+                "defaultValue",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " onChange={setValue}>\n\t\t\t\t<Radio\n\t\t\t\t\tlabel=\"High Performance, maximum speed and responsiveness\"\n\t\t\t\t\tname=\"config\"\n\t\t\t\t\tvalue=\"performance\"\n\t\t\t\t/>\n\t\t\t\t<Radio\n\t\t\t\t\tlabel=\"Balanced, good performance with power efficiency\"\n\t\t\t\t\tname=\"config\"\n\t\t\t\t\tvalue=\"balanced\"\n\t\t\t\t/>\n\t\t\t\t<Radio\n\t\t\t\t\tlabel=\"Power Saver, extended battery life on laptops\"\n\t\t\t\t\tname=\"config\"\n\t\t\t\t\tvalue=\"powersaver\"\n\t\t\t\t/>\n\t\t\t</RadioGroup>\n\t\t\t<Text sx={{ ...label, mt: 2 }}>Selected: {value}</Text>\n\t\t</div>\n\t);\n};"
+          ]
+        },
+        "forms-radiogroup--controlled": {
+          "id": "forms-radiogroup--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n\tconst [value, setValue] = useState('tile');\n\treturn (\n\t\t<div style={{ maxWidth: 320 }}>\n\t\t\t<RadioGroup value={value} onChange={setValue} name=\"wallpaper\">\n\t\t\t\t<Radio label=\"Tile\" value=\"tile\" />\n\t\t\t\t<Radio label=\"Center\" value=\"center\" />\n\t\t\t\t<Radio label=\"Stretch\" value=\"stretch\" />\n\t\t\t</RadioGroup>\n\t\t\t<button type=\"button\" onClick={() => setValue('tile')}>\n\t\t\t\tReset to Tile\n\t\t\t</button>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const Controlled = () => {\n\tconst [value, setValue] = useState('tile');\n\treturn (\n\t\t<div style={{ maxWidth: 320 }}>\n\t\t\t<RadioGroup value={value} onChange={setValue} name=\"wallpaper\">\n\t\t\t\t<Radio label=\"Tile\" value=\"tile\" />\n\t\t\t\t<Radio label=\"Center\" value=\"center\" />\n\t\t\t\t<Radio label=\"Stretch\" value=\"stretch\" />\n\t\t\t</RadioGroup>\n\t\t\t<button type=\"button\" onClick={() => setValue('tile')}>\n\t\t\t\tReset to Tile\n\t\t\t</button>\n\t\t</div>\n\t);\n};"
+          ]
+        },
+        "forms-radiogroup--disabled-option": {
+          "id": "forms-radiogroup--disabled-option",
+          "name": "Disabled Option",
+          "snippet": "const DisabledOption = () => <RadioGroup defaultValue=\"lpt1\" name=\"port\">\n\t<Radio label=\"LPT1\" value=\"lpt1\" />\n\t<Radio label=\"COM1\" value=\"com1\" />\n\t<Radio label=\"COM2 (in use)\" value=\"com2\" disabled />\n</RadioGroup>;",
+          "template": [
+            "const DisabledOption = () => <RadioGroup",
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": " defaultValue=\"lpt1\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "name",
+              "text": " name=\"port\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "defaultValue",
+                "name",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t<Radio label=\"LPT1\" value=\"lpt1\" />\n\t<Radio label=\"COM1\" value=\"com1\" />\n\t<Radio label=\"COM2 (in use)\" value=\"com2\" disabled />\n</RadioGroup>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

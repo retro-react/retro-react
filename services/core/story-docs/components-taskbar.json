@@ -1,0 +1,204 @@
+{
+  "components": {
+    "components-taskbar": {
+      "id": "components-taskbar",
+      "name": "Taskbar",
+      "path": "./src/components/taskbar/__stories__/Taskbar.stories.tsx",
+      "import": "import {\n  BinIcon,\n  ComputerIcon,\n  DesktopIcon,\n  DocumentIcon,\n  FindIcon,\n  FolderIcon,\n  HelpIcon,\n  ListView,\n  NotepadIcon,\n  RunIcon,\n  SettingsIcon,\n  StartButton,\n  StartMenu,\n  StartMenuItem,\n  StartMenuSeparator,\n  StatusBar,\n  StatusBarField,\n  Taskbar,\n  TaskbarButton,\n  TaskbarClock,\n  TaskbarTray,\n  Toolbar,\n  ToolbarButton,\n  ToolbarSeparator,\n  Window,\n} from 'retro-react';",
+      "stories": {
+        "components-taskbar--default": {
+          "id": "components-taskbar--default",
+          "name": "Default",
+          "snippet": "const Default = () => <Stage>\n\t<Taskbar position=\"absolute\">\n\t\t<StartMenu banner=\"retro-react\">{menuItems}</StartMenu>\n\t\t<TaskbarButton icon={<ComputerIcon size={16} />} active>\n\t\t\tMy Computer\n\t\t</TaskbarButton>\n\t\t<TaskbarButton icon={<NotepadIcon size={16} />}>\n\t\t\tUntitled - Notepad\n\t\t</TaskbarButton>\n\t\t<TaskbarTray>\n\t\t\t<TaskbarClock date={FOUR_TWENTY} />\n\t\t</TaskbarTray>\n\t</Taskbar>\n</Stage>;",
+          "template": [
+            "const Default = () => <Stage>\n\t<Taskbar",
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": " position=\"absolute\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "position",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t\t<StartMenu banner=\"retro-react\">{menuItems}</StartMenu>\n\t\t<TaskbarButton icon={<ComputerIcon size={16} />} active>\n\t\t\tMy Computer\n\t\t</TaskbarButton>\n\t\t<TaskbarButton icon={<NotepadIcon size={16} />}>\n\t\t\tUntitled - Notepad\n\t\t</TaskbarButton>\n\t\t<TaskbarTray>\n\t\t\t<TaskbarClock date={FOUR_TWENTY} />\n\t\t</TaskbarTray>\n\t</Taskbar>\n</Stage>;"
+          ]
+        },
+        "components-taskbar--start-menu-open": {
+          "id": "components-taskbar--start-menu-open",
+          "name": "Start Menu Open",
+          "snippet": "const StartMenuOpen = () => <Stage height={420}>\n\t<Taskbar position=\"absolute\">\n\t\t<StartMenu banner=\"retro-react\" defaultOpen>\n\t\t\t{menuItems}\n\t\t</StartMenu>\n\t\t<TaskbarTray>\n\t\t\t<TaskbarClock date={FOUR_TWENTY} />\n\t\t</TaskbarTray>\n\t</Taskbar>\n</Stage>;",
+          "template": [
+            "const StartMenuOpen = () => <Stage height={420}>\n\t<Taskbar",
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": " position=\"absolute\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "position",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t\t<StartMenu banner=\"retro-react\" defaultOpen>\n\t\t\t{menuItems}\n\t\t</StartMenu>\n\t\t<TaskbarTray>\n\t\t\t<TaskbarClock date={FOUR_TWENTY} />\n\t\t</TaskbarTray>\n\t</Taskbar>\n</Stage>;"
+          ]
+        },
+        "components-taskbar--start-menu-without-banner": {
+          "id": "components-taskbar--start-menu-without-banner",
+          "name": "Start Menu Without Banner",
+          "snippet": "const StartMenuWithoutBanner = () => <Stage>\n\t<Taskbar position=\"absolute\">\n\t\t<StartMenu defaultOpen>\n\t\t\t<StartMenuItem icon={<FolderIcon />}>Programs</StartMenuItem>\n\t\t\t<StartMenuItem icon={<DocumentIcon />} disabled>\n\t\t\t\tDocuments\n\t\t\t</StartMenuItem>\n\t\t\t<StartMenuSeparator />\n\t\t\t<StartMenuItem icon={<RunIcon />}>Run...</StartMenuItem>\n\t\t</StartMenu>\n\t</Taskbar>\n</Stage>;",
+          "template": [
+            "const StartMenuWithoutBanner = () => <Stage>\n\t<Taskbar",
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": " position=\"absolute\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "position",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t\t<StartMenu defaultOpen>\n\t\t\t<StartMenuItem icon={<FolderIcon />}>Programs</StartMenuItem>\n\t\t\t<StartMenuItem icon={<DocumentIcon />} disabled>\n\t\t\t\tDocuments\n\t\t\t</StartMenuItem>\n\t\t\t<StartMenuSeparator />\n\t\t\t<StartMenuItem icon={<RunIcon />}>Run...</StartMenuItem>\n\t\t</StartMenu>\n\t</Taskbar>\n</Stage>;"
+          ]
+        },
+        "components-taskbar--controlled-start-menu": {
+          "id": "components-taskbar--controlled-start-menu",
+          "name": "Controlled Start Menu",
+          "snippet": "const ControlledStartMenu = () => {\n\tconst [open, setOpen] = useState(false);\n\tconst [last, setLast] = useState('nothing yet');\n\treturn (\n\t\t<Stage>\n\t\t\t<Taskbar position=\"absolute\">\n\t\t\t\t<StartMenu banner=\"retro-react\" open={open} onOpenChange={setOpen}>\n\t\t\t\t\t<StartMenuItem icon={<RunIcon />} onClick={() => setLast('Run...')}>\n\t\t\t\t\t\tRun...\n\t\t\t\t\t</StartMenuItem>\n\t\t\t\t\t<StartMenuItem icon={<HelpIcon />} onClick={() => setLast('Help')}>\n\t\t\t\t\t\tHelp\n\t\t\t\t\t</StartMenuItem>\n\t\t\t\t</StartMenu>\n\t\t\t\t<TaskbarTray>\n\t\t\t\t\tMenu is {open ? 'open' : 'closed'}, last picked: {last}\n\t\t\t\t</TaskbarTray>\n\t\t\t</Taskbar>\n\t\t</Stage>\n\t);\n};",
+          "template": [
+            "const ControlledStartMenu = () => {\n\tconst [open, setOpen] = useState(false);\n\tconst [last, setLast] = useState('nothing yet');\n\treturn (\n\t\t<Stage>\n\t\t\t<Taskbar",
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": " position=\"absolute\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "position",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t\t\t\t<StartMenu banner=\"retro-react\" open={open} onOpenChange={setOpen}>\n\t\t\t\t\t<StartMenuItem icon={<RunIcon />} onClick={() => setLast('Run...')}>\n\t\t\t\t\t\tRun...\n\t\t\t\t\t</StartMenuItem>\n\t\t\t\t\t<StartMenuItem icon={<HelpIcon />} onClick={() => setLast('Help')}>\n\t\t\t\t\t\tHelp\n\t\t\t\t\t</StartMenuItem>\n\t\t\t\t</StartMenu>\n\t\t\t\t<TaskbarTray>\n\t\t\t\t\tMenu is {open ? 'open' : 'closed'}, last picked: {last}\n\t\t\t\t</TaskbarTray>\n\t\t\t</Taskbar>\n\t\t</Stage>\n\t);\n};"
+          ]
+        },
+        "components-taskbar--start-button-only": {
+          "id": "components-taskbar--start-button-only",
+          "name": "Start Button Only",
+          "snippet": "const StartButtonOnly = () => <Stage height={120}>\n\t<Taskbar position=\"absolute\">\n\t\t<StartButton />\n\t\t<StartButton icon={<ComputerIcon size={16} />}>Go</StartButton>\n\t\t<StartButton disabled />\n\t</Taskbar>\n</Stage>;",
+          "template": [
+            "const StartButtonOnly = () => <Stage height={120}>\n\t<Taskbar",
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": " position=\"absolute\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "position",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t\t<StartButton />\n\t\t<StartButton icon={<ComputerIcon size={16} />}>Go</StartButton>\n\t\t<StartButton disabled />\n\t</Taskbar>\n</Stage>;"
+          ]
+        },
+        "components-taskbar--many-windows": {
+          "id": "components-taskbar--many-windows",
+          "name": "Many Windows",
+          "snippet": "const ManyWindows = () => {\n\tconst titles = [\n\t\t'My Computer',\n\t\t'Untitled - Notepad',\n\t\t'A very long document title that does not fit - WordPad',\n\t\t'Control Panel',\n\t\t'Recycle Bin',\n\t\t'Exploring - C:\\\\',\n\t];\n\tconst [active, setActive] = useState(titles[2]);\n\treturn (\n\t\t<Stage height={120}>\n\t\t\t<Taskbar position=\"absolute\">\n\t\t\t\t<StartMenu>{menuItems}</StartMenu>\n\t\t\t\t{titles.map((title) => (\n\t\t\t\t\t<TaskbarButton\n\t\t\t\t\t\tkey={title}\n\t\t\t\t\t\ticon={<FolderIcon size={16} />}\n\t\t\t\t\t\tactive={title === active}\n\t\t\t\t\t\tonClick={() => setActive(title)}\n\t\t\t\t\t>\n\t\t\t\t\t\t{title}\n\t\t\t\t\t</TaskbarButton>\n\t\t\t\t))}\n\t\t\t\t<TaskbarTray>\n\t\t\t\t\t<TaskbarClock date={FOUR_TWENTY} />\n\t\t\t\t</TaskbarTray>\n\t\t\t</Taskbar>\n\t\t</Stage>\n\t);\n};",
+          "template": [
+            "const ManyWindows = () => {\n\tconst titles = [\n\t\t'My Computer',\n\t\t'Untitled - Notepad',\n\t\t'A very long document title that does not fit - WordPad',\n\t\t'Control Panel',\n\t\t'Recycle Bin',\n\t\t'Exploring - C:\\\\',\n\t];\n\tconst [active, setActive] = useState(titles[2]);\n\treturn (\n\t\t<Stage height={120}>\n\t\t\t<Taskbar",
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": " position=\"absolute\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "position",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t\t\t\t<StartMenu>{menuItems}</StartMenu>\n\t\t\t\t{titles.map((title) => (\n\t\t\t\t\t<TaskbarButton\n\t\t\t\t\t\tkey={title}\n\t\t\t\t\t\ticon={<FolderIcon size={16} />}\n\t\t\t\t\t\tactive={title === active}\n\t\t\t\t\t\tonClick={() => setActive(title)}\n\t\t\t\t\t>\n\t\t\t\t\t\t{title}\n\t\t\t\t\t</TaskbarButton>\n\t\t\t\t))}\n\t\t\t\t<TaskbarTray>\n\t\t\t\t\t<TaskbarClock date={FOUR_TWENTY} />\n\t\t\t\t</TaskbarTray>\n\t\t\t</Taskbar>\n\t\t</Stage>\n\t);\n};"
+          ]
+        },
+        "components-taskbar--live-clock": {
+          "id": "components-taskbar--live-clock",
+          "name": "Live Clock",
+          "snippet": "const LiveClock = () => <Stage height={120}>\n\t<Taskbar position=\"absolute\">\n\t\t<StartButton />\n\t\t<TaskbarTray>\n\t\t\t<TaskbarClock />\n\t\t</TaskbarTray>\n\t</Taskbar>\n</Stage>;",
+          "template": [
+            "const LiveClock = () => <Stage height={120}>\n\t<Taskbar",
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": " position=\"absolute\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "position",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t\t<StartButton />\n\t\t<TaskbarTray>\n\t\t\t<TaskbarClock />\n\t\t</TaskbarTray>\n\t</Taskbar>\n</Stage>;"
+          ]
+        },
+        "components-taskbar--desktop": {
+          "id": "components-taskbar--desktop",
+          "name": "Desktop",
+          "snippet": "const Desktop = () => <DesktopScene />;",
+          "template": [
+            "const Desktop = () => <DesktopScene />;"
+          ],
+          "description": "Taskbar, Start menu, desktop icons and windows put together."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

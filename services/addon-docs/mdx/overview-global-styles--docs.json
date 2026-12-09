@@ -1,0 +1,18 @@
+{
+  "components": {
+    "overview-global-styles--docs": {
+      "id": "overview-global-styles--docs",
+      "name": "overview-global-styles--docs",
+      "docs": {
+        "overview-global-styles--docs": {
+          "id": "overview-global-styles--docs",
+          "name": "Docs",
+          "path": "./src/documentation/GlobalStyles.mdx",
+          "title": "Overview/Global Styles",
+          "content": "import { Meta, Source } from '@storybook/addon-docs/blocks';\n\n<Meta title=\"Overview/Global Styles\" />\n\n# Global styles and theming\n\nretro-react is built on [Theme UI](https://theme-ui.com) and [Emotion](https://emotion.sh). The default Windows 95 theme is built in, and you can override any part of it.\n\n## Wrap your app\n\nYou only need this to change the theme, because components already use the default one. To override colors or extend the theme, wrap your app:\n\n<Source\n\tdark\n\tlanguage=\"tsx\"\n\tcode={`import { ThemeProvider, defaultTheme } from 'retro-react';\n\nconst myTheme = {\n...defaultTheme,\ncolors: {\n...defaultTheme.colors,\nprimary: '#003366',\nsecondary: '#cc0066',\n},\n};\n\nexport default function App({ children }) {\n\treturn <ThemeProvider theme={myTheme}>{children}</ThemeProvider>;\n}`}\n/>\n\n## What the theme contains\n\nThe `defaultTheme` export gives you a typed view of every token:\n\n<Source\n\tdark\n\tlanguage=\"ts\"\n\tcode={`{\n\tcolors: {\n\t\tprimary: '#000080',     // Win95 navy\n\t\tsecondary: '#AA00AA',\n\t\tsuccess: '#00FF41',     // CRT green\n\t\terror: '#AA0000',\n\t\twarn: '#FFFF55',\n\t\ttext: '#000000',\n\t\tgreyscale: '#C0C0C0',\n\t\t'greyscale-dark': '#808080',\n\t},\n\tgui: {\n\t\tbuttonFace: '#C0C0C0',\n\t\tbuttonShadow: '#808080',\n\t\tbuttonHighlight: '#FFFFFF',\n\t},\n\tterminal: {\n\t\tbackground: '#000000',\n\t\tforeground: '#00FF41',\n\t},\n\t// ...shades, etc.\n}`}\n/>\n\n## Styling individual components\n\nEvery component accepts an `sx` prop for one-off styling, with access to the theme:\n\n<Source\n\tdark\n\tlanguage=\"tsx\"\n\tcode={`import { Button } from 'retro-react';\n\n<Button\n\tsx={{\n\t\tminWidth: 200,\n\t\tpx: 3,\n\t\t'&:hover': { filter: 'brightness(1.1)' },\n\t}}\n>\n\tWide Button\n</Button>`}\n/>\n\n## Reusing the Emotion helpers\n\nIf you need to write your own styled components, the Emotion helpers are re-exported so you only need one import:\n\n<Source\n\tdark\n\tlanguage=\"tsx\"\n\tcode={`import { styled, useTheme, css } from 'retro-react';\n\nconst MyStyledButton = styled.button\\`\nbackground: \\${(p) => p.theme.colors.primary};\ncolor: #fff;\nborder: 2px solid;\nborder-color: #fff #808080 #808080 #fff;\npadding: 4px 12px;\nfont-family: 'MS Sans Serif', sans-serif;\n\\`;\n\nfunction Hello() {\nconst theme = useTheme();\nreturn <MyStyledButton>Hello, {theme.colors.primary}</MyStyledButton>;\n}`}\n/>\n",
+          "summary": "# Global styles and theming retro-react is built on [Theme UI](https://theme-ui.com) and [..."
+        }
+      }
+    }
+  }
+}

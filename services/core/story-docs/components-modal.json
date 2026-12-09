@@ -1,0 +1,154 @@
+{
+  "components": {
+    "components-modal": {
+      "id": "components-modal",
+      "name": "Modal",
+      "path": "./src/components/modal/__stories__/Modal.stories.tsx",
+      "import": "import { Button, Modal, Text } from 'retro-react';",
+      "stories": {
+        "components-modal--default": {
+          "id": "components-modal--default",
+          "name": "Default",
+          "snippet": "const Default = () => <ModalDemo\n  title=\"Confirm action\"\n  backdrop\n  color=\"primary\"\n>\n  <Text variant=\"body1\" color=\"black\">\n  \tAre you sure you want to continue? Press Escape or click the close\n  \tbutton to dismiss.\n  </Text>\n</ModalDemo>;",
+          "template": [
+            "const Default = () => <ModalDemo",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n  title=\"Confirm action\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "backdrop",
+              "text": "\n  backdrop",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n  color=\"primary\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "backdrop",
+                "color",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  <Text variant=\"body1\" color=\"black\">\n  \tAre you sure you want to continue? Press Escape or click the close\n  \tbutton to dismiss.\n  </Text>",
+              "space": "\n  "
+            },
+            "\n</ModalDemo>;"
+          ]
+        },
+        "components-modal--no-backdrop": {
+          "id": "components-modal--no-backdrop",
+          "name": "No Backdrop",
+          "snippet": "const NoBackdrop = () => <ModalDemo\n  title=\"Information\"\n  backdrop={false}\n  color=\"secondary\"\n>\n  <Text variant=\"body1\" color=\"black\">\n  \tThis modal has no backdrop, so the page behind it stays clickable.\n  </Text>\n</ModalDemo>;",
+          "template": [
+            "const NoBackdrop = () => <ModalDemo",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n  title=\"Information\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "backdrop",
+              "text": "\n  backdrop={false}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n  color=\"secondary\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "backdrop",
+                "color",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  <Text variant=\"body1\" color=\"black\">\n  \tThis modal has no backdrop, so the page behind it stays clickable.\n  </Text>",
+              "space": "\n  "
+            },
+            "\n</ModalDemo>;"
+          ]
+        },
+        "components-modal--long-content": {
+          "id": "components-modal--long-content",
+          "name": "Long Content",
+          "snippet": "const LongContent = () => <ModalDemo\n  title=\"Release notes\"\n  backdrop\n  color=\"success\"\n>\n  <div>\n  \t<Text variant=\"body1\" color=\"black\">\n  \t\tLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do\n  \t\teiusmod tempor incididunt ut labore et dolore magna aliqua.\n  \t</Text>\n  \t<br />\n  \t<Text variant=\"body1\" color=\"black\">\n  \t\tUt enim ad minim veniam, quis nostrud exercitation ullamco laboris\n  \t\tnisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in\n  \t\treprehenderit in voluptate velit esse cillum dolore eu fugiat nulla\n  \t\tpariatur.\n  \t</Text>\n  \t<br />\n  \t<Text variant=\"body1\" color=\"black\">\n  \t\tExcepteur sint occaecat cupidatat non proident, sunt in culpa qui\n  \t\tofficia deserunt mollit anim id est laborum.\n  \t</Text>\n  </div>\n</ModalDemo>;",
+          "template": [
+            "const LongContent = () => <ModalDemo",
+            {
+              "kind": "attr",
+              "arg": "title",
+              "text": "\n  title=\"Release notes\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "backdrop",
+              "text": "\n  backdrop",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "color",
+              "text": "\n  color=\"success\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "title",
+                "backdrop",
+                "color",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n  <div>\n  \t<Text variant=\"body1\" color=\"black\">\n  \t\tLorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do\n  \t\teiusmod tempor incididunt ut labore et dolore magna aliqua.\n  \t</Text>\n  \t<br />\n  \t<Text variant=\"body1\" color=\"black\">\n  \t\tUt enim ad minim veniam, quis nostrud exercitation ullamco laboris\n  \t\tnisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in\n  \t\treprehenderit in voluptate velit esse cillum dolore eu fugiat nulla\n  \t\tpariatur.\n  \t</Text>\n  \t<br />\n  \t<Text variant=\"body1\" color=\"black\">\n  \t\tExcepteur sint occaecat cupidatat non proident, sunt in culpa qui\n  \t\tofficia deserunt mollit anim id est laborum.\n  \t</Text>\n  </div>",
+              "space": "\n  "
+            },
+            "\n</ModalDemo>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

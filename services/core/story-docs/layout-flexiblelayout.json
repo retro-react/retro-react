@@ -1,0 +1,65 @@
+{
+  "components": {
+    "layout-flexiblelayout": {
+      "id": "layout-flexiblelayout",
+      "name": "FlexibleLayout",
+      "path": "./src/components/flexiblelayout/__stories__/FlexibleLayout.stories.tsx",
+      "import": "import {\n  FlexibleLayout,\n  LayoutFooter,\n  LayoutHeader,\n  LayoutMain,\n  LayoutSidebarLeft,\n  LayoutSidebarRight,\n  Text,\n} from 'retro-react';",
+      "stories": {
+        "layout-flexiblelayout--default": {
+          "id": "layout-flexiblelayout--default",
+          "name": "Default",
+          "snippet": "const Default = () => <FlexibleLayout\n  sx={{\n  \t'& .flexible-layout-child-cell': {\n  \t\tborder: '1px solid #808080',\n  \t},\n  }}\n>\n\t<LayoutHeader>\n\t\t<Text variant=\"h4\">Dashboard</Text>\n\t</LayoutHeader>\n\t<LayoutSidebarLeft>\n\t\t<ul style={{ paddingLeft: 16 }}>\n\t\t\t<li>Home</li>\n\t\t\t<li>Reports</li>\n\t\t\t<li>Settings</li>\n\t\t</ul>\n\t</LayoutSidebarLeft>\n\t<LayoutMain>\n\t\t<Text variant=\"paragraph\">\n\t\t\tMain content goes here. The layout uses CSS Grid and reflows on\n\t\t\tsmaller screens, sidebars stack above and below the main area.\n\t\t</Text>\n\t</LayoutMain>\n\t<LayoutSidebarRight>\n\t\t<Text variant=\"paragraph\">Activity feed</Text>\n\t</LayoutSidebarRight>\n\t<LayoutFooter>\n\t\t<Text variant=\"paragraph\">© 2026 Acme Inc.</Text>\n\t</LayoutFooter>\n</FlexibleLayout>;",
+          "template": [
+            "const Default = () => <FlexibleLayout",
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n  sx={{\n  \t'& .flexible-layout-child-cell': {\n  \t\tborder: '1px solid #808080',\n  \t},\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sx",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n\t<LayoutHeader>\n\t\t<Text variant=\"h4\">Dashboard</Text>\n\t</LayoutHeader>\n\t<LayoutSidebarLeft>\n\t\t<ul style={{ paddingLeft: 16 }}>\n\t\t\t<li>Home</li>\n\t\t\t<li>Reports</li>\n\t\t\t<li>Settings</li>\n\t\t</ul>\n\t</LayoutSidebarLeft>\n\t<LayoutMain>\n\t\t<Text variant=\"paragraph\">\n\t\t\tMain content goes here. The layout uses CSS Grid and reflows on\n\t\t\tsmaller screens, sidebars stack above and below the main area.\n\t\t</Text>\n\t</LayoutMain>\n\t<LayoutSidebarRight>\n\t\t<Text variant=\"paragraph\">Activity feed</Text>\n\t</LayoutSidebarRight>\n\t<LayoutFooter>\n\t\t<Text variant=\"paragraph\">© 2026 Acme Inc.</Text>\n\t</LayoutFooter>\n</FlexibleLayout>;"
+          ]
+        },
+        "layout-flexiblelayout--header-main-only": {
+          "id": "layout-flexiblelayout--header-main-only",
+          "name": "Header Main Only",
+          "snippet": "const HeaderMainOnly = () => <FlexibleLayout\n  sx={{\n  \t'& .flexible-layout-child-cell': {\n  \t\tborder: '1px solid #808080',\n  \t},\n  }}\n>\n\t<LayoutHeader>\n\t\t<Text variant=\"h4\">Article title</Text>\n\t</LayoutHeader>\n\t<LayoutMain>\n\t\t<Text variant=\"paragraph\">\n\t\t\tSlots are optional, render only the regions you need.\n\t\t</Text>\n\t</LayoutMain>\n</FlexibleLayout>;",
+          "template": [
+            "const HeaderMainOnly = () => <FlexibleLayout",
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n  sx={{\n  \t'& .flexible-layout-child-cell': {\n  \t\tborder: '1px solid #808080',\n  \t},\n  }}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "sx",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n>\n\t<LayoutHeader>\n\t\t<Text variant=\"h4\">Article title</Text>\n\t</LayoutHeader>\n\t<LayoutMain>\n\t\t<Text variant=\"paragraph\">\n\t\t\tSlots are optional, render only the regions you need.\n\t\t</Text>\n\t</LayoutMain>\n</FlexibleLayout>;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

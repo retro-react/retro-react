@@ -1,0 +1,96 @@
+{
+  "components": {
+    "layout-container": {
+      "id": "layout-container",
+      "path": "./src/components/container/__stories__/Container.stories.tsx",
+      "name": "Container",
+      "description": "The fundamental building block that centers your content horizontally.\nIt creates a simple `div` to wrap your content and align within a given viewport.\nSupports `sx` prop from Theme UI.",
+      "jsDocTags": {
+        "example": [
+          "<Container>\n  <!-- your content here -->\n</Container>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "Container",
+        "exportName": "Container",
+        "filePath": "src/components/container/index.tsx",
+        "props": {
+          "fluid": {
+            "name": "fluid",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "If `true`, apply `width: 100%`.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "ContainerProps",
+              "fileName": "src/components/container/Container.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContainerProps",
+                "fileName": "src/components/container/Container.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Sx prop",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ContainerProps",
+              "fileName": "src/components/container/Container.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ContainerProps",
+                "fileName": "src/components/container/Container.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "fluid": {
+          "name": "fluid",
+          "description": "If `true`, apply `width: 100%`.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Sx prop",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

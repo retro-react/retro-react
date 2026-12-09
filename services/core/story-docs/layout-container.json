@@ -1,0 +1,93 @@
+{
+  "components": {
+    "layout-container": {
+      "id": "layout-container",
+      "name": "Container",
+      "path": "./src/components/container/__stories__/Container.stories.tsx",
+      "import": "import { Container } from 'retro-react';",
+      "stories": {
+        "layout-container--default": {
+          "id": "layout-container--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Container fluid={false} sx={{ background: '#e5e5e5', p: 3 }}>\n    Centered content with max-width 1024px.\n  </Container>\n);",
+          "template": [
+            "const Default = () => (\n  <Container",
+            {
+              "kind": "attr",
+              "arg": "fluid",
+              "text": " fluid={false}",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": " sx={{ background: '#e5e5e5', p: 3 }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fluid",
+                "sx",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Centered content with max-width 1024px.",
+              "space": "\n    "
+            },
+            "\n  </Container>\n);"
+          ]
+        },
+        "layout-container--fluid": {
+          "id": "layout-container--fluid",
+          "name": "Fluid",
+          "snippet": "const Fluid = () => (\n  <Container fluid sx={{ background: '#e5e5e5', p: 3 }}>\n    Fluid container, spans the full available width.\n  </Container>\n);",
+          "template": [
+            "const Fluid = () => (\n  <Container",
+            {
+              "kind": "attr",
+              "arg": "fluid",
+              "text": " fluid",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": " sx={{ background: '#e5e5e5', p: 3 }}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "fluid",
+                "sx",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">",
+            {
+              "kind": "text",
+              "arg": "children",
+              "text": "\n    Fluid container, spans the full available width.",
+              "space": "\n    "
+            },
+            "\n  </Container>\n);"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

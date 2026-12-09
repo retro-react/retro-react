@@ -1,0 +1,145 @@
+{
+  "components": {
+    "components-pager": {
+      "id": "components-pager",
+      "name": "Pager",
+      "path": "./src/components/pager/__stories__/Pager.stories.tsx",
+      "import": "import { Pager } from 'retro-react';",
+      "stories": {
+        "components-pager--default": {
+          "id": "components-pager--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n  <Pager\n    variant=\"default\"\n    messages={['NEW MESSAGE', 'CALL HOME', 'MEETING @ 3PM', 'LOW BATTERY']}\n  />\n);",
+          "template": [
+            "const Default = () => (\n  <Pager",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"default\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "messages",
+              "text": "\n    messages={['NEW MESSAGE', 'CALL HOME', 'MEETING @ 3PM', 'LOW BATTERY']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "messages"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-pager--variants": {
+          "id": "components-pager--variants",
+          "name": "Variants",
+          "snippet": "const Variants = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'grid',\n\t\t\tgridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',\n\t\t\tgap: '2rem',\n\t\t}}\n\t>\n\t\t<Pager\n\t\t\tvariant=\"default\"\n\t\t\tmessages={['NEW MESSAGE', 'CALL HOME', 'MEETING TODAY']}\n\t\t/>\n\t\t<Pager\n\t\t\tvariant=\"terminal\"\n\t\t\tmessages={['SYSTEM READY', 'ACCESS GRANTED', 'PROCESSING...']}\n\t\t/>\n\t\t<Pager\n\t\t\tvariant=\"retro\"\n\t\t\tmessages={['WELCOME TO 1990', 'CHECK EMAIL', 'HAVE A NICE DAY']}\n\t\t/>\n\t\t<Pager\n\t\t\tvariant=\"amber\"\n\t\t\tmessages={['AMBER DISPLAY', 'CLASSIC LOOK', 'OLD SCHOOL']}\n\t\t/>\n\t</div>\n);",
+          "template": [
+            "const Variants = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'grid',\n\t\t\tgridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',\n\t\t\tgap: '2rem',\n\t\t}}\n\t>\n\t\t<Pager\n\t\t\tvariant=\"default\"\n\t\t\tmessages={['NEW MESSAGE', 'CALL HOME', 'MEETING TODAY']}\n\t\t/>\n\t\t<Pager\n\t\t\tvariant=\"terminal\"\n\t\t\tmessages={['SYSTEM READY', 'ACCESS GRANTED', 'PROCESSING...']}\n\t\t/>\n\t\t<Pager\n\t\t\tvariant=\"retro\"\n\t\t\tmessages={['WELCOME TO 1990', 'CHECK EMAIL', 'HAVE A NICE DAY']}\n\t\t/>\n\t\t<Pager\n\t\t\tvariant=\"amber\"\n\t\t\tmessages={['AMBER DISPLAY', 'CLASSIC LOOK', 'OLD SCHOOL']}\n\t\t/>\n\t</div>\n);"
+          ]
+        },
+        "components-pager--localized": {
+          "id": "components-pager--localized",
+          "name": "Localized",
+          "snippet": "const Localized = () => (\n  <Pager\n    variant=\"retro\"\n    messages={['NUEVO MENSAJE', 'LLAMAR A CASA', 'REUNIÓN @ 3PM']}\n    deviceLabel=\"RETROCOM-ES\"\n    prevLabel=\"◀ ANTERIOR\"\n    nextLabel=\"SIGUIENTE ▶\"\n    renderPageIndicator={(c, t) => `${c} de ${t}`}\n  />\n);",
+          "template": [
+            "const Localized = () => (\n  <Pager",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": "\n    variant=\"retro\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "messages",
+              "text": "\n    messages={['NUEVO MENSAJE', 'LLAMAR A CASA', 'REUNIÓN @ 3PM']}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "deviceLabel",
+              "text": "\n    deviceLabel=\"RETROCOM-ES\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "prevLabel",
+              "text": "\n    prevLabel=\"◀ ANTERIOR\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "nextLabel",
+              "text": "\n    nextLabel=\"SIGUIENTE ▶\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "renderPageIndicator",
+              "text": "\n    renderPageIndicator={(c, t) => `${c} de ${t}`}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "messages",
+                "deviceLabel",
+                "prevLabel",
+                "nextLabel",
+                "renderPageIndicator"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
+        "components-pager--empty": {
+          "id": "components-pager--empty",
+          "name": "Empty",
+          "snippet": "const Empty = () => <Pager variant=\"default\" messages={[]} />;",
+          "template": [
+            "const Empty = () => <Pager",
+            {
+              "kind": "attr",
+              "arg": "variant",
+              "text": " variant=\"default\"",
+              "space": " "
+            },
+            {
+              "kind": "attr",
+              "arg": "messages",
+              "text": " messages={[]}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "variant",
+                "messages"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ]
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}
