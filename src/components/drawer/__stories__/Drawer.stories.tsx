@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Button } from '../../../components/button';
 import { Text } from '../../../components/text/Text';
@@ -16,7 +16,8 @@ const meta: Meta<typeof Drawer> = {
 			description: 'Side of the viewport from which the drawer slides in.',
 		},
 		color: {
-			description: 'Color token used for the drawer background.',
+			description:
+				'Color token used for the drawer background. Leave it unset for the grey panel.',
 		},
 	},
 };
@@ -35,14 +36,13 @@ const DrawerDemo = (args: React.ComponentProps<typeof Drawer>) => {
 						display: 'flex',
 						flexDirection: 'column',
 						gap: 16,
-						padding: 24,
+						boxSizing: 'border-box',
+						padding: 16,
 						height: '100%',
 					}}
 				>
-					<Text variant="h4" color="white">
-						Settings
-					</Text>
-					<Text color="white">
+					<Text variant="h4">Settings</Text>
+					<Text>
 						Side content rendered in a portal. Press Escape or click outside to
 						dismiss.
 					</Text>
@@ -55,11 +55,11 @@ const DrawerDemo = (args: React.ComponentProps<typeof Drawer>) => {
 };
 
 export const Default: Story = {
-	args: { color: 'primary', direction: 'right' },
+	args: { direction: 'right' },
 	render: (args) => <DrawerDemo {...args} />,
 };
 
 export const LeftSide: Story = {
-	args: { color: 'primary', direction: 'left' },
+	args: { direction: 'left' },
 	render: (args) => <DrawerDemo {...args} />,
 };

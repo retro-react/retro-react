@@ -1,11 +1,23 @@
 import styled from '@emotion/styled';
 import { Flex } from 'theme-ui';
-import { pressed, sunken } from '../../constants/bevels';
-import { VGA_BLACK, WHITE } from '../../constants/colors';
+import { sunken } from '../../constants/bevels';
+import {
+	VGA_BLACK,
+	WHITE,
+	WIN31_BUTTON_FACE,
+	WIN31_BUTTON_SHADOW,
+} from '../../constants/colors';
+import { SYSTEM_FONT } from '../../constants/fonts';
+import { DITHER } from '../../constants/patterns';
+import { disabledText, focusVisible } from '../../constants/states';
 import getColorScheme from '../../utils/getColorScheme';
 import type { CheckboxColor } from './Checkbox';
 
-const encodeSvgColor = (color: string) => `%23${color.substring(1)}`;
+// The 7x7 pixel tick of a Windows 95 check box.
+const tick = (color: string) =>
+	`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7'%3E%3Cpath d='M7 0H6v1H5v1H4v1H3v1H2V3H1V2H0v3h1v1h1v1h1V6h1V5h1V4h1V3h1V0z' fill='${encodeURIComponent(
+		color,
+	)}'/%3E%3C/svg%3E")`;
 
 export const Checkbox = styled.input<{
 	$color: CheckboxColor;
@@ -14,12 +26,12 @@ export const Checkbox = styled.input<{
 	-moz-appearance: none;
 	appearance: none;
 	margin: 0;
-	outline: none;
 
 	position: relative;
+	flex-shrink: 0;
 	box-sizing: border-box;
-	height: 20px;
-	width: 20px;
+	height: 13px;
+	width: 13px;
 	cursor: pointer;
 	background-color: ${WHITE};
 	${sunken}
@@ -27,47 +39,50 @@ export const Checkbox = styled.input<{
 	&::before {
 		content: '';
 		position: absolute;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
-		width: 14px;
-		height: 14px;
+		top: 2px;
+		left: 2px;
+		width: 7px;
+		height: 7px;
 		opacity: 0;
+		/* The tick is black unless a colour other than the default is asked for. */
+		background-image: ${(props) =>
+			tick(
+				props.$color === 'primary'
+					? VGA_BLACK
+					: getColorScheme(props.$color, props.theme),
+			)};
 	}
 
 	&:checked::before {
 		opacity: 1;
-		background-image: url('data:image/svg+xml,%3Csvg xmlns="http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg" viewBox="0 0 16 16" fill="${(
-			props,
-		) =>
-			encodeSvgColor(
-				getColorScheme(props.$color, props.theme),
-			)}"%3E%3Cpath d="M6.61,11.72,3.35,8.47,2,9.82l4.61,4.61L18,3.06,16.65,1.71Z"/%3E%3C/svg%3E');
 	}
 
-	&:indeterminate::before {
-		opacity: 1;
-		background-image: url('data:image/svg+xml,%3Csvg xmlns="http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg" viewBox="0 0 16 16" fill="${(
-			props,
-		) =>
-			encodeSvgColor(
-				getColorScheme(props.$color, props.theme),
-			)}"%3E%3Cpath d="M2 8h12v2H2z"/%3E%3C/svg%3E');
+	/* Third state: a dithered box with a grey tick. */
+	&:indeterminate {
+		background-color: ${WIN31_BUTTON_FACE};
+		background-image: ${DITHER};
+
+		&::before {
+			opacity: 1;
+			background-image: ${tick(WIN31_BUTTON_SHADOW)};
+		}
 	}
 
 	&:active:not([disabled]) {
-		${pressed}
+		background-color: ${WIN31_BUTTON_FACE};
+		background-image: none;
 	}
 
-	&:focus-visible {
-		outline: 1px dotted ${(props) => getColorScheme(props.$color, props.theme)};
-		outline-offset: 2px;
-	}
+	${focusVisible(1)}
 
 	&:disabled {
 		cursor: not-allowed;
-		filter: grayscale(80%);
-		opacity: 0.6;
+		background-color: ${WIN31_BUTTON_FACE};
+		background-image: none;
+
+		&::before {
+			background-image: ${tick(WIN31_BUTTON_SHADOW)};
+		}
 	}
 `;
 
@@ -76,15 +91,31 @@ export const CheckboxWrapper = styled(Flex)`
 `;
 
 export const CheckboxLabel = styled.label<{
-	$color: CheckboxColor;
+	$disabled?: boolean;
 }>`
 	display: inline-flex;
 	align-items: center;
 	cursor: pointer;
-	gap: 8px;
+	gap: 6px;
+	font-family: ${SYSTEM_FONT};
+	font-size: 11px;
+	line-height: 13px;
 	color: ${VGA_BLACK};
+	${(props) => props.$disabled && disabledText}
+	${(props) => props.$disabled && 'cursor: not-allowed;'}
 
-	&:active ${Checkbox}:not([disabled]) {
-		${pressed}
+	&:active input:not([disabled]) {
+		background-color: ${WIN31_BUTTON_FACE};
+		background-image: none;
+	}
+
+	/* With a label, the focus rectangle goes around the text, as in Windows. */
+	input:focus-visible {
+		outline: none;
+	}
+
+	input:focus-visible + span {
+		outline: 1px dotted currentColor;
+		outline-offset: 1px;
 	}
 `;

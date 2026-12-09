@@ -13,7 +13,7 @@ export interface BoxProps extends React.HTMLAttributes<HTMLElement> {
 	 * - raised: 3D button-like appearance with raised borders
 	 * - sunken: Inset appearance like dialog content areas
 	 * - flat: Simple flat box with border
-	 * - panel: Classic Windows 95 panel styling with face color background
+	 * - panel: Windows 95 panel with the grey face color background
 	 *
 	 * @default 'panel'
 	 */
@@ -34,16 +34,14 @@ export interface BoxProps extends React.HTMLAttributes<HTMLElement> {
 }
 
 /**
- * Retro-themed boxes inspired by classic Windows 95/98 interface elements.
- *
- * Features four authentic variants:
- * - Raised: 3D button-like appearance with raised borders for interactive elements
- * - Sunken: Inset appearance like dialog content areas and text fields
- * - Flat: Simple flat box with border for minimal layouts
- * - Panel: Classic Windows face color background with subtle border for containers
+ * A container styled like a Windows 95/98 panel. It has four variants:
+ * - Raised: raised borders, like a button
+ * - Sunken: inset borders, like a text field or a dialog content area
+ * - Flat: a plain border
+ * - Panel: grey face color background with a thin border (default)
  *
  * @example
- * // Classic Windows panel container
+ * // Panel container
  * <Box variant="panel">Content area</Box>
  *
  * // Raised button-like box

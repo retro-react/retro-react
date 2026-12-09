@@ -7,10 +7,28 @@
 />
 
 <style>
+	/* The bitmap interface font from 98.css. The library names it first in
+	   its font stack and falls back to Tahoma when a page does not load it. */
+	@font-face {
+		font-family: 'Pixelated MS Sans Serif';
+		font-weight: 400;
+		src: url('https://unpkg.com/98.css@0.1.21/dist/ms_sans_serif.woff2')
+			format('woff2');
+	}
+	@font-face {
+		font-family: 'Pixelated MS Sans Serif';
+		font-weight: 700;
+		src: url('https://unpkg.com/98.css@0.1.21/dist/ms_sans_serif_bold.woff2')
+			format('woff2');
+	}
+	.retro-ui {
+		-webkit-font-smoothing: none;
+	}
+
 	/* === Story canvas (where components render) === */
 	body {
-		font-family: 'MS Sans Serif', 'Tahoma', 'Verdana', sans-serif;
-		font-size: 12px;
+		font-family: 'Pixelated MS Sans Serif', 'MS Sans Serif', Tahoma, Arial, sans-serif;
+		font-size: 11px;
 		color: #000;
 		background: #ffffff;
 	}

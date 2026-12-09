@@ -25,11 +25,10 @@ export interface WindowSize {
 
 export type WindowBounds = 'viewport' | 'parent' | false;
 
-export interface WindowProps
-	extends Omit<
-		React.HTMLAttributes<HTMLDivElement>,
-		'title' | 'onDragStart' | 'onDragEnd'
-	> {
+export interface WindowProps extends Omit<
+	React.HTMLAttributes<HTMLDivElement>,
+	'title' | 'onDragStart' | 'onDragEnd'
+> {
 	/**
 	 * The title shown in the title bar.
 	 */
@@ -113,9 +112,9 @@ export interface WindowProps
 	onClose?: () => void;
 	/**
 	 * Marks the window as the active one. The title bar darkens and z-index
-	 * drops when inactive.
+	 * drops when inactive. Pass it to control the active state.
 	 *
-	 * @default true
+	 * @default undefined
 	 */
 	active?: boolean;
 	/**
@@ -144,6 +143,11 @@ export interface WindowProps
 	 * Fires when a resize gesture ends.
 	 */
 	onResizeEnd?: (size: WindowSize) => void;
+	/**
+	 * Theme-ui styling properties
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
@@ -176,6 +180,17 @@ function clampPosition(
 	};
 }
 
+/**
+ * A Windows 95 style window with a title bar. It can be dragged by the title
+ * bar, resized from the bottom-right corner and closed with its close button
+ * or Escape. Position, size and active state each work controlled or
+ * uncontrolled.
+ *
+ * @example
+ * <Window title="Notepad" defaultPosition={{ x: 80, y: 60 }} onClose={close}>
+ * 	Window content
+ * </Window>
+ */
 export const Window = forwardRef<HTMLDivElement, WindowProps>(
 	(
 		{
@@ -206,6 +221,9 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 			onResizeStart,
 			onResizeEnd,
 			sx,
+			style,
+			onMouseDown,
+			onKeyDown,
 			...rest
 		},
 		ref,
@@ -260,15 +278,19 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 			onResizeEnd,
 		};
 
-		if (
-			process.env['NODE_ENV'] !== 'production' &&
-			isSizeControlled &&
-			!onSizeChange
-		) {
-			console.warn(
-				'[retro-react] Window: `size` is controlled but `onSizeChange` is missing. The resize handle will not update the window.',
-			);
-		}
+		const isMissingSizeHandler = isSizeControlled && !onSizeChange;
+		useEffect(() => {
+			// Guarded because browsers have no `process` unless a bundler
+			// substitutes it.
+			const isDev =
+				typeof process !== 'undefined' &&
+				process.env['NODE_ENV'] !== 'production';
+			if (isDev && isMissingSizeHandler) {
+				console.warn(
+					'[retro-react] Window: `size` is controlled but `onSizeChange` is missing. The resize handle will not update the window.',
+				);
+			}
+		}, [isMissingSizeHandler]);
 
 		const commitPosition = useCallback(
 			(next: WindowPosition) => {
@@ -299,6 +321,15 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 			}
 		}, [isActive, isActiveControlled, onActivate]);
 
+		// Dragging and resizing call preventDefault, which also stops the browser
+		// from focusing the window, so Escape would never reach it.
+		const focusWindow = () => {
+			const container = containerRef.current;
+			if (container && !container.contains(document.activeElement)) {
+				container.focus({ preventScroll: true });
+			}
+		};
+
 		const handleTitlePointerDown = (
 			event: React.PointerEvent<HTMLDivElement>,
 		) => {
@@ -307,6 +338,7 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 			if (target.closest('button, a, [data-no-drag]')) return;
 			event.preventDefault();
 			activate();
+			focusWindow();
 			(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
 			dragOriginRef.current = {
 				pointerId: event.pointerId,
@@ -346,7 +378,9 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 				commitPosition(o.latest);
 			}
 			dragOriginRef.current = null;
-			callbacksRef.current.onDragEnd?.(o.latest);
+			callbacksRef.current.onDragEnd?.(
+				clampPosition(o.latest, currentSize, containerRef.current, bounds),
+			);
 		};
 
 		const handleResizePointerDown = (
@@ -356,6 +390,7 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 			event.preventDefault();
 			event.stopPropagation();
 			activate();
+			focusWindow();
 			(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
 			const rect = containerRef.current.getBoundingClientRect();
 			const initial = { width: rect.width, height: rect.height };
@@ -426,6 +461,8 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 		}, []);
 
 		const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+			onKeyDown?.(event);
+			if (event.defaultPrevented) return;
 			if (event.key === 'Escape' && closable && onClose) {
 				event.stopPropagation();
 				onClose();
@@ -449,15 +486,23 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 				tabIndex={-1}
 				$active={isActive}
 				className={classNames('window-root', className, commonClassNames)}
+				{...rest}
 				style={{
 					left: currentPosition.x,
 					top: currentPosition.y,
-					width: currentSize?.width,
-					height: currentSize?.height,
+					...(currentSize && {
+						width: currentSize.width,
+						height: currentSize.height,
+					}),
+					...style,
 				}}
-				onMouseDown={activate}
+				onMouseDown={(event) => {
+					onMouseDown?.(event);
+					// Not skipped on preventDefault: content that prevents the
+					// default on mousedown to keep focus must still raise the window.
+					activate();
+				}}
 				onKeyDown={handleKeyDown}
-				{...rest}
 			>
 				<Sc.WindowTitleBar
 					$color={color}
@@ -485,9 +530,7 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 								}}
 								aria-label="Close window"
 								className="window-close-button"
-							>
-								×
-							</Sc.WindowButton>
+							/>
 						)}
 					</Sc.WindowControls>
 				</Sc.WindowTitleBar>

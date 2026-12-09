@@ -1,0 +1,156 @@
+import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { Tree } from '../Tree';
+
+const data = [
+	{
+		label: 'Documents',
+		children: [{ label: 'Resume.doc' }, { label: 'Letter.doc' }],
+	},
+	{ label: 'Readme.txt' },
+];
+
+const item = (name: string) =>
+	// eslint-disable-next-line testing-library/no-node-access
+	screen.getByText(name).closest('[role="treeitem"]') as HTMLElement;
+
+describe('Tree', () => {
+	it('makes the first node the tab stop before anything is focused', async () => {
+		render(<Tree data={data} />);
+		expect(item('Documents')).toHaveAttribute('tabindex', '0');
+		expect(item('Resume.doc')).toHaveAttribute('tabindex', '-1');
+		await userEvent.tab();
+		expect(item('Documents')).toHaveFocus();
+	});
+
+	it('navigates with the arrow keys from the default tab stop', async () => {
+		render(<Tree data={data} />);
+		await userEvent.tab();
+		await userEvent.keyboard('{ArrowDown}');
+		expect(item('Resume.doc')).toHaveFocus();
+		expect(item('Resume.doc')).toHaveAttribute('tabindex', '0');
+		expect(item('Documents')).toHaveAttribute('tabindex', '-1');
+	});
+
+	it('moves focus to the ancestor when its subtree collapses', async () => {
+		render(<Tree data={data} />);
+		await userEvent.click(screen.getByText('Letter.doc'));
+		expect(item('Letter.doc')).toHaveFocus();
+
+		await userEvent.click(screen.getByText('−'));
+		expect(item('Documents')).toHaveAttribute('aria-expanded', 'false');
+		expect(item('Documents')).toHaveFocus();
+		expect(item('Documents')).toHaveAttribute('tabindex', '0');
+	});
+
+	it('groups child nodes and applies the documented node class', () => {
+		render(<Tree data={data} />);
+		const group = screen.getByRole('group');
+		expect(group).toContainElement(item('Resume.doc'));
+		expect(item('Documents')).toHaveClass('tree-node');
+		expect(item('Resume.doc')).toHaveClass('tree-node');
+	});
+
+	it('still handles keys when the consumer passes onKeyDown', async () => {
+		const onKeyDown = vi.fn();
+		render(<Tree data={data} onKeyDown={onKeyDown} />);
+		await userEvent.tab();
+		await userEvent.keyboard('{ArrowDown}');
+		expect(onKeyDown).toHaveBeenCalled();
+		expect(item('Resume.doc')).toHaveFocus();
+	});
+});
+
+describe('Tree keyboard and ARIA', () => {
+	it('names each node by its own label only', () => {
+		render(<Tree data={data} />);
+		expect(
+			screen.getByRole('treeitem', { name: 'Documents' }),
+		).toBeInTheDocument();
+		expect(screen.getAllByRole('treeitem')).toHaveLength(4);
+	});
+
+	it('moves to the first and last visible node with Home and End', async () => {
+		render(<Tree data={data} />);
+		await userEvent.tab();
+		await userEvent.keyboard('{End}');
+		expect(item('Readme.txt')).toHaveFocus();
+		await userEvent.keyboard('{Home}');
+		expect(item('Documents')).toHaveFocus();
+	});
+
+	it('collapses and expands with Left and Right and reports it', async () => {
+		const onNodeToggle = vi.fn();
+		render(<Tree data={data} onNodeToggle={onNodeToggle} />);
+		await userEvent.tab();
+		await userEvent.keyboard('{ArrowLeft}');
+		expect(item('Documents')).toHaveAttribute('aria-expanded', 'false');
+		expect(onNodeToggle).toHaveBeenLastCalledWith('Documents', false);
+
+		await userEvent.keyboard('{ArrowRight}');
+		expect(item('Documents')).toHaveAttribute('aria-expanded', 'true');
+		expect(onNodeToggle).toHaveBeenLastCalledWith('Documents', true);
+
+		// Right on an open node goes to its first child, Left goes back up.
+		await userEvent.keyboard('{ArrowRight}');
+		expect(item('Resume.doc')).toHaveFocus();
+		await userEvent.keyboard('{ArrowLeft}');
+		expect(item('Documents')).toHaveFocus();
+	});
+
+	it('selects the focused node with Enter and Space', async () => {
+		const onNodeSelect = vi.fn();
+		render(<Tree data={data} onNodeSelect={onNodeSelect} />);
+		await userEvent.tab();
+		await userEvent.keyboard('{ArrowDown}{Enter}');
+		expect(onNodeSelect).toHaveBeenLastCalledWith('Resume.doc');
+		await userEvent.keyboard('{ArrowDown} ');
+		expect(onNodeSelect).toHaveBeenLastCalledWith('Letter.doc');
+		expect(onNodeSelect).toHaveBeenCalledTimes(2);
+	});
+
+	it('selects on click and marks the selected node', async () => {
+		const onNodeSelect = vi.fn();
+		render(
+			<Tree
+				data={data}
+				selectedNode="Readme.txt"
+				onNodeSelect={onNodeSelect}
+			/>,
+		);
+		expect(item('Readme.txt')).toHaveAttribute('aria-selected', 'true');
+		expect(item('Documents')).toHaveAttribute('aria-selected', 'false');
+		await userEvent.click(screen.getByText('Resume.doc'));
+		expect(onNodeSelect).toHaveBeenCalledWith('Resume.doc');
+	});
+
+	it('starts collapsed with defaultCollapsed unless a node says otherwise', () => {
+		render(
+			<Tree
+				defaultCollapsed
+				data={[
+					{ label: 'Closed', children: [{ label: 'a' }] },
+					{ label: 'Open', collapsed: false, children: [{ label: 'b' }] },
+				]}
+			/>,
+		);
+		expect(item('Closed')).toHaveAttribute('aria-expanded', 'false');
+		expect(item('Open')).toHaveAttribute('aria-expanded', 'true');
+	});
+
+	it('leaves expansion to the consumer when expandedNodes is set', async () => {
+		const onNodeToggle = vi.fn();
+		render(<Tree data={data} expandedNodes={[]} onNodeToggle={onNodeToggle} />);
+		expect(item('Documents')).toHaveAttribute('aria-expanded', 'false');
+		await userEvent.click(screen.getByText('+'));
+		expect(onNodeToggle).toHaveBeenCalledWith('Documents', true);
+		expect(item('Documents')).toHaveAttribute('aria-expanded', 'false');
+	});
+
+	it('skips its own key handling when the consumer prevents the event', async () => {
+		render(<Tree data={data} onKeyDown={(event) => event.preventDefault()} />);
+		await userEvent.tab();
+		await userEvent.keyboard('{ArrowDown}');
+		expect(item('Documents')).toHaveFocus();
+	});
+});

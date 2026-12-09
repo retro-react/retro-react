@@ -1,5 +1,11 @@
+/** @jsxImportSource theme-ui */
 import React, { forwardRef } from 'react';
+import { ThemeUICSSObject } from 'theme-ui';
+import commonClassNames from '../../constants/commonClassNames';
+import { classNames } from '../../utils/classNames';
 import * as Sc from './CRT.styled';
+
+export type CRTPhosphor = 'green' | 'amber' | 'white' | 'blue';
 
 export interface CRTProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
@@ -11,7 +17,7 @@ export interface CRTProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * CRT monitor color scheme
 	 * @default 'green'
 	 */
-	phosphor?: 'green' | 'amber' | 'white' | 'blue';
+	phosphor?: CRTPhosphor;
 
 	/**
 	 * Enable scanline effect
@@ -36,11 +42,15 @@ export interface CRTProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * @default 0.5
 	 */
 	glowIntensity?: number;
+	/**
+	 * Theme UI style object applied to the root element.
+	 */
+	sx?: ThemeUICSSObject;
 }
 
 /**
- * CRT component provides an authentic retro CRT monitor experience
- * with phosphor glow, scanlines, and curvature effects.
+ * Wraps its children in a CRT monitor effect with phosphor glow, scanlines
+ * and screen curvature.
  */
 export const CRT = forwardRef<HTMLDivElement, CRTProps>(
 	(
@@ -51,6 +61,8 @@ export const CRT = forwardRef<HTMLDivElement, CRTProps>(
 			curvature = true,
 			flicker = false,
 			glowIntensity = 0.5,
+			className,
+			sx,
 			...props
 		},
 		ref,
@@ -58,18 +70,18 @@ export const CRT = forwardRef<HTMLDivElement, CRTProps>(
 		return (
 			<Sc.CRTContainer
 				ref={ref}
-				$phosphor={phosphor}
-				$scanlines={scanlines}
-				$curvature={curvature}
 				$flicker={flicker}
-				$glowIntensity={glowIntensity}
+				sx={sx}
+				className={classNames('crt-root', className, commonClassNames)}
 				{...props}
 			>
 				<Sc.CRTScreen $curvature={curvature}>
 					<Sc.CRTContent $phosphor={phosphor} $glowIntensity={glowIntensity}>
 						{children}
 					</Sc.CRTContent>
-					{scanlines && <Sc.ScanlineOverlay />}
+					{scanlines && (
+						<Sc.ScanlineOverlay className="crt-scanlines" aria-hidden="true" />
+					)}
 				</Sc.CRTScreen>
 			</Sc.CRTContainer>
 		);

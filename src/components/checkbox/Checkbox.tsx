@@ -1,9 +1,8 @@
 /** @jsxImportSource theme-ui */
-import { forwardRef, useCallback, useEffect, useRef } from 'react';
+import { forwardRef, useCallback, useEffect, useId, useRef } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
-import { uniqueId } from '../../utils/uniqueId';
 import * as Sc from './Checkbox.styled';
 
 export type CheckboxColor =
@@ -15,16 +14,17 @@ export type CheckboxColor =
 	| 'greyscale'
 	| 'greyscale-dark';
 
-export interface CheckboxProps
-	extends React.InputHTMLAttributes<HTMLInputElement> {
+export interface CheckboxProps extends React.InputHTMLAttributes<HTMLInputElement> {
 	/**
-	 * The color of the Checkbox.
+	 * The color of the tick. The default draws the black Windows 95 tick. Any
+	 * other value tints it.
 	 *
 	 * @default 'primary'
 	 */
 	color?: CheckboxColor;
 	/**
-	 * The content of the Checkbox.
+	 * The label next to the Checkbox. With a label, `className` goes to the
+	 * wrapper around the input and the label. Without one it goes to the input.
 	 *
 	 * @default undefined
 	 */
@@ -34,6 +34,11 @@ export interface CheckboxProps
 	 * @default false
 	 */
 	indeterminate?: boolean;
+	/**
+	 * Theme-ui styling properties, applied to the native input.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
@@ -50,7 +55,6 @@ export const Checkbox = forwardRef(
 		{
 			id,
 			className,
-			onClick,
 			color = 'primary',
 			sx,
 			label,
@@ -59,7 +63,8 @@ export const Checkbox = forwardRef(
 		}: CheckboxProps,
 		ref: React.Ref<HTMLInputElement>,
 	) => {
-		id = id ?? uniqueId('retro-checkbox-');
+		const generatedId = useId();
+		id = id ?? generatedId;
 		const localRef = useRef<HTMLInputElement | null>(null);
 
 		const setRefs = useCallback(
@@ -85,8 +90,11 @@ export const Checkbox = forwardRef(
 			<Sc.Checkbox
 				id={id}
 				type="checkbox"
-				className={label ? undefined : classNames(commonClassNames, className)}
-				onClick={onClick}
+				className={
+					label
+						? undefined
+						: classNames('checkbox-root', className, commonClassNames)
+				}
 				$color={color}
 				sx={sx}
 				ref={setRefs}
@@ -101,11 +109,11 @@ export const Checkbox = forwardRef(
 				>
 					<Sc.CheckboxLabel
 						htmlFor={id}
-						$color={color}
+						$disabled={rest.disabled}
 						className={commonClassNames}
 					>
 						{checkbox}
-						{label}
+						<span>{label}</span>
 					</Sc.CheckboxLabel>
 				</Sc.CheckboxWrapper>
 			);

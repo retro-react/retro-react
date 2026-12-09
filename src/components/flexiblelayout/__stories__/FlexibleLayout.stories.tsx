@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Text } from '../../text';
 import {
 	FlexibleLayout,
@@ -22,9 +22,7 @@ type Story = StoryObj<typeof FlexibleLayout>;
 
 const cellStyles = {
 	'& .flexible-layout-child-cell': {
-		border: '1px solid #888',
-		backgroundColor: '#f3f3f3',
-		padding: 2,
+		border: '1px solid #808080',
 	},
 };
 

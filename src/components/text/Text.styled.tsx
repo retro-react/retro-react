@@ -2,14 +2,18 @@ import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { CSSProperties } from 'react';
 import { RAINBOW_GRADIENT } from '../../constants/colors';
-import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
-import getColorScheme from '../../utils/getColorScheme';
+import { SYSTEM_FONT } from '../../constants/fonts';
+import { reducedMotion } from '../../constants/states';
+import { systemColor } from '../../constants/systemColors';
 import { terminalBlink } from '../../utils/retroEffects';
-import {
-	fontSizeForBreakpoint,
-	fontSizeForVariant,
-} from './responsiveVariants';
+import { fontSizeForVariant } from './responsiveVariants';
 import { TextVariant } from './Text';
+
+// Named colors that would not read as text on a light surface.
+const TEXT_COLORS: Record<string, string> = {
+	warn: '#808000',
+	greyscale: '#808080',
+};
 
 export const Text = styled.div<{
 	$align: CSSProperties['textAlign'];
@@ -19,8 +23,6 @@ export const Text = styled.div<{
 	$variant: TextVariant;
 }>`
 	font-family: ${SYSTEM_FONT};
-	font-size: ${FONT_SIZES.NORMAL};
-	font-weight: 400;
 
 	text-align: ${(props) => props.$align};
 	margin: 0;
@@ -30,16 +32,16 @@ export const Text = styled.div<{
 		props.$blink
 			? css`
 					animation: ${terminalBlink} 1s linear infinite;
-			  `
+					${reducedMotion}
+				`
 			: ''}
 
 	${(props) =>
 		props.$bevel
 			? `
-				/* Authentic retro bevel effect - more chunky and obvious */
-				text-shadow: 
-					1px 1px 0px rgba(255, 255, 255, 0.8), 
-					2px 2px 0px rgba(0, 0, 0, 0.3);
+				text-shadow:
+					1px 1px 0 #ffffff,
+					2px 2px 0 #808080;
 				font-weight: bold;
 			`
 			: ''}
@@ -48,17 +50,19 @@ export const Text = styled.div<{
 		return css`
 			font-size: ${fontSizeForVariant(props.$variant)};
 			font-weight: ${props.$variant.startsWith('h') ? '700' : '400'};
-			${fontSizeForBreakpoint()}
 		`;
 	}}
 	
-	color: ${(props) => getColorScheme(props.$color, props.theme)};
+	color: ${(props) =>
+		props.theme?.colors?.[props.$color] ??
+		TEXT_COLORS[props.$color] ??
+		systemColor(props.$color, props.theme)};
 	${(props) =>
 		props.$color === 'rainbow'
 			? css`
 					background: linear-gradient(to right, ${RAINBOW_GRADIENT.join(',')});
 					-webkit-background-clip: text;
 					-webkit-text-fill-color: transparent;
-			  `
+				`
 			: ''}
 `;

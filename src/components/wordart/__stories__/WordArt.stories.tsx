@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { WordArt } from '../index';
 
 const meta: Meta<typeof WordArt> = {
@@ -8,7 +8,7 @@ const meta: Meta<typeof WordArt> = {
 		docs: {
 			description: {
 				component:
-					'Decorative text component inspired by classic 90s desktop publishing WordArt. Combine a color variant with an art style to get bevels, shadows, rainbows, arches and more.',
+					'Decorative text in the style of 90s desktop publishing WordArt. Combine a color variant with an art style to get bevels, shadows, rainbows or arches.',
 			},
 		},
 	},
@@ -139,4 +139,12 @@ export const Sizes: Story = {
 			<WordArt size="xlarge">XLARGE</WordArt>
 		</div>
 	),
+};
+
+export const Rotated: Story = {
+	args: {
+		children: 'TILTED',
+		artStyle: 'shadowed',
+		rotation: -8,
+	},
 };

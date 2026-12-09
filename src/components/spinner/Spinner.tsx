@@ -10,7 +10,7 @@ export type SpinnerSize = 'small' | 'medium' | 'large';
 
 export interface SpinnerProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
-	 * The variant of the spinner - authentic WIN31 loading styles.
+	 * The variant of the spinner. `bar` is an alias of `bars`.
 	 *
 	 * @default 'hourglass'
 	 */
@@ -21,12 +21,18 @@ export interface SpinnerProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * @default 'medium'
 	 */
 	size?: SpinnerSize;
+	/**
+	 * Theme UI style object. Applied after the component's own styles.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * Authentic Windows 3.1 style spinner components for loading states.
- * Features classic loading indicators reminiscent of early Windows applications.
+ * A Windows 95 style loading indicator. The default variant is an hourglass.
+ * It is a `status` region labelled "Loading". Pass `aria-label` to change
+ * the label.
  *
  * @example
  * <Spinner variant="hourglass" size="medium" />
@@ -42,25 +48,25 @@ export const Spinner = forwardRef<HTMLDivElement, SpinnerProps>(
 				ref={ref}
 				id={id}
 				className={classNames('spinner-root', className, commonClassNames)}
-				{...rest}
 				sx={sx}
 				role="status"
 				aria-label="Loading"
+				{...rest}
 			>
 				{variant === 'hourglass' && <Sc.HourglassSpinner $size={size} />}
 				{variant === 'dots' && (
 					<Sc.DotsSpinner $size={size}>
-						<Sc.Dot />
-						<Sc.Dot />
-						<Sc.Dot />
+						<Sc.Dot $size={size} />
+						<Sc.Dot $size={size} />
+						<Sc.Dot $size={size} />
 					</Sc.DotsSpinner>
 				)}
 				{(variant === 'bars' || variant === 'bar') && (
 					<Sc.BarsSpinner $size={size}>
-						<Sc.Bar />
-						<Sc.Bar />
-						<Sc.Bar />
-						<Sc.Bar />
+						<Sc.Bar $size={size} />
+						<Sc.Bar $size={size} />
+						<Sc.Bar $size={size} />
+						<Sc.Bar $size={size} />
 					</Sc.BarsSpinner>
 				)}
 				{variant === 'rotating' && <Sc.RotatingSpinner $size={size} />}

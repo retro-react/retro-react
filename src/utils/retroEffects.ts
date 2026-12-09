@@ -1,27 +1,32 @@
-import { css, keyframes } from '@emotion/react';
+import {
+	css,
+	keyframes,
+	type Keyframes,
+	type SerializedStyles,
+} from '@emotion/react';
 import { CRT_GREEN, CRT_SCAN_LINE, VGA_BLACK } from '../constants/colors';
 
 // CRT Scanline effect
-export const scanlines = keyframes`
+export const scanlines: Keyframes = keyframes`
   0% { transform: translateY(-100%); }
   100% { transform: translateY(100vh); }
 `;
 
 // CRT Flicker effect
-export const crtFlicker = keyframes`
+export const crtFlicker: Keyframes = keyframes`
   0%, 98% { opacity: 1; }
   99% { opacity: 0.98; filter: brightness(0.95); }
   100% { opacity: 1; filter: brightness(1); }
 `;
 
 // Terminal cursor blink
-export const terminalBlink = keyframes`
+export const terminalBlink: Keyframes = keyframes`
   0%, 50% { opacity: 1; }
   51%, 100% { opacity: 0; }
 `;
 
 // Retro glow effect
-export const retroGlow = keyframes`
+export const retroGlow: Keyframes = keyframes`
   0%, 100% { 
     text-shadow: 
       0 0 5px currentColor,
@@ -37,7 +42,7 @@ export const retroGlow = keyframes`
 `;
 
 // Screen interference/static
-export const interference = keyframes`
+export const interference: Keyframes = keyframes`
   0% { filter: hue-rotate(0deg) saturate(1); }
   20% { filter: hue-rotate(5deg) saturate(1.1); }
   40% { filter: hue-rotate(-2deg) saturate(0.9); }
@@ -47,7 +52,7 @@ export const interference = keyframes`
 `;
 
 // CRT Monitor effect mixin
-export const crtEffect = css`
+export const crtEffect: SerializedStyles = css`
 	position: relative;
 	background: ${VGA_BLACK};
 
@@ -87,11 +92,17 @@ export const crtEffect = css`
 `;
 
 // Terminal glow effect
-export const terminalGlow = css`
+export const terminalGlow: SerializedStyles = css`
 	color: ${CRT_GREEN};
-	text-shadow: 0 0 5px ${CRT_GREEN}, 0 0 10px ${CRT_GREEN},
+	text-shadow:
+		0 0 5px ${CRT_GREEN},
+		0 0 10px ${CRT_GREEN},
 		0 0 15px ${CRT_GREEN};
 	animation: ${retroGlow} 2s ease-in-out infinite alternate;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
 `;
 
 // Retro border styles (authentic 90s GUI)
@@ -155,7 +166,7 @@ export const ditherPattern = (
 };
 
 // Pixelated/chunky effect
-export const pixelated = css`
+export const pixelated: SerializedStyles = css`
 	image-rendering: -moz-crisp-edges;
 	image-rendering: -webkit-crisp-edges;
 	image-rendering: pixelated;
@@ -163,12 +174,12 @@ export const pixelated = css`
 `;
 
 // VGA-style color limitation
-export const vgaColorLimit = css`
+export const vgaColorLimit: SerializedStyles = css`
 	filter: contrast(1.2) saturate(1.3) brightness(0.9);
 `;
 
 // Authentic retro button press effect
-export const retroButtonPress = css`
+export const retroButtonPress: SerializedStyles = css`
 	&:active {
 		border-color: #808080 #ffffff #ffffff #808080;
 		transform: translate(1px, 1px);
@@ -177,12 +188,16 @@ export const retroButtonPress = css`
 `;
 
 // Screen flicker for dramatic effect
-export const screenFlicker = css`
+export const screenFlicker: SerializedStyles = css`
 	animation: ${crtFlicker} 0.15s infinite linear;
+
+	@media (prefers-reduced-motion: reduce) {
+		animation: none;
+	}
 `;
 
 // Matrix-style text effect
-export const matrixText = css`
+export const matrixText: SerializedStyles = css`
 	color: ${CRT_GREEN};
 	background: ${VGA_BLACK};
 	text-shadow: 0 0 10px ${CRT_GREEN};

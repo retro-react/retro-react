@@ -1,22 +1,25 @@
 /** @jsxImportSource theme-ui */
 import { forwardRef, useEffect, useRef, useState } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
+import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
 import {
 	ColorGradients,
 	getColorGradientOptions,
 } from '../../utils/getColorGradients';
+import { usePrefersReducedMotion } from '../../utils/usePrefersReducedMotion';
 import { TrailingStar } from './trails';
 
-interface MouseTrailProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface MouseTrailProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
-	 * The size of each particle
+	 * The base size of each particle in pixels. Particles vary between half
+	 * and one and a half times this size.
 	 *
 	 * @default 5
 	 */
 	particleSize?: number;
 	/**
-	 * The color of each particle
+	 * The named palette the particle colors are picked from.
 	 *
 	 * @default 'rainbow'
 	 */
@@ -28,6 +31,9 @@ interface MouseTrailProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * @default { x: 0, y: 0 }
 	 */
 	offset?: { x: number; y: number };
+	/**
+	 * Theme UI style object applied to the root element.
+	 */
 	sx?: ThemeUICSSObject;
 }
 
@@ -45,6 +51,8 @@ interface Star {
  *
  * `IMPORTANT:` Make sure to set the parent container to `position: relative`.
  *
+ * The trail is decorative: it ignores pointer events, is hidden from assistive
+ * technology and draws nothing with `prefers-reduced-motion`.
  */
 export const MouseTrail = forwardRef<HTMLDivElement, MouseTrailProps>(
 	(
@@ -54,6 +62,7 @@ export const MouseTrail = forwardRef<HTMLDivElement, MouseTrailProps>(
 			particleSize = 5,
 			particleColor = 'rainbow',
 			offset = { x: 0, y: 0 },
+			style,
 			sx,
 			...rest
 		},
@@ -63,6 +72,10 @@ export const MouseTrail = forwardRef<HTMLDivElement, MouseTrailProps>(
 		const offsetX = offset.x;
 		const containerRef = useRef<HTMLDivElement | null>(null);
 		const [stars, setStars] = useState<Star[]>([]);
+		// Source of truth for the animation loop, so timers are never scheduled
+		// from inside a state updater.
+		const starsRef = useRef<Star[]>([]);
+		const prefersReducedMotion = usePrefersReducedMotion();
 		const position = useRef({ x: 0, y: 0 });
 		const visibleTime = 1500;
 		const particleCount = 50;
@@ -87,12 +100,18 @@ export const MouseTrail = forwardRef<HTMLDivElement, MouseTrailProps>(
 		};
 
 		useEffect(() => {
+			if (prefersReducedMotion) return;
+
 			const hideTimeouts = new Set<ReturnType<typeof setTimeout>>();
 			let lastMoveTime = 0;
 			let lastCreate = 0;
 			let lastUpdate = 0;
-			let hasVisibleStars = false;
 			let rafId: number | null = null;
+
+			const commit = (next: Star[]) => {
+				starsRef.current = next;
+				setStars(next);
+			};
 
 			const handleMouseMove = (event: MouseEvent) => {
 				const containerRect = containerRef.current?.getBoundingClientRect();
@@ -112,16 +131,10 @@ export const MouseTrail = forwardRef<HTMLDivElement, MouseTrailProps>(
 				const randomTime = Math.floor(Math.random() * visibleTime) + 1000;
 				const timeoutId = setTimeout(() => {
 					hideTimeouts.delete(timeoutId);
-					setStars((prev) =>
-						prev.map((star, i) => {
-							if (i === index) {
-								return {
-									...star,
-									visible: false,
-								};
-							}
-							return star;
-						}),
+					commit(
+						starsRef.current.map((star, i) =>
+							i === index ? { ...star, visible: false } : star,
+						),
 					);
 				}, randomTime);
 				hideTimeouts.add(timeoutId);
@@ -133,48 +146,32 @@ export const MouseTrail = forwardRef<HTMLDivElement, MouseTrailProps>(
 				const size =
 					Math.floor(Math.random() * particleSize) + particleSize / 2;
 
-				setStars((prev) => {
-					const index = getStarIndex(prev);
-					if (index !== -1) {
-						const next = prev.slice();
-						next[index] = {
-							x: position.current.x - size / 2 + offsetX,
-							y: position.current.y - size / 2 + offsetY,
-							size,
-							color: randomColor,
-							visible: true,
-						};
-						hideStar(index);
-						return next;
-					} else if (prev.length < particleCount) {
-						const newStars = [
-							...prev,
-							{
-								x: position.current.x - size / 2 + offsetX,
-								y: position.current.y - size / 2 + offsetY,
-								size,
-								color: randomColor,
-								visible: true,
-							},
-						];
-						hideStar(newStars.length - 1);
-						return newStars;
-					}
-					return prev;
-				});
+				const freeIndex = getStarIndex(starsRef.current);
+				const index = freeIndex !== -1 ? freeIndex : starsRef.current.length;
+				if (index >= particleCount) return;
+
+				const next = starsRef.current.slice();
+				next[index] = {
+					x: position.current.x - size / 2 + offsetX,
+					y: position.current.y - size / 2 + offsetY,
+					size,
+					color: randomColor,
+					visible: true,
+				};
+				commit(next);
+				hideStar(index);
 			};
 
 			const updateStars = () => {
 				const shouldResize = Math.random() > 0.5;
-				setStars((prev) => {
-					hasVisibleStars = prev.some((star) => star.visible);
-					return prev.map((star) => ({
+				commit(
+					starsRef.current.map((star) => ({
 						...star,
 						y: star.y + 1 + Math.random() * 3,
 						x: star.x + (Math.random() - 0.5) * 2,
 						size: shouldResize ? Math.max(0, star.size - 0.1) : star.size,
-					}));
-				});
+					})),
+				);
 			};
 
 			const tick = () => {
@@ -190,7 +187,7 @@ export const MouseTrail = forwardRef<HTMLDivElement, MouseTrailProps>(
 					updateStars();
 				}
 
-				if (recentlyMoved || hasVisibleStars) {
+				if (recentlyMoved || starsRef.current.some((star) => star.visible)) {
 					rafId = requestAnimationFrame(tick);
 				} else {
 					rafId = null;
@@ -206,15 +203,19 @@ export const MouseTrail = forwardRef<HTMLDivElement, MouseTrailProps>(
 				}
 				hideTimeouts.forEach((timeoutId) => clearTimeout(timeoutId));
 				hideTimeouts.clear();
+				// Their hide timers are gone, so drop the stars with them.
+				starsRef.current = [];
+				setStars([]);
 			};
-		}, [particleColor, particleSize, offsetX, offsetY]);
+		}, [particleColor, particleSize, offsetX, offsetY, prefersReducedMotion]);
 
 		return (
 			<div
 				id={id}
 				sx={sx}
-				className={classNames('mouse-trail-root', className)}
+				className={classNames('mouse-trail-root', className, commonClassNames)}
 				ref={setRefs}
+				aria-hidden="true"
 				style={{
 					position: 'absolute',
 					top: 0,
@@ -224,10 +225,11 @@ export const MouseTrail = forwardRef<HTMLDivElement, MouseTrailProps>(
 					overflow: 'hidden',
 					pointerEvents: 'none',
 					zIndex: 9999,
+					...style,
 				}}
 				{...rest}
 			>
-				{stars.map((star, index) => (
+				{(prefersReducedMotion ? [] : stars).map((star, index) => (
 					<TrailingStar
 						key={`retro-mouse-trail-star-${index}`}
 						$top={star.y}

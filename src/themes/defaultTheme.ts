@@ -14,9 +14,9 @@ import {
 	WIN31_BUTTON_SHADOW,
 } from '../constants/colors';
 
-export default {
+const defaultTheme = {
 	colors: {
-		primary: PRIMARY, // VGA Cyan
+		primary: PRIMARY, // Windows navy
 		secondary: SECONDARY, // VGA Magenta
 		success: SUCCESS, // CRT Green
 		error: ERROR, // VGA Red
@@ -45,3 +45,8 @@ export default {
 		foreground: CRT_GREEN,
 	},
 };
+
+/** The shape of `defaultTheme`, for typing a custom theme. */
+export type RetroTheme = typeof defaultTheme;
+
+export default defaultTheme;

@@ -15,35 +15,41 @@ export interface MarqueeProps extends React.HTMLAttributes<HTMLDivElement> {
 	 */
 	size?: MarqueeSize;
 	/**
-	 * The hex color of the Marquee.
+	 * The text color of the Marquee. Accepts any CSS color.
 	 *
 	 * @default '#000000'
 	 */
 	color?: string;
 	/**
-	 * The speed of the Marquee.
+	 * The duration of one full scroll as a CSS time value. A lower value
+	 * scrolls faster.
 	 *
 	 * @default '10s'
 	 */
 	speed?: string;
 	/**
-	 * Amount of space between the two Marquee elements.
+	 * Space between the two copies of the content, as a CSS length.
 	 *
 	 * @default '1rem'
 	 */
 	gap?: string;
 	/**
-	 * If true, the Marquee will pause on hover.
+	 * If true, the Marquee pauses while it is hovered or holds keyboard focus.
 	 *
 	 * @default false
 	 */
 	pauseOnHover?: boolean;
+	/**
+	 * Theme UI style object applied to the root element.
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * Marquees are used to display scrolling text.
- * Used as a fun way to display information.
+ * Scrolls its children horizontally in a loop. The content is rendered twice
+ * so the loop has no gap, and the second copy is hidden from assistive
+ * technology. With `prefers-reduced-motion` the text stays still and the
+ * marquee scrolls by hand instead.
  *
  * @example
  * <Marquee size="large" color="#ffffff" speed="10s">
@@ -87,7 +93,7 @@ export const Marquee = forwardRef<HTMLDivElement, MarqueeProps>(
 						$gap={gap}
 						$size={size}
 						$color={color}
-						className="marquee-content"
+						className="marquee-content marquee-content-clone"
 						aria-hidden="true"
 					>
 						{children}

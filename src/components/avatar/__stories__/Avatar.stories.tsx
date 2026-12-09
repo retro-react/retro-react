@@ -1,4 +1,4 @@
-import { ComponentMeta, StoryFn } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-vite';
 import { Badge } from '../../../components/badge';
 import { Group } from '../../../components/group';
 import { Avatar } from '../index';
@@ -44,7 +44,7 @@ export default {
 			description: 'Fallback initials shown when no image is available.',
 		},
 	},
-} as ComponentMeta<typeof Avatar>;
+} as Meta<typeof Avatar>;
 
 const Template: StoryFn<typeof Avatar> = (args) => <Avatar {...args} />;
 
@@ -53,7 +53,7 @@ Default.args = {
 	children: 'AB',
 	color: 'primary',
 	size: 'medium',
-	variant: 'circle',
+	variant: 'square',
 	src: 'https://i.pravatar.cc/300',
 };
 
@@ -62,7 +62,7 @@ Initials.args = {
 	children: 'AB',
 	color: 'primary',
 	size: 'medium',
-	variant: 'circle',
+	variant: 'square',
 };
 
 export const Sizes: StoryFn<typeof Avatar> = () => (
@@ -90,4 +90,25 @@ export const WithBadge: StoryFn<typeof Avatar> = () => (
 	<Badge badgeContent={5} color="secondary">
 		<Avatar color="primary">AB</Avatar>
 	</Badge>
+);
+
+export const Colors: StoryFn<typeof Avatar> = () => (
+	<Group>
+		<Avatar color="primary">PR</Avatar>
+		<Avatar color="secondary">SE</Avatar>
+		<Avatar color="success">SU</Avatar>
+		<Avatar color="error">ER</Avatar>
+		<Avatar color="warn">WA</Avatar>
+		<Avatar color="greyscale">GR</Avatar>
+		<Avatar color="greyscale-dark">GD</Avatar>
+	</Group>
+);
+
+export const Square: StoryFn<typeof Avatar> = () => (
+	<Group>
+		<Avatar variant="square">SQ</Avatar>
+		<Avatar variant="square" rounded>
+			RO
+		</Avatar>
+	</Group>
 );

@@ -1,11 +1,5 @@
 /** @jsxImportSource theme-ui */
-import {
-	Children,
-	cloneElement,
-	forwardRef,
-	isValidElement,
-	ReactElement,
-} from 'react';
+import { Children, forwardRef, isValidElement } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
@@ -55,6 +49,11 @@ export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
 	 * @default false
 	 */
 	showZero?: boolean;
+	/**
+	 * Theme UI style object. Applied after the component's own styles.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
@@ -81,12 +80,14 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(
 
 		if (children) {
 			children = Children.map(children, (child) => {
-				if (isValidElement(child)) {
+				if (isValidElement<{ sx?: unknown }>(child)) {
 					const childSx = (child.props.sx ?? {}) as Record<string, unknown>;
-					const hasMargin = childSx['margin'] !== undefined;
-					return cloneElement(child as ReactElement, {
-						sx: hasMargin ? childSx : { ...childSx, margin: 1 },
-					});
+					if (childSx['margin'] !== undefined) return child;
+					// Spacing goes on a wrapper: an injected `sx` prop would
+					// leak onto DOM children as an attribute.
+					return (
+						<span sx={{ display: 'inline-flex', margin: 1 }}>{child}</span>
+					);
 				}
 				return child;
 			});

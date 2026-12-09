@@ -6,15 +6,22 @@ import {
 	useId,
 	useRef,
 	useState,
+	version,
 } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
 import * as Sc from './Tabs.styled';
 
+// React 19 moved `ref` into props and warns when `element.ref` is read.
+const getElementRef = (element: React.ReactElement<any>) =>
+	(parseInt(version, 10) >= 19
+		? element.props.ref
+		: (element as unknown as { ref?: React.Ref<unknown> }).ref) as
+		React.Ref<HTMLButtonElement> | undefined;
+
 export type TabsChildren =
-	| React.ReactElement<TabProps>
-	| React.ReactElement<TabContentProps>;
+	React.ReactElement<TabProps> | React.ReactElement<TabContentProps>;
 
 export interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
@@ -37,10 +44,14 @@ export interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
 	onTabChange?: (label: string) => void;
 	/**
 	 * The content of the tabs (only Tab and TabContent components).
-	 *
-	 * @default []
 	 */
 	children: TabsChildren | TabsChildren[];
+	/**
+	 * Theme-ui styling properties
+	 *
+	 * @default undefined
+	 */
+	sx?: ThemeUICSSObject;
 }
 
 /**
@@ -50,7 +61,8 @@ export interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
  *
  * The order of the `Tab` and `TabContent` components doesn't matter.
  *
- * Use arrow keys to navigate between tabs.
+ * Left and Right move between tabs and wrap around, Home and End jump to
+ * the first and last tab. The tab that takes focus becomes the active one.
  *
  * @example
  * <Tabs>
@@ -81,15 +93,15 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
 		},
 		ref,
 	) => {
-		const childArray = Children.toArray(children) as React.ReactElement[];
+		const childArray = Children.toArray(children) as React.ReactElement<any>[];
 
 		const tabs = childArray.filter(
 			(child) => child && child.type === Tab,
-		) as React.ReactElement[];
+		) as React.ReactElement<any>[];
 
 		const tabContents = childArray.filter(
 			(child) => child && child.type === TabContent,
-		) as React.ReactElement[];
+		) as React.ReactElement<any>[];
 
 		const firstTabLabel = tabs[0]?.props.label as string | undefined;
 		const isControlled = controlledActiveTabLabel !== undefined;
@@ -107,22 +119,40 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
 			onTabChange?.(label);
 		};
 
+		// A label that matches no tab would leave the tab list without a tab
+		// stop, so the first tab takes it.
+		const tabStopLabel = tabs.some((tab) => tab.props.label === activeTabLabel)
+			? activeTabLabel
+			: firstTabLabel;
+
 		const tabsRef = useRef<(HTMLButtonElement | null)[]>([]);
 		const tabId = useId();
 
 		const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+			rest.onKeyDown?.(e);
+			if (e.defaultPrevented) return;
 			const target = e.target as HTMLElement;
 			if (!target?.getAttribute('data-tab-id')) return;
 
-			const currentIndex = tabsRef.current.findIndex(
-				(tab) => tab && tab.getAttribute('data-tab-id') === activeTabLabel,
-			);
+			// Counted from the focused tab. A controlled parent may keep another
+			// tab active.
+			const currentIndex = tabsRef.current.indexOf(target as HTMLButtonElement);
+			if (currentIndex < 0) return;
 
-			if (e.key === 'ArrowRight') {
+			if (e.key === 'Home' || e.key === 'End') {
+				const edgeTab =
+					tabsRef.current[e.key === 'Home' ? 0 : tabsRef.current.length - 1];
+				if (edgeTab) {
+					e.preventDefault();
+					setActiveTabLabel(edgeTab.getAttribute('data-tab-id') || '');
+					edgeTab.focus();
+				}
+			} else if (e.key === 'ArrowRight') {
 				const nextIndex = (currentIndex + 1) % tabsRef.current.length;
 				const nextTab = tabsRef.current[nextIndex];
 
 				if (nextTab) {
+					e.preventDefault();
 					setActiveTabLabel(nextTab.getAttribute('data-tab-id') || '');
 					nextTab.focus();
 				}
@@ -131,6 +161,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
 					(currentIndex - 1 + tabsRef.current.length) % tabsRef.current.length;
 				const prevTab = tabsRef.current[prevIndex];
 				if (prevTab) {
+					e.preventDefault();
 					setActiveTabLabel(prevTab.getAttribute('data-tab-id') || '');
 					prevTab.focus();
 				}
@@ -142,21 +173,29 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
 		const tabPanelId = (label: string) =>
 			`${tabId}-panel-${encodeURIComponent(label)}`;
 
-		const enhancedTabs = tabs.map((tab, index) =>
-			cloneElement(tab, {
+		tabsRef.current.length = tabs.length;
+
+		const enhancedTabs = tabs.map((tab, index) => {
+			const tabRef = getElementRef(tab);
+			return cloneElement(tab, {
 				ref: (el: HTMLButtonElement | null) => {
 					tabsRef.current[index] = el;
+					if (typeof tabRef === 'function') {
+						tabRef(el);
+					} else if (tabRef) {
+						(tabRef as React.MutableRefObject<typeof el>).current = el;
+					}
 				},
 				key: `${tabId}-tab-${index}`,
 				id: tabButtonId(tab.props.label),
 				$isActive: tab.props.label === activeTabLabel,
 				setActiveTabLabel,
-				tabIndex: tab.props.label === activeTabLabel ? 0 : -1,
+				tabIndex: tab.props.label === tabStopLabel ? 0 : -1,
 				'data-tab-id': tab.props.label,
 				'aria-controls': tabPanelId(tab.props.label),
 				'aria-selected': tab.props.label === activeTabLabel,
-			}),
-		);
+			});
+		});
 
 		const activeTabContent = tabContents.find(
 			(tabContent) => tabContent.props.label === activeTabLabel,
@@ -166,13 +205,17 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
 			<Sc.TabsWrapper
 				ref={ref}
 				id={id}
-				onKeyDown={handleKeyDown}
 				className={classNames('tabs-root', className, commonClassNames)}
-				role="tablist"
-				aria-orientation="horizontal"
 				{...rest}
+				onKeyDown={handleKeyDown}
 			>
-				<Sc.TabList className="tabs-header">{enhancedTabs}</Sc.TabList>
+				<Sc.TabList
+					className="tabs-header"
+					role="tablist"
+					aria-orientation="horizontal"
+				>
+					{enhancedTabs}
+				</Sc.TabList>
 				{activeTabContent &&
 					activeTabLabel &&
 					cloneElement(activeTabContent, {
@@ -196,15 +239,21 @@ export interface TabProps extends React.HTMLAttributes<HTMLButtonElement> {
 	 */
 	$isActive?: boolean;
 	/**
-	 * The onClick handler of the tab.
+	 * The onClick handler of the tab. It runs before the tab is activated.
+	 * Call `event.preventDefault()` to keep the current tab.
 	 *
 	 * @default undefined
 	 */
-	onClick?: () => void;
+	onClick?: (event: React.MouseEvent<HTMLButtonElement>) => void;
 	/**
 	 * @internal Used to set the active tab label.
 	 */
 	setActiveTabLabel?: (label: string) => void;
+	/**
+	 * Theme-ui styling properties
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
@@ -216,6 +265,7 @@ export const Tab = forwardRef<HTMLButtonElement, TabProps>(
 	(
 		{
 			sx,
+			className,
 			label,
 			children,
 			$isActive = false,
@@ -225,14 +275,10 @@ export const Tab = forwardRef<HTMLButtonElement, TabProps>(
 		},
 		ref,
 	) => {
-		const handleClick = () => {
-			if (onClick) {
-				onClick();
-			}
-
-			if (setActiveTabLabel) {
-				setActiveTabLabel(label);
-			}
+		const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+			onClick?.(event);
+			if (event.defaultPrevented) return;
+			setActiveTabLabel?.(label);
 		};
 
 		return (
@@ -243,7 +289,11 @@ export const Tab = forwardRef<HTMLButtonElement, TabProps>(
 				data-tab-id={label}
 				aria-label={typeof children === 'string' ? undefined : label}
 				onClick={handleClick}
-				className={classNames('tab-root', $isActive ? 'tab-active' : '')}
+				className={classNames(
+					'tab-root',
+					$isActive ? 'tab-active' : '',
+					className,
+				)}
 				role="tab"
 				type="button"
 				{...rest}
@@ -265,6 +315,11 @@ export interface TabContentProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * The label of the `TabContent` component. Has to match the label of the corresponding Tab.
 	 */
 	label: string;
+	/**
+	 * Theme-ui styling properties
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
@@ -274,15 +329,22 @@ export interface TabContentProps extends React.HTMLAttributes<HTMLDivElement> {
  *
  * The `label` prop has to match the label of the corresponding `Tab` component.
  */
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
 export const TabContent: React.FC<TabContentProps> = ({
-	label: _label, // consumed by parent <Tabs> to match TabContent → Tab
+	// consumed by parent <Tabs> to match TabContent → Tab; kept off the DOM
+
+	label: _label,
 	children,
 	sx,
+	className,
 	...rest
 }) => {
 	return (
-		<Sc.TabContent sx={sx} {...rest} className="tab-content" role="tabpanel">
+		<Sc.TabContent
+			sx={sx}
+			{...rest}
+			className={classNames('tab-content', className)}
+			role="tabpanel"
+		>
 			{children}
 		</Sc.TabContent>
 	);

@@ -5,8 +5,10 @@ import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
 import * as Sc from './Slider.styled';
 
-export interface SliderProps
-	extends Omit<React.HTMLAttributes<HTMLInputElement>, 'onChange'> {
+export interface SliderProps extends Omit<
+	React.InputHTMLAttributes<HTMLInputElement>,
+	'onChange' | 'value' | 'defaultValue' | 'min' | 'max' | 'step' | 'type'
+> {
 	/**
 	 * The value of the Slider. When provided, the Slider is controlled.
 	 *
@@ -69,14 +71,26 @@ export interface SliderProps
 	 * @default undefined
 	 */
 	marks?: Record<number, string>;
+	/**
+	 * Theme-ui styling properties, applied to the native input.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
+// Older engines and jsdom may not know :focus-visible; treat focus as visible there.
+const isFocusVisible = (element: Element) => {
+	try {
+		return element.matches(':focus-visible');
+	} catch {
+		return true;
+	}
+};
+
 /**
- * Retro-styled slider for range value selection with authentic Windows 95/98 aesthetics.
- *
- * Features classic 3D beveled track and thumb with optional tooltip and tick marks.
- * Designed for fluid, responsive interaction while maintaining pixel-perfect retro styling.
+ * A Windows 95/98 style range slider with a beveled track and thumb.
+ * Tick marks, labelled marks and a value tooltip are optional.
  *
  * @example
  * // Basic volume slider
@@ -109,6 +123,12 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
 			marks,
 			onChange,
 			disabled = false,
+			onMouseDown,
+			onMouseMove,
+			onMouseEnter,
+			onMouseLeave,
+			onFocus,
+			onBlur,
 			...rest
 		},
 		ref,
@@ -117,6 +137,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
 		const [internalValue, setInternalValue] = useState(defaultValue);
 		const [isDragging, setIsDragging] = useState(false);
 		const [isHovering, setIsHovering] = useState(false);
+		const [isKeyboardFocused, setIsKeyboardFocused] = useState(false);
 		const [tooltipPosition, setTooltipPosition] = useState(0);
 		const sliderRef = useRef<HTMLInputElement | null>(null);
 		const setRefs = (node: HTMLInputElement | null) => {
@@ -128,13 +149,22 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
 
 		const currentValue = value ?? internalValue;
 
-		const updateTooltipPosition = (currentValue: number) => {
-			const percentage = ((currentValue - min) / (max - min)) * 100;
+		const toPercent = (target: number) =>
+			max === min ? 0 : ((target - min) / (max - min)) * 100;
+
+		// The tooltip stays inside the track, 5% from either end.
+		const placeTooltip = (percentage: number) =>
 			setTooltipPosition(Math.max(5, Math.min(95, percentage)));
+
+		const placeTooltipAtPointer = (clientX: number) => {
+			if (!sliderRef.current) return;
+			const rect = sliderRef.current.getBoundingClientRect();
+			placeTooltip(((clientX - rect.left) / rect.width) * 100);
 		};
 
 		useEffect(() => {
-			const percentage = ((currentValue - min) / (max - min)) * 100;
+			const percentage =
+				max === min ? 0 : ((currentValue - min) / (max - min)) * 100;
 			setTooltipPosition(Math.max(5, Math.min(95, percentage)));
 		}, [currentValue, min, max]);
 
@@ -143,37 +173,45 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
 			if (!isControlled) {
 				setInternalValue(newValue);
 			}
-			updateTooltipPosition(newValue);
+			placeTooltip(toPercent(newValue));
 			onChange?.(newValue);
 		};
 
-		const handleMouseDown = (event: React.MouseEvent) => {
-			if (!disabled) {
+		const handleMouseDown = (event: React.MouseEvent<HTMLInputElement>) => {
+			onMouseDown?.(event);
+			if (!disabled && !event.defaultPrevented) {
 				setIsDragging(true);
-				if (sliderRef.current) {
-					const rect = sliderRef.current.getBoundingClientRect();
-					const percentage = ((event.clientX - rect.left) / rect.width) * 100;
-					setTooltipPosition(Math.max(5, Math.min(95, percentage)));
-				}
+				placeTooltipAtPointer(event.clientX);
 			}
 		};
 
-		const handleMouseMove = (event: React.MouseEvent) => {
-			if (isDragging && sliderRef.current) {
-				const rect = sliderRef.current.getBoundingClientRect();
-				const percentage = ((event.clientX - rect.left) / rect.width) * 100;
-				setTooltipPosition(Math.max(5, Math.min(95, percentage)));
-			}
+		const handleMouseMove = (event: React.MouseEvent<HTMLInputElement>) => {
+			onMouseMove?.(event);
+			if (isDragging && !event.defaultPrevented)
+				placeTooltipAtPointer(event.clientX);
 		};
 
-		const handleMouseEnter = () => {
-			if (!disabled) {
+		const handleMouseEnter = (event: React.MouseEvent<HTMLInputElement>) => {
+			onMouseEnter?.(event);
+			if (!disabled && !event.defaultPrevented) {
 				setIsHovering(true);
 			}
 		};
 
-		const handleMouseLeave = () => {
+		const handleMouseLeave = (event: React.MouseEvent<HTMLInputElement>) => {
+			onMouseLeave?.(event);
 			setIsHovering(false);
+		};
+
+		const handleFocus = (event: React.FocusEvent<HTMLInputElement>) => {
+			onFocus?.(event);
+			if (event.defaultPrevented) return;
+			setIsKeyboardFocused(isFocusVisible(event.target));
+		};
+
+		const handleBlur = (event: React.FocusEvent<HTMLInputElement>) => {
+			onBlur?.(event);
+			setIsKeyboardFocused(false);
 		};
 
 		useEffect(() => {
@@ -206,11 +244,14 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
 				? Array.from({ length: tickCount }, (_, i) => min + i * step)
 				: [];
 
-		const shouldShowTooltip = showTooltip && (isDragging || isHovering);
+		const shouldShowTooltip =
+			showTooltip && (isDragging || isHovering || isKeyboardFocused);
 
 		return (
 			<Sc.SliderWrapper
 				className={classNames('slider-root', className, commonClassNames)}
+				$hasTicks={showTicks && tickMarks.length > 0}
+				$hasMarks={!!marks}
 			>
 				{shouldShowTooltip && (
 					<Sc.Tooltip $leftPosition={tooltipPosition}>
@@ -221,21 +262,15 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
 				{showTicks && tickMarks.length > 0 && (
 					<Sc.TickContainer>
 						{tickMarks.map((tick) => (
-							<Sc.Tick
-								key={tick}
-								$position={((tick - min) / (max - min)) * 100}
-							/>
+							<Sc.Tick key={tick} $position={toPercent(tick)} />
 						))}
 					</Sc.TickContainer>
 				)}
 
 				{marks && (
-					<Sc.MarksContainer>
+					<Sc.MarksContainer $disabled={disabled}>
 						{Object.entries(marks).map(([value, label]) => (
-							<Sc.Mark
-								key={value}
-								$position={((Number(value) - min) / (max - min)) * 100}
-							>
+							<Sc.Mark key={value} $position={toPercent(Number(value))}>
 								{label}
 							</Sc.Mark>
 						))}
@@ -245,8 +280,11 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
 				<Sc.Slider
 					ref={setRefs}
 					id={id}
-					sx={sx}
 					className="slider-input"
+					sx={sx}
+					// Screen readers hear the mark's label instead of the bare number.
+					aria-valuetext={marks?.[currentValue]}
+					{...rest}
 					type="range"
 					min={min}
 					max={max}
@@ -257,8 +295,9 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
 					onMouseMove={handleMouseMove}
 					onMouseEnter={handleMouseEnter}
 					onMouseLeave={handleMouseLeave}
+					onFocus={handleFocus}
+					onBlur={handleBlur}
 					disabled={disabled}
-					{...rest}
 				/>
 			</Sc.SliderWrapper>
 		);

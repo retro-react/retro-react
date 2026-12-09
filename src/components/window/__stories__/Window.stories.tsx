@@ -1,6 +1,7 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Button } from '../../button';
+import { NotepadIcon } from '../../taskbar/__stories__/icons';
 import { Text } from '../../text';
 import { Window } from '../index';
 
@@ -153,7 +154,7 @@ export const Controlled: Story = {
 export const WithIcon: Story = {
 	args: {
 		title: 'README.txt',
-		icon: '📄',
+		icon: <NotepadIcon size={16} />,
 		defaultPosition: { x: 80, y: 60 },
 		defaultSize: { width: 360, height: 220 },
 		resizable: true,

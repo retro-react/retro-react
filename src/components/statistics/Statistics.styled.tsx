@@ -1,10 +1,10 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
-import { darken } from 'polished';
-import { pressed, raised } from '../../constants/bevels';
-import { VGA_BLACK, WHITE, WIN31_BUTTON_FACE } from '../../constants/colors';
+import { pressed, raised, raisedButton } from '../../constants/bevels';
+import { VGA_BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { SPACING } from '../../constants/spacing';
+import { focusVisible } from '../../constants/states';
 import { StatisticsSize, StatisticsVariant } from './Statistics';
 
 export const StatisticsWrapper = styled.div<{
@@ -36,8 +36,8 @@ export const StatisticsWrapper = styled.div<{
 				$size === 'small'
 					? SPACING.LG
 					: $size === 'medium'
-					? SPACING.XL
-					: SPACING.XXXL
+						? SPACING.XL
+						: SPACING.XXXL
 			};
 			`}
 
@@ -52,16 +52,11 @@ export const StatisticsWrapper = styled.div<{
 	${({ $isClickable }) =>
 		$isClickable &&
 		css`
-			cursor: pointer;
-			transition: background-color 80ms linear;
-
-			&:hover {
-				background-color: ${darken(0.05, WIN31_BUTTON_FACE)};
-			}
+			${raisedButton}
+			${focusVisible()}
 
 			&:active {
 				${pressed}
-				background-color: ${darken(0.1, WIN31_BUTTON_FACE)};
 			}
 		`};
 `;
@@ -120,7 +115,6 @@ export const StatNumber = styled.span<{
 	vertical-align: middle;
 	text-align: center;
 	color: ${VGA_BLACK};
-	text-shadow: 1px 1px 0px ${WHITE};
 `;
 
 export const StatSuffix = styled.span<{
@@ -132,7 +126,6 @@ export const StatSuffix = styled.span<{
 	margin-left: ${SPACING.XXS};
 	font-weight: normal;
 	color: ${VGA_BLACK};
-	text-shadow: 1px 1px 0px ${WHITE};
 `;
 
 export const StatPrefix = styled.span<{
@@ -144,7 +137,6 @@ export const StatPrefix = styled.span<{
 	margin-right: ${SPACING.XXS};
 	font-weight: normal;
 	color: ${VGA_BLACK};
-	text-shadow: 1px 1px 0px ${WHITE};
 `;
 
 export const StatLabel = styled.span<{
@@ -155,16 +147,13 @@ export const StatLabel = styled.span<{
 		$size === 'small'
 			? FONT_SIZES.NORMAL
 			: $size === 'medium'
-			? FONT_SIZES.MEDIUM
-			: '18px'};
+				? FONT_SIZES.NORMAL
+				: FONT_SIZES.MEDIUM};
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
 	color: ${VGA_BLACK};
-	text-shadow: 1px 1px 0px ${WHITE};
 	font-weight: normal;
-	text-transform: uppercase;
-	letter-spacing: 0.5px;
 	max-width: 100%;
 	display: inline-block;
 	vertical-align: middle;

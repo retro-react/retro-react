@@ -1,46 +1,37 @@
 import styled from '@emotion/styled';
+import { raisedButton, sunken } from '../../constants/bevels';
 import {
 	VGA_BLACK,
-	VGA_WHITE,
+	WHITE,
 	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_HIGHLIGHT,
 	WIN31_BUTTON_SHADOW,
 } from '../../constants/colors';
-import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
+import { SYSTEM_FONT } from '../../constants/fonts';
 import getColorScheme, { ComponentColors } from '../../utils/getColorScheme';
 import { SwitchSize, SwitchVariant } from './Switch';
+
+// The thumb fills the track height inside its 2px sunken edge.
+const SIZES: Record<SwitchSize, { width: number; height: number }> = {
+	small: { width: 32, height: 16 },
+	medium: { width: 40, height: 20 },
+	large: { width: 48, height: 24 },
+};
 
 export const Switch = styled.label<{ $size: SwitchSize; $disabled: boolean }>`
 	position: relative;
 	display: inline-block;
+	flex-shrink: 0;
 	font-family: ${SYSTEM_FONT};
 	cursor: ${(props) => (props.$disabled ? 'not-allowed' : 'pointer')};
-
-	${({ $size }) => {
-		switch ($size) {
-			case 'small':
-				return `
-					width: 48px;
-					height: 20px;
-				`;
-			case 'medium':
-				return `
-					width: 60px;
-					height: 24px;
-				`;
-			case 'large':
-				return `
-					width: 72px;
-					height: 28px;
-				`;
-		}
-	}}
+	width: ${({ $size }) => SIZES[$size].width}px;
+	height: ${({ $size }) => SIZES[$size].height}px;
 `;
 
 export const SwitchInput = styled.input`
 	opacity: 0;
 	width: 0;
 	height: 0;
+	margin: 0;
 	position: absolute;
 `;
 
@@ -51,117 +42,46 @@ export const SwitchSlider = styled.span<{
 	$disabled: boolean;
 }>`
 	position: absolute;
+	box-sizing: border-box;
 	cursor: ${(props) => (props.$disabled ? 'not-allowed' : 'pointer')};
 	top: 0;
 	left: 0;
 	right: 0;
 	bottom: 0;
-	background: ${WIN31_BUTTON_FACE};
-	border: 2px solid;
-	border-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT}
-		${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW};
+	background: ${(props) => (props.$disabled ? WIN31_BUTTON_FACE : WHITE)};
+	${sunken}
 	border-radius: ${({ $variant }) => ($variant === 'rounded' ? '20px' : '0')};
-	box-shadow: inset 1px 1px 0 ${WIN31_BUTTON_SHADOW};
 	transition: none;
 
 	&:before {
 		position: absolute;
+		box-sizing: border-box;
 		content: '';
-		left: 2px;
-		top: 2px;
-		background: ${VGA_WHITE};
-		border: 1px solid;
-		border-color: ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW}
-			${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT};
+		left: 1px;
+		top: 1px;
+		width: ${({ $size }) => SIZES[$size].height - 4}px;
+		height: ${({ $size }) => SIZES[$size].height - 4}px;
+		background: ${WIN31_BUTTON_FACE};
+		${raisedButton}
 		border-radius: ${({ $variant }) => ($variant === 'rounded' ? '50%' : '0')};
 		transition: none;
-
-		${({ $size }) => {
-			switch ($size) {
-				case 'small':
-					return `
-						width: 12px;
-						height: 12px;
-					`;
-				case 'medium':
-					return `
-						width: 16px;
-						height: 16px;
-					`;
-				case 'large':
-					return `
-						width: 20px;
-						height: 20px;
-					`;
-			}
-		}}
 	}
 
 	input:checked + &:before {
-		${({ $size }) => {
-			switch ($size) {
-				case 'small':
-					return `transform: translateX(24px);`;
-				case 'medium':
-					return `transform: translateX(32px);`;
-				case 'large':
-					return `transform: translateX(40px);`;
-			}
-		}}
-		background: ${(props) =>
-			props.$color === 'greyscale'
-				? WIN31_BUTTON_SHADOW
-				: getColorScheme(props.$color, props.theme)};
-		border-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT}
-			${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW};
+		transform: translateX(
+			${({ $size }) => SIZES[$size].width - SIZES[$size].height}px
+		);
+	}
+
+	input:focus-visible + & {
+		outline: 1px dotted ${VGA_BLACK};
+		outline-offset: 1px;
 	}
 
 	input:checked + & {
 		background: ${(props) =>
-			props.$color === 'greyscale'
-				? WIN31_BUTTON_FACE
+			props.$disabled || props.$color === 'greyscale'
+				? WIN31_BUTTON_SHADOW
 				: getColorScheme(props.$color, props.theme)};
-		border-color: ${(props) =>
-				props.$color === 'greyscale'
-					? WIN31_BUTTON_SHADOW
-					: getColorScheme(props.$color, props.theme)}
-			${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_HIGHLIGHT}
-			${(props) =>
-				props.$color === 'greyscale'
-					? WIN31_BUTTON_SHADOW
-					: getColorScheme(props.$color, props.theme)};
 	}
-
-	${(props) =>
-		props.$disabled &&
-		`
-		background: ${WIN31_BUTTON_FACE};
-		border-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW};
-		
-		&:before {
-			background: ${WIN31_BUTTON_SHADOW};
-			border-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW};
-		}
-	`}
 `;
-
-export const SwitchLabel = styled.span<{
-	$size: SwitchSize;
-}>`
-	font-family: ${SYSTEM_FONT};
-	font-size: ${(props) => {
-		switch (props.$size) {
-			case 'small':
-				return FONT_SIZES.TINY;
-			case 'medium':
-				return FONT_SIZES.NORMAL;
-			case 'large':
-				return FONT_SIZES.MEDIUM;
-		}
-	}};
-	color: ${VGA_BLACK};
-	margin-left: 8px;
-	vertical-align: middle;
-`;
-
-export const SwitchText = SwitchLabel;

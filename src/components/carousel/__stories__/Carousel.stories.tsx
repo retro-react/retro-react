@@ -1,4 +1,5 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { Carousel } from '../index';
 
 const meta: Meta<typeof Carousel> = {
@@ -88,4 +89,22 @@ export const NoArrows: Story = {
 			</Carousel>
 		</div>
 	),
+};
+
+export const Controlled: Story = {
+	render: () => {
+		const [index, setIndex] = useState(0);
+		return (
+			<div style={{ maxWidth: 600 }}>
+				<p>Active slide: {index + 1}</p>
+				<div style={{ height: 300 }}>
+					<Carousel activeIndex={index} onChange={setIndex}>
+						<div style={slideStyle('#000080')}>Slide One</div>
+						<div style={slideStyle('#008080')}>Slide Two</div>
+						<div style={slideStyle('#800080')}>Slide Three</div>
+					</Carousel>
+				</div>
+			</div>
+		);
+	},
 };

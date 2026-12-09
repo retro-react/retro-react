@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CRT } from '../CRT';
 
 const meta: Meta<typeof CRT> = {
@@ -13,7 +13,7 @@ const meta: Meta<typeof CRT> = {
 		},
 		scanlines: {
 			control: { type: 'boolean' },
-			description: 'Overlay horizontal scanlines for authenticity.',
+			description: 'Overlay horizontal scanlines.',
 		},
 		curvature: {
 			control: { type: 'boolean' },
@@ -78,5 +78,21 @@ export const WithFlicker: Story = {
 		phosphor: 'blue',
 		flicker: true,
 		glowIntensity: 0.7,
+	},
+};
+
+export const Blue: Story = {
+	args: {
+		...Default.args,
+		phosphor: 'blue',
+	},
+};
+
+export const NoScreenEffects: Story = {
+	args: {
+		...Default.args,
+		scanlines: false,
+		curvature: false,
+		glowIntensity: 0,
 	},
 };

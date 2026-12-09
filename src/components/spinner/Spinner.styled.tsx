@@ -3,6 +3,7 @@ import styled from '@emotion/styled';
 import { raised } from '../../constants/bevels';
 import { VGA_BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { SYSTEM_FONT } from '../../constants/fonts';
+import { reducedMotion } from '../../constants/states';
 import { SpinnerSize } from './Spinner';
 
 // Authentic WIN31 spinning animation - simple rotation
@@ -30,10 +31,10 @@ const dotPulse = keyframes`
 // Bar height animation for classic bar loading
 const barHeight = keyframes`
 	0%, 100% {
-		height: 4px;
+		height: var(--spinner-bar-min);
 	}
 	50% {
-		height: 12px;
+		height: var(--spinner-bar-max);
 	}
 `;
 
@@ -50,7 +51,7 @@ const spinnerSize = {
 	large: '32px',
 };
 
-// Classic hourglass spinner like Windows 3.1 wait cursor
+// Classic hourglass spinner like Windows 95 wait cursor
 export const HourglassSpinner = styled.div<{ $size: SpinnerSize }>`
 	width: ${({ $size }) => spinnerSize[$size]};
 	height: ${({ $size }) => spinnerSize[$size]};
@@ -70,6 +71,7 @@ export const HourglassSpinner = styled.div<{ $size: SpinnerSize }>`
 		color: ${VGA_BLACK};
 		line-height: 1;
 		animation: ${spin} 1.5s linear infinite;
+		${reducedMotion}
 	}
 `;
 
@@ -81,12 +83,19 @@ export const DotsSpinner = styled.div<{ $size: SpinnerSize }>`
 		$size === 'small' ? '2px' : $size === 'medium' ? '4px' : '6px'};
 `;
 
-export const Dot = styled.div`
-	width: 4px;
-	height: 4px;
+const dotSize = {
+	small: '3px',
+	medium: '4px',
+	large: '6px',
+};
+
+export const Dot = styled.div<{ $size: SpinnerSize }>`
+	width: ${({ $size }) => dotSize[$size]};
+	height: ${({ $size }) => dotSize[$size]};
 	background: ${VGA_BLACK};
 	border-radius: 0; /* Square dots for authentic feel */
 	animation: ${dotPulse} 1s ease-in-out infinite;
+	${reducedMotion}
 
 	&:nth-of-type(1) {
 		animation-delay: 0s;
@@ -108,11 +117,20 @@ export const BarsSpinner = styled.div<{ $size: SpinnerSize }>`
 		$size === 'small' ? '12px' : $size === 'medium' ? '16px' : '20px'};
 `;
 
-export const Bar = styled.div`
-	width: 3px;
-	height: 4px;
+const barSize = {
+	small: { width: '2px', min: '3px', max: '9px' },
+	medium: { width: '3px', min: '4px', max: '12px' },
+	large: { width: '4px', min: '5px', max: '16px' },
+};
+
+export const Bar = styled.div<{ $size: SpinnerSize }>`
+	--spinner-bar-min: ${({ $size }) => barSize[$size].min};
+	--spinner-bar-max: ${({ $size }) => barSize[$size].max};
+	width: ${({ $size }) => barSize[$size].width};
+	height: var(--spinner-bar-min);
 	background: ${VGA_BLACK};
 	animation: ${barHeight} 1.2s ease-in-out infinite;
+	${reducedMotion}
 
 	&:nth-of-type(1) {
 		animation-delay: 0s;
@@ -138,6 +156,7 @@ export const RotatingSpinner = styled.div<{ $size: SpinnerSize }>`
 	${raised}
 
 	animation: ${spin} 1s linear infinite;
+	${reducedMotion}
 
 	/* Add a small dot in center for visual reference */
 	&::after {

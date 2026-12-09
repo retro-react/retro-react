@@ -1,5 +1,3 @@
-// Background.tsx
-
 /** @jsxImportSource theme-ui */
 import { CSSProperties, forwardRef } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
@@ -9,14 +7,15 @@ import * as Sc from './Background.styled';
 
 export interface BackgroundProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
-	 * The background color of the Background.
+	 * The background color of the Background. Accepts any CSS color.
 	 *
 	 * @default '#000000'
 	 */
-	color: CSSProperties['color'];
+	color?: CSSProperties['color'];
 
 	/**
-	 * The background image of the Background.
+	 * URL of the background image. The image stays fixed to the viewport while
+	 * the content scrolls.
 	 */
 	backgroundImage?: string;
 
@@ -36,12 +35,7 @@ export interface BackgroundProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * The background size property of the Background.
 	 */
 	backgroundSize?:
-		| 'auto'
-		| 'cover'
-		| 'contain'
-		| 'inherit'
-		| 'initial'
-		| 'unset';
+		'auto' | 'cover' | 'contain' | 'inherit' | 'initial' | 'unset';
 
 	/**
 	 * The background position property of the Background.
@@ -60,6 +54,9 @@ export interface BackgroundProps extends React.HTMLAttributes<HTMLDivElement> {
 		| 'initial'
 		| 'unset';
 
+	/**
+	 * Theme UI style object applied to the root element.
+	 */
 	sx?: ThemeUICSSObject;
 }
 
@@ -70,7 +67,7 @@ export interface BackgroundProps extends React.HTMLAttributes<HTMLDivElement> {
  * Background will take the full width and height of its parent.
  *
  * @example
- * <Background color="darkseagreen" backgroundImage="/images/background.jpg" backgroundRepeat="no-repeat" backgroundSize="cover" backgroundPosition="center">
+ * <Background color="darkseagreen" backgroundImage="/images/background.jpg" backgroundRepeat="no-repeat" backgroundSize="cover" backgroundPosition="center center">
  * 	<Container>
  * 		<Text>Hello World</Text>
  * 	</Container>

@@ -1,10 +1,17 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-vite';
 import React from 'react';
 import { PasswordInput } from '../PasswordInput';
 
 export default {
 	title: 'Forms/PasswordInput',
 	component: PasswordInput,
+	decorators: [
+		(Story) => (
+			<div style={{ background: '#c0c0c0', padding: 16 }}>
+				<Story />
+			</div>
+		),
+	],
 	argTypes: {
 		variant: {
 			control: { type: 'radio' },
@@ -24,22 +31,22 @@ export default {
 		placeholder: { control: { type: 'text' } },
 		children: { control: false },
 	},
-} as ComponentMeta<typeof PasswordInput>;
+} as Meta<typeof PasswordInput>;
 
-const Template: ComponentStory<typeof PasswordInput> = (args) => {
+const Template: StoryFn<typeof PasswordInput> = (args) => {
 	const [value, setValue] = React.useState('');
 	return <PasswordInput {...args} value={value} onPasswordChange={setValue} />;
 };
 
 export const Default = Template.bind({});
 Default.args = {
-	variant: 'filled',
+	variant: 'classic',
 	size: 'medium',
 	showToggle: true,
 	placeholder: 'Enter password...',
 };
 
-export const Variants: ComponentStory<typeof PasswordInput> = () => (
+export const Variants: StoryFn<typeof PasswordInput> = () => (
 	<div
 		style={{
 			display: 'flex',
@@ -48,14 +55,14 @@ export const Variants: ComponentStory<typeof PasswordInput> = () => (
 			maxWidth: 320,
 		}}
 	>
-		<PasswordInput variant="classic" placeholder="Classic (Win95 sunken)" />
-		<PasswordInput variant="filled" placeholder="Filled (raised 3D)" />
+		<PasswordInput variant="classic" placeholder="Classic (sunken white)" />
+		<PasswordInput variant="filled" placeholder="Filled (raised grey)" />
 		<PasswordInput variant="outlined" placeholder="Outlined (flat)" />
 		<PasswordInput variant="terminal" placeholder="terminal:// passphrase" />
 	</div>
 );
 
-export const Sizes: ComponentStory<typeof PasswordInput> = () => (
+export const Sizes: StoryFn<typeof PasswordInput> = () => (
 	<div
 		style={{
 			display: 'flex',
@@ -72,14 +79,14 @@ export const Sizes: ComponentStory<typeof PasswordInput> = () => (
 
 export const Disabled = Template.bind({});
 Disabled.args = {
-	variant: 'filled',
+	variant: 'classic',
 	disabled: true,
 	placeholder: 'Disabled',
 };
 
 export const WithoutToggle = Template.bind({});
 WithoutToggle.args = {
-	variant: 'filled',
+	variant: 'classic',
 	showToggle: false,
 	placeholder: 'No visibility toggle',
 };

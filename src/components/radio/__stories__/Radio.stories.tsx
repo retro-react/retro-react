@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Text } from '../../../components/text';
 import { Radio, RadioGroup } from '../index';
@@ -6,11 +6,18 @@ import { Radio, RadioGroup } from '../index';
 const meta: Meta<typeof RadioGroup> = {
 	title: 'Forms/RadioGroup',
 	component: RadioGroup,
+	decorators: [
+		(Story) => (
+			<div style={{ background: '#c0c0c0', padding: 16 }}>
+				<Story />
+			</div>
+		),
+	],
 	parameters: {
 		docs: {
 			description: {
 				component:
-					'Windows 3.1 style radio buttons for single-selection forms. Wrap `Radio` children inside a `RadioGroup` and share a `name`.',
+					'Windows 95 style radio buttons for single-selection forms. Wrap `Radio` children inside a `RadioGroup` and share a `name`.',
 			},
 		},
 	},
@@ -94,4 +101,33 @@ export const WithLongLabels: Story = {
 			</div>
 		);
 	},
+};
+
+export const Controlled: Story = {
+	render: () => {
+		const [value, setValue] = useState('tile');
+		return (
+			<div style={{ maxWidth: 320 }}>
+				<RadioGroup value={value} onChange={setValue} name="wallpaper">
+					<Radio label="Tile" value="tile" />
+					<Radio label="Center" value="center" />
+					<Radio label="Stretch" value="stretch" />
+				</RadioGroup>
+				<button type="button" onClick={() => setValue('tile')}>
+					Reset to Tile
+				</button>
+			</div>
+		);
+	},
+};
+
+export const DisabledOption: Story = {
+	args: { defaultValue: 'lpt1', name: 'port' },
+	render: (args) => (
+		<RadioGroup {...args}>
+			<Radio label="LPT1" value="lpt1" />
+			<Radio label="COM1" value="com1" />
+			<Radio label="COM2 (in use)" value="com2" disabled />
+		</RadioGroup>
+	),
 };

@@ -1,5 +1,5 @@
 /** @jsxImportSource theme-ui */
-import { forwardRef, useEffect, useState } from 'react';
+import { forwardRef, useState } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
@@ -14,16 +14,18 @@ export interface PagerProps extends React.HTMLAttributes<HTMLDivElement> {
 	messages: string[];
 
 	/**
-	 * Callback function when the pager button is pressed.
+	 * Called with the index of the newly shown message after the PREV or NEXT
+	 * button is pressed.
 	 */
 	onButtonPress?: (currentIndex: number) => void;
 
 	/**
 	 * The visual variant of the Pager.
-	 * - default: Classic gray retro pager
-	 * - terminal: Green terminal-style display
-	 * - retro: Classic blue retro styling
-	 * - amber: Amber monochrome display
+	 * The case is always grey. The variant sets the screen colours.
+	 * - default: Dark green screen with green text
+	 * - terminal: Near-black screen with bright green text
+	 * - retro: Navy screen with blue text
+	 * - amber: Brown screen with amber text
 	 *
 	 * @default 'default'
 	 */
@@ -58,11 +60,15 @@ export interface PagerProps extends React.HTMLAttributes<HTMLDivElement> {
 	 */
 	renderPageIndicator?: (current: number, total: number) => React.ReactNode;
 
+	/**
+	 * Theme UI style object applied to the root element.
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * Authentic retro Pager (Beeper) component reminiscent of 80s/90s communication devices.
+ * A pager (beeper) display that cycles through a list of messages with
+ * PREV/NEXT buttons.
  *
  * @example
  * <Pager
@@ -96,27 +102,25 @@ export const Pager = forwardRef<HTMLDivElement, PagerProps>(
 		},
 		ref,
 	) => {
-		const [currentIndex, setCurrentIndex] = useState(0);
+		const [index, setIndex] = useState(0);
 
 		const isEmpty = messages.length === 0;
-
-		useEffect(() => {
-			if (!isEmpty && currentIndex >= messages.length) {
-				setCurrentIndex(0);
-			}
-		}, [messages.length, currentIndex, isEmpty]);
+		// The list shrank below the index: go back to the first message. Adjusting
+		// during render avoids a frame with an empty screen.
+		if (index !== 0 && index >= messages.length) setIndex(0);
+		const currentIndex = index < messages.length ? index : 0;
 
 		const handleNext = () => {
 			if (isEmpty) return;
 			const nextIndex = (currentIndex + 1) % messages.length;
-			setCurrentIndex(nextIndex);
+			setIndex(nextIndex);
 			onButtonPress?.(nextIndex);
 		};
 
 		const handlePrevious = () => {
 			if (isEmpty) return;
 			const prevIndex = (currentIndex - 1 + messages.length) % messages.length;
-			setCurrentIndex(prevIndex);
+			setIndex(prevIndex);
 			onButtonPress?.(prevIndex);
 		};
 
@@ -130,19 +134,15 @@ export const Pager = forwardRef<HTMLDivElement, PagerProps>(
 			>
 				<Sc.PagerHeader>
 					<Sc.PagerLabel>{deviceLabel}</Sc.PagerLabel>
-					<Sc.StatusIndicator $variant={variant} />
+					<Sc.StatusIndicator $variant={variant} aria-hidden="true" />
 				</Sc.PagerHeader>
 				<Sc.PagerScreen $variant={variant}>
 					<Sc.MessageContainer aria-live="polite">
-						{messages.map((msg, index) => (
-							<Sc.MessageSlide
-								key={index}
-								visible={index === currentIndex}
-								$variant={variant}
-							>
-								{msg}
+						{!isEmpty && (
+							<Sc.MessageSlide key={currentIndex} $variant={variant}>
+								{messages[currentIndex]}
 							</Sc.MessageSlide>
-						))}
+						)}
 					</Sc.MessageContainer>
 				</Sc.PagerScreen>
 				<Sc.PageIndicator>

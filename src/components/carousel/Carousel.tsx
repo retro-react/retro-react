@@ -14,8 +14,10 @@ import { classNames } from '../../utils/classNames';
 import { usePrefersReducedMotion } from '../../utils/usePrefersReducedMotion';
 import * as Sc from './Carousel.styled';
 
-export interface CarouselProps
-	extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onChange'> {
+export interface CarouselProps extends Omit<
+	React.HTMLAttributes<HTMLDivElement>,
+	'onChange'
+> {
 	/**
 	 * The interval between slides, in milliseconds.
 	 *
@@ -46,15 +48,19 @@ export interface CarouselProps
 	 * @default undefined
 	 */
 	onChange?: (index: number) => void;
+	/**
+	 * Theme UI style object. Applied after the component's own styles.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * Carousel component with authentic WIN31 styling for displaying a slideshow of content.
- * Features retro-styled navigation buttons and dot indicators reminiscent of early multimedia software.
+ * A slideshow with previous/next buttons and dot indicators.
  *
- * The component will automatically change the size depending on the content. To minimize layout shifts,
- * it is recommended to set a fixed size for images that will work for all screen sizes.
+ * The carousel resizes to fit the current slide. To avoid layout shifts,
+ * give the images a fixed size that works on all screen sizes.
  *
  * @example
  * <Carousel interval={5000}>
@@ -73,6 +79,10 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 			hideArrows = false,
 			activeIndex: activeIndexProp,
 			onChange,
+			onMouseEnter,
+			onMouseLeave,
+			onFocus,
+			onBlur,
 			sx,
 			...rest
 		},
@@ -84,12 +94,18 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 
 		const isControlled = activeIndexProp !== undefined;
 		const [internalIndex, setInternalIndex] = useState(0);
-		const activeIndex = activeIndexProp ?? internalIndex;
-		const [isPaused, setIsPaused] = useState(false);
+		// Clamped so removing slides cannot leave the track on an empty position.
+		const activeIndex = Math.max(
+			0,
+			Math.min(activeIndexProp ?? internalIndex, slideCount - 1),
+		);
+		const [isHovered, setIsHovered] = useState(false);
+		const [hasFocus, setHasFocus] = useState(false);
+		const isPaused = isHovered || hasFocus;
 
 		const setActiveIndex = useCallback(
 			(updater: number | ((prev: number) => number)) => {
-				const current = activeIndexProp ?? internalIndex;
+				const current = activeIndex;
 				const next =
 					typeof updater === 'function'
 						? (updater as (prev: number) => number)(current)
@@ -101,7 +117,7 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 					onChange(next);
 				}
 			},
-			[isControlled, activeIndexProp, internalIndex, onChange],
+			[isControlled, activeIndex, onChange],
 		);
 
 		const setActiveIndexRef = useRef(setActiveIndex);
@@ -141,15 +157,44 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 				id={id}
 				sx={sx}
 				className={classNames('carousel-root', className, commonClassNames)}
-				onMouseEnter={() => setIsPaused(true)}
-				onMouseLeave={() => setIsPaused(false)}
+				role="region"
+				aria-roledescription="carousel"
 				{...rest}
+				onMouseEnter={(e) => {
+					onMouseEnter?.(e);
+					if (!e.defaultPrevented) setIsHovered(true);
+				}}
+				onMouseLeave={(e) => {
+					onMouseLeave?.(e);
+					if (!e.defaultPrevented) setIsHovered(false);
+				}}
+				onFocus={(e) => {
+					onFocus?.(e);
+					if (!e.defaultPrevented) setHasFocus(true);
+				}}
+				onBlur={(e) => {
+					onBlur?.(e);
+					if (
+						!e.defaultPrevented &&
+						!e.currentTarget.contains(e.relatedTarget)
+					) {
+						setHasFocus(false);
+					}
+				}}
 			>
 				<Sc.CarouselTrack
 					style={{ transform: `translateX(-${activeIndex * 100}%)` }}
 				>
 					{slides.map((child, index) => (
-						<Sc.CarouselItem key={index} className="carousel-item">
+						<Sc.CarouselItem
+							key={index}
+							className="carousel-item"
+							role="group"
+							aria-roledescription="slide"
+							aria-label={`${index + 1} of ${slideCount}`}
+							aria-hidden={index !== activeIndex}
+							$active={index === activeIndex}
+						>
 							{child}
 						</Sc.CarouselItem>
 					))}
@@ -159,7 +204,9 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 					{slides.map((_, index) => (
 						<Sc.CarouselDot
 							key={index}
-							isActive={index === activeIndex}
+							type="button"
+							$isActive={index === activeIndex}
+							aria-current={index === activeIndex ? 'true' : undefined}
 							onClick={() => setActiveIndex(index)}
 							aria-label={`Go to slide ${index + 1}`}
 						/>
@@ -169,12 +216,14 @@ export const Carousel = forwardRef<HTMLDivElement, CarouselProps>(
 				{!hideArrows && slideCount > 1 && (
 					<>
 						<Sc.CarouselButton
+							type="button"
 							$position="left"
 							className="carousel-button carousel-button-prev"
 							onClick={handlePrev}
 							aria-label="Previous slide"
 						/>
 						<Sc.CarouselButton
+							type="button"
 							$position="right"
 							className="carousel-button carousel-button-next"
 							onClick={handleNext}

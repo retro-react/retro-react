@@ -9,12 +9,15 @@ export const DOS_FONT = `
   monospace
 `;
 
-// Early GUI Fonts (Windows 3.1, Mac System 7 era)
+// The Windows 95 interface font. 'Pixelated MS Sans Serif' is the bitmap
+// recreation from 98.css, used when the page loads it; Tahoma is the closest
+// face installed on both Windows and macOS.
 export const SYSTEM_FONT = `
-  'MS Sans Serif', 
-  'Chicago', 
-  'Geneva', 
-  'Helvetica', 
+  'Pixelated MS Sans Serif',
+  'MS Sans Serif',
+  'Microsoft Sans Serif',
+  Tahoma,
+  Arial,
   sans-serif
 `;
 
@@ -77,7 +80,7 @@ export const CRT_FONT = `
 export const FONT_SIZES = {
 	TINY: '8px', // Authentic tiny bitmap text
 	SMALL: '11px', // Standard small GUI text
-	NORMAL: '12px', // Standard GUI text size
+	NORMAL: '11px', // 8pt MS Sans Serif, the Windows 95 interface size
 	MEDIUM: '14px', // Larger GUI elements
 	LARGE: '16px', // Headers
 	XLARGE: '20px', // Large headers

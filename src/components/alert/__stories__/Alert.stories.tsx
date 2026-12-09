@@ -1,4 +1,5 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-vite';
+import { useState } from 'react';
 import { Flex } from 'theme-ui';
 import { Alert } from '../index';
 
@@ -31,9 +32,9 @@ export default {
 		},
 		onClose: { control: false },
 	},
-} as ComponentMeta<typeof Alert>;
+} as Meta<typeof Alert>;
 
-const Template: ComponentStory<typeof Alert> = (args) => <Alert {...args} />;
+const Template: StoryFn<typeof Alert> = (args) => <Alert {...args} />;
 
 export const Default = Template.bind({});
 Default.args = {
@@ -43,7 +44,7 @@ Default.args = {
 	children: 'Your account has been created successfully.',
 };
 
-export const Variants: ComponentStory<typeof Alert> = () => (
+export const Variants: StoryFn<typeof Alert> = () => (
 	<Flex sx={{ flexDirection: 'column', gap: '1rem', width: '320px' }}>
 		<Alert color="primary" title="Information">
 			A new update is available for download.
@@ -67,4 +68,35 @@ Dismissible.args = {
 	showCloseButton: true,
 	children:
 		'You have unsaved changes. They will be lost if you leave this page.',
+};
+
+export const Floating: StoryFn<typeof Alert> = (args) => {
+	const [open, setOpen] = useState(true);
+	return (
+		<>
+			<button type="button" onClick={() => setOpen(true)}>
+				Show alert
+			</button>
+			<Alert
+				{...args}
+				open={open}
+				showCloseButton
+				onClose={() => setOpen(false)}
+			/>
+		</>
+	);
+};
+Floating.args = {
+	color: 'primary',
+	position: 'bottom-right',
+	title: 'Download complete',
+	children: 'setup.exe was saved to C:\\Downloads.',
+};
+Floating.parameters = {
+	docs: {
+		description: {
+			story:
+				'With `open`, the Alert renders in a Portal at `position`. It does not close itself: set `open` to false from `onClose`.',
+		},
+	},
 };

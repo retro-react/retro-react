@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Container } from '../../../components/container';
 import { MenuItem } from '../../../components/menu';
 import { Text } from '../../../components/text';
@@ -12,7 +12,7 @@ const meta: Meta<typeof Navbar> = {
 		docs: {
 			description: {
 				component:
-					'A Windows 3.1-styled navigation bar. Use the `default` variant for app headers, `menu-bar` for File/Edit/View dropdowns, and `status-bar` for footer-style indicators.',
+					'A Windows 95-styled navigation bar. Use the `default` variant for app headers, `menu-bar` for File/Edit/View dropdowns, and `status-bar` for footer-style indicators.',
 			},
 		},
 	},
@@ -21,7 +21,7 @@ const meta: Meta<typeof Navbar> = {
 			control: { type: 'select' },
 			options: ['default', 'menu-bar', 'status-bar'],
 			description:
-				'Visual variant. `default`: top app bar, `menu-bar`: classic dropdown menu bar, `status-bar`: bottom status strip.',
+				'Visual variant. `default`: top app bar, `menu-bar`: dropdown menu bar, `status-bar`: bottom status strip.',
 		},
 		children: { control: false },
 	},
@@ -42,7 +42,7 @@ export const Default: Story = {
 		frame(
 			<Navbar {...args}>
 				<NavLogo>
-					<Text variant="body2" color="#ffffff" sx={{ fontWeight: 'bold' }}>
+					<Text variant="body2" sx={{ fontWeight: 'bold' }}>
 						RetroApp
 					</Text>
 				</NavLogo>

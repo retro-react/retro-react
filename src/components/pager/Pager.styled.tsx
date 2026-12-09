@@ -6,9 +6,13 @@ import {
 	VGA_BLACK,
 	VGA_GREEN,
 	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
 } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT, TERMINAL_FONT } from '../../constants/fonts';
+import {
+	disabledText,
+	focusVisible,
+	reducedMotion,
+} from '../../constants/states';
 import { PagerVariant } from './Pager';
 
 const lcdFlicker = keyframes`
@@ -76,9 +80,11 @@ export const StatusIndicator = styled.div<{
 	height: 8px;
 	border-radius: 50%;
 	background: ${(props) => getPagerColors(props.$variant).text};
-	box-shadow: 0 0 5px ${(props) => getPagerColors(props.$variant).text},
+	box-shadow:
+		0 0 5px ${(props) => getPagerColors(props.$variant).text},
 		inset 1px 1px 1px rgba(255, 255, 255, 0.4);
 	animation: ${lcdFlicker} 2s ease-in-out infinite;
+	${reducedMotion}
 `;
 
 export const PagerScreen = styled.div<{
@@ -110,6 +116,7 @@ export const PagerScreen = styled.div<{
 		);
 		pointer-events: none;
 		animation: ${scanlines} 4s linear infinite;
+		${reducedMotion}
 	}
 `;
 
@@ -121,7 +128,6 @@ export const MessageContainer = styled.div`
 `;
 
 export const MessageSlide = styled.div<{
-	visible: boolean;
 	$variant: PagerVariant;
 }>`
 	position: absolute;
@@ -129,7 +135,6 @@ export const MessageSlide = styled.div<{
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	transform: translateY(${(props) => (props.visible ? '0%' : '100%')});
 	font-family: ${TERMINAL_FONT};
 	color: ${(props) => getPagerColors(props.$variant).text};
 	font-size: 15px;
@@ -139,8 +144,11 @@ export const MessageSlide = styled.div<{
 	padding: 8px;
 	line-height: 1.4;
 	z-index: 1;
-	text-shadow: 0 0 4px currentColor, 0 0 8px currentColor;
+	text-shadow:
+		0 0 4px currentColor,
+		0 0 8px currentColor;
 	animation: ${lcdFlicker} 4s ease-in-out infinite;
+	${reducedMotion}
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 `;
@@ -175,13 +183,10 @@ export const PagerButton = styled.button`
 		${pressed}
 	}
 
-	&:focus-visible {
-		outline: 1px dotted ${VGA_BLACK};
-		outline-offset: -4px;
-	}
+	${focusVisible(-4)}
 
 	&:disabled {
-		color: ${WIN31_BUTTON_SHADOW};
+		${disabledText}
 		cursor: not-allowed;
 	}
 `;

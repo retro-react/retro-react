@@ -1,9 +1,8 @@
 /** @jsxImportSource theme-ui */
-import { forwardRef } from 'react';
+import { forwardRef, useId } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
-import { toKebabCase } from '../../utils/ToKebabCase';
 import {
 	StatIcon,
 	StatisticsWrapper,
@@ -44,13 +43,13 @@ export interface StatisticsProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
 	 * The prefix text displayed before the number.
 	 *
-	 * @default undefined
+	 * @default ''
 	 */
 	prefix?: string;
 	/**
 	 * The suffix text displayed after the number.
 	 *
-	 * @default undefined
+	 * @default ''
 	 */
 	suffix?: string;
 	/**
@@ -60,11 +59,17 @@ export interface StatisticsProps extends React.HTMLAttributes<HTMLDivElement> {
 	 */
 	direction?: StatisticsVariant;
 	/**
-	 * Optional click handler for the entire component.
+	 * Optional click handler for the entire component. When set, the root is
+	 * a focusable button that Enter and Space activate.
 	 *
 	 * @default undefined
 	 */
 	onClick?: (event: React.MouseEvent<HTMLDivElement, MouseEvent>) => void;
+	/**
+	 * Theme UI style object. Applied after the component's own styles.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
@@ -93,13 +98,16 @@ export const Statistics = forwardRef<HTMLDivElement, StatisticsProps>(
 		},
 		ref,
 	) => {
+		const generatedId = useId();
+		const baseId = id || generatedId;
+
 		const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-			if (!onClick) return;
+			rest.onKeyDown?.(event);
+			if (!onClick || event.defaultPrevented) return;
 			if (event.key === 'Enter' || event.key === ' ') {
 				event.preventDefault();
-				onClick(
-					event as unknown as React.MouseEvent<HTMLDivElement, MouseEvent>,
-				);
+				// A real click, so the handler gets the mouse event it is typed for.
+				event.currentTarget.click();
 			}
 		};
 
@@ -114,10 +122,10 @@ export const Statistics = forwardRef<HTMLDivElement, StatisticsProps>(
 				id={id}
 				sx={sx}
 				onClick={onClick}
-				onKeyDown={onClick ? handleKeyDown : undefined}
 				role={onClick ? 'button' : undefined}
 				tabIndex={onClick ? 0 : undefined}
 				{...rest}
+				onKeyDown={handleKeyDown}
 			>
 				{icon && (
 					<StatIcon $size={size} className="statistics-icon-container">
@@ -127,10 +135,10 @@ export const Statistics = forwardRef<HTMLDivElement, StatisticsProps>(
 				<StatNumberWrapper $size={size} $direction={direction}>
 					<StatNumber
 						$size={size}
-						title={`${prefix} ${number} ${suffix}`}
+						title={[prefix, number, suffix].filter(Boolean).join(' ')}
 						className="statistics-number"
-						id={`${id || label}-number`}
-						aria-labelledby={`${id || toKebabCase(label)}-label`}
+						id={`${baseId}-number`}
+						aria-labelledby={label ? `${baseId}-label` : undefined}
 						aria-live="polite"
 					>
 						{prefix && (
@@ -149,7 +157,7 @@ export const Statistics = forwardRef<HTMLDivElement, StatisticsProps>(
 						$size={size}
 						title={label}
 						className="statistics-label"
-						id={`${id || toKebabCase(label)}-label`}
+						id={`${baseId}-label`}
 					>
 						{label}
 					</StatLabel>

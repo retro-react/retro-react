@@ -1,0 +1,46 @@
+import {
+	Heading,
+	Markdown,
+	Meta,
+	Source,
+	Title,
+} from '@storybook/addon-docs/blocks';
+
+<Meta title="CSS/Select" />
+
+## Select CSS
+
+<Markdown>
+{`
+Target these class names from the sx prop or from your own stylesheet.
+
+| Class name            | Description                          |
+| --------------------- | ------------------------------------ |
+| 'select-root'         | The root element of the select       |
+| 'select-label'        | The label element of the select      |
+| 'select-input'        | The input element of the select      |
+| 'select-clear-button' | The button that clears the selection |
+| 'select-error'        | The error message below the select   |
+
+`}
+
+</Markdown>
+
+## Examples
+
+<Source
+	dark
+	language="tsx"
+	code={`
+    <Select 
+    sx={{
+      '& .select-input': {
+        backgroundColor: 'red',
+        color: 'blue',
+      },
+    }}
+    >
+    ...
+</Select>
+  `}
+/>

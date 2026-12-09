@@ -12,7 +12,7 @@ import { classNames } from '../../utils/classNames';
 import { usePrefersReducedMotion } from '../../utils/usePrefersReducedMotion';
 import { Text, TextProps } from '../text/index';
 
-interface TypewriterTextProps extends Omit<TextProps, 'children'> {
+export interface TypewriterTextProps extends Omit<TextProps, 'children'> {
 	/**
 	 * The text to be displayed as typewriter text.
 	 */
@@ -65,18 +65,18 @@ interface TypewriterTextProps extends Omit<TextProps, 'children'> {
 	 * @default '#000000'
 	 */
 	color?: CSSProperties['color'];
+	/**
+	 * Theme UI style object applied to the root element. Merged over the
+	 * component's own font and white-space styles.
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * TypewriterText creates an authentic retro typing effect reminiscent of classic computer terminals.
- *
- * Features:
- * - Smooth typing animation with configurable speed
- * - Optional repeat functionality with erase effect
- * - Blinking cursor (classic terminal style)
- * - Proper cleanup and state management
- * - Retro monospace styling
+ * Types its text out one character at a time in a monospace font, with a
+ * blinking terminal cursor. The typing speed is configurable, and `repeat`
+ * erases the text and types it again. With `prefers-reduced-motion` the full
+ * text is shown at once and the cursor does not blink.
  *
  * @example
  * // Basic typing effect
@@ -113,8 +113,7 @@ export const TypewriterText = forwardRef<HTMLDivElement, TypewriterTextProps>(
 		const [displayText, setDisplayText] = useState('');
 		const [showCursorState, setShowCursorState] = useState(true);
 
-		const timeoutRef = useRef<NodeJS.Timeout | null>(null);
-		const cursorTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+		const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 		const currentIndexRef = useRef(0);
 		const mountedRef = useRef(true);
 		const isTypingRef = useRef(true);
@@ -125,24 +124,7 @@ export const TypewriterText = forwardRef<HTMLDivElement, TypewriterTextProps>(
 				clearTimeout(timeoutRef.current);
 				timeoutRef.current = null;
 			}
-			if (cursorTimeoutRef.current) {
-				clearTimeout(cursorTimeoutRef.current);
-				cursorTimeoutRef.current = null;
-			}
 		}, []);
-
-		// Cursor blinking effect
-		const startCursorBlink = useCallback(() => {
-			if (!showCursor || !mountedRef.current) return;
-
-			const blink = () => {
-				if (!mountedRef.current) return;
-				setShowCursorState((prev) => !prev);
-				cursorTimeoutRef.current = setTimeout(blink, 530); // Authentic terminal blink speed
-			};
-
-			cursorTimeoutRef.current = setTimeout(blink, 530);
-		}, [showCursor]);
 
 		// Main animation logic
 		const animate = useCallback(() => {
@@ -204,34 +186,26 @@ export const TypewriterText = forwardRef<HTMLDivElement, TypewriterTextProps>(
 			}
 
 			setDisplayText('');
-			startCursorBlink();
 			timeoutRef.current = setTimeout(animate, typingSpeed);
 
 			return () => {
 				mountedRef.current = false;
 				clearTimeouts();
 			};
-		}, [
-			text,
-			animate,
-			startCursorBlink,
-			typingSpeed,
-			clearTimeouts,
-			reducedMotion,
-		]);
+		}, [text, animate, typingSpeed, clearTimeouts, reducedMotion]);
 
-		// Update cursor when showCursor prop changes
+		// The one owner of the cursor blink. The cursor stays lit, without
+		// blinking, when the user asks for reduced motion.
 		useEffect(() => {
-			if (showCursor && mountedRef.current) {
-				startCursorBlink();
-			} else {
-				if (cursorTimeoutRef.current) {
-					clearTimeout(cursorTimeoutRef.current);
-					cursorTimeoutRef.current = null;
-				}
-				setShowCursorState(false);
-			}
-		}, [showCursor, startCursorBlink]);
+			setShowCursorState(true);
+			if (!showCursor || reducedMotion) return;
+
+			const interval = setInterval(() => {
+				setShowCursorState((prev) => !prev);
+			}, 530); // Terminal blink speed
+
+			return () => clearInterval(interval);
+		}, [showCursor, reducedMotion]);
 
 		return (
 			<Text
@@ -241,7 +215,7 @@ export const TypewriterText = forwardRef<HTMLDivElement, TypewriterTextProps>(
 				className={classNames('typewriter-text-root', className)}
 				{...rest}
 				sx={{
-					fontFamily: "'Courier New', monospace", // Authentic terminal font
+					fontFamily: "'Courier New', monospace", // Terminal font
 					minHeight: '1.2em',
 					whiteSpace: 'pre-wrap', // Preserve spacing
 					...sx,
@@ -250,9 +224,10 @@ export const TypewriterText = forwardRef<HTMLDivElement, TypewriterTextProps>(
 				{displayText}
 				{showCursor && (
 					<span
+						aria-hidden="true"
 						style={{
 							opacity: showCursorState ? 1 : 0,
-							transition: 'none', // No smooth transitions for authentic feel
+							transition: 'none', // The cursor blinks without a fade
 						}}
 					>
 						{cursor}

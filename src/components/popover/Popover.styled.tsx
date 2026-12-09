@@ -5,7 +5,8 @@ import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { SPACING } from '../../constants/spacing';
 
 const POPOVER_WIDTH = '200px';
-const POPOVER_Z_INDEX = 1000;
+// Above modals (1001) so a popover opened inside a dialog stays visible.
+const POPOVER_Z_INDEX = 1100;
 
 export const PopoverContent = styled.div<{
 	$top?: number;
@@ -20,13 +21,13 @@ export const PopoverContent = styled.div<{
 	${windowFrame}
 
 	font-family: ${SYSTEM_FONT};
-	font-size: ${FONT_SIZES.SMALL};
+	font-size: ${FONT_SIZES.NORMAL};
 	color: ${VGA_BLACK};
 
 	transform: translate(-50%, 10px);
 
-	top: ${({ $top }) => $top}px;
-	left: ${({ $left }) => $left}px;
+	${({ $top }) => $top !== undefined && `top: ${$top}px;`}
+	${({ $left }) => $left !== undefined && `left: ${$left}px;`}
 
 	padding: ${SPACING.MD};
 

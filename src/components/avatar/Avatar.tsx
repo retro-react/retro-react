@@ -25,9 +25,9 @@ export interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {
 	 */
 	size?: AvatarSize;
 	/**
-	 * The variant of the Avatar.
+	 * The shape of the Avatar. `square` is a sunken well, `circle` rounds it.
 	 *
-	 * @default 'circle'
+	 * @default 'square'
 	 */
 	variant?: AvatarVariant;
 	/**
@@ -55,6 +55,11 @@ export interface AvatarProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * @default undefined
 	 */
 	src?: string;
+	/**
+	 * Theme UI style object. Applied after the component's own styles.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
@@ -75,7 +80,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
 			src,
 			color = 'primary',
 			size = 'medium',
-			variant = 'circle',
+			variant = 'square',
 			rounded = false,
 			children,
 			sx,
@@ -102,6 +107,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
 				$rounded={rounded}
 				$variant={variant}
 				className={classNames('avatar-root', className, commonClassNames)}
+				role={children || rest['aria-label'] ? 'img' : undefined}
 				aria-label={children}
 				{...rest}
 			>

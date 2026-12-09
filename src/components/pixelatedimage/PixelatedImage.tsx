@@ -6,21 +6,27 @@ import {
 	useImperativeHandle,
 	useRef,
 } from 'react';
+import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
 
-export interface PixelatedImageProps
-	extends React.CanvasHTMLAttributes<HTMLCanvasElement> {
+export interface PixelatedImageProps extends React.CanvasHTMLAttributes<HTMLCanvasElement> {
 	/**
-	 * The image source.
-	 *
+	 * The image source. It is loaded with `crossOrigin="anonymous"`, so an
+	 * image from another origin needs CORS headers or it will not be drawn.
 	 */
 	src: string;
+	/**
+	 * Text alternative for the image. Leave empty for decorative images.
+	 *
+	 * @default undefined
+	 */
+	alt?: string;
 	/**
 	 * The size of the pixelation blocks as a percentage of the image dimensions.
 	 * A higher value results in a image with more pixels (higher resolution).
 	 * Recommended range: 1 to 50.
 	 *
-	 * @default 50
+	 * @default 20
 	 */
 	blockSize?: number;
 	/**
@@ -59,6 +65,7 @@ export const PixelatedImage = forwardRef<
 			id,
 			className,
 			src,
+			alt,
 			blockSize = 20,
 			width = 600,
 			height = 600,
@@ -97,6 +104,9 @@ export const PixelatedImage = forwardRef<
 				const w = canvas.width * size;
 				const h = canvas.height * size;
 
+				// Clear the previous image so it does not show through a
+				// transparent one.
+				ctx.clearRect(0, 0, canvas.width, canvas.height);
 				ctx.drawImage(img, 0, 0, w, h);
 				ctx.drawImage(canvas, 0, 0, w, h, 0, 0, canvas.width, canvas.height);
 			};
@@ -117,10 +127,17 @@ export const PixelatedImage = forwardRef<
 			<canvas
 				ref={canvasRef}
 				id={id}
-				className={classNames('pixelated-image-root', className)}
+				className={classNames(
+					'pixelated-image-root',
+					className,
+					commonClassNames,
+				)}
 				width={width}
 				height={height}
 				style={style}
+				role={alt ? 'img' : undefined}
+				aria-label={alt || undefined}
+				aria-hidden={alt === '' || undefined}
 				{...rest}
 			/>
 		);

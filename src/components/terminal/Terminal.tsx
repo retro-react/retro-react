@@ -18,15 +18,15 @@ export interface TerminalProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * The entered command is passed as an argument.
 	 *
 	 * If a string or string array is returned, it is appended to the terminal
-	 * history as output, allowing consumers to display command results.
+	 * history as output, so you can display command results. Returning nothing
+	 * adds no output. Without this prop the terminal echoes the command.
 	 *
 	 * @example (cmd) => `Result for: ${cmd}`
 	 */
 	onCommandSubmit?: (command: string) => string | string[] | void;
 
 	/**
-	 * The sx prop lets you style elements inline, using values from your theme and
-	 * provides a shorthand for adding responsive styles.
+	 * Theme UI style object applied to the root element.
 	 */
 	sx?: ThemeUICSSObject;
 
@@ -37,6 +37,20 @@ export interface TerminalProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * @example (text) => console.log(`Current text: ${text}`)
 	 */
 	getCurrentText?: (text: string) => void;
+
+	/**
+	 * Whether the input takes focus when the terminal mounts.
+	 *
+	 * @default true
+	 */
+	autoFocus?: boolean;
+
+	/**
+	 * The accessible name of the command input.
+	 *
+	 * @default 'Terminal input'
+	 */
+	inputLabel?: string;
 }
 
 /**
@@ -54,6 +68,9 @@ export const Terminal = forwardRef<HTMLDivElement, TerminalProps>(
 			onCommandSubmit,
 			sx,
 			getCurrentText,
+			autoFocus = true,
+			inputLabel = 'Terminal input',
+			onClick,
 			...rest
 		},
 		ref,
@@ -83,11 +100,10 @@ export const Terminal = forwardRef<HTMLDivElement, TerminalProps>(
 		};
 
 		const handleInputKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
-			if (e.key === 'Enter') {
-				// Add the command to the history
+			// Enter also confirms an IME composition, which is not a submit.
+			if (e.key === 'Enter' && !e.nativeEvent.isComposing) {
 				setHistory((prev) => [...prev, { type: 'input', value: inputValue }]);
 
-				// Process command (for demonstration purposes, we just echo the command)
 				if (onCommandSubmit) {
 					const result = onCommandSubmit(inputValue);
 					if (result !== undefined) {
@@ -108,18 +124,21 @@ export const Terminal = forwardRef<HTMLDivElement, TerminalProps>(
 				}
 
 				setInputValue('');
-
-				// Scroll to bottom to always show latest input/output
-				setTimeout(() => {
-					if (terminalRef.current) {
-						terminalRef.current.scrollTop = terminalRef.current.scrollHeight;
-					}
-				}, 0);
 			}
 		};
 
+		// Keep the latest input and output in view.
 		useEffect(() => {
-			inputRef.current?.focus({ preventScroll: true });
+			const terminal = terminalRef.current;
+			if (terminal && history.length > 0) {
+				terminal.scrollTop = terminal.scrollHeight;
+			}
+		}, [history]);
+
+		useEffect(() => {
+			if (autoFocus) inputRef.current?.focus({ preventScroll: true });
+			// Only on mount, like the native autofocus attribute.
+			// eslint-disable-next-line react-hooks/exhaustive-deps
 		}, []);
 
 		return (
@@ -128,10 +147,13 @@ export const Terminal = forwardRef<HTMLDivElement, TerminalProps>(
 				id={id}
 				sx={sx}
 				className={classNames('terminal-root', className, commonClassNames)}
-				onClick={() => inputRef.current?.focus()}
 				{...rest}
+				onClick={(event) => {
+					onClick?.(event);
+					if (!event.defaultPrevented) inputRef.current?.focus();
+				}}
 			>
-				<div className="terminal-history">
+				<div className="terminal-history" role="log">
 					{history.map((item, idx) => (
 						<div key={idx}>
 							{item.type === 'input' ? <span>{prompt} </span> : null}
@@ -145,6 +167,7 @@ export const Terminal = forwardRef<HTMLDivElement, TerminalProps>(
 					onChange={handleInputChange}
 					onKeyDown={handleInputKey}
 					ref={inputRef}
+					aria-label={inputLabel}
 				/>
 			</Sc.Terminal>
 		);

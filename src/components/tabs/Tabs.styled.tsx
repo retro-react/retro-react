@@ -1,5 +1,6 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
+import { raised } from '../../constants/bevels';
 import {
 	VGA_BLACK,
 	WIN31_BUTTON_FACE,
@@ -7,92 +8,100 @@ import {
 	WIN31_BUTTON_SHADOW,
 } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
+import { disabledText, focusVisible } from '../../constants/states';
 
 export const TabsWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
 	font-family: ${SYSTEM_FONT};
-	background: ${WIN31_BUTTON_FACE};
-	border: 2px solid;
-	border-color: ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW}
-		${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT};
+	color: ${VGA_BLACK};
 `;
 
 export const TabList = styled.div`
 	display: flex;
-	background: ${WIN31_BUTTON_FACE};
+	align-items: flex-end;
+	/* Room for the selected tab, which is 2px taller and wider. */
+	padding: 2px 2px 0;
+	position: relative;
+	z-index: 1;
 `;
 
 export const TabItem = styled.button<{
 	$isActive: boolean;
 }>`
-	border: 2px solid;
-	border-color: ${(props) =>
-		props.$isActive
-			? `${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW} transparent ${WIN31_BUTTON_HIGHLIGHT}`
-			: `${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT}`};
-	border-bottom: ${(props) =>
-		props.$isActive ? 'none' : `2px solid ${WIN31_BUTTON_SHADOW}`};
+	position: relative;
+	box-sizing: border-box;
+	height: 20px;
+	margin: 0;
+	padding: 3px 6px;
 
-	padding: 4px 12px;
-	margin: ${(props) => (props.$isActive ? '0 2px 0 -2px' : '0 1px 0 0')};
+	/* Raised on the top, left and right. The panel below closes the tab. */
+	border: 1px solid;
+	border-color: #dfdfdf #000000 transparent #dfdfdf;
+	border-bottom: 0;
+	border-radius: 0;
+	box-shadow:
+		inset -1px 0 0 ${WIN31_BUTTON_SHADOW},
+		inset 1px 1px 0 ${WIN31_BUTTON_HIGHLIGHT};
+	/* Cuts one pixel off each top corner. */
+	clip-path: polygon(
+		1px 0,
+		calc(100% - 1px) 0,
+		calc(100% - 1px) 1px,
+		100% 1px,
+		100% calc(100% + 2px),
+		0 calc(100% + 2px),
+		0 1px,
+		1px 1px
+	);
 
 	background: ${WIN31_BUTTON_FACE};
-
 	color: ${VGA_BLACK};
 
 	font-family: ${SYSTEM_FONT};
-	font-size: ${FONT_SIZES.SMALL};
+	font-size: ${FONT_SIZES.NORMAL};
 	font-weight: normal;
+	line-height: 13px;
+	white-space: nowrap;
 	cursor: pointer;
-
-	border-radius: 0;
 	transition: none;
-	outline: none;
 
 	${(props) =>
 		props.$isActive &&
 		css`
-			position: relative;
 			z-index: 1;
-			margin-bottom: -2px;
-			padding-bottom: 6px;
+			height: 22px;
+			margin: -2px -2px 0;
+			padding: 3px 8px 5px;
+
+			/* Covers the top edge of the panel under the selected tab. */
+			&::after {
+				content: '';
+				position: absolute;
+				left: 1px;
+				right: 1px;
+				bottom: -2px;
+				height: 2px;
+				background: ${WIN31_BUTTON_FACE};
+			}
 		`}
 
-	${(props) =>
-		!props.$isActive &&
-		css`
-			border-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT}
-				${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW};
-			transform: translate(1px, 1px);
-		`}
-
-	&:hover:not(:disabled) {
-		filter: brightness(1.02);
-	}
-
-	&:focus {
-		outline: 1px dotted ${VGA_BLACK};
-		outline-offset: -3px;
-	}
+	${focusVisible(-3)}
 
 	&:disabled {
-		color: ${WIN31_BUTTON_SHADOW};
+		${disabledText}
 		cursor: not-allowed;
-	}
-
-	&:first-of-type {
-		margin-left: 0;
 	}
 `;
 
 export const TabContent = styled.div`
+	box-sizing: border-box;
 	padding: 12px;
+	${raised}
 	background: ${WIN31_BUTTON_FACE};
-	border-top: none;
 	color: ${VGA_BLACK};
 	font-family: ${SYSTEM_FONT};
-	font-size: ${FONT_SIZES.SMALL};
+	font-size: ${FONT_SIZES.NORMAL};
 	line-height: 1.4;
 	min-height: 100px;
 `;

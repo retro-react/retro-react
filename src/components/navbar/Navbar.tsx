@@ -1,14 +1,16 @@
+/** @jsxImportSource theme-ui */
 import React, {
 	Children,
 	cloneElement,
 	forwardRef,
 	useEffect,
+	useId,
 	useRef,
 	useState,
 } from 'react';
+import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
-import { uniqueId } from '../../utils/uniqueId';
 import * as Sc from './Navbar.styled';
 
 export type NavbarVariant = 'default' | 'menu-bar' | 'status-bar';
@@ -16,8 +18,8 @@ export type NavbarVariant = 'default' | 'menu-bar' | 'status-bar';
 export interface NavbarProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
 	 * The visual variant of the Navbar.
-	 * - default: Standard Windows 3.1 application bar
-	 * - menu-bar: Top menu bar with Windows 3.1 styling
+	 * - default: Standard Windows 95 application bar
+	 * - menu-bar: Top menu bar with Windows 95 styling
 	 * - status-bar: Bottom status bar styling
 	 *
 	 * @default 'default'
@@ -27,6 +29,12 @@ export interface NavbarProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * The items of the Navbar.
 	 */
 	children: React.ReactNode;
+	/**
+	 * Theme-ui styling properties
+	 *
+	 * @default undefined
+	 */
+	sx?: ThemeUICSSObject;
 }
 
 export interface NavItemProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -49,8 +57,8 @@ export interface NavItemProps extends React.HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * Navbar is used to create a navigation bar for your application.
- * Features authentic Windows 3.1 styling with multiple variants.
+ * A navigation bar. The `variant` prop switches between a top app bar, a
+ * dropdown menu bar and a bottom status strip.
  *
  * @example
  * <Navbar variant="menu-bar">
@@ -60,10 +68,9 @@ export interface NavItemProps extends React.HTMLAttributes<HTMLDivElement> {
  * </Navbar>
  */
 export const Navbar = forwardRef<HTMLDivElement, NavbarProps>(
-	({ variant = 'default', children, className, id, ...rest }, ref) => {
+	({ variant = 'default', children, className, id, sx, ...rest }, ref) => {
 		const [open, setOpen] = useState(false);
-		const menuIdRef = useRef(uniqueId('navbar-menu-'));
-		const menuId = menuIdRef.current;
+		const menuId = `navbar-menu-${useId()}`;
 		const containerRef = useRef<HTMLDivElement | null>(null);
 		const toggleMenu = () => {
 			setOpen((prev) => !prev);
@@ -118,12 +125,14 @@ export const Navbar = forwardRef<HTMLDivElement, NavbarProps>(
 					}
 				}}
 				id={id}
+				sx={sx}
 				className={classNames('navbar-root', className, commonClassNames)}
 				{...rest}
 			>
 				{NavLogoElement}
 				{NavItemsElements.length > 0 && (
 					<Sc.HamburgerMenu
+						type="button"
 						onClick={toggleMenu}
 						className="navbar-hamburger"
 						$open={open}
@@ -138,12 +147,11 @@ export const Navbar = forwardRef<HTMLDivElement, NavbarProps>(
 					$open={open}
 					className="navbar-items"
 					id={menuId}
-					role="menu"
 				>
 					{Children.map(NavItemsElements, (child, index) => {
 						return (
 							<Sc.NavbarItemWrapper key={`navbar-item-${index}`}>
-								{cloneElement(child as React.ReactElement, {
+								{cloneElement(child as React.ReactElement<any>, {
 									_internalVariant: variant,
 									_internalOnClick: closeMenuIfOpen,
 								})}
@@ -163,46 +171,47 @@ Navbar.displayName = 'Navbar';
  * It can contain any sort of children components, typically anchor (<a>) tags.
  *
  * @example
- * <Navbar color="primary">
+ * <Navbar>
  * 	<NavItem><a href="#">Home</a></NavItem>
  * 	<NavItem><a href="#">About</a></NavItem>
  * 	<NavItem><a href="#">Contact</a></NavItem>
  * </Navbar>
  */
-
-export const NavItem: React.FC<NavItemProps> = ({
-	children,
-	className,
-	_internalVariant = 'default',
-	_internalOnClick,
-	onClick,
-	id,
-	...rest
-}) => {
-	return (
-		<Sc.NavItem
-			id={id}
-			className={classNames('navbar-item', className)}
-			$variant={_internalVariant}
-			onClick={(e) => {
-				if (_internalOnClick) {
-					_internalOnClick();
-				}
-				if (onClick) {
-					onClick(e);
-				}
-			}}
-			role="menuitem"
-			{...rest}
-		>
-			{children}
-		</Sc.NavItem>
-	);
-};
+export const NavItem = forwardRef<HTMLSpanElement, NavItemProps>(
+	(
+		{
+			children,
+			className,
+			_internalVariant = 'default',
+			_internalOnClick,
+			onClick,
+			id,
+			...rest
+		},
+		ref,
+	) => {
+		return (
+			<Sc.NavItem
+				ref={ref}
+				id={id}
+				className={classNames('navbar-item', className)}
+				$variant={_internalVariant}
+				{...rest}
+				onClick={(e) => {
+					onClick?.(e);
+					if (e.defaultPrevented) return;
+					_internalOnClick?.();
+				}}
+			>
+				{children}
+			</Sc.NavItem>
+		);
+	},
+);
 
 NavItem.displayName = 'NavItem';
 
-interface NavLogoProps {
+export interface NavLogoProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
 	 * The content of the NavLogo.
 	 * Typically an image or text.
@@ -212,15 +221,26 @@ interface NavLogoProps {
 	children: React.ReactNode;
 }
 
-export const NavLogo: React.FC<NavLogoProps> = ({ children }) => {
-	const logoIdRef = useRef(uniqueId('retro-navbar-logo-'));
+/**
+ * The logo or product name at the start of a `Navbar`. It stays visible when
+ * the other items collapse behind the hamburger button.
+ */
+export const NavLogo = forwardRef<HTMLDivElement, NavLogoProps>(
+	({ children, id, className, ...rest }, ref) => {
+		const logoId = `retro-navbar-logo-${useId()}`;
 
-	return (
-		<Sc.NavbarLogoContainer id={logoIdRef.current}>
-			{children}
-		</Sc.NavbarLogoContainer>
-	);
-};
+		return (
+			<Sc.NavbarLogoContainer
+				ref={ref}
+				id={id ?? logoId}
+				className={classNames('navbar-logo', className)}
+				{...rest}
+			>
+				{children}
+			</Sc.NavbarLogoContainer>
+		);
+	},
+);
 
 NavLogo.displayName = 'NavLogo';
 
@@ -237,10 +257,14 @@ export interface NavMenuProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * @internal The variant of the NavMenu
 	 */
 	_internalVariant?: NavbarVariant;
+	/**
+	 * @internal Injected by Navbar. Unused here, kept off the DOM.
+	 */
+	_internalOnClick?: () => void;
 }
 
 /**
- * NavMenu creates a dropdown menu within the navbar, perfect for Windows 3.1 style menu bars.
+ * A dropdown menu inside a Navbar, for Windows 95 style menu bars.
  *
  * @example
  * <Navbar variant="menu-bar">
@@ -251,44 +275,82 @@ export interface NavMenuProps extends React.HTMLAttributes<HTMLDivElement> {
  * 	</NavMenu>
  * </Navbar>
  */
-export const NavMenu: React.FC<NavMenuProps> = ({
-	label,
-	children,
-	className,
-	_internalVariant = 'default',
-	...rest
-}) => {
-	const [isOpen, setIsOpen] = useState(false);
+export const NavMenu = forwardRef<HTMLDivElement, NavMenuProps>(
+	(
+		{
+			label,
+			children,
+			className,
+			_internalVariant = 'default',
 
-	const handleToggle = () => {
-		setIsOpen(!isOpen);
-	};
+			_internalOnClick,
+			onMouseLeave,
+			onBlur,
+			onKeyDown,
+			...rest
+		},
+		ref,
+	) => {
+		const [isOpen, setIsOpen] = useState(false);
+		const dropdownId = useId();
+		const triggerRef = useRef<HTMLButtonElement>(null);
 
-	const handleClose = () => {
-		setIsOpen(false);
-	};
-
-	return (
-		<Sc.NavMenuContainer
-			className={classNames('nav-menu', className)}
-			onMouseLeave={handleClose}
-			{...rest}
-		>
-			<Sc.NavMenuTrigger
-				$variant={_internalVariant}
-				$isOpen={isOpen}
-				onClick={handleToggle}
-				onMouseEnter={() => _internalVariant === 'menu-bar' && setIsOpen(true)}
+		return (
+			<Sc.NavMenuContainer
+				ref={ref}
+				className={classNames('nav-menu', className)}
+				{...rest}
+				onMouseLeave={(event) => {
+					onMouseLeave?.(event);
+					if (event.defaultPrevented) return;
+					setIsOpen(false);
+				}}
+				onBlur={(event) => {
+					onBlur?.(event);
+					if (event.defaultPrevented) return;
+					if (!event.currentTarget.contains(event.relatedTarget)) {
+						setIsOpen(false);
+					}
+				}}
+				onKeyDown={(event) => {
+					onKeyDown?.(event);
+					if (event.defaultPrevented) return;
+					if (event.key === 'Escape' && isOpen) {
+						// Keeps an enclosing Modal or Window from closing on the same
+						// key press.
+						event.stopPropagation();
+						// The dropdown unmounts and would take focus with it.
+						if (event.target !== triggerRef.current) {
+							triggerRef.current?.focus();
+						}
+						setIsOpen(false);
+					}
+				}}
 			>
-				{label}
-			</Sc.NavMenuTrigger>
-			{isOpen && (
-				<Sc.NavMenuDropdown $variant={_internalVariant}>
-					{children}
-				</Sc.NavMenuDropdown>
-			)}
-		</Sc.NavMenuContainer>
-	);
-};
+				<Sc.NavMenuTrigger
+					ref={triggerRef}
+					type="button"
+					className="nav-menu-trigger"
+					$variant={_internalVariant}
+					$isOpen={isOpen}
+					aria-haspopup="true"
+					aria-expanded={isOpen}
+					aria-controls={isOpen ? dropdownId : undefined}
+					onClick={() => setIsOpen(!isOpen)}
+					onMouseEnter={() =>
+						_internalVariant === 'menu-bar' && setIsOpen(true)
+					}
+				>
+					{label}
+				</Sc.NavMenuTrigger>
+				{isOpen && (
+					<Sc.NavMenuDropdown id={dropdownId} $variant={_internalVariant}>
+						{children}
+					</Sc.NavMenuDropdown>
+				)}
+			</Sc.NavMenuContainer>
+		);
+	},
+);
 
 NavMenu.displayName = 'NavMenu';

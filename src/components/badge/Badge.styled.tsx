@@ -1,16 +1,9 @@
+import { css, keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
-import { raised } from '../../constants/bevels';
-import {
-	ERROR,
-	HIGHLIGHT,
-	PRIMARY,
-	SECONDARY,
-	SUCCESS,
-	VGA_BLACK,
-	VGA_WHITE,
-	WARN,
-} from '../../constants/colors';
+import { WIN31_BUTTON_FACE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
+import { reducedMotion } from '../../constants/states';
+import { systemColor, systemTextColor } from '../../constants/systemColors';
 import { ComponentColors } from '../../utils/getColorScheme';
 import { BadgeSize } from './Badge';
 
@@ -20,23 +13,14 @@ interface BadgeProps {
 	$size: BadgeSize;
 }
 
-function getBadgeColorScheme(color: ComponentColors | 'highlight') {
-	switch (color) {
-		case 'error':
-			return ERROR;
-		case 'success':
-			return SUCCESS;
-		case 'warn':
-			return WARN;
-		case 'secondary':
-			return SECONDARY;
-		case 'highlight':
-			return HIGHLIGHT;
-		case 'primary':
-		default:
-			return PRIMARY;
+const pulsate = keyframes`
+	0%, 100% {
+		transform: scale(1);
 	}
-}
+	50% {
+		transform: scale(1.1);
+	}
+`;
 
 export const Badge = styled.span<BadgeProps>`
 	position: absolute;
@@ -46,68 +30,45 @@ export const Badge = styled.span<BadgeProps>`
 	align-items: center;
 	justify-content: center;
 	font-family: ${SYSTEM_FONT};
-	font-weight: bold;
-	background: ${({ $color }) => getBadgeColorScheme($color)};
-	color: ${({ $color }) =>
-		$color === 'warn' || $color === 'highlight' ? VGA_BLACK : VGA_WHITE};
-	text-shadow: ${({ $color, $size }) => {
-		if ($size === 'small') return 'none';
-		return $color === 'warn' || $color === 'highlight'
-			? '1px 1px 0px rgba(255, 255, 255, 0.8)'
-			: '1px 1px 0px rgba(0, 0, 0, 0.5)';
-	}};
-	${raised}
-	padding: 0.05rem;
-	transition: none;
-
-	/* Remove modern styling */
+	font-weight: normal;
+	line-height: 1;
+	box-sizing: border-box;
+	background: ${({ $color, theme }) => systemColor($color, theme)};
+	color: ${({ $color }) => systemTextColor($color)};
+	border: 1px solid ${WIN31_BUTTON_FACE};
 	border-radius: 0;
+	padding: 0 2px;
 
-	/* Retro pulsate animation */
 	${({ $pulsate }) =>
 		$pulsate &&
-		`
-		animation: retrofunk 1.5s infinite;
-		
-		@keyframes retrofunk {
-			0% { 
-				transform: scale(1);
-				filter: brightness(1);
-			}
-			50% { 
-				transform: scale(1.1);
-				filter: brightness(1.2);
-			}
-			100% { 
-				transform: scale(1);
-				filter: brightness(1);
-			}
-		}
-	`}
+		css`
+			animation: ${pulsate} 1.5s infinite;
+			${reducedMotion}
+		`}
 
 	${({ $size }) => {
 		switch ($size) {
 			case 'small':
 				return `
-					min-width: 16px;
-					min-height: 16px;
-					font-size: ${FONT_SIZES.TINY};
+					min-width: 13px;
+					min-height: 13px;
+					font-size: 9px;
 					top: -10%;
 					right: -10%;
 				`;
 			case 'medium':
 				return `
-					min-width: 20px;
-					min-height: 20px;
-					font-size: ${FONT_SIZES.SMALL};
+					min-width: 16px;
+					min-height: 16px;
+					font-size: ${FONT_SIZES.NORMAL};
 					top: -15%;
 					right: -15%;
 				`;
 			case 'large':
 				return `
-					min-width: 24px;
-					min-height: 24px;
-					font-size: ${FONT_SIZES.NORMAL};
+					min-width: 20px;
+					min-height: 20px;
+					font-size: ${FONT_SIZES.MEDIUM};
 					top: -20%;
 					right: -20%;
 				`;

@@ -1,7 +1,14 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { Container } from '../../../components/container';
 import { Text } from '../../../components/text';
+import {
+	ComputerIcon,
+	DocumentIcon,
+	FolderIcon,
+	RunIcon,
+	SettingsIcon,
+} from '../../taskbar/__stories__/icons';
 import { Accordion } from '../index';
 
 const meta: Meta<typeof Accordion> = {
@@ -16,7 +23,7 @@ const meta: Meta<typeof Accordion> = {
 			description: 'Text shown in the accordion header.',
 		},
 		icon: {
-			control: 'text',
+			control: false,
 			description: 'Optional icon rendered before the title.',
 		},
 		defaultOpen: {
@@ -53,7 +60,7 @@ type Story = StoryObj<typeof Accordion>;
 export const Default: Story = {
 	args: {
 		title: 'System Configuration',
-		icon: '⚙️',
+		icon: <SettingsIcon size={16} />,
 		defaultOpen: true,
 		children: (
 			<Text variant="paragraph">
@@ -69,11 +76,20 @@ export const States: Story = {
 		<Container
 			sx={{ display: 'flex', flexDirection: 'column', gap: 2, maxWidth: 500 }}
 		>
-			<Accordion title="Open by default" icon="📁" defaultOpen>
+			<Accordion
+				title="Open by default"
+				icon={<FolderIcon size={16} />}
+				defaultOpen
+			>
 				<Text variant="paragraph">This panel starts expanded.</Text>
 			</Accordion>
-			<Accordion title="Loading state" icon="🌐" loading defaultOpen />
-			<Accordion title="Disabled" icon="🔒" disabled>
+			<Accordion
+				title="Loading state"
+				icon={<ComputerIcon size={16} />}
+				loading
+				defaultOpen
+			/>
+			<Accordion title="Disabled" icon={<DocumentIcon size={16} />} disabled>
 				<Text variant="paragraph">Cannot be opened.</Text>
 			</Accordion>
 		</Container>
@@ -83,7 +99,7 @@ export const States: Story = {
 export const CustomIcons: Story = {
 	args: {
 		title: 'Advanced Options',
-		icon: '🔧',
+		icon: <SettingsIcon size={16} />,
 		expandIcon: '⊞',
 		collapseIcon: '⊟',
 		children: (
@@ -100,7 +116,7 @@ export const Controlled: Story = {
 		return (
 			<Accordion
 				title={`Toggled: ${open ? 'open' : 'closed'}`}
-				icon="🎯"
+				icon={<RunIcon size={16} />}
 				open={open}
 				onToggle={setOpen}
 			>

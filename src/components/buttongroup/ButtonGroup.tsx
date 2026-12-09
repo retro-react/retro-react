@@ -7,6 +7,7 @@ import {
 	isValidElement,
 	ReactElement,
 	useRef,
+	version,
 } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
@@ -28,23 +29,37 @@ function mergeRefs<T>(
 	};
 }
 
-interface ButtonGroupProps extends React.HTMLAttributes<HTMLDivElement> {
+// React 19 moved `ref` into props and warns on `element.ref`; React 18 warns
+// on `props.ref`.
+const getElementRef = (element: ReactElement<any>) =>
+	parseInt(version, 10) >= 19
+		? (element.props.ref as React.Ref<HTMLButtonElement> | undefined)
+		: (element as ReactElement & { ref?: React.Ref<HTMLButtonElement> }).ref;
+
+export interface ButtonGroupProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
 	 * The children of the ButtonGroup, ideally Button components.
 	 */
 	children?: React.ReactNode;
 	/**
-	 * The size of the Buttons in the ButtonGroup.
+	 * The size of the Buttons in the ButtonGroup. It replaces the `size` of
+	 * each Button child.
 	 *
 	 * @default 'medium'
 	 */
 	size?: ButtonSize;
+	/**
+	 * Theme-ui styling properties
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
  * ButtonGroup is a component used to group related buttons.
  * It's recommended to pass Button components as children.
+ * Arrow Left and Arrow Right move focus between the enabled buttons.
  *
  * @example
  * <ButtonGroup>
@@ -54,31 +69,26 @@ interface ButtonGroupProps extends React.HTMLAttributes<HTMLDivElement> {
  */
 export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(
 	(
-		{ id, className, children, size = 'medium', sx, ...rest },
+		{ id, className, children, size = 'medium', onKeyDown, sx, ...rest },
 		ref: ForwardedRef<HTMLDivElement>,
 	) => {
 		const buttonsRef = useRef<(HTMLButtonElement | null)[]>([]);
 
 		const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-			const currentIndex = buttonsRef.current.findIndex(
-				(button) => button === e.target,
-			);
+			onKeyDown?.(e);
+			if (e.defaultPrevented) return;
+			if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
 
-			if (e.key === 'ArrowRight') {
-				const nextIndex = (currentIndex + 1) % buttonsRef.current.length;
-				const nextButton = buttonsRef.current[nextIndex];
-				if (nextButton) {
-					nextButton.focus();
-				}
-			} else if (e.key === 'ArrowLeft') {
-				const prevIndex =
-					(currentIndex - 1 + buttonsRef.current.length) %
-					buttonsRef.current.length;
-				const prevButton = buttonsRef.current[prevIndex];
-				if (prevButton) {
-					prevButton.focus();
-				}
-			}
+			// Slots for non-Button children and unmounted buttons are empty.
+			const buttons = buttonsRef.current.filter(
+				(button): button is HTMLButtonElement =>
+					!!button && (!button.disabled || button === e.target),
+			);
+			const currentIndex = buttons.findIndex((button) => button === e.target);
+			if (currentIndex === -1) return;
+
+			const step = e.key === 'ArrowRight' ? 1 : -1;
+			buttons[(currentIndex + step + buttons.length) % buttons.length].focus();
 		};
 
 		return (
@@ -98,12 +108,11 @@ export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(
 					}
 
 					// Clone Button component
-					return cloneElement(child as ReactElement, {
+					return cloneElement(child as ReactElement<any>, {
 						isButtonGroup: true,
 						size,
 						ref: mergeRefs<HTMLButtonElement>(
-							(child as ReactElement & { ref?: React.Ref<HTMLButtonElement> })
-								.ref,
+							getElementRef(child),
 							(el: HTMLButtonElement | null) => {
 								buttonsRef.current[index] = el;
 							},

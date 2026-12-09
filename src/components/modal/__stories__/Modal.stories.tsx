@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Button } from '../../../components/button';
 import { Text } from '../../../components/text';
@@ -16,11 +16,11 @@ const meta: Meta<typeof Modal> = {
 		},
 		title: {
 			control: { type: 'text' },
-			description: 'Title rendered in the Windows 3.1 style title bar.',
+			description: 'Title rendered in the Windows 95 style title bar.',
 		},
 		backdrop: {
 			description:
-				'When true, renders a click-to-dismiss backdrop behind the modal.',
+				'When true, an invisible layer behind the modal blocks clicks on the page and closes the modal when clicked.',
 		},
 		open: { control: { disable: true } },
 		onClose: { control: { disable: true } },
@@ -62,7 +62,7 @@ export const NoBackdrop: Story = {
 		color: 'secondary',
 		children: (
 			<Text variant="body1" color="black">
-				This modal has no backdrop, page content remains visible behind it.
+				This modal has no backdrop, so the page behind it stays clickable.
 			</Text>
 		),
 	},

@@ -1,12 +1,16 @@
 /** @jsxImportSource theme-ui */
 import { forwardRef } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
+import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
 import { StyledSkeleton } from './Skeleton.styled';
 
+export type SkeletonShape = 'rectangle' | 'circle';
+export type SkeletonEffect = 'scanlines' | 'dither' | 'processing';
+
 export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
-	 * The height of the skeleton.
+	 * The height of the skeleton. Numbers are pixels.
 	 *
 	 * @default '20px'
 	 */
@@ -16,19 +20,27 @@ export interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
 	 *
 	 * @default 'rectangle'
 	 */
-	shape?: 'rectangle' | 'circle';
+	shape?: SkeletonShape;
 	/**
-	 * The effect to use for the skeleton loading animation.
+	 * The fill of the skeleton.
+	 * - dither: still white and grey dither
+	 * - scanlines: white and grey lines that scroll down
+	 * - processing: navy progress bar blocks that move to the right
 	 *
-	 * @default 'scanlines'
+	 * @default 'dither'
 	 */
-	effect?: 'scanlines' | 'dither' | 'processing';
+	effect?: SkeletonEffect;
+	/**
+	 * Theme UI style object. Applied after the component's own styles.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * A retro skeleton loading component with authentic WIN31 styling.
- * Features classic scan line, dithering, and processing effects reminiscent of early computer graphics.
+ * A loading placeholder with a sunken 1px edge. The `effect` prop picks the
+ * fill: dither (the default), scan lines or processing.
  *
  * @example
  * <Container>
@@ -42,7 +54,7 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
 		{
 			height = '20px',
 			shape = 'rectangle',
-			effect = 'scanlines',
+			effect = 'dither',
 			sx,
 			className,
 			...rest
@@ -52,7 +64,7 @@ export const Skeleton = forwardRef<HTMLDivElement, SkeletonProps>(
 		return (
 			<StyledSkeleton
 				ref={ref}
-				className={classNames('skeleton-root', className)}
+				className={classNames('skeleton-root', className, commonClassNames)}
 				$shape={shape}
 				$height={height}
 				$effect={effect}

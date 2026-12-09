@@ -1,22 +1,54 @@
 import styled from '@emotion/styled';
 import { windowFrame } from '../../constants/bevels';
+import { BLACK, WHITE, WIN31_BUTTON_FACE } from '../../constants/colors';
+import { SYSTEM_FONT } from '../../constants/fonts';
+import { reducedMotion } from '../../constants/states';
 import getColorScheme from '../../utils/getColorScheme';
 import { DrawerDirection } from './Drawer';
+
+/** Black or white, whichever reads better on a hex background. */
+const readableTextColor = (background: string) => {
+	const hex = /^#([0-9a-f]{6})$/i.exec(background)?.[1];
+	if (!hex) return 'inherit';
+	const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
+	return r * 0.299 + g * 0.587 + b * 0.114 > 150 ? BLACK : WHITE;
+};
 
 export const DrawerContainer = styled.div<{
 	$isOpen: boolean;
 	$direction: DrawerDirection;
-	$color: string;
+	$color?: string;
 }>`
 	z-index: 100;
 	box-sizing: border-box;
 	position: fixed;
 	width: 300px;
 	height: 100%;
-	background-color: ${({ $color, theme }) => getColorScheme($color, theme)};
+	font-family: ${SYSTEM_FONT};
+	${({ $color, theme }) => {
+		// Without a colour the panel is plain grey window chrome.
+		if (!$color) {
+			return `
+				background-color: ${WIN31_BUTTON_FACE};
+				color: ${BLACK};
+			`;
+		}
+		const background = getColorScheme($color, theme);
+		return `
+			background-color: ${background};
+			color: ${readableTextColor(background)};
+		`;
+	}}
 	${windowFrame};
 	transition: transform 0.15s ease-in-out;
+	${reducedMotion}
 	overflow: auto;
+
+	/* The panel takes focus when it opens. It is not a control, so it shows
+	   no focus rectangle. */
+	&:focus {
+		outline: none;
+	}
 
 	${({ $isOpen, $direction }) => {
 		switch ($direction) {

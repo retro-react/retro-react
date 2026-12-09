@@ -16,16 +16,24 @@ export type ChipColor =
 
 export interface ChipProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
-	 * The color of the Chip.
+	 * The color of the Chip. `greyscale` is the plain grey look, the others
+	 * fill the Chip with a color of the 16-color Windows palette.
 	 *
-	 * @default 'primary'
+	 * @default 'greyscale'
 	 */
 	color?: ChipColor;
+	/**
+	 * Theme UI styles for the root element.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * Chips are used to represent small blocks of information. Pass the `onClick` or `onKeyDown` prop to make the Chip clickable.
+ * Chips are used to represent small blocks of information. A Chip is drawn
+ * like a status bar field. Pass the `onClick` or `onKeyDown` prop to make it
+ * clickable, which draws it like a button.
  *
  * @example
  * <Chip color="success">
@@ -33,7 +41,7 @@ export interface ChipProps extends React.HTMLAttributes<HTMLDivElement> {
  * </Chip>
  */
 export const Chip = forwardRef<HTMLDivElement, ChipProps>(
-	({ id, className, color = 'primary', children, sx, ...rest }, ref) => {
+	({ id, className, color = 'greyscale', children, sx, ...rest }, ref) => {
 		const isClickable = !!rest.onClick || !!rest.onKeyDown;
 
 		const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -45,7 +53,8 @@ export const Chip = forwardRef<HTMLDivElement, ChipProps>(
 				(event.key === 'Enter' || event.key === ' ')
 			) {
 				event.preventDefault();
-				rest.onClick(event as unknown as React.MouseEvent<HTMLDivElement>);
+				// A real click, so the handler gets the mouse event it is typed for.
+				event.currentTarget.click();
 			}
 		};
 

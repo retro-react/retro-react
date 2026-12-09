@@ -1,12 +1,8 @@
 import styled from '@emotion/styled';
 import { raised, sunken } from '../../constants/bevels';
-import {
-	BLACK,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_HIGHLIGHT,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
-import { BODY_FONT, FONT_SIZES } from '../../constants/fonts';
+import { BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
+import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
+import { classicScrollbars } from '../../constants/scrollbars';
 import { SPACING } from '../../constants/spacing';
 
 export const Card = styled.div`
@@ -16,10 +12,11 @@ export const Card = styled.div`
 	${raised};
 
 	padding: ${SPACING.MD};
-	font-family: ${BODY_FONT};
-	font-size: ${FONT_SIZES.SMALL};
+	font-family: ${SYSTEM_FONT};
+	font-size: ${FONT_SIZES.NORMAL};
 	color: ${BLACK};
 	overflow: auto;
+	${classicScrollbars}
 	display: flex;
 	flex-direction: column;
 `;
@@ -28,33 +25,10 @@ export const CardContent = styled.div`
 	margin-bottom: ${SPACING.MD};
 	flex: 1;
 	overflow: auto;
-	font-size: ${FONT_SIZES.SMALL};
+	font-size: ${FONT_SIZES.NORMAL};
 	line-height: 1.4;
 
-	::-webkit-scrollbar {
-		width: 16px;
-		background: ${WIN31_BUTTON_FACE};
-	}
-
-	::-webkit-scrollbar-track {
-		background: ${WIN31_BUTTON_FACE};
-		border: 1px solid ${WIN31_BUTTON_SHADOW};
-	}
-
-	::-webkit-scrollbar-thumb {
-		background: ${WIN31_BUTTON_FACE};
-		border: 1px solid;
-		border-color: ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW}
-			${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT};
-	}
-
-	::-webkit-scrollbar-button {
-		background: ${WIN31_BUTTON_FACE};
-		border: 1px solid;
-		border-color: ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW}
-			${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT};
-		height: 16px;
-	}
+	${classicScrollbars}
 `;
 
 export const CardFooter = styled.div`
@@ -63,7 +37,7 @@ export const CardFooter = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	font-size: ${FONT_SIZES.SMALL};
+	font-size: ${FONT_SIZES.NORMAL};
 	color: ${BLACK};
 `;
 
@@ -71,7 +45,7 @@ export const CardTitle = styled.h2`
 	font-size: ${FONT_SIZES.NORMAL};
 	font-weight: bold;
 	margin: 0 0 ${SPACING.MD} 0;
-	font-family: ${BODY_FONT};
+	font-family: ${SYSTEM_FONT};
 	color: ${BLACK};
 `;
 

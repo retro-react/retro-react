@@ -1,0 +1,58 @@
+import {
+	Heading,
+	Markdown,
+	Meta,
+	Source,
+	Title,
+} from '@storybook/addon-docs/blocks';
+
+<Meta title="CSS/FlexibleLayout" />
+
+## FlexibleLayout CSS
+
+<Markdown>
+{`
+Target these class names from the sx prop or from your own stylesheet.
+
+| Class name                      | Description                             |
+| ------------------------------- | --------------------------------------- |
+| 'flexible-layout-root'          | The root element of the FlexibleLayout. |
+| 'flexible-layout-header'        | The header section.                     |
+| 'flexible-layout-footer'        | The footer section.                     |
+| 'flexible-layout-sidebar-left'  | The left sidebar section.               |
+| 'flexible-layout-sidebar-right' | The right sidebar section.              |
+| 'flexible-layout-main-content'  | The main content section.               |
+| 'flexible-layout-child-cell'    | Common class for child elements.        |
+
+`}
+
+</Markdown>
+
+## Examples
+
+<Source
+	dark
+	language="tsx"
+	code={`
+    <FlexibleLayout
+      sx={{
+        '& .flexible-layout-header': {
+          backgroundColor: 'red',
+        },
+        '& .flexible-layout-footer': {
+          backgroundColor: 'blue',
+        },
+      }}
+    >
+      <LayoutHeader>
+        Header
+      </LayoutHeader>
+      <LayoutMain>
+        Main Content
+      </LayoutMain>
+      <LayoutFooter>
+        Footer
+      </LayoutFooter>
+    </FlexibleLayout>
+  `}
+/>

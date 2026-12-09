@@ -1,11 +1,18 @@
-import { useArgs } from '@storybook/preview-api';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
+import { useArgs } from 'storybook/preview-api';
 import { Switch } from '../index';
 
 const meta: Meta<typeof Switch> = {
 	title: 'Forms/Switch',
 	component: Switch,
+	decorators: [
+		(Story) => (
+			<div style={{ background: '#c0c0c0', padding: 16 }}>
+				<Story />
+			</div>
+		),
+	],
 	argTypes: {
 		variant: {
 			control: 'inline-radio',

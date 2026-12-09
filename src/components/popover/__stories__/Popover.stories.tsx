@@ -1,4 +1,6 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { Modal } from '../../modal';
 import { Text } from '../../text';
 import { Popover, PopoverButton, PopoverContent } from '../index';
 
@@ -9,7 +11,7 @@ const meta: Meta<typeof Popover> = {
 		docs: {
 			description: {
 				component:
-					'A Windows 3.1-styled popover that renders its content in a portal. Compose with `PopoverButton` and `PopoverContent`.',
+					'A Windows 95-styled popover that renders its content in a portal. Compose with `PopoverButton` and `PopoverContent`.',
 			},
 		},
 		backgrounds: {
@@ -51,7 +53,7 @@ export const Default: Story = {
 						variant="paragraph"
 						sx={{ margin: 0, fontSize: '11px', lineHeight: 1.3 }}
 					>
-						This popover is portal-rendered with authentic Win31 styling.
+						This popover renders in a portal.
 					</Text>
 				</PopoverContent>
 			</Popover>
@@ -82,4 +84,87 @@ export const Positions: Story = {
 			))}
 		</div>
 	),
+};
+
+export const DefaultOpen: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story: '`defaultOpen` shows the content on first render.',
+			},
+		},
+	},
+	render: () => (
+		<div style={{ display: 'flex', justifyContent: 'center', padding: 80 }}>
+			<Popover defaultOpen>
+				<PopoverButton>Open Popover</PopoverButton>
+				<PopoverContent>
+					<Text sx={{ margin: 0, fontSize: '11px' }}>Open from the start.</Text>
+				</PopoverContent>
+			</Popover>
+		</div>
+	),
+};
+
+const ControlledPopover = () => {
+	const [isOpen, setIsOpen] = useState(false);
+	return (
+		<div style={{ display: 'flex', gap: 16, padding: 80 }}>
+			<Popover isOpen={isOpen} onOpenChange={setIsOpen}>
+				<PopoverButton>Toggle</PopoverButton>
+				<PopoverContent>
+					<Text sx={{ margin: 0, fontSize: '11px' }}>
+						The parent holds the open state.
+					</Text>
+				</PopoverContent>
+			</Popover>
+			<span style={{ fontFamily: 'sans-serif', fontSize: 12 }}>
+				isOpen: {String(isOpen)}
+			</span>
+		</div>
+	);
+};
+
+export const Controlled: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story: 'Pass `isOpen` and `onOpenChange` to control the popover.',
+			},
+		},
+	},
+	render: () => <ControlledPopover />,
+};
+
+const PopoverInModal = () => {
+	const [open, setOpen] = useState(true);
+	return (
+		<div style={{ padding: 40 }}>
+			<button type="button" onClick={() => setOpen(true)}>
+				Open dialog
+			</button>
+			<Modal open={open} onClose={() => setOpen(false)} title="Settings">
+				<Popover position="top">
+					<PopoverButton>More</PopoverButton>
+					<PopoverContent>
+						<Text sx={{ margin: 0, fontSize: '11px' }}>
+							Escape closes this popover first, then the dialog.
+						</Text>
+					</PopoverContent>
+				</Popover>
+			</Modal>
+		</div>
+	);
+};
+
+export const InsideModal: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'A popover opened from a Modal is drawn above it. The first Escape closes the popover and the second one closes the dialog.',
+			},
+		},
+	},
+	render: () => <PopoverInModal />,
 };

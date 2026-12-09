@@ -16,19 +16,18 @@ export type ButtonVariant =
 
 export type ButtonSize = 'small' | 'medium' | 'large';
 
-export interface ButtonProps
-	extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 	/**
 	 * The visual style of the Button.
-	 * - primary: Classic blue primary button
-	 * - secondary: Classic grey secondary button
-	 * - success: Classic green success button
-	 * - warning: Classic yellow warning button
-	 * - error: Classic red destructive button
-	 * - outline: Outlined button style
-	 * - flat: Flat button style
+	 * - secondary: Grey Windows 95 button
+	 * - primary: Navy button with white text
+	 * - success: Green button
+	 * - warning: Yellow button
+	 * - error: Red button
+	 * - outline: Grey button with a flat black border
+	 * - flat: No edge until hovered or focused, like a toolbar button
 	 *
-	 * @default 'primary'
+	 * @default 'secondary'
 	 */
 	variant?: ButtonVariant;
 	/**
@@ -38,11 +37,16 @@ export interface ButtonProps
 	 */
 	size?: ButtonSize;
 	/**
-	 * If true disables the click transform effect.
+	 * If true the button does not draw its pressed state while held.
 	 *
 	 * @default false
 	 */
 	disableClickEffect?: boolean;
+	/**
+	 * Theme-ui styling properties
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 
 	/**
@@ -55,6 +59,8 @@ export interface ButtonProps
 
 /**
  * Buttons are used to trigger an action or event, such as submitting a form, opening a dialog, canceling an action, or performing a delete operation.
+ * Set `aria-busy` to show a loading indicator. The native `type` is not set,
+ * so inside a form the button submits unless you pass `type="button"`.
  *
  * @example
  * <Button variant="success">
@@ -64,10 +70,8 @@ export interface ButtonProps
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 	(
 		{
-			id,
 			className,
-			onClick,
-			variant = 'primary',
+			variant = 'secondary',
 			size = 'medium',
 			isButtonGroup = false,
 			disableClickEffect = false,
@@ -80,13 +84,11 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 		return (
 			<Sc.Button
 				ref={ref}
-				id={id}
 				variant={variant}
 				$size={size}
 				$isButtonGroup={isButtonGroup}
 				$disableClickEffect={disableClickEffect}
 				className={classNames('button-root', className, commonClassNames)}
-				onClick={onClick}
 				sx={sx}
 				{...rest}
 			>
