@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Button } from '../../../components/button';
 import { Tooltip } from '../Tooltip';
 
@@ -55,7 +55,7 @@ export const Variants: Story = {
 				justifyContent: 'center',
 			}}
 		>
-			<Tooltip label="Classic help bubble" variant="default" delay={100}>
+			<Tooltip label="Default help bubble" variant="default" delay={100}>
 				<Button size="small">Default</Button>
 			</Tooltip>
 			<Tooltip label="Need assistance?" variant="help" delay={100}>

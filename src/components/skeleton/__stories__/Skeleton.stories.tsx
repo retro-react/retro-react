@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Skeleton } from '../index';
 
 const meta: Meta<typeof Skeleton> = {
@@ -8,7 +8,7 @@ const meta: Meta<typeof Skeleton> = {
 		docs: {
 			description: {
 				component:
-					'A retro loading placeholder. Three effects evoke different eras of computing: `scanlines`, `dither`, and `processing`.',
+					'A loading placeholder with three effects: `dither`, `scanlines` and `processing`.',
 			},
 		},
 		backgrounds: {
@@ -37,7 +37,7 @@ export const Default: Story = {
 	args: {
 		height: '20px',
 		shape: 'rectangle',
-		effect: 'scanlines',
+		effect: 'dither',
 	},
 	render: (args) => (
 		<div
@@ -55,7 +55,7 @@ export const Effects: Story = {
 		<div
 			style={{ display: 'flex', flexDirection: 'column', gap: 24, width: 480 }}
 		>
-			{(['scanlines', 'dither', 'processing'] as const).map((effect) => (
+			{(['dither', 'scanlines', 'processing'] as const).map((effect) => (
 				<div key={effect}>
 					<div
 						style={{
@@ -80,12 +80,12 @@ export const Effects: Story = {
 export const UserCardPlaceholder: Story = {
 	render: () => (
 		<div style={{ display: 'flex', gap: 16, alignItems: 'center', width: 360 }}>
-			<Skeleton height="48px" shape="circle" effect="scanlines" />
+			<Skeleton height="48px" shape="circle" effect="dither" />
 			<div
 				style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}
 			>
-				<Skeleton height="16px" effect="scanlines" />
-				<Skeleton height="12px" effect="scanlines" sx={{ width: '60%' }} />
+				<Skeleton height="16px" effect="dither" />
+				<Skeleton height="12px" effect="dither" sx={{ width: '60%' }} />
 			</div>
 		</div>
 	),

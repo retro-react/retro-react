@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SevenSegmentDisplay } from '../index';
 
 const meta: Meta<typeof SevenSegmentDisplay> = {
@@ -71,6 +71,34 @@ export const Sizes: Story = {
 			<SevenSegmentDisplay value={123} size="small" />
 			<SevenSegmentDisplay value={123} size="medium" />
 			<SevenSegmentDisplay value={123} size="large" />
+		</div>
+	),
+};
+
+export const LeadingZeros: Story = {
+	args: {
+		...Default.args,
+		value: 42,
+		digits: 6,
+	},
+};
+
+export const NegativeAndDecimal: Story = {
+	render: () => (
+		<div style={{ display: 'flex', alignItems: 'flex-end', gap: 24 }}>
+			<SevenSegmentDisplay value={-12} />
+			<SevenSegmentDisplay value={3.14} />
+			<SevenSegmentDisplay value={-0.5} />
+		</div>
+	),
+};
+
+export const Thickness: Story = {
+	render: () => (
+		<div style={{ display: 'flex', alignItems: 'flex-end', gap: 24 }}>
+			<SevenSegmentDisplay value={88} segmentThickness="none" />
+			<SevenSegmentDisplay value={88} segmentThickness="thin" />
+			<SevenSegmentDisplay value={88} segmentThickness="thick" />
 		</div>
 	),
 };

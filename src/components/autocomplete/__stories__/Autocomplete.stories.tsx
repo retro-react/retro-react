@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-vite';
 import { Autocomplete } from '../index';
 
 const suggestions = [
@@ -17,6 +17,13 @@ const suggestions = [
 export default {
 	title: 'Forms/Autocomplete',
 	component: Autocomplete,
+	decorators: [
+		(Story) => (
+			<div style={{ background: '#c0c0c0', padding: 16 }}>
+				<Story />
+			</div>
+		),
+	],
 	argTypes: {
 		variant: {
 			control: { type: 'radio' },
@@ -38,12 +45,8 @@ export default {
 		},
 		size: {
 			control: { type: 'radio' },
-			options: ['small', 'medium'],
+			options: ['small', 'medium', 'large'],
 			description: 'Size of the input field.',
-		},
-		rounded: {
-			control: 'boolean',
-			description: 'Applies rounded corners to the input.',
 		},
 		clearable: {
 			control: 'boolean',
@@ -62,9 +65,9 @@ export default {
 			description: 'Placeholder text for the input.',
 		},
 	},
-} as ComponentMeta<typeof Autocomplete>;
+} as Meta<typeof Autocomplete>;
 
-const Template: ComponentStory<typeof Autocomplete> = (args) => (
+const Template: StoryFn<typeof Autocomplete> = (args) => (
 	<div style={{ width: 300, minHeight: 400 }}>
 		<Autocomplete {...args} />
 	</div>
@@ -75,9 +78,7 @@ Default.args = {
 	suggestions,
 	placeholder: 'Search retro items...',
 	variant: 'filled',
-	color: 'primary',
 	size: 'medium',
-	rounded: true,
 	clearable: true,
 };
 
@@ -92,4 +93,37 @@ Disabled.args = {
 	...Default.args,
 	disabled: true,
 	placeholder: 'Disabled',
+};
+
+export const Sizes: StoryFn<typeof Autocomplete> = () => (
+	<div style={{ display: 'grid', gap: 12, width: 300, minHeight: 400 }}>
+		<Autocomplete suggestions={suggestions} size="small" placeholder="Small" />
+		<Autocomplete
+			suggestions={suggestions}
+			size="medium"
+			placeholder="Medium"
+		/>
+		<Autocomplete suggestions={suggestions} size="large" placeholder="Large" />
+	</div>
+);
+
+export const WithDefaultValue = Template.bind({});
+WithDefaultValue.args = {
+	...Default.args,
+	defaultValue: 'Vinyl records',
+};
+WithDefaultValue.parameters = {
+	docs: {
+		description: {
+			story:
+				'The list stays closed until the user types or presses an arrow key.',
+		},
+	},
+};
+
+export const NotClearable = Template.bind({});
+NotClearable.args = {
+	...Default.args,
+	defaultValue: 'Jukeboxes',
+	clearable: false,
 };

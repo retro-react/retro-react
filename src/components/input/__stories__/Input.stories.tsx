@@ -1,10 +1,22 @@
-import { action } from '@storybook/addon-actions';
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { action } from 'storybook/actions';
+import { Autocomplete } from '../../autocomplete';
+import { Button } from '../../button';
+import { NumberInput } from '../../numberinput';
+import { PasswordInput } from '../../passwordinput';
+import { Select } from '../../select';
 import { Input } from '../index';
 
 const meta: Meta<typeof Input> = {
 	title: 'Forms/Input',
 	component: Input,
+	decorators: [
+		(Story) => (
+			<div style={{ background: '#c0c0c0', padding: 16 }}>
+				<Story />
+			</div>
+		),
+	],
 	argTypes: {
 		variant: {
 			control: { type: 'radio' },
@@ -20,7 +32,7 @@ const meta: Meta<typeof Input> = {
 		},
 		error: {
 			description:
-				'Renders the input in an error state and tints the helper text.',
+				'Marks the input invalid and shows the helper text as an error message with a warning sign.',
 		},
 		multiline: {
 			description:
@@ -35,7 +47,7 @@ type Story = StoryObj<typeof Input>;
 export const Default: Story = {
 	args: {
 		placeholder: 'Enter your username',
-		variant: 'filled',
+		variant: 'classic',
 		size: 'medium',
 		sx: { width: 260 },
 		onChange: action('onChange'),
@@ -67,8 +79,8 @@ export const Error: Story = {
 export const Variants: Story = {
 	render: () => (
 		<div style={{ display: 'grid', gap: 12, width: 320 }}>
-			<Input variant="classic" placeholder="Classic, sunken Win95 dialog" />
-			<Input variant="filled" placeholder="Filled, raised 3D" />
+			<Input variant="classic" placeholder="Classic, sunken white" />
+			<Input variant="filled" placeholder="Filled, raised grey" />
 			<Input variant="outlined" placeholder="Outlined, flat border" />
 			<Input variant="terminal" placeholder="Terminal, C:\> _" />
 		</div>
@@ -82,5 +94,84 @@ export const Multiline: Story = {
 		placeholder: 'Write a longer message...',
 		variant: 'classic',
 		sx: { width: 320 },
+	},
+};
+
+export const Sizes: Story = {
+	render: () => (
+		<div style={{ display: 'grid', gap: 12, width: 320 }}>
+			<Input variant="classic" size="small" placeholder="Small, 21px" />
+			<Input variant="classic" size="medium" placeholder="Medium, 23px" />
+			<Input variant="classic" size="large" placeholder="Large, 26px" />
+		</div>
+	),
+};
+
+export const Disabled: Story = {
+	render: () => (
+		<div style={{ display: 'grid', gap: 12, width: 320 }}>
+			<Input variant="classic" disabled defaultValue="Classic" />
+			<Input variant="filled" disabled defaultValue="Filled" />
+			<Input variant="outlined" disabled defaultValue="Outlined" />
+			<Input variant="terminal" disabled defaultValue="Terminal" />
+		</div>
+	),
+};
+
+export const ReadOnly: Story = {
+	args: {
+		label: 'Computer name',
+		readOnly: true,
+		defaultValue: 'DESKTOP-95',
+		variant: 'classic',
+		sx: { width: 260 },
+	},
+};
+
+export const InARow: Story = {
+	render: () => (
+		<div style={{ display: 'grid', gap: 8 }}>
+			{(['small', 'medium', 'large'] as const).map((size) => (
+				<div
+					key={size}
+					style={{ display: 'flex', alignItems: 'center', gap: 6 }}
+				>
+					<Input
+						size={size}
+						defaultValue="Input"
+						sx={{ minWidth: 90, width: 90 }}
+					/>
+					<PasswordInput
+						size={size}
+						defaultValue="secret"
+						sx={{ input: { minWidth: 90, width: 90 } }}
+					/>
+					<Select
+						size={size}
+						defaultValue="a"
+						clearable={false}
+						sx={{ select: { minWidth: 90 } }}
+					>
+						<option value="a">Select</option>
+					</Select>
+					<Autocomplete
+						size={size}
+						defaultValue="Autocomplete"
+						clearable={false}
+						sx={{ input: { minWidth: 100, width: 100 } }}
+					/>
+					<NumberInput size={size} defaultValue={95} sx={{ width: 60 }} />
+					<Button size={size}>Button</Button>
+				</div>
+			))}
+		</div>
+	),
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'Fields of one size share a height and a text baseline, so they line up when placed side by side.',
+			},
+		},
 	},
 };

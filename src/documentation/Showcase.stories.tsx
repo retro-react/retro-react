@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 import { Alert } from '../components/alert';
 import { Avatar } from '../components/avatar';
@@ -8,16 +8,23 @@ import { Card } from '../components/card';
 import { Checkbox } from '../components/checkbox';
 import { Chip } from '../components/chip';
 import { CRT } from '../components/crt';
+import { DatePicker } from '../components/datepicker';
+import { GroupBox } from '../components/groupbox';
 import { Input } from '../components/input';
+import { MenuItem, MenuSeparator } from '../components/menu';
+import { Menubar, MenubarMenu } from '../components/menubar';
+import { NumberInput } from '../components/numberinput';
 import { Pager } from '../components/pager';
 import { Popover, PopoverButton, PopoverContent } from '../components/popover';
 import { ProgressBar } from '../components/progress_bar';
+import { Radio, RadioGroup } from '../components/radio';
 import { Select } from '../components/select';
 import { SevenSegmentDisplay } from '../components/sevensegmentdisplay';
 import { Statistics } from '../components/statistics';
 import { Switch } from '../components/switch';
 import { Table } from '../components/table';
 import { Text } from '../components/text';
+import { TextArea } from '../components/textarea';
 import { Tooltip } from '../components/tooltip';
 import { Tree } from '../components/tree';
 import { Window } from '../components/window';
@@ -85,7 +92,6 @@ export const Hero: StoryObj = {
 		<Desktop width={1200} height={700}>
 			<Window
 				title="My Computer"
-				icon="💾"
 				defaultPosition={{ x: 40, y: 40 }}
 				defaultSize={{ width: 320, height: 260 }}
 				color="primary"
@@ -310,5 +316,95 @@ export const TablesAndStepper: StoryObj = {
 			/>
 			<ProgressBar value={72} animated />
 		</Surface>
+	),
+};
+
+export const FormsAndDialogs: StoryObj = {
+	render: () => (
+		<Desktop width={1200} height={420}>
+			<Window
+				title="Display Properties"
+				defaultPosition={{ x: 40, y: 36 }}
+				defaultSize={{ width: 420, height: 300 }}
+				color="primary"
+			>
+				<div
+					style={{
+						display: 'flex',
+						flexDirection: 'column',
+						gap: 14,
+						padding: 12,
+					}}
+				>
+					<GroupBox label="Colors">
+						<RadioGroup defaultValue="high">
+							<Radio label="256 Colors" name="colors" value="256" />
+							<Radio label="High Color (16 bit)" name="colors" value="high" />
+							<Radio label="True Color (24 bit)" name="colors" value="true" />
+						</RadioGroup>
+					</GroupBox>
+					<GroupBox label="Screen saver">
+						<div style={{ display: 'flex', gap: 12, alignItems: 'flex-end' }}>
+							<Select label="Name" clearable={false}>
+								<option value="pipes">3D Pipes</option>
+								<option value="maze">3D Maze</option>
+								<option value="stars">Starfield</option>
+							</Select>
+							<NumberInput label="Wait (minutes)" defaultValue={15} min={1} />
+						</div>
+						<div style={{ marginTop: 10 }}>
+							<Checkbox label="Password protected" defaultChecked />
+						</div>
+					</GroupBox>
+					<div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end' }}>
+						<Button>OK</Button>
+						<Button>Cancel</Button>
+						<Button disabled>Apply</Button>
+					</div>
+				</div>
+			</Window>
+			<Window
+				title="Date/Time Properties"
+				defaultPosition={{ x: 500, y: 36 }}
+				defaultSize={{ width: 240, height: 250 }}
+				color="primary"
+			>
+				<div style={{ padding: 12 }}>
+					<DatePicker defaultValue={new Date(1998, 5, 25)} />
+				</div>
+			</Window>
+			<Window
+				title="Untitled - Notepad"
+				defaultPosition={{ x: 770, y: 120 }}
+				defaultSize={{ width: 390, height: 250 }}
+				color="primary"
+			>
+				<Menubar>
+					<MenubarMenu label="File" defaultOpen>
+						<MenuItem>New</MenuItem>
+						<MenuItem>Open...</MenuItem>
+						<MenuItem>Save</MenuItem>
+						<MenuSeparator />
+						<MenuItem disabled>Print...</MenuItem>
+						<MenuSeparator />
+						<MenuItem>Exit</MenuItem>
+					</MenubarMenu>
+					<MenubarMenu label="Edit">
+						<MenuItem>Undo</MenuItem>
+					</MenubarMenu>
+					<MenubarMenu label="Help">
+						<MenuItem>About Notepad</MenuItem>
+					</MenubarMenu>
+				</Menubar>
+				<TextArea
+					aria-label="Document"
+					rows={11}
+					defaultValue={
+						'\n\n\n\n\n\n\n\n                      npm install retro-react'
+					}
+					sx={{ width: '100%' }}
+				/>
+			</Window>
+		</Desktop>
 	),
 };

@@ -1,5 +1,5 @@
 /** @jsxImportSource theme-ui */
-import { forwardRef, useRef, useState } from 'react';
+import { forwardRef, useId, useRef, useState } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
@@ -8,8 +8,10 @@ import * as Sc from './Select.styled';
 export type SelectVariants = 'outlined' | 'filled' | 'terminal' | 'classic';
 export type SelectSizes = 'small' | 'medium' | 'large';
 
-export interface SelectProps
-	extends Omit<React.SelectHTMLAttributes<HTMLSelectElement>, 'size'> {
+export interface SelectProps extends Omit<
+	React.SelectHTMLAttributes<HTMLSelectElement>,
+	'size'
+> {
 	/**
 	 * The label for the Select.
 	 *
@@ -18,12 +20,12 @@ export interface SelectProps
 	label?: string;
 	/**
 	 * The variant of the Select.
-	 * - classic: Deep sunken Windows 95/98 dialog style with heavy inset shadow
-	 * - filled: Prominent raised 3D button-like appearance with outer shadow
-	 * - outlined: Clean flat design with simple border and focus ring
-	 * - terminal: Subtle dark terminal aesthetic with soft green text
+	 * - classic: sunken white Windows 95/98 drop-down list with an arrow button
+	 * - filled: raised grey, like a button
+	 * - outlined: flat white, with a plain 1px border and an arrow button
+	 * - terminal: dark background with green text
 	 *
-	 * @default 'filled'
+	 * @default 'classic'
 	 */
 	variant?: SelectVariants;
 	/**
@@ -45,7 +47,14 @@ export interface SelectProps
 	 */
 	required?: boolean;
 	/**
-	 * The error message of the Select. Used for accessibility.
+	 * Shows a button that clears the selection.
+	 *
+	 * @default true
+	 */
+	clearable?: boolean;
+	/**
+	 * The error message shown below the Select after a warning sign. It also
+	 * marks the Select invalid for assistive technology.
 	 *
 	 * @default undefined
 	 */
@@ -56,35 +65,38 @@ export interface SelectProps
 	 * @default undefined
 	 */
 	children?: React.ReactNode;
+	/**
+	 * Theme-ui styling properties, applied to the root wrapper.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * Retro-themed select dropdowns inspired by classic 90s computing aesthetics.
- *
- * Features four distinct authentic variants:
- * - Classic: Deep sunken Windows 95/98 dialog style with heavy inset shadows
- * - Filled: Prominent raised 3D button-style with outer drop shadows (default)
- * - Outlined: Clean flat design with simple borders and focus rings
- * - Terminal: Subtle dark console style with soft phosphor green text
+ * A select dropdown with four variants:
+ * - Classic: sunken white Windows 95/98 drop-down list (default)
+ * - Filled: raised grey, like a button
+ * - Outlined: flat white, with a plain 1px border
+ * - Terminal: dark background with green text
  *
  * @example
- * // Deep Windows 95 sunken style
- * <Select variant="classic" label="Choose option">
+ * // Sunken Windows 95 drop-down list (default)
+ * <Select label="Choose option">
  *   <option value="1">Option 1</option>
  * </Select>
  *
- * // Prominent 3D raised select (default)
- * <Select label="Select car">
+ * // Raised select
+ * <Select variant="filled" label="Select car">
  *   <option value="camaro">Camaro</option>
  * </Select>
  *
- * // Clean flat outlined style
+ * // Flat outlined style
  * <Select variant="outlined" label="Filter by">
  *   <option value="all">All</option>
  * </Select>
  *
- * // Subtle terminal style
+ * // Terminal style
  * <Select variant="terminal" label="System">
  *   <option value="dos">MS-DOS</option>
  * </Select>
@@ -94,7 +106,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
 		{
 			id,
 			className,
-			variant = 'filled',
+			variant = 'classic',
 			size = 'medium',
 			sx,
 			label,
@@ -102,9 +114,11 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
 			disabled = false,
 			errorMessage,
 			required = false,
+			clearable = true,
 			onChange,
 			value,
 			defaultValue,
+			'aria-describedby': describedBy,
 			...rest
 		},
 		ref,
@@ -116,7 +130,9 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
 		);
 		const selectValue = isControlled ? value : internalValue;
 
-		const errorId = id ? `${id}-error` : undefined;
+		const generatedId = useId();
+		const selectId = id ?? generatedId;
+		const errorId = `${selectId}-error`;
 
 		const handleChange = (event: React.ChangeEvent<HTMLSelectElement>) => {
 			if (!isControlled) {
@@ -126,65 +142,42 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
 		};
 
 		const handleClear = () => {
-			if (!isControlled) {
-				setInternalValue('');
-			}
 			const select = innerRef.current;
-			if (select) {
-				select.value = '';
-				const event = Object.create(
-					new Event('change', { bubbles: true }),
-				) as Event;
-				Object.defineProperty(event, 'target', {
-					value: select,
-					enumerable: true,
-				});
-				Object.defineProperty(event, 'currentTarget', {
-					value: select,
-					enumerable: true,
-				});
-				if (onChange) {
-					onChange(event as unknown as React.ChangeEvent<HTMLSelectElement>);
-				}
-			}
+			if (!select) return;
+			// A native change event lets React run the normal onChange path.
+			select.value = '';
+			select.dispatchEvent(new Event('change', { bubbles: true }));
 		};
 
-		const ariaProps = {};
-		if (!label) {
-			ariaProps['aria-label'] = 'Select an option';
-		}
-		if (disabled) {
-			ariaProps['aria-disabled'] = true;
-		}
-		if (errorMessage) {
-			ariaProps['aria-describedby'] = errorId;
-			ariaProps['aria-invalid'] = true;
-		}
-		if (required) {
-			ariaProps['aria-required'] = true;
-		}
+		const ariaProps: React.AriaAttributes = {
+			'aria-label': label ? undefined : 'Select an option',
+			'aria-disabled': disabled || undefined,
+			'aria-invalid': errorMessage ? true : undefined,
+			'aria-required': required || undefined,
+			// A consumer's description is kept next to the error message.
+			'aria-describedby':
+				classNames(describedBy, errorMessage ? errorId : undefined) ||
+				undefined,
+		};
 
 		return (
 			<Sc.SelectWrapper
-				$variant={variant}
 				sx={sx}
 				className={classNames('select-root', className, commonClassNames)}
 			>
 				{label && (
 					<Sc.Label
-						htmlFor={id}
+						htmlFor={selectId}
 						$variant={variant}
-						$size={size}
 						className="select-label"
 						title={label}
-						$disabled={disabled}
 					>
 						{label}
 					</Sc.Label>
 				)}
 				<Sc.SelectContainer>
 					<Sc.Select
-						id={id}
+						id={selectId}
 						ref={(node: HTMLSelectElement | null) => {
 							innerRef.current = node;
 							if (typeof ref === 'function') {
@@ -197,6 +190,7 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
 						$size={size}
 						className="select-input"
 						disabled={disabled}
+						required={required}
 						value={selectValue ?? ''}
 						onChange={handleChange}
 						{...ariaProps}
@@ -204,15 +198,20 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
 					>
 						{children}
 					</Sc.Select>
-					{selectValue && !required && (
+					{clearable && selectValue && !required && !disabled && (
 						<Sc.ClearButton
 							type="button"
+							className="select-clear-button"
 							onClick={handleClear}
 							aria-label="Remove button"
 						/>
 					)}
 				</Sc.SelectContainer>
-				{errorMessage && <Sc.Error id={errorId}>{errorMessage}</Sc.Error>}
+				{errorMessage && (
+					<Sc.Error id={errorId} className="select-error">
+						{errorMessage}
+					</Sc.Error>
+				)}
 			</Sc.SelectWrapper>
 		);
 	},

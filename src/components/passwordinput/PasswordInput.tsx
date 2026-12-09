@@ -10,22 +10,21 @@ import {
 } from './PasswordInput.styled';
 
 export type PasswordInputVariants =
-	| 'outlined'
-	| 'filled'
-	| 'terminal'
-	| 'classic';
+	'outlined' | 'filled' | 'terminal' | 'classic';
 export type PasswordInputSizes = 'small' | 'medium' | 'large' | string;
 
-export interface PasswordInputProps
-	extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'size'> {
+export interface PasswordInputProps extends Omit<
+	React.InputHTMLAttributes<HTMLInputElement>,
+	'size'
+> {
 	/**
 	 * The variant of the PasswordInput.
-	 * - classic: Deep sunken Windows 95/98 dialog style with heavy inset shadow
-	 * - filled: Prominent raised 3D button-like appearance with outer shadow
-	 * - outlined: Clean flat design with simple border and focus ring
-	 * - terminal: Subtle dark terminal aesthetic with soft green text
+	 * - classic: sunken white Windows 95/98 field
+	 * - filled: raised grey, like a button
+	 * - outlined: flat white, with a plain 1px border
+	 * - terminal: dark background with green text
 	 *
-	 * @default 'filled'
+	 * @default 'classic'
 	 */
 	variant?: PasswordInputVariants;
 
@@ -56,26 +55,39 @@ export interface PasswordInputProps
 	sx?: ThemeUICSSObject;
 }
 
+// 9x5 pixel eye for the show and hide toggle.
+const EyeGlyph = () => (
+	<svg
+		width="9"
+		height="5"
+		viewBox="0 0 9 5"
+		shapeRendering="crispEdges"
+		fill="currentColor"
+		aria-hidden="true"
+		focusable="false"
+	>
+		<path d="M2 0h5v1H2zM1 1h1v1H1zM7 1h1v1H7zM0 2h1v1H0zM8 2h1v1H8zM1 3h1v1H1zM7 3h1v1H7zM2 4h5v1H2zM3 1h3v3H3z" />
+	</svg>
+);
+
 /**
- * Retro-themed password input inspired by classic 90s computing aesthetics.
- *
- * Features four distinct authentic variants:
- * - Classic: Deep sunken Windows 95/98 dialog inputs with heavy inset shadows
- * - Filled: Prominent raised 3D button-style with outer drop shadows
- * - Outlined: Clean flat design with simple borders and focus rings
- * - Terminal: Subtle dark console style with soft phosphor green text
+ * A password input with four variants:
+ * - Classic: sunken white Windows 95/98 field (default)
+ * - Filled: raised grey, like a button
+ * - Outlined: flat white, with a plain 1px border
+ * - Terminal: dark background with green text
  *
  * @example
- * // Deep Windows 95 sunken style
- * <PasswordInput variant="classic" placeholder="Enter password..." />
- *
- * // Prominent 3D raised input (default)
+ * // Sunken Windows 95 field (default)
  * <PasswordInput placeholder="Enter password..." />
  *
- * // Clean flat outlined style
+ * // Raised input
+ * <PasswordInput variant="filled" placeholder="Enter password..." />
+ *
+ * // Flat outlined style
  * <PasswordInput variant="outlined" placeholder="Password..." />
  *
- * // Subtle terminal style
+ * // Terminal style
  * <PasswordInput variant="terminal" placeholder="Enter passphrase..." />
  */
 export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
@@ -83,7 +95,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
 		{
 			id,
 			className,
-			variant = 'filled',
+			variant = 'classic',
 			size = 'medium',
 			showToggle = true,
 			sx,
@@ -101,7 +113,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
 		};
 
 		const togglePasswordVisibility = () => {
-			setShowPassword(!showPassword);
+			setShowPassword((shown) => !shown);
 		};
 
 		return (
@@ -120,6 +132,7 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
 					type={showPassword ? 'text' : 'password'}
 					$variant={variant}
 					$size={size}
+					$hasToggle={showToggle}
 					onChange={handleChange}
 					className="password-input-field"
 				/>
@@ -128,11 +141,12 @@ export const PasswordInput = forwardRef<HTMLInputElement, PasswordInputProps>(
 						type="button"
 						$variant={variant}
 						onClick={togglePasswordVisibility}
+						disabled={rest.disabled}
 						className="password-toggle-button"
 						aria-label={showPassword ? 'Hide password' : 'Show password'}
 						aria-pressed={showPassword}
 					>
-						{showPassword ? '●' : '○'}
+						<EyeGlyph />
 					</PasswordToggleButton>
 				)}
 			</PasswordInputContainer>

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Scrollbar, ScrollbarVariant } from '../index';
 
 const meta: Meta<typeof Scrollbar> = {
@@ -17,7 +17,7 @@ const meta: Meta<typeof Scrollbar> = {
 			control: { type: 'select' },
 			options: ['default', 'windows', 'terminal', 'amber'],
 			description:
-				'Scrollbar style: `default` (Win95/98), `windows` (Win3.1), `terminal`, `amber`.',
+				'Scrollbar style: `default` (Win95/98), `windows` (darker thumb), `terminal`, `amber`.',
 		},
 	},
 };
@@ -41,11 +41,14 @@ const ScrollBox = ({ variant }: { variant: ScrollbarVariant }) => (
 				height: 220,
 				overflowY: 'scroll',
 				background: 'white',
-				padding: '1rem',
-				border: '2px inset #c0c0c0',
-				fontFamily: 'MS Sans Serif',
-				fontSize: 12,
-				lineHeight: 1.5,
+				padding: 4,
+				border: '1px solid',
+				borderColor: '#808080 #fff #fff #808080',
+				boxShadow: 'inset 1px 1px 0 #000, inset -1px -1px 0 #dfdfdf',
+				fontFamily: "'MS Sans Serif', Tahoma, sans-serif",
+				fontSize: 11,
+				lineHeight: 1.4,
+				whiteSpace: 'pre-line',
 			}}
 		>
 			{sampleContent}
@@ -65,7 +68,7 @@ export const Variants: Story = {
 				<div key={v}>
 					<div
 						style={{
-							fontFamily: 'MS Sans Serif',
+							fontFamily: "'MS Sans Serif', Tahoma, sans-serif",
 							fontSize: 11,
 							marginBottom: 6,
 						}}

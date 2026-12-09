@@ -1,4 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import {
+	ComputerIcon,
+	DocumentIcon,
+	FolderIcon,
+	SettingsIcon,
+} from '../../taskbar/__stories__/icons';
 import { Breadcrumbs } from '../index';
 
 const meta: Meta<typeof Breadcrumbs> = {
@@ -37,10 +43,10 @@ type Story = StoryObj<typeof Breadcrumbs>;
 export const Default: Story = {
 	args: {
 		items: [
-			{ text: 'Home', href: '#', icon: '🏠' },
-			{ text: 'Products', href: '#', icon: '📦' },
-			{ text: 'Software', href: '#', icon: '💿' },
-			{ text: 'Utilities', active: true, icon: '🔧' },
+			{ text: 'Home', href: '#', icon: <ComputerIcon size={16} /> },
+			{ text: 'Products', href: '#', icon: <FolderIcon size={16} /> },
+			{ text: 'Software', href: '#', icon: <FolderIcon size={16} /> },
+			{ text: 'Utilities', active: true, icon: <SettingsIcon size={16} /> },
 		],
 		separator: 'arrow',
 		showCopyButton: true,
@@ -68,10 +74,10 @@ export const Separators: Story = {
 export const FilePath: Story = {
 	args: {
 		items: [
-			{ text: 'C:\\', href: '#', icon: '💾' },
-			{ text: 'Windows', href: '#', icon: '📁' },
-			{ text: 'System32', href: '#', icon: '📁' },
-			{ text: 'drivers', active: true, icon: '📂' },
+			{ text: 'C:\\', href: '#', icon: <ComputerIcon size={16} /> },
+			{ text: 'Windows', href: '#', icon: <FolderIcon size={16} /> },
+			{ text: 'System32', href: '#', icon: <FolderIcon size={16} /> },
+			{ text: 'drivers', active: true, icon: <FolderIcon size={16} /> },
 		],
 		separator: 'backslash',
 		showCopyButton: true,
@@ -96,10 +102,10 @@ export const Truncated: Story = {
 export const WithDisabledItem: Story = {
 	args: {
 		items: [
-			{ text: 'Home', href: '#', icon: '🏠' },
-			{ text: 'Restricted', disabled: true, icon: '🔒' },
-			{ text: 'Documents', href: '#', icon: '📄' },
-			{ text: 'Current', active: true, icon: '📍' },
+			{ text: 'Home', href: '#', icon: <ComputerIcon size={16} /> },
+			{ text: 'Restricted', disabled: true, icon: <FolderIcon size={16} /> },
+			{ text: 'Documents', href: '#', icon: <FolderIcon size={16} /> },
+			{ text: 'Current', active: true, icon: <DocumentIcon size={16} /> },
 		],
 		separator: 'arrow',
 	},

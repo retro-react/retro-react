@@ -1,12 +1,13 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { SCREEN_LG } from '../../constants/breakpoints';
-import { WHITE } from '../../constants/colors';
+import { BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
+import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { SPACING } from '../../constants/spacing';
 
 const flexibleLayoutCell = css`
-	background-color: ${WHITE};
-	padding: ${SPACING.XL};
+	background-color: ${WIN31_BUTTON_FACE};
+	padding: ${SPACING.MD};
 `;
 
 export const FlexibleLayout = styled.div`
@@ -22,7 +23,10 @@ export const FlexibleLayout = styled.div`
 		'footer';
 	grid-template-columns: 1fr;
 	grid-template-rows: auto auto 1fr auto auto;
-	background-color: ${WHITE};
+	background-color: ${WIN31_BUTTON_FACE};
+	color: ${BLACK};
+	font-family: ${SYSTEM_FONT};
+	font-size: ${FONT_SIZES.NORMAL};
 
 	@media only screen and (min-width: ${SCREEN_LG}px) {
 		grid-template-areas:

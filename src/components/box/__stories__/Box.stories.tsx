@@ -1,4 +1,4 @@
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-vite';
 import { Text } from '../../../components/text';
 import { Box } from '../index';
 
@@ -14,13 +14,13 @@ export default {
 		},
 		children: { control: false },
 	},
-} as ComponentMeta<typeof Box>;
+} as Meta<typeof Box>;
 
-const Template: ComponentStory<typeof Box> = (args) => (
+const Template: StoryFn<typeof Box> = (args) => (
 	<Box {...args}>
 		<Text>
-			Classic Windows-style container box. Place any content inside, text, form
-			fields, lists, or other components.
+			A Windows-style container box. Put any content inside: text, form fields,
+			lists or other components.
 		</Text>
 	</Box>
 );
@@ -31,7 +31,7 @@ Default.args = {
 	sx: { width: 400, padding: '12px' },
 };
 
-export const Variants: ComponentStory<typeof Box> = () => (
+export const Variants: StoryFn<typeof Box> = () => (
 	<div
 		style={{
 			display: 'grid',
@@ -54,7 +54,7 @@ export const Variants: ComponentStory<typeof Box> = () => (
 	</div>
 );
 
-export const Nested: ComponentStory<typeof Box> = () => (
+export const Nested: StoryFn<typeof Box> = () => (
 	<Box variant="panel" sx={{ padding: '12px', width: 360 }}>
 		<Text>System Information</Text>
 		<Box variant="sunken" sx={{ padding: '8px', marginTop: '8px' }}>

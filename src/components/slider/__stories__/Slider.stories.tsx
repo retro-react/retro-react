@@ -1,12 +1,19 @@
-import { useArgs } from '@storybook/preview-api';
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-vite';
 import React from 'react';
+import { useArgs } from 'storybook/preview-api';
 import { Text } from '../../text';
 import { Slider } from '../index';
 
 export default {
 	title: 'Forms/Slider',
 	component: Slider,
+	decorators: [
+		(Story) => (
+			<div style={{ background: '#c0c0c0', padding: 16 }}>
+				<Story />
+			</div>
+		),
+	],
 	argTypes: {
 		value: { description: 'Current value (controlled).' },
 		min: { description: 'Minimum allowed value.' },
@@ -26,9 +33,9 @@ export default {
 		},
 		disabled: { control: { type: 'boolean' } },
 	},
-} as ComponentMeta<typeof Slider>;
+} as Meta<typeof Slider>;
 
-const Template: ComponentStory<typeof Slider> = (args) => {
+const Template: StoryFn<typeof Slider> = (args) => {
 	const [, updateArgs] = useArgs();
 	return (
 		<div style={{ width: 360, padding: 20 }}>
@@ -61,7 +68,7 @@ WithTicks.args = {
 	showTicks: true,
 };
 
-export const WithMarks: ComponentStory<typeof Slider> = () => {
+export const WithMarks: StoryFn<typeof Slider> = () => {
 	const [value, setValue] = React.useState(2);
 	const labels = ['Low', 'Medium', 'High', 'Ultra'];
 	return (
@@ -76,6 +83,7 @@ export const WithMarks: ComponentStory<typeof Slider> = () => {
 				step={1}
 				onChange={setValue}
 				showTooltip
+				showTicks
 				marks={{ 0: 'Low', 1: 'Medium', 2: 'High', 3: 'Ultra' }}
 			/>
 		</div>

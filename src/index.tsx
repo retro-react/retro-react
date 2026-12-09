@@ -10,6 +10,10 @@ export { useTheme } from '@emotion/react';
 // Retro Effects and Utilities
 export * from './utils/retroEffects';
 export * from './constants/fonts';
+export { usePrefersReducedMotion } from './utils/usePrefersReducedMotion';
+export type { ComponentColors } from './utils/getColorScheme';
+export type { ColorGradients } from './utils/getColorGradients';
+export type { RetroTheme } from './themes/defaultTheme';
 
 // Components
 export * from './components/autocomplete';
@@ -65,3 +69,15 @@ export * from './components/menu';
 export * from './components/togglebutton';
 export * from './components/terminal';
 export * from './components/pager';
+export * from './components/taskbar';
+export * from './components/desktopicon';
+export * from './components/toolbar';
+export * from './components/statusbar';
+export * from './components/listview';
+export * from './components/messagebox';
+export * from './components/menubar';
+export * from './components/contextmenu';
+export * from './components/numberinput';
+export * from './components/textarea';
+export * from './components/groupbox';
+export * from './components/datepicker';

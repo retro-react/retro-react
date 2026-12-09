@@ -6,7 +6,8 @@ import {
 	WIN31_BUTTON_FACE,
 	WIN31_BUTTON_SHADOW,
 } from '../../constants/colors';
-import { SYSTEM_FONT } from '../../constants/fonts';
+import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
+import { SPACING } from '../../constants/spacing';
 import { BoxVariants } from './Box';
 
 const getBoxVariantStyles = (variant: BoxVariants) => {
@@ -51,14 +52,13 @@ export const Box = styled.div<{
 	font-family: ${SYSTEM_FONT};
 	box-sizing: border-box;
 	position: relative;
-	padding: 8px;
+	padding: ${SPACING.MD};
 	border-radius: 0;
 	color: ${VGA_BLACK};
-	font-size: 11px;
+	font-size: ${FONT_SIZES.NORMAL};
 	font-weight: normal;
 
 	text-shadow: none;
-	outline: none;
 
 	${(props) => getBoxVariantStyles(props.$variant)}
 `;

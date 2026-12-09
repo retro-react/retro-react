@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Table } from '../index';
 
 const meta: Meta<typeof Table> = {
@@ -12,7 +12,7 @@ const meta: Meta<typeof Table> = {
 				'secondary',
 				'success',
 				'error',
-				'warning',
+				'warn',
 				'greyscale',
 			],
 		},
@@ -90,5 +90,21 @@ export const Scrollable: Story = {
 		]),
 		bordered: true,
 		maxHeight: '240px',
+	},
+};
+
+export const ClickableRows: Story = {
+	args: {
+		headers,
+		data,
+		onRowClick: (row) => alert(`Opened ${row[0]}`),
+	},
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'With `onRowClick`, rows are focusable and Enter or Space activates the focused row.',
+			},
+		},
 	},
 };

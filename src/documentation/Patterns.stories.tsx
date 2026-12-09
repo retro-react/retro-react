@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box } from '../components/box';
 
 const meta: Meta<typeof Box> = {
@@ -9,7 +9,7 @@ const meta: Meta<typeof Box> = {
 		docs: {
 			description: {
 				component:
-					'Authentic retro design patterns showcase the visual aesthetic of the react-retro library. These examples demonstrate the classic raised and sunken panel styles that define authentic vintage interfaces.',
+					'The raised, sunken, flat and panel border styles used across retro-react, shown on the Box component.',
 			},
 		},
 	},
@@ -26,75 +26,74 @@ export default meta;
 type Story = StoryObj<typeof Box>;
 
 /**
- * Raised Panel - Classic Windows raised look
+ * Raised panel
  */
 export const RaisedPanel: Story = {
 	args: {
 		variant: 'raised',
-		children: 'Raised Panel - Classic raised appearance',
+		children: 'Raised panel',
 		style: { padding: '16px', margin: '8px' },
 	},
 	parameters: {
 		docs: {
 			description: {
 				story:
-					'The raised panel style creates a classic Windows-style elevated appearance.',
+					'The raised variant looks lifted off the surface, like a Windows button.',
 			},
 		},
 	},
 };
 
 /**
- * Sunken Panel - Classic Windows sunken look
+ * Sunken panel
  */
 export const SunkenPanel: Story = {
 	args: {
 		variant: 'sunken',
-		children: 'Sunken Panel - Classic sunken appearance',
+		children: 'Sunken panel',
 		style: { padding: '16px', margin: '8px' },
 	},
 	parameters: {
 		docs: {
 			description: {
 				story:
-					'The sunken panel style creates a classic Windows-style recessed appearance.',
+					'The sunken variant looks pressed into the surface, like a text field.',
 			},
 		},
 	},
 };
 
 /**
- * Flat Panel - Minimal modern look
+ * Flat panel
  */
 export const FlatPanel: Story = {
 	args: {
 		variant: 'flat',
-		children: 'Flat Panel - Simple flat appearance',
+		children: 'Flat panel',
 		style: { padding: '16px', margin: '8px' },
 	},
 	parameters: {
 		docs: {
 			description: {
-				story: 'The flat panel style provides a minimal, clean appearance.',
+				story: 'The flat variant has a plain border and no bevel.',
 			},
 		},
 	},
 };
 
 /**
- * Panel Group - Multiple panels together
+ * Default panel
  */
 export const PanelGroup: Story = {
 	args: {
 		variant: 'panel',
-		children: 'Panel Group - Standard retro panel',
+		children: 'Default panel',
 		style: { padding: '16px', margin: '8px' },
 	},
 	parameters: {
 		docs: {
 			description: {
-				story:
-					'The panel variant provides the standard retro-style container appearance.',
+				story: 'The panel variant is the default grey container.',
 			},
 		},
 	},

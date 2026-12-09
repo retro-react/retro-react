@@ -1,7 +1,12 @@
 import styled from '@emotion/styled';
-import { pressed, raised, sunken } from '../../constants/bevels';
-import { VGA_BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
+import { pressed, raised, raisedButton, sunken } from '../../constants/bevels';
+import {
+	VGA_BLACK,
+	WIN31_BLUE,
+	WIN31_BUTTON_FACE,
+} from '../../constants/colors';
 import { SYSTEM_FONT } from '../../constants/fonts';
+import { focusVisible, reducedMotion } from '../../constants/states';
 
 export const CarouselWrapper = styled.div`
 	position: relative;
@@ -9,6 +14,9 @@ export const CarouselWrapper = styled.div`
 
 	background: ${WIN31_BUTTON_FACE};
 	${sunken};
+	/* Keeps the slides off the inner line of the edge */
+	box-sizing: border-box;
+	padding: 1px;
 
 	width: 100%;
 	height: 100%;
@@ -29,23 +37,17 @@ export const CarouselNav = styled.div`
 	${raised};
 `;
 
-export const CarouselDot = styled.button<{ isActive: boolean }>`
-	width: 8px;
-	height: 8px;
+export const CarouselDot = styled.button<{ $isActive: boolean }>`
+	box-sizing: border-box;
+	width: 9px;
+	height: 9px;
 	margin: 0;
+	padding: 0;
 
-	background: ${(props) => (props.isActive ? VGA_BLACK : WIN31_BUTTON_FACE)};
-	${(props) => (props.isActive ? sunken : raised)};
+	background: ${(props) => (props.$isActive ? WIN31_BLUE : WIN31_BUTTON_FACE)};
+	${(props) => (props.$isActive ? pressed : raisedButton)};
 
-	cursor: pointer;
-
-	transition: none;
-	outline: none;
-
-	&:focus {
-		outline: 1px dotted ${VGA_BLACK};
-		outline-offset: 1px;
-	}
+	${focusVisible(1)}
 `;
 
 export const CarouselTrack = styled.div`
@@ -53,9 +55,15 @@ export const CarouselTrack = styled.div`
 	width: 100%;
 	height: 100%;
 	transition: transform 0.3s ease-in-out;
+	${reducedMotion}
 `;
 
-export const CarouselItem = styled.div`
+export const CarouselItem = styled.div<{ $active: boolean }>`
+	/* Off-screen slides are hidden once the slide transition ends so their
+	   content leaves the tab order. */
+	visibility: ${(props) => (props.$active ? 'visible' : 'hidden')};
+	transition: visibility 0s linear ${(props) => (props.$active ? '0s' : '0.3s')};
+	${reducedMotion}
 	width: 100%;
 	height: 100%;
 	flex-shrink: 0;
@@ -76,6 +84,16 @@ export const CarouselItem = styled.div`
 	}
 `;
 
+const arrow = (path: string) =>
+	`url("data:image/svg+xml,${encodeURIComponent(
+		`<svg xmlns='http://www.w3.org/2000/svg' width='4' height='7' shape-rendering='crispEdges'><path d='${path}'/></svg>`,
+	)}")`;
+
+const ARROWS = {
+	left: arrow('M3 0h1v7H3zM2 1h1v5H2zM1 2h1v3H1zM0 3h1v1H0z'),
+	right: arrow('M0 0h1v7H0zM1 1h1v5H1zM2 2h1v3H2zM3 3h1v1H3z'),
+};
+
 export const CarouselButton = styled.button<{
 	$position: 'left' | 'right';
 }>`
@@ -84,36 +102,23 @@ export const CarouselButton = styled.button<{
 	${(props) => props.$position}: 8px;
 	transform: translateY(-50%);
 
-	width: 24px;
-	height: 24px;
+	box-sizing: border-box;
+	width: 23px;
+	height: 23px;
+	margin: 0;
 	padding: 0;
 
-	background: ${WIN31_BUTTON_FACE};
-	${raised};
+	background: ${WIN31_BUTTON_FACE} ${(props) => ARROWS[props.$position]}
+		no-repeat center;
+	${raisedButton};
 
-	cursor: pointer;
-
-	font-family: ${SYSTEM_FONT};
-	font-size: 12px;
-	font-weight: bold;
 	color: ${VGA_BLACK};
 
-	transition: none;
-	outline: none;
-
-	&::before {
-		content: '${(props) => (props.$position === 'left' ? '‹' : '›')}';
-		display: block;
-		line-height: 1;
-	}
-
+	/* Only the arrow moves when the button is held down */
 	&:active {
 		${pressed};
-		transform: translateY(-50%) translate(1px, 1px);
+		background-position: calc(50% + 1px) calc(50% + 1px);
 	}
 
-	&:focus {
-		outline: 1px dotted ${VGA_BLACK};
-		outline-offset: -3px;
-	}
+	${focusVisible(-4)}
 `;

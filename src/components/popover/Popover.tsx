@@ -3,17 +3,37 @@ import {
 	Children,
 	cloneElement,
 	forwardRef,
+	isValidElement,
 	useCallback,
 	useEffect,
 	useId,
 	useRef,
 	useState,
+	version,
 } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
+import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
 import { Button, ButtonProps } from '../button';
 import { Portal } from '../portal/Portal';
 import * as Sc from './Popover.styled';
+
+const GAP = 10;
+
+// React 19 moved `ref` into props and warns when `element.ref` is read.
+const getElementRef = (element: React.ReactElement<any>) =>
+	(parseInt(version, 10) >= 19
+		? element.props.ref
+		: (element as unknown as { ref?: React.Ref<unknown> }).ref) as
+		React.Ref<any> | undefined;
+
+const assignRef = <T,>(ref: React.Ref<T> | undefined, value: T | null) => {
+	if (typeof ref === 'function') {
+		ref(value);
+	} else if (ref) {
+		(ref as React.MutableRefObject<T | null>).current = value;
+	}
+};
 
 export type PopoverPosition = 'top' | 'right' | 'bottom' | 'left';
 
@@ -41,15 +61,31 @@ export interface PopoverProps extends React.HTMLAttributes<HTMLDivElement> {
 	 */
 	isOpen?: boolean;
 	/**
+	 * Whether the popover starts open when uncontrolled.
+	 *
+	 * @default false
+	 */
+	defaultOpen?: boolean;
+	/**
 	 * Callback fired when the open state should change.
 	 *
 	 * @default undefined
 	 */
 	onOpenChange?: (open: boolean) => void;
+	/**
+	 * Theme-ui styling properties
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 export interface PopoverButtonProps extends ButtonProps {
+	/**
+	 * Set by `Popover`. Marks the button as pressed while the popover is open.
+	 *
+	 * @default undefined
+	 */
 	isOpen?: boolean;
 }
 
@@ -78,9 +114,18 @@ export const PopoverButton = forwardRef<HTMLButtonElement, PopoverButtonProps>(
 
 PopoverButton.displayName = 'PopoverButton';
 
-export interface PopoverContentProps
-	extends React.HTMLAttributes<HTMLDivElement> {
+export interface PopoverContentProps extends React.HTMLAttributes<HTMLDivElement> {
+	/**
+	 * Theme-ui styling properties
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
+	/**
+	 * Set by `Popover`: the viewport offsets of the content in pixels.
+	 *
+	 * @default undefined
+	 */
 	position?: { top: number; left: number };
 }
 
@@ -96,7 +141,11 @@ export const PopoverContent = forwardRef<HTMLDivElement, PopoverContentProps>(
 				sx={sx}
 				$top={position?.top}
 				$left={position?.left}
-				className={classNames('popover-content-root', className)}
+				className={classNames(
+					'popover-content-root',
+					className,
+					commonClassNames,
+				)}
 				{...rest}
 			>
 				{children}
@@ -109,6 +158,10 @@ PopoverContent.displayName = 'PopoverContent';
 
 /**
  * A popover. The content is rendered in a Portal. Use `sx` to style the popover container.
+ *
+ * It closes on Escape and, unless `closeOnClickOutside` is off, on a click
+ * outside. Escape is not passed on, so a Modal or Window around the popover
+ * stays open.
  *
  * @example
  * <Popover>
@@ -125,19 +178,41 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
 			position = 'bottom',
 			closeOnClickOutside = true,
 			isOpen: controlledIsOpen,
+			defaultOpen = false,
 			onOpenChange,
+			className,
 			sx,
 			...rest
 		},
 		ref,
 	) => {
 		const isControlled = controlledIsOpen !== undefined;
-		const [internalIsOpen, setInternalIsOpen] = useState(false);
+		const [internalIsOpen, setInternalIsOpen] = useState(defaultOpen);
 		const isOpen = isControlled ? controlledIsOpen : internalIsOpen;
-		const [popoverPosition, setPopoverPosition] = useState({ top: 0, left: 0 });
+		// Unknown until the portalled content has mounted and been measured.
+		const [popoverPosition, setPopoverPosition] = useState<{
+			top: number;
+			left: number;
+		} | null>(null);
+		const [contentElement, setContentElement] = useState<HTMLDivElement | null>(
+			null,
+		);
 		const buttonRef = useRef<HTMLButtonElement | null>(null);
 		const popoverRef = useRef<HTMLDivElement | null>(null);
-		const contentId = useId();
+		const buttonRefProp = useRef<React.Ref<HTMLButtonElement>>(undefined);
+		const contentRefProp = useRef<React.Ref<HTMLDivElement>>(undefined);
+		const generatedId = useId();
+
+		const setButtonRef = useCallback((element: HTMLButtonElement | null) => {
+			buttonRef.current = element;
+			assignRef(buttonRefProp.current, element);
+		}, []);
+
+		const setContentRef = useCallback((element: HTMLDivElement | null) => {
+			popoverRef.current = element;
+			setContentElement(element);
+			assignRef(contentRefProp.current, element);
+		}, []);
 
 		const setOpen = useCallback(
 			(open: boolean) => {
@@ -150,68 +225,49 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
 		);
 
 		const computePosition = useCallback(() => {
-			const rect = buttonRef.current?.getBoundingClientRect() || {
-				top: 0,
-				left: 0,
-				width: 0,
-				height: 0,
-				right: 0,
-				bottom: 0,
-			};
-			const popoverRect = popoverRef.current?.getBoundingClientRect() || {
-				width: 0,
-				height: 0,
-			};
+			const trigger = buttonRef.current?.getBoundingClientRect();
+			const content = popoverRef.current?.getBoundingClientRect();
+			if (!trigger || !content) return;
 
-			let pos = { top: 0, left: 0 };
+			const centeredTop = trigger.top + trigger.height / 2 - content.height / 2;
+			const centeredLeft = trigger.left + trigger.width / 2 - content.width / 2;
 
 			switch (position) {
 				case 'top':
-					pos = {
-						top: rect.top - popoverRect.height - rect.height / 2,
-						left: rect.left + rect.width / 2,
-					};
+					setPopoverPosition({
+						top: trigger.top - content.height - GAP,
+						left: centeredLeft,
+					});
 					break;
 				case 'bottom':
-					pos = {
-						top: rect.bottom,
-						left: rect.left + rect.width / 2,
-					};
+					setPopoverPosition({ top: trigger.bottom + GAP, left: centeredLeft });
 					break;
 				case 'right':
-					pos = {
-						top: rect.top + rect.height / 2 - popoverRect.height / 2,
-						left: rect.right + rect.width,
-					};
+					setPopoverPosition({ top: centeredTop, left: trigger.right + GAP });
 					break;
 				case 'left':
-					pos = {
-						top: rect.top + rect.height / 2 - popoverRect.height / 2,
-						left: rect.left - rect.width,
-					};
+					setPopoverPosition({
+						top: centeredTop,
+						left: trigger.left - content.width - GAP,
+					});
 					break;
 			}
-
-			setPopoverPosition(pos);
 		}, [position]);
 
 		useEffect(() => {
-			if (!isOpen) return;
+			if (!isOpen || !contentElement) return;
 
 			computePosition();
 
-			const handleReposition = () => {
-				computePosition();
-			};
-
-			window.addEventListener('scroll', handleReposition, true);
-			window.addEventListener('resize', handleReposition);
+			window.addEventListener('scroll', computePosition, true);
+			window.addEventListener('resize', computePosition);
 
 			return () => {
-				window.removeEventListener('scroll', handleReposition, true);
-				window.removeEventListener('resize', handleReposition);
+				window.removeEventListener('scroll', computePosition, true);
+				window.removeEventListener('resize', computePosition);
+				setPopoverPosition(null);
 			};
-		}, [isOpen, computePosition]);
+		}, [isOpen, contentElement, computePosition]);
 
 		useEffect(() => {
 			if (!isOpen) return;
@@ -228,32 +284,50 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
 			};
 
 			const handleKeyDown = (event: KeyboardEvent) => {
-				if (event.key === 'Escape') {
-					setOpen(false);
+				if (event.key !== 'Escape') return;
+				// Keys pressed inside the content go through its React handler
+				// below, so a field in there can use Escape itself.
+				if (popoverRef.current?.contains(event.target as Node)) return;
+				// Keeps an enclosing Modal, Drawer or Window from closing on the
+				// same key press.
+				event.stopPropagation();
+				// The content is about to unmount and would take focus with it.
+				if (popoverRef.current?.contains(document.activeElement)) {
+					buttonRef.current?.focus();
 				}
+				setOpen(false);
 			};
 
 			if (closeOnClickOutside) {
 				document.addEventListener('mousedown', handleClickOutside);
 			}
-			document.addEventListener('keydown', handleKeyDown);
+			// Capture, so this runs before the overlays around the popover.
+			document.addEventListener('keydown', handleKeyDown, true);
 
 			return () => {
 				document.removeEventListener('mousedown', handleClickOutside);
-				document.removeEventListener('keydown', handleKeyDown);
+				document.removeEventListener('keydown', handleKeyDown, true);
 			};
 		}, [isOpen, closeOnClickOutside, setOpen]);
 
-		const onButtonClick = () => {
-			setOpen(!isOpen);
-		};
+		const contentChild = Children.toArray(children).find(
+			(child): child is React.ReactElement<PopoverContentProps> =>
+				isValidElement(child) && child.type === PopoverContent,
+		);
+		const contentId = contentChild?.props.id ?? generatedId;
 
 		const childrenWithProps = Children.map(children, (child) => {
 			if (!child) return null;
 			if (child.type === PopoverButton) {
-				return cloneElement(child, {
-					onClick: onButtonClick,
-					ref: buttonRef,
+				const buttonProps = child.props as PopoverButtonProps;
+				buttonRefProp.current = getElementRef(child);
+				return cloneElement(child as React.ReactElement<any>, {
+					onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
+						buttonProps.onClick?.(event);
+						if (event.defaultPrevented) return;
+						setOpen(!isOpen);
+					},
+					ref: setButtonRef,
 					isOpen,
 					'aria-haspopup': true,
 					'aria-expanded': isOpen,
@@ -263,17 +337,31 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
 			}
 			if (child.type === PopoverContent) {
 				if (!isOpen) return null;
+				const contentProps = child.props as PopoverContentProps;
+				contentRefProp.current = getElementRef(child);
 				return (
 					<Portal>
-						<PopoverContent
-							ref={popoverRef}
-							id={contentId}
-							position={popoverPosition}
-							data-state="open"
-							style={{ position: 'fixed' }}
-						>
-							{child.props.children}
-						</PopoverContent>
+						{cloneElement(child as React.ReactElement<any>, {
+							ref: setContentRef,
+							id: contentId,
+							position: popoverPosition ?? undefined,
+							'data-state': 'open',
+							onKeyDown: (event: React.KeyboardEvent<HTMLDivElement>) => {
+								contentProps.onKeyDown?.(event);
+								if (event.key !== 'Escape' || event.defaultPrevented) return;
+								// Keeps an enclosing Modal, Drawer or Window open.
+								event.stopPropagation();
+								buttonRef.current?.focus();
+								setOpen(false);
+							},
+							// The offsets are final, so drop the styled centring transform.
+							style: {
+								position: 'fixed',
+								transform: 'none',
+								visibility: popoverPosition ? undefined : 'hidden',
+								...contentProps.style,
+							},
+						})}
 					</Portal>
 				);
 			}
@@ -285,6 +373,7 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
 			<div
 				{...rest}
 				ref={ref}
+				className={classNames('popover-root', className, commonClassNames)}
 				sx={{
 					position: 'relative',
 					...sx,

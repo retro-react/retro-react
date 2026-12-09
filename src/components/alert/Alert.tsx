@@ -3,15 +3,13 @@ import { forwardRef, MouseEventHandler } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
+import type { ComponentColors } from '../../utils/getColorScheme';
 import { Portal } from '../portal/Portal';
 import * as Sc from './Alert.styled';
 
-export type AlertColor = 'primary' | 'secondary' | 'success' | 'error' | 'warn';
+export type AlertColor = ComponentColors;
 export type AlertPosition =
-	| 'bottom-left'
-	| 'bottom-right'
-	| 'top-left'
-	| 'top-right';
+	'bottom-left' | 'bottom-right' | 'top-left' | 'top-right';
 
 const availablePositions = {
 	'bottom-left': {
@@ -34,7 +32,10 @@ const availablePositions = {
 
 export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
-	 * If open is passed, the Alert will show on the screen until the user closes it.
+	 * Controls a floating alert. When this is set, the Alert renders in a
+	 * Portal at `position` while `true` and renders nothing while `false`. It
+	 * does not close itself: set this to `false` from `onClose`. Leave it
+	 * undefined to render the Alert inline.
 	 *
 	 * @default undefined
 	 */
@@ -64,17 +65,22 @@ export interface AlertProps extends React.HTMLAttributes<HTMLDivElement> {
 	 */
 	showCloseButton?: boolean;
 	/**
-	 * On close callback.
+	 * Fires when the close button is clicked.
 	 *
 	 * @default undefined
 	 */
 	onClose?: MouseEventHandler<HTMLButtonElement>;
+	/**
+	 * Theme UI style object. Applied after the component's own styles.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * Alerts are used to communicate a state that affects a system, feature or page.
- * They should draw attention and provide a clear call to action. You can directly implement the Alert component or show it using the `open` prop through a state manager.
+ * A message box for a status that affects the page or a part of it.
+ * Render it directly, or control its visibility with the `open` prop.
  *
  * @example
  * <Alert color="success" title="Success">
@@ -106,6 +112,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(
 				$color={color}
 				$isOpenProp={isOpenProp}
 				$position={position}
+				$hasCloseButton={showCloseButton}
 				sx={sx}
 				ref={ref}
 				role="alert"
@@ -114,13 +121,14 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(
 			>
 				{showCloseButton && (
 					<Sc.CloseButton
+						type="button"
 						className="alert-close-button"
 						onClick={onClose}
 						aria-label="Close alert"
 						$color={color}
 					/>
 				)}
-				<Sc.Title className="alert-title">{title}</Sc.Title>
+				{title && <Sc.Title className="alert-title">{title}</Sc.Title>}
 				{children}
 			</Sc.Alert>
 		);

@@ -1,13 +1,10 @@
 import styled from '@emotion/styled';
-import { pressed, raised, windowFrame } from '../../constants/bevels';
-import {
-	VGA_BLACK,
-	VGA_WHITE,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
+import { windowFrame } from '../../constants/bevels';
+import { VGA_BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
+import { reducedMotion } from '../../constants/states';
 import getColorScheme, { ComponentColors } from '../../utils/getColorScheme';
+import { captionButton, titleBar, titleText } from '../window/Window.styled';
 
 export const Modal = styled.div<{
 	$color: ComponentColors | string;
@@ -23,18 +20,24 @@ export const Modal = styled.div<{
 	max-width: 90vw;
 	max-height: 90vh;
 
+	box-sizing: border-box;
+	display: flex;
+	flex-direction: column;
 	${windowFrame}
+	/* Same frame as Window. */
+	padding: 2px;
 	background: ${WIN31_BUTTON_FACE};
 
-	border-radius: 0;
-
 	font-family: ${SYSTEM_FONT};
-	font-size: ${FONT_SIZES.SMALL};
+	font-size: ${FONT_SIZES.NORMAL};
 	color: ${VGA_BLACK};
 
 	opacity: ${(props) => (props.$open ? 1 : 0)};
 	visibility: ${(props) => (props.$open ? 'visible' : 'hidden')};
-	transition: opacity 0.1s linear, visibility 0.1s linear;
+	transition:
+		opacity 0.1s linear,
+		visibility 0.1s linear;
+	${reducedMotion}
 
 	@media (max-width: 480px) {
 		top: 10px;
@@ -49,27 +52,12 @@ export const Modal = styled.div<{
 export const ModalTitleBar = styled.div<{
 	$color: ComponentColors | string;
 }>`
+	${titleBar}
 	background: ${(props) => getColorScheme(props.$color, props.theme)};
-	color: ${VGA_WHITE};
-	padding: 2px 4px;
-	font-family: ${SYSTEM_FONT};
-	font-size: ${FONT_SIZES.SMALL};
-	font-weight: bold;
-
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-
-	border-bottom: 1px solid ${WIN31_BUTTON_SHADOW};
-	margin: -2px -2px 0 -2px;
 `;
 
 export const ModalTitle = styled.span`
-	flex: 1;
-	padding-left: 4px;
-	white-space: nowrap;
-	overflow: hidden;
-	text-overflow: ellipsis;
+	${titleText}
 `;
 
 export const ModalContent = styled.div`
@@ -77,46 +65,16 @@ export const ModalContent = styled.div`
 	background: ${WIN31_BUTTON_FACE};
 	color: ${VGA_BLACK};
 	font-family: ${SYSTEM_FONT};
-	font-size: ${FONT_SIZES.SMALL};
+	font-size: ${FONT_SIZES.NORMAL};
 	line-height: 1.4;
 
+	flex: 1;
+	min-height: 0;
 	overflow-y: auto;
-	max-height: calc(90vh - 60px);
 `;
 
 export const CloseButton = styled.button`
-	width: 18px;
-	height: 16px;
-	${raised}
-	background: ${WIN31_BUTTON_FACE};
-
-	font-family: ${SYSTEM_FONT};
-	font-size: ${FONT_SIZES.TINY};
-	font-weight: bold;
-	color: ${VGA_BLACK};
-
-	cursor: pointer;
-	padding: 0;
-	margin: 0;
-
-	border-radius: 0;
-	outline: none;
-
-	&:active {
-		${pressed}
-		transform: translate(1px, 1px);
-	}
-
-	&:focus {
-		outline: 1px dotted ${VGA_BLACK};
-		outline-offset: -3px;
-	}
-
-	&::before {
-		content: '×';
-		display: block;
-		line-height: 1;
-	}
+	${captionButton}
 `;
 
 export const ModalBackdrop = styled.div<{
@@ -127,10 +85,15 @@ export const ModalBackdrop = styled.div<{
 	left: 0;
 	width: 100%;
 	height: 100%;
-	background-color: rgba(0, 0, 0, 0.3);
+	/* Windows 95 does not dim what is behind a dialog. The layer only
+	   blocks clicks. */
+	background-color: transparent;
 	z-index: 1000;
 
 	opacity: ${(props) => (props.$open ? 1 : 0)};
 	visibility: ${(props) => (props.$open ? 'visible' : 'hidden')};
-	transition: opacity 0.1s linear, visibility 0.1s linear;
+	transition:
+		opacity 0.1s linear,
+		visibility 0.1s linear;
+	${reducedMotion}
 `;

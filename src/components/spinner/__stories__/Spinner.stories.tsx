@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Spinner } from '../index';
 
 const meta: Meta<typeof Spinner> = {
@@ -7,7 +7,7 @@ const meta: Meta<typeof Spinner> = {
 	parameters: {
 		docs: {
 			description: {
-				component: 'Authentic Windows 3.1 style spinner for loading states.',
+				component: 'Windows 95 style spinner for loading states.',
 			},
 		},
 	},

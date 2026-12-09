@@ -1,7 +1,7 @@
 /** @jsxImportSource theme-ui */
 import { forwardRef, useCallback, useEffect, useMemo, useState } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
-import arrowIcon from '../../assets/svg/arrow_icon.svg';
+import { arrowIcon } from '../../assets/svg';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
 import { ComponentColors } from '../../utils/getColorScheme';
@@ -14,15 +14,16 @@ import {
 	TableContainer,
 	TableHeader,
 	TableHeaderCell,
+	TableSortButton,
 	TableWrapper,
 	Tr,
 } from './Table.styled';
 
-type TableCell = string | number | JSX.Element;
+export type TableCellValue = string | number | React.ReactElement;
 
 export type TableColors = ComponentColors | 'greyscale';
 
-interface PaginationOptions {
+export interface PaginationOptions {
 	/**
 	 * The number of items to display on each page.
 	 *
@@ -30,9 +31,10 @@ interface PaginationOptions {
 	 */
 	pageSize: number;
 	/**
-	 * The number of pages to display in the pagination component.
+	 * The page shown first, starting at 1. Values past the last page show the
+	 * last page.
 	 *
-	 * @default 5
+	 * @default 1
 	 */
 	initialPage?: number;
 }
@@ -50,7 +52,7 @@ export interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
 	 *
 	 * @default []
 	 */
-	data: TableCell[][];
+	data: TableCellValue[][];
 	/**
 	 * The color of the table. Accepts library colors. If this is not provided, the `greyscale` color will be used.
 	 *
@@ -70,12 +72,12 @@ export interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
 	 */
 	bordered?: boolean;
 	/**
-	 * A function that is called when a user clicks on a row. It can be used to provide more interactivity, such as navigating to a different page or
-	 * opening a modal with more information about the clicked row.
+	 * A function that is called when a user clicks on a row or presses Enter or Space on it. It can be used to provide more interactivity, such as
+	 * navigating to a different page or opening a modal with more information about the clicked row. Rows are only focusable when this is set.
 	 *
 	 * @default undefined
 	 */
-	onRowClick?: (row: TableCell[]) => void;
+	onRowClick?: (row: TableCellValue[]) => void;
 	/**
 	 * An array that specifies the width of each column. For instance, ['20%', '30%', '50%'] would give the first column a width of 20%, the second
 	 * column a width of 30%, and the third column a width of 50%.
@@ -123,6 +125,17 @@ export interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
 	 * @default false
 	 */
 	sortable?: boolean;
+	/**
+	 * Builds the text shown between the pagination buttons. Use it to translate the label.
+	 *
+	 * @default (page, totalPages) => `Page ${page} of ${totalPages}`
+	 */
+	paginationLabel?: (page: number, totalPages: number) => string;
+	/**
+	 * Theme UI styles for the `table` element.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
@@ -161,13 +174,13 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(
 			maxHeight,
 			pagination = false,
 			onRowClick,
+			paginationLabel,
 			sx,
 			...rest
 		},
 		ref,
 	) => {
 		const isRowClickEnabled = !!onRowClick;
-		const [sortedData, setSortedData] = useState<TableCell[][]>(data);
 		const [sortConfig, setSortConfig] = useState<{
 			key: number;
 			direction: 'ascending' | 'descending';
@@ -183,16 +196,19 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(
 			? Math.max(1, Math.ceil(data.length / pageSize))
 			: 1;
 
+		const page = Math.min(Math.max(1, currentPage), totalPages);
+		// Keeps the stored page in range, so growing the data again does not
+		// jump back to a page the user had left behind.
 		useEffect(() => {
-			setCurrentPage((prev) => Math.min(Math.max(1, prev), totalPages));
-		}, [totalPages]);
+			if (page !== currentPage) setCurrentPage(page);
+		}, [page, currentPage]);
 
-		useEffect(() => {
+		const sortedData = useMemo(() => {
 			const sorted = [...data];
 
 			if (sortConfig !== null) {
-				const compareCells = (a: TableCell, b: TableCell): number => {
-					const isPrimitive = (v: TableCell): v is string | number =>
+				const compareCells = (a: TableCellValue, b: TableCellValue): number => {
+					const isPrimitive = (v: TableCellValue): v is string | number =>
 						typeof v === 'string' || typeof v === 'number';
 
 					if (typeof a === 'number' && typeof b === 'number') {
@@ -210,7 +226,7 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(
 				});
 			}
 
-			setSortedData(sorted);
+			return sorted;
 		}, [sortConfig, data]);
 
 		const handleSort = useCallback(
@@ -230,13 +246,22 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(
 		);
 
 		const paginatedData = useMemo(() => {
-			return pagination && paginationOptions
-				? sortedData.slice(
-						(currentPage - 1) * paginationOptions.pageSize,
-						currentPage * paginationOptions.pageSize,
-				  )
+			return pagination
+				? sortedData.slice((page - 1) * pageSize, page * pageSize)
 				: sortedData;
-		}, [pagination, paginationOptions, currentPage, sortedData]);
+		}, [pagination, pageSize, page, sortedData]);
+
+		const handleRowKeyDown = (
+			event: React.KeyboardEvent<HTMLTableRowElement>,
+			row: TableCellValue[],
+		) => {
+			// Keys pressed inside a cell's own control belong to that control.
+			if (event.target !== event.currentTarget) return;
+			if (event.key === 'Enter' || event.key === ' ') {
+				event.preventDefault();
+				onRowClick?.(row);
+			}
+		};
 
 		return (
 			<>
@@ -264,6 +289,13 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(
 												? sortConfig?.direction
 												: undefined
 										}
+										aria-sort={
+											!sortable
+												? undefined
+												: index === sortConfig?.key
+													? sortConfig.direction
+													: 'none'
+										}
 										width={
 											columnWidths && Array.isArray(columnWidths)
 												? columnWidths[index]
@@ -276,7 +308,12 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(
 										}
 										key={`retro-header-${index}`}
 									>
-										{header}
+										{sortable ? (
+											// The click bubbles to the header cell, which sorts.
+											<TableSortButton type="button">{header}</TableSortButton>
+										) : (
+											header
+										)}
 									</TableHeaderCell>
 								))}
 							</Tr>
@@ -290,6 +327,12 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(
 									$striped={striped}
 									$isRowClickEnabled={isRowClickEnabled}
 									onClick={() => onRowClick?.(row)}
+									tabIndex={isRowClickEnabled ? 0 : undefined}
+									onKeyDown={
+										isRowClickEnabled
+											? (event) => handleRowKeyDown(event, row)
+											: undefined
+									}
 									sx={{ cursor: isRowClickEnabled ? 'pointer' : 'inherit' }}
 								>
 									{row.map((cell, cellIndex) => (
@@ -321,27 +364,31 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(
 						className={classNames('table-pagination', commonClassNames)}
 					>
 						<PaginationButton
-							disabled={currentPage === 1}
-							onClick={() => setCurrentPage(currentPage - 1)}
+							type="button"
+							disabled={page === 1}
+							onClick={() => setCurrentPage(page - 1)}
 							className="retro-pagination-button"
 						>
 							<PaginationIcon
-								$disabled={currentPage === 1}
+								$disabled={page === 1}
 								className="retro-pagination-arrow retro-arrow-left"
 								alt="Previous page"
 								src={arrowIcon}
 							/>
 						</PaginationButton>
 						<PaginationInfo>
-							Page {currentPage} of {totalPages}
+							{paginationLabel
+								? paginationLabel(page, totalPages)
+								: `Page ${page} of ${totalPages}`}
 						</PaginationInfo>
 						<PaginationButton
-							disabled={currentPage >= totalPages}
-							onClick={() => setCurrentPage(currentPage + 1)}
+							type="button"
+							disabled={page >= totalPages}
+							onClick={() => setCurrentPage(page + 1)}
 							className="retro-pagination-button"
 						>
 							<PaginationIcon
-								$disabled={currentPage >= totalPages}
+								$disabled={page >= totalPages}
 								className="retro-pagination-arrow retro-arrow-right"
 								alt="Next page"
 								src={arrowIcon}

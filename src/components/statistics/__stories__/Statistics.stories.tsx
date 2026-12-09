@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Flex } from 'theme-ui';
 import { Statistics } from '../index';
 
@@ -85,4 +85,20 @@ export const Sizes: Story = {
 			<Statistics number="120" label="Large" size="large" />
 		</Flex>
 	),
+};
+
+export const Clickable: Story = {
+	args: {
+		number: '17',
+		label: 'Unread messages',
+		onClick: () => alert('Opening inbox'),
+	},
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'With `onClick`, the statistic is a focusable button that Enter and Space activate.',
+			},
+		},
+	},
 };

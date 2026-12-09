@@ -1,0 +1,42 @@
+import {
+	Heading,
+	Markdown,
+	Meta,
+	Source,
+	Title,
+} from '@storybook/addon-docs/blocks';
+
+<Meta title="CSS/Modal" />
+
+## Modal CSS
+
+<Markdown>
+{`
+Target these class names from the sx prop or from your own stylesheet.
+
+| Class name           | Description                    |
+| -------------------- | ------------------------------ |
+| 'modal-root'         | The root element of the modal. |
+| 'modal-close-button' | The close button element.      |
+
+`}
+
+</Markdown>
+
+## Examples
+
+<Source
+	dark
+	language="tsx"
+	code={`
+    <Modal 
+    sx={{
+      '& .modal-close-button': {
+        backgroundColor: 'red',
+      },
+    }}
+    >
+    ...
+</Modal>
+  `}
+/>

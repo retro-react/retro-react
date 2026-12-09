@@ -1,4 +1,5 @@
-import { Meta, StoryObj } from '@storybook/react';
+import { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { Tab, TabContent, Tabs } from '../index';
 
 const meta: Meta<typeof Tabs> = {
@@ -39,6 +40,61 @@ export const Default: Story = {
 			<TabContent label="about">
 				retro-react v1.0, a React component library with a 90s flair.
 			</TabContent>
+		</Tabs>
+	),
+};
+
+const ControlledTabs = () => {
+	const [active, setActive] = useState('display');
+	return (
+		<div>
+			<Tabs activeTabLabel={active} onTabChange={setActive}>
+				<Tab label="display">Display</Tab>
+				<Tab label="sound">Sound</Tab>
+				<Tab label="network">Network</Tab>
+				<TabContent label="display">Screen resolution and colours.</TabContent>
+				<TabContent label="sound">Volume and system sounds.</TabContent>
+				<TabContent label="network">Dial-up and LAN settings.</TabContent>
+			</Tabs>
+			<p style={{ fontFamily: 'sans-serif', fontSize: 12 }}>
+				Active tab: {active}{' '}
+				<button type="button" onClick={() => setActive('network')}>
+					Go to Network
+				</button>
+			</p>
+		</div>
+	);
+};
+
+export const Controlled: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'The parent owns the active tab through `activeTabLabel` and `onTabChange`.',
+			},
+		},
+	},
+	render: () => <ControlledTabs />,
+};
+
+export const WithClickHandler: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'A `Tab` `onClick` runs before the tab is activated. Calling `event.preventDefault()` keeps the current tab, as the Locked tab does here.',
+			},
+		},
+	},
+	render: () => (
+		<Tabs>
+			<Tab label="open">Open</Tab>
+			<Tab label="locked" onClick={(event) => event.preventDefault()}>
+				Locked
+			</Tab>
+			<TabContent label="open">This tab can be selected.</TabContent>
+			<TabContent label="locked">This content is never shown.</TabContent>
 		</Tabs>
 	),
 };

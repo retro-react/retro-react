@@ -1,11 +1,18 @@
-import { action } from '@storybook/addon-actions';
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-vite';
 import React from 'react';
+import { action } from 'storybook/actions';
 import { Checkbox } from '../index';
 
 export default {
 	title: 'Forms/Checkbox',
 	component: Checkbox,
+	decorators: [
+		(Story) => (
+			<div style={{ background: '#c0c0c0', padding: 16 }}>
+				<Story />
+			</div>
+		),
+	],
 	argTypes: {
 		color: {
 			control: { type: 'select' },
@@ -37,9 +44,9 @@ export default {
 			description: 'Disables interaction.',
 		},
 	},
-} as ComponentMeta<typeof Checkbox>;
+} as Meta<typeof Checkbox>;
 
-const Template: ComponentStory<typeof Checkbox> = (args) => {
+const Template: StoryFn<typeof Checkbox> = (args) => {
 	const [checked, setChecked] = React.useState(args.checked ?? false);
 	return (
 		<Checkbox
@@ -59,7 +66,7 @@ Default.args = {
 	label: 'Accept terms and conditions',
 };
 
-export const Variants: ComponentStory<typeof Checkbox> = () => (
+export const Variants: StoryFn<typeof Checkbox> = () => (
 	<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
 		<Checkbox color="primary" label="Primary" defaultChecked />
 		<Checkbox color="secondary" label="Secondary" defaultChecked />
@@ -69,7 +76,7 @@ export const Variants: ComponentStory<typeof Checkbox> = () => (
 	</div>
 );
 
-export const States: ComponentStory<typeof Checkbox> = () => (
+export const States: StoryFn<typeof Checkbox> = () => (
 	<div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
 		<Checkbox label="Unchecked" />
 		<Checkbox label="Checked" defaultChecked />
@@ -79,7 +86,7 @@ export const States: ComponentStory<typeof Checkbox> = () => (
 	</div>
 );
 
-export const WithoutLabel: ComponentStory<typeof Checkbox> = () => (
+export const WithoutLabel: StoryFn<typeof Checkbox> = () => (
 	<div style={{ display: 'flex', gap: 8 }}>
 		<Checkbox color="primary" defaultChecked />
 		<Checkbox color="success" defaultChecked />

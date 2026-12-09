@@ -12,6 +12,11 @@ interface CommonProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * @default undefined
 	 */
 	children: React.ReactNode;
+	/**
+	 * Theme UI style object. Applied after the component's own styles.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
@@ -59,114 +64,114 @@ export const FlexibleLayout = forwardRef<HTMLDivElement, FlexibleLayoutProps>(
 	},
 );
 
-export const LayoutHeader: React.FC<HeaderProps> = ({
-	children,
-	className,
-	id,
-	...rest
-}) => {
-	return (
-		<Sc.Header
-			id={id}
-			className={classNames(
-				className,
-				'flexible-layout-header',
-				'flexible-layout-child-cell',
-				commonClassNames,
-			)}
-			{...rest}
-		>
-			{children}
-		</Sc.Header>
-	);
-};
+export const LayoutHeader = forwardRef<HTMLDivElement, HeaderProps>(
+	({ children, className, id, ...rest }, ref) => {
+		return (
+			<Sc.Header
+				ref={ref}
+				id={id}
+				className={classNames(
+					className,
+					'flexible-layout-header',
+					'flexible-layout-child-cell',
+					commonClassNames,
+				)}
+				{...rest}
+			>
+				{children}
+			</Sc.Header>
+		);
+	},
+);
 
-export const LayoutFooter: React.FC<FooterProps> = ({
-	children,
-	className,
-	id,
-	...rest
-}) => {
-	return (
-		<Sc.Footer
-			id={id}
-			className={classNames(
-				className,
-				'flexible-layout-footer',
-				'flexible-layout-child-cell',
-				commonClassNames,
-			)}
-			{...rest}
-		>
-			{children}
-		</Sc.Footer>
-	);
-};
+LayoutHeader.displayName = 'LayoutHeader';
 
-export const LayoutSidebarLeft: React.FC<SidebarLeftProps> = ({
-	children,
-	className,
-	id,
-	...rest
-}) => {
-	return (
-		<Sc.SidebarLeft
-			id={id}
-			className={classNames(
-				className,
-				'flexible-layout-sidebar-left',
-				'flexible-layout-child-cell',
-				commonClassNames,
-			)}
-			{...rest}
-		>
-			{children}
-		</Sc.SidebarLeft>
-	);
-};
+export const LayoutFooter = forwardRef<HTMLDivElement, FooterProps>(
+	({ children, className, id, ...rest }, ref) => {
+		return (
+			<Sc.Footer
+				ref={ref}
+				id={id}
+				className={classNames(
+					className,
+					'flexible-layout-footer',
+					'flexible-layout-child-cell',
+					commonClassNames,
+				)}
+				{...rest}
+			>
+				{children}
+			</Sc.Footer>
+		);
+	},
+);
 
-export const LayoutSidebarRight: React.FC<SidebarRightProps> = ({
-	children,
-	className,
-	id,
-	...rest
-}) => {
-	return (
-		<Sc.SidebarRight
-			id={id}
-			className={classNames(
-				className,
-				'flexible-layout-sidebar-right',
-				'flexible-layout-child-cell',
-				commonClassNames,
-			)}
-			{...rest}
-		>
-			{children}
-		</Sc.SidebarRight>
-	);
-};
+LayoutFooter.displayName = 'LayoutFooter';
 
-export const LayoutMain: React.FC<MainContentProps> = ({
-	children,
-	className,
-	id,
-	...rest
-}) => {
-	return (
-		<Sc.Content
-			id={id}
-			className={classNames(
-				className,
-				'flexible-layout-main-content',
-				'flexible-layout-child-cell',
-				commonClassNames,
-			)}
-			{...rest}
-		>
-			{children}
-		</Sc.Content>
-	);
-};
+export const LayoutSidebarLeft = forwardRef<HTMLDivElement, SidebarLeftProps>(
+	({ children, className, id, ...rest }, ref) => {
+		return (
+			<Sc.SidebarLeft
+				ref={ref}
+				id={id}
+				className={classNames(
+					className,
+					'flexible-layout-sidebar-left',
+					'flexible-layout-child-cell',
+					commonClassNames,
+				)}
+				{...rest}
+			>
+				{children}
+			</Sc.SidebarLeft>
+		);
+	},
+);
+
+LayoutSidebarLeft.displayName = 'LayoutSidebarLeft';
+
+export const LayoutSidebarRight = forwardRef<HTMLDivElement, SidebarRightProps>(
+	({ children, className, id, ...rest }, ref) => {
+		return (
+			<Sc.SidebarRight
+				ref={ref}
+				id={id}
+				className={classNames(
+					className,
+					'flexible-layout-sidebar-right',
+					'flexible-layout-child-cell',
+					commonClassNames,
+				)}
+				{...rest}
+			>
+				{children}
+			</Sc.SidebarRight>
+		);
+	},
+);
+
+LayoutSidebarRight.displayName = 'LayoutSidebarRight';
+
+export const LayoutMain = forwardRef<HTMLDivElement, MainContentProps>(
+	({ children, className, id, ...rest }, ref) => {
+		return (
+			<Sc.Content
+				ref={ref}
+				id={id}
+				className={classNames(
+					className,
+					'flexible-layout-main-content',
+					'flexible-layout-child-cell',
+					commonClassNames,
+				)}
+				{...rest}
+			>
+				{children}
+			</Sc.Content>
+		);
+	},
+);
+
+LayoutMain.displayName = 'LayoutMain';
 
 FlexibleLayout.displayName = 'FlexibleLayout';

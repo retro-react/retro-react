@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Flex } from 'theme-ui';
 import { Divider } from '../index';
 
@@ -27,7 +27,6 @@ type Story = StoryObj<typeof Divider>;
 
 export const Default: Story = {
 	args: {
-		color: 'primary',
 		orientation: 'horizontal',
 	},
 	render: (args) => (
@@ -41,7 +40,6 @@ export const Default: Story = {
 
 export const Vertical: Story = {
 	args: {
-		color: 'primary',
 		orientation: 'vertical',
 		flexItem: true,
 	},

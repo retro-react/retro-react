@@ -7,30 +7,29 @@ import {
 	Step,
 	StepConnector,
 	StepLabel,
-	StepperVariant,
 	StepperWrapper,
 	StepWrapper,
 } from './Stepper.styled';
 
-interface StepperProps extends React.HTMLAttributes<HTMLDivElement> {
+export type StepperVariant = 'default' | 'process' | 'warning' | 'success';
+
+export interface StepperProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
-	 * The active step of the Stepper.
-	 *
-	 * @default 0
+	 * Zero-based index of the active step. Steps before it are shown as
+	 * completed.
 	 */
 	activeStep: number;
 	/**
-	 * The steps of the Stepper.
-	 *
-	 * @default []
+	 * The labels of the steps, in order.
 	 */
 	steps: Array<string>;
 	/**
 	 * The visual variant of the Stepper.
-	 * - default: Blue active, green completed
-	 * - process: Blue process flow styling
-	 * - warning: Red warning state styling
-	 * - success: Green success state styling
+	 * Sets the colour of the current and completed step markers.
+	 * - default: Navy
+	 * - process: Teal
+	 * - warning: Maroon
+	 * - success: Green
 	 *
 	 * @default 'default'
 	 */
@@ -41,18 +40,20 @@ interface StepperProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * @default true
 	 */
 	showLabels?: boolean;
+	/**
+	 * Theme-ui styling properties
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * Authentic retro Stepper component with Windows 3.1 styling for step-by-step processes.
+ * Shows progress through a numbered sequence of steps, in Windows 95 style.
  *
- * Features:
- * - Authentic Windows 3.1 button and panel styling
- * - Visual distinction between active, completed, and inactive steps
- * - Multiple retro variants (default, process, warning, success)
- * - Proper step connectors showing progress flow
- * - Optional step labels with authentic typography
+ * Active, completed and inactive steps look different, and connectors
+ * between them show how far along the process is. Step labels are optional.
+ * Variants: default, process, warning, success.
  *
  * @example
  * // Basic process stepper
@@ -82,11 +83,16 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
 				ref={ref}
 				sx={sx}
 				className={classNames('stepper-root', className, commonClassNames)}
+				role="list"
 				{...rest}
 			>
 				{steps.map((step, index) => (
 					<React.Fragment key={index}>
-						<StepWrapper>
+						<StepWrapper
+							role="listitem"
+							aria-current={index === activeStep ? 'step' : undefined}
+							aria-label={showLabels ? undefined : step}
+						>
 							<Step
 								$active={index === activeStep}
 								$completed={index < activeStep}
@@ -107,7 +113,7 @@ export const Stepper = forwardRef<HTMLDivElement, StepperProps>(
 						</StepWrapper>
 						{index < steps.length - 1 && (
 							<StepConnector
-								$showLabels={showLabels}
+								role="presentation"
 								$variant={variant}
 								$completed={index < activeStep}
 							/>

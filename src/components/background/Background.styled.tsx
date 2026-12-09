@@ -1,4 +1,3 @@
-// Background.styled.ts
 import styled from '@emotion/styled';
 
 export const Background = styled.div<{
@@ -10,7 +9,8 @@ export const Background = styled.div<{
 }>`
 	background-color: ${({ $color }) => $color};
 	${({ $backgroundImage }) =>
-		$backgroundImage && `background-image: url(${$backgroundImage});`}
+		$backgroundImage &&
+		`background-image: url(${JSON.stringify($backgroundImage)});`}
 	${({ $backgroundRepeat }) =>
 		$backgroundRepeat && `background-repeat: ${$backgroundRepeat};`}
 	${({ $backgroundSize }) =>

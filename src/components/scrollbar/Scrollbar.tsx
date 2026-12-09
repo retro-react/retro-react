@@ -1,6 +1,7 @@
 /** @jsxImportSource theme-ui */
 import { forwardRef } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
+import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
 import { GlobalScrollbarStyles } from './GlobalScrollbarStyles';
 
@@ -9,32 +10,36 @@ export type ScrollbarVariant = 'default' | 'windows' | 'terminal' | 'amber';
 export interface ScrollbarProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
 	 * The variant of the Scrollbar.
-	 * - default: Classic Windows 95/98 scrollbar with raised 3D effect
-	 * - windows: Authentic Windows 3.1 style scrollbar
+	 * - default: Windows 95/98 scrollbar with a raised thumb, arrow buttons
+	 *   and a dithered track
+	 * - windows: the same scrollbar with a darker thumb
 	 * - terminal: Dark terminal-style scrollbar with green accents
-	 * - amber: Vintage amber terminal scrollbar
+	 * - amber: Amber terminal scrollbar
 	 *
 	 * @default 'default'
 	 */
 	variant?: ScrollbarVariant;
 
+	/**
+	 * Theme UI style object applied to the root element.
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * Retro-themed custom scrollbars inspired by Windows 95/98 and classic terminal interfaces.
- *
- * Features authentic retro scrollbar styling:
- * - Default: Classic Windows 95/98 raised 3D scrollbar
- * - Windows: Authentic Windows 3.1 style scrollbar
- * - Terminal: Dark terminal-style with green accents
- * - Amber: Vintage amber terminal scrollbar
+ * Restyles the scrollbars of the content inside it. It has four variants:
+ * - Default: Windows 95/98 scrollbar with a raised thumb, arrow buttons and
+ *   a dithered track
+ * - Windows: the same scrollbar with a darker thumb
+ * - Terminal: dark scrollbar with green accents
+ * - Amber: amber terminal scrollbar
  *
  * Only works on Chrome, Edge, Safari and other browsers that support the
- * `::webkit-scrollbar` pseudo element.
+ * `::-webkit-scrollbar` pseudo element. Other browsers show their native
+ * scrollbars.
  *
  * @example
- * // Classic Windows 95 scrollbar
+ * // Windows 95 scrollbar
  * <Scrollbar variant="default">
  * 	<div style={{ height: 200, overflow: 'auto' }}>
  * 		Long content here...
@@ -57,7 +62,13 @@ export const Scrollbar = forwardRef<HTMLDivElement, ScrollbarProps>(
 					ref={ref}
 					id={id}
 					sx={sx}
-					className={classNames('scrollbar-root', variant, className)}
+					className={classNames(
+						'scrollbar-root',
+						`scrollbar--${variant}`,
+						variant,
+						className,
+						commonClassNames,
+					)}
 					{...rest}
 				>
 					{children}

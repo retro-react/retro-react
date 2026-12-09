@@ -22,7 +22,8 @@ export type TextColor = ComponentColors | CSSProperties['color'];
 
 export interface TextProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
-	 * The variant of the Text.
+	 * The variant of the Text. `h1` to `h6` render the matching heading
+	 * element in bold. The other variants render a `p` and differ in font size.
 	 *
 	 * @default 'paragraph'
 	 */
@@ -35,13 +36,14 @@ export interface TextProps extends React.HTMLAttributes<HTMLDivElement> {
 	 */
 	color?: TextColor;
 	/**
-	 * Add bevel effect to Text.
+	 * Add a two-step text shadow that makes the text look raised.
 	 *
 	 * @default false
 	 */
 	bevel?: boolean;
 	/**
-	 * Add blink effect to Text.
+	 * Make the Text blink once a second. It does not blink with
+	 * `prefers-reduced-motion`.
 	 *
 	 * @default false
 	 */
@@ -52,12 +54,31 @@ export interface TextProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * @default 'left'
 	 */
 	align?: CSSProperties['textAlign'];
+	/**
+	 * Theme UI style object applied to the root element.
+	 */
 	sx?: ThemeUICSSObject;
 }
 
+const variantToElementMap: Record<
+	TextVariant,
+	'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'p'
+> = {
+	h1: 'h1',
+	h2: 'h2',
+	h3: 'h3',
+	h4: 'h4',
+	h5: 'h5',
+	h6: 'h6',
+	body1: 'p',
+	body2: 'p',
+	paragraph: 'p',
+	small: 'p',
+};
+
 /**
  * Text with different variants. Used instead of HTML tags. Has bevel and blink effects.
- * Responsive font sizes are used for all variants. Use `paragraph` variant for generic text blocks.
+ * Each variant has a fixed font size. Use `paragraph` variant for generic text blocks.
  *
  * You can target the `Text` component with the global class `.text-root` in order to change the font family.
  *
@@ -81,22 +102,7 @@ export const Text = forwardRef<HTMLDivElement, TextProps>(
 			...rest
 		},
 		ref,
-	): JSX.Element => {
-		const variantToElementMap: {
-			[key in TextVariant]: keyof JSX.IntrinsicElements;
-		} = {
-			h1: 'h1',
-			h2: 'h2',
-			h3: 'h3',
-			h4: 'h4',
-			h5: 'h5',
-			h6: 'h6',
-			body1: 'p',
-			body2: 'p',
-			paragraph: 'p',
-			small: 'p',
-		};
-
+	): React.ReactElement => {
 		const ElementType = variantToElementMap[variant];
 
 		return (

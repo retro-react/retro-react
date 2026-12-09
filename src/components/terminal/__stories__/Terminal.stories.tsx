@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Terminal } from '../index';
 
 const meta: Meta<typeof Terminal> = {
@@ -39,5 +39,13 @@ export const WithEcho: Story = {
 			}
 			return `Unknown command: ${cmd}`;
 		},
+	},
+};
+
+export const WithoutAutoFocus: Story = {
+	args: {
+		prompt: 'C:\\>',
+		autoFocus: false,
+		inputLabel: 'Command',
 	},
 };

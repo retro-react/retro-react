@@ -1,17 +1,24 @@
 /** @jsxImportSource theme-ui */
-import { forwardRef, useCallback, useEffect, useRef, useState } from 'react';
+import {
+	forwardRef,
+	useCallback,
+	useEffect,
+	useId,
+	useRef,
+	useState,
+} from 'react';
 import React from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
-import { uniqueId } from '../../utils/uniqueId';
 import * as Sc from './Accordion.styled';
 
-export interface AccordionProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface AccordionProps extends Omit<
+	React.HTMLAttributes<HTMLDivElement>,
+	'onToggle'
+> {
 	/**
 	 * The title of the accordion.
-	 *
-	 * @default ''
 	 */
 	title: string;
 	/**
@@ -57,17 +64,31 @@ export interface AccordionProps extends React.HTMLAttributes<HTMLDivElement> {
 	 */
 	onToggle?: (isOpen: boolean) => void;
 	/**
+	 * Same as `onToggle`, under the name the other components use. If both
+	 * are given, both run.
+	 *
+	 * @default undefined
+	 */
+	onOpenChange?: (open: boolean) => void;
+	/**
 	 * Whether to animate the expansion/collapse.
 	 *
 	 * @default true
 	 */
 	animated?: boolean;
 	/**
-	 * Custom expand/collapse icons.
+	 * Icon shown in the header while the accordion is closed. The default is
+	 * a right-pointing arrow.
 	 *
 	 * @default undefined
 	 */
 	expandIcon?: React.ReactNode;
+	/**
+	 * Icon shown in the header while the accordion is open. The default is a
+	 * down-pointing arrow.
+	 *
+	 * @default undefined
+	 */
 	collapseIcon?: React.ReactNode;
 	/**
 	 * The sx prop for header.
@@ -75,25 +96,25 @@ export interface AccordionProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * @default undefined
 	 */
 	sxHeader?: ThemeUICSSObject;
+	/**
+	 * Theme-ui styling properties
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * The Accordion component is used to display content in a collapsible panel with authentic retro styling.
- * Features WIN31-inspired borders, proper keyboard navigation, and enhanced accessibility.
+ * A collapsible panel with a clickable header. Control it with `open` and
+ * `onToggle`, or let it keep its own state with `defaultOpen`.
  *
- * Enhanced with:
- * - Authentic retro styling with WIN31 borders
- * - Icon support for visual hierarchy
- * - Loading and disabled states
- * - Keyboard navigation (Enter, Space, Arrow keys)
- * - Better accessibility with ARIA attributes
- * - Custom expand/collapse icons
+ * Enter or Space on the header toggles it. It also takes a header icon,
+ * custom expand/collapse icons, and loading and disabled states.
  *
  * @example
  * <Accordion
  *   title="System Configuration"
- *   icon="⚙️"
+ *   icon={<SettingsIcon />}
  *   defaultOpen={false}
  *   onToggle={(isOpen) => console.log('Accordion is', isOpen ? 'open' : 'closed')}
  * >
@@ -113,6 +134,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
 			disabled = false,
 			loading = false,
 			onToggle,
+			onOpenChange,
 			animated = true,
 			expandIcon,
 			collapseIcon,
@@ -127,9 +149,8 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
 		const isOpen = open ?? internalIsOpen;
 		const [maxHeight, setMaxHeight] = useState('0px');
 		const contentRef = useRef<HTMLDivElement | null>(null);
-		const headerRef = useRef<HTMLButtonElement | null>(null);
-		const baseIdRef = useRef<string>(id ?? uniqueId('retro-accordion-'));
-		const baseId = baseIdRef.current;
+		const generatedId = useId();
+		const baseId = id ?? generatedId;
 		const headerId = `${baseId}-header`;
 		const contentId = `${baseId}-content`;
 
@@ -145,7 +166,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
 			return () => {
 				window.removeEventListener('resize', updateMaxHeight);
 			};
-		}, [updateMaxHeight, children]);
+		}, [updateMaxHeight, children, loading]);
 
 		const toggleAccordion = () => {
 			if (disabled || loading) return;
@@ -155,9 +176,8 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
 				setInternalIsOpen(newIsOpen);
 			}
 
-			if (onToggle) {
-				onToggle(newIsOpen);
-			}
+			onToggle?.(newIsOpen);
+			onOpenChange?.(newIsOpen);
 		};
 
 		const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -172,11 +192,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
 		const getToggleIcon = () => {
 			if (loading) return '⧗';
 
-			if (expandIcon && collapseIcon) {
-				return isOpen ? collapseIcon : expandIcon;
-			}
-
-			return isOpen ? '▼' : '▶';
+			return isOpen ? (collapseIcon ?? '▼') : (expandIcon ?? '▶');
 		};
 
 		return (
@@ -190,7 +206,7 @@ export const Accordion = forwardRef<HTMLDivElement, AccordionProps>(
 				{...rest}
 			>
 				<Sc.AccordionHeader
-					ref={headerRef}
+					type="button"
 					id={headerId}
 					onClick={toggleAccordion}
 					onKeyDown={handleKeyDown}

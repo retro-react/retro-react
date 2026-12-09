@@ -1,11 +1,18 @@
-import { action } from '@storybook/addon-actions';
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-vite';
 import React from 'react';
+import { action } from 'storybook/actions';
 import { Select } from '../index';
 
 export default {
 	title: 'Forms/Select',
 	component: Select,
+	decorators: [
+		(Story) => (
+			<div style={{ background: '#c0c0c0', padding: 16 }}>
+				<Story />
+			</div>
+		),
+	],
 	argTypes: {
 		variant: {
 			options: ['classic', 'filled', 'outlined', 'terminal'],
@@ -25,7 +32,7 @@ export default {
 		},
 		children: { control: false },
 	},
-} as ComponentMeta<typeof Select>;
+} as Meta<typeof Select>;
 
 const countries = (
 	<>
@@ -38,7 +45,7 @@ const countries = (
 	</>
 );
 
-const Template: ComponentStory<typeof Select> = (args) => {
+const Template: StoryFn<typeof Select> = (args) => {
 	const [value, setValue] = React.useState('');
 	return (
 		<div style={{ width: 280 }}>
@@ -58,7 +65,7 @@ const Template: ComponentStory<typeof Select> = (args) => {
 
 export const Default = Template.bind({});
 Default.args = {
-	variant: 'filled',
+	variant: 'classic',
 	size: 'medium',
 	label: 'Country',
 	required: false,
@@ -66,7 +73,7 @@ Default.args = {
 	onChange: action('onChange'),
 };
 
-export const Variants: ComponentStory<typeof Select> = () => (
+export const Variants: StoryFn<typeof Select> = () => (
 	<div
 		style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 320 }}
 	>
@@ -85,7 +92,7 @@ export const Variants: ComponentStory<typeof Select> = () => (
 	</div>
 );
 
-export const Sizes: ComponentStory<typeof Select> = () => (
+export const Sizes: StoryFn<typeof Select> = () => (
 	<div
 		style={{ display: 'flex', flexDirection: 'column', gap: 16, maxWidth: 320 }}
 	>
@@ -103,7 +110,7 @@ export const Sizes: ComponentStory<typeof Select> = () => (
 
 export const WithError = Template.bind({});
 WithError.args = {
-	variant: 'filled',
+	variant: 'classic',
 	label: 'Country',
 	required: true,
 	errorMessage: 'Please select a country.',
@@ -111,7 +118,7 @@ WithError.args = {
 
 export const Disabled = Template.bind({});
 Disabled.args = {
-	variant: 'filled',
+	variant: 'classic',
 	label: 'Country',
 	disabled: true,
 };

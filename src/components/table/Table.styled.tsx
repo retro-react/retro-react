@@ -1,20 +1,33 @@
+import { css } from '@emotion/react';
 import styled from '@emotion/styled';
-import { lighten } from 'polished';
-import { raised } from '../../constants/bevels';
-import {
-	BLACK,
-	SHADE_2,
-	VGA_WHITE,
-	WHITE,
-	WIN31_BLUE,
-	WIN31_BUTTON_FACE,
-} from '../../constants/colors';
+import { pressed, raisedButton, sunken } from '../../constants/bevels';
+import { BLACK, WHITE, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
+import { classicScrollbars } from '../../constants/scrollbars';
+import { focusVisible, selectedHighlight } from '../../constants/states';
 import getColorScheme from '../../utils/getColorScheme';
+import { tint } from '../../utils/mixColor';
 import { TableColors } from './Table';
 
+const svg = (path: string) =>
+	`url("data:image/svg+xml,${encodeURIComponent(
+		`<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8' shape-rendering='crispEdges'><path d='${path}'/></svg>`,
+	)}")`;
+
+const SORT_ARROWS = {
+	ascending: svg('M3 2h2v1H3zM2 3h4v1H2zM1 4h6v1H1zM0 5h8v1H0z'),
+	descending: svg('M0 2h8v1H0zM1 3h6v1H1zM2 4h4v1H2zM3 5h2v1H3z'),
+};
+
+const GRID_LINE = WIN31_BUTTON_FACE;
+
 export const TableWrapper = styled.div<{ $maxHeight?: string }>`
+	box-sizing: border-box;
+	${sunken}
+	/* Keeps the content off the inner line of the edge */
+	padding: 1px;
 	background-color: ${WHITE};
+	${classicScrollbars}
 	${({ $maxHeight }) =>
 		$maxHeight &&
 		`
@@ -34,26 +47,29 @@ export const TableContainer = styled.table<{
 	$color: TableColors;
 }>`
 	font-family: ${SYSTEM_FONT};
+	font-size: ${FONT_SIZES.NORMAL};
+	line-height: 15px;
+	color: ${BLACK};
 	width: 100%;
+	border-collapse: separate;
+	border-spacing: 0;
+	cursor: default;
 
-	${({ $bordered, $maxHeight, $color }) =>
+	${({ $bordered, $color }) =>
 		$bordered &&
 		`
-		& td, & th {
-			border: 1px solid ${lighten(0.1, getColorScheme($color))};
-
-			${$maxHeight && `border-top: 0 solid black;`}
+		& td {
+			border-right: 1px solid ${
+				$color === 'greyscale' ? GRID_LINE : tint(getColorScheme($color), 15)
+			};
+			border-bottom: 1px solid ${
+				$color === 'greyscale' ? GRID_LINE : tint(getColorScheme($color), 15)
+			};
 		}
-	`}
 
-	${({ $maxHeight }) =>
-		$maxHeight
-			? `
-			border-collapse: collapse;
-		`
-			: `
-		border-collapse: separate;
-		border-spacing: 0;
+		& td:last-of-type {
+			border-right: 0;
+		}
 	`}
 `;
 
@@ -69,11 +85,13 @@ export const TableHeaderCell = styled.th<{
 	$color: TableColors;
 }>`
 	box-sizing: border-box;
-	${raised}
+	${raisedButton}
 	background-color: ${WIN31_BUTTON_FACE};
 	color: ${BLACK};
-	font-weight: bold;
-	padding: 4px 8px;
+	font-weight: normal;
+	height: 18px;
+	padding: 0 5px;
+	white-space: nowrap;
 	width: ${(props) => props.width || 'auto'};
 	text-align: ${(props) => props.align || 'left'};
 	z-index: 2;
@@ -81,24 +99,42 @@ export const TableHeaderCell = styled.th<{
 	${({ $sortable, sortDirection }) =>
 		$sortable &&
 		`
-		cursor: pointer;
+		&:active {
+			border-color: ${BLACK} ${WHITE} ${WHITE} ${BLACK};
+			box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #dfdfdf;
+			padding: 1px 4px 0 6px;
+		}
 
-		&:after {
-			content: ${
-				sortDirection === 'ascending'
-					? "'▲'"
-					: sortDirection === 'descending'
-					? "'▼'"
-					: "''"
-			};
-			margin-left: 5px;
+		${
+			sortDirection
+				? `&:after {
+			content: '';
+			display: inline-block;
+			width: 8px;
+			height: 8px;
+			margin-left: 6px;
+			background: ${SORT_ARROWS[sortDirection]} no-repeat center;
+		}`
+				: ''
 		}
 	`}
 `;
 
+export const TableSortButton = styled.button`
+	appearance: none;
+	background: none;
+	border: 0;
+	padding: 0;
+	margin: 0;
+	font: inherit;
+	color: inherit;
+	text-align: inherit;
+	cursor: inherit;
+	${focusVisible(2)}
+`;
+
 export const TableCell = styled.td<{ width?: string; align?: string }>`
-	border: 1px solid transparent;
-	padding: 8px;
+	padding: 1px 6px;
 	width: ${(props) => props.width || 'auto'};
 	text-align: ${(props) => props.align || 'left'};
 `;
@@ -114,63 +150,62 @@ export const Tr = styled.tr<{
 		&:nth-of-type(even) {
 			background-color: ${
 				$color === 'greyscale'
-					? SHADE_2
+					? '#dfdfdf'
 					: $color === 'warn'
-					? lighten(0.2, getColorScheme($color))
-					: lighten(0.4, getColorScheme($color))
+						? tint(getColorScheme($color), 30)
+						: tint(getColorScheme($color), 55)
 			};
 		}
 	`}
 
+	/* Rows do not change colour on hover. A clickable row shows the focus
+	   rectangle and takes the selection colours while it is pressed. */
 	${({ $isRowClickEnabled }) =>
 		$isRowClickEnabled &&
-		`
-		cursor: pointer;
-		&:hover, &:hover td {
-			background-color: ${WIN31_BLUE};
-			color: ${VGA_WHITE};
-		}
-	`}
+		css`
+			&:active,
+			&:active td {
+				${selectedHighlight}
+			}
+			${focusVisible(-1)}
+		`}
 `;
 
 export const PaginationContainer = styled.div<{ $bordered?: boolean }>`
 	font-family: ${SYSTEM_FONT};
-	background-color: ${WHITE};
+	font-size: ${FONT_SIZES.NORMAL};
+	color: ${BLACK};
 	display: flex;
 	justify-content: end;
 	align-items: center;
-	padding: 10px 0;
-
-	${({ $bordered }) =>
-		$bordered &&
-		`
-		border: 1px solid #ddd;
-		border-top: none;
-	`}
+	padding: 6px 0 0;
 `;
 
 export const PaginationButton = styled.button`
+	box-sizing: border-box;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 23px;
+	height: 23px;
+	margin: 0;
+	padding: 0;
 	color: ${BLACK};
-	background-color: ${SHADE_2};
-	${raised}
-	cursor: pointer;
-	margin: 0 5px;
+	background-color: ${WIN31_BUTTON_FACE};
+	${raisedButton}
+	${focusVisible(-4)}
 
 	&:active:not(:disabled) {
-		cursor: pointer;
-	}
-
-	&:disabled {
-		cursor: not-allowed;
+		${pressed}
+		padding: 1px 0 0 1px;
 	}
 `;
 
 export const PaginationIcon = styled.img<{
 	$disabled?: boolean;
 }>`
-	width: 20px;
-	height: 20px;
-	margin-bottom: -3px;
+	width: 16px;
+	height: 16px;
 
 	&.retro-arrow-left {
 		transform: rotate(180deg);
@@ -184,6 +219,6 @@ export const PaginationIcon = styled.img<{
 `;
 
 export const PaginationInfo = styled.span({
-	margin: '0 10px',
-	fontSize: FONT_SIZES.MEDIUM,
+	margin: '0 8px',
+	fontSize: FONT_SIZES.NORMAL,
 });

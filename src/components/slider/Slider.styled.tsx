@@ -1,19 +1,64 @@
+import { css } from '@emotion/react';
 import styled from '@emotion/styled';
-import { pressed, raised } from '../../constants/bevels';
+import { sunken } from '../../constants/bevels';
 import {
 	VGA_BLACK,
 	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_HIGHLIGHT,
 	WIN31_BUTTON_SHADOW,
 } from '../../constants/colors';
-import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
+import { SYSTEM_FONT } from '../../constants/fonts';
+import { disabledText, focusVisible } from '../../constants/states';
 
-export const SliderWrapper = styled.div`
+const THUMB_WIDTH = 11;
+const THUMB_HEIGHT = 21;
+
+// The 11x21 trackbar thumb with its point at the bottom. A disabled thumb
+// has a dithered face.
+const thumb = (disabled = false) =>
+	`url("data:image/svg+xml,${encodeURIComponent(
+		`<svg xmlns='http://www.w3.org/2000/svg' width='11' height='21'>` +
+			`<defs><pattern id='d' width='2' height='2' patternUnits='userSpaceOnUse'><path d='M0 0h1v1H0zM1 1h1v1H1z' fill='#fff'/></pattern></defs>` +
+			`<path d='M0 0v16h2v2h2v2h1v-1H3v-2H1V1h9V0z' fill='#fff'/>` +
+			`<path d='M1 1v15h1v1h1v1h1v1h2v-1h1v-1h1v-1h1V1z' fill='${WIN31_BUTTON_FACE}'/>` +
+			(disabled
+				? `<path d='M1 1v15h1v1h1v1h1v1h2v-1h1v-1h1v-1h1V1z' fill='url(#d)'/>`
+				: '') +
+			`<path d='M9 1h1v15H8v2H6v2H5v-1h2v-2h2z' fill='${WIN31_BUTTON_SHADOW}'/>` +
+			`<path d='M10 0h1v16H9v2H7v2H5v1h1v-2h2v-2h2z' fill='#000'/>` +
+			`</svg>`,
+	)}")`;
+
+// Where the centre of the thumb sits for a value at `percent` of the range.
+const thumbCentre = (percent: number) =>
+	`calc(${percent / 100} * (100% - ${THUMB_WIDTH}px) + ${(THUMB_WIDTH - 1) / 2}px)`;
+
+export const SliderWrapper = styled.div<{
+	$hasTicks?: boolean;
+	$hasMarks?: boolean;
+}>`
 	position: relative;
 	width: 100%;
-	height: 100%;
 	font-family: ${SYSTEM_FONT};
-	padding: 30px 0 20px 0;
+	padding-bottom: ${(props) =>
+		props.$hasMarks ? '20px' : props.$hasTicks ? '6px' : '0'};
+`;
+
+const track = css`
+	box-sizing: border-box;
+	width: 100%;
+	height: 4px;
+	background: ${VGA_BLACK};
+	${sunken}
+`;
+
+const thumbStyles = css`
+	box-sizing: border-box;
+	width: ${THUMB_WIDTH}px;
+	height: ${THUMB_HEIGHT}px;
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	background: ${thumb()} no-repeat;
 `;
 
 export const Slider = styled.input<{
@@ -21,148 +66,44 @@ export const Slider = styled.input<{
 }>`
 	-webkit-appearance: none;
 	appearance: none;
+	display: block;
 	width: 100%;
-	height: 20px;
+	height: 24px;
 	margin: 0;
-	outline: none;
+	padding: 0;
+	${focusVisible(1)}
 	background: transparent;
-	cursor: ${(props) => (props.disabled ? 'not-allowed' : 'pointer')};
+	cursor: ${(props) => (props.disabled ? 'not-allowed' : 'default')};
 	position: relative;
 	z-index: 1;
 
 	&::-webkit-slider-runnable-track {
-		width: 100%;
-		height: 4px;
-		background: ${WIN31_BUTTON_FACE};
-		border: 1px solid ${WIN31_BUTTON_SHADOW};
-		box-shadow: inset 1px 1px 0 #0a0a0a;
-		box-sizing: content-box;
+		${track}
 	}
 
 	&::-moz-range-track {
-		width: 100%;
-		height: 4px;
-		background: ${WIN31_BUTTON_FACE};
-		border: 1px solid ${WIN31_BUTTON_SHADOW};
-		box-shadow: inset 1px 1px 0 #0a0a0a;
-		box-sizing: content-box;
-	}
-
-	&::-ms-track {
-		width: 100%;
-		height: 4px;
-		background: ${WIN31_BUTTON_FACE};
-		border: 1px solid ${WIN31_BUTTON_SHADOW};
-		box-shadow: inset 1px 1px 0 #0a0a0a;
-		box-sizing: content-box;
-		color: transparent;
+		${track}
 	}
 
 	&::-webkit-slider-thumb {
 		-webkit-appearance: none;
 		appearance: none;
-		width: 18px;
-		height: 18px;
-		background: ${WIN31_BUTTON_FACE};
-		${raised}
-		cursor: ${(props) => (props.disabled ? 'not-allowed' : 'grab')};
-		position: relative;
-		transition: none;
-
-		background-image: radial-gradient(
-			circle at 2px 2px,
-			${WIN31_BUTTON_SHADOW} 0.5px,
-			transparent 0.5px
-		);
-		background-size: 4px 4px;
-		background-position: 0 0;
+		${thumbStyles}
+		/* The channel crosses the thumb 8px below its top edge. */
+		margin-top: -9px;
 	}
 
 	&::-moz-range-thumb {
-		width: 18px;
-		height: 18px;
-		background: ${WIN31_BUTTON_FACE};
-		${raised}
-		cursor: ${(props) => (props.disabled ? 'not-allowed' : 'grab')};
-
-		background-image: radial-gradient(
-			circle at 2px 2px,
-			${WIN31_BUTTON_SHADOW} 0.5px,
-			transparent 0.5px
-		);
-		background-size: 4px 4px;
-		background-position: 0 0;
-	}
-
-	&::-ms-thumb {
-		width: 18px;
-		height: 18px;
-		background: ${WIN31_BUTTON_FACE};
-		${raised}
-		cursor: ${(props) => (props.disabled ? 'not-allowed' : 'grab')};
-		margin-top: 0;
-
-		background-image: radial-gradient(
-			circle at 2px 2px,
-			${WIN31_BUTTON_SHADOW} 0.5px,
-			transparent 0.5px
-		);
-		background-size: 4px 4px;
-		background-position: 0 0;
-	}
-
-	&:active::-webkit-slider-thumb {
-		${pressed}
-		cursor: grabbing;
-	}
-
-	&:active::-moz-range-thumb {
-		${pressed}
-		cursor: grabbing;
-	}
-
-	&:active::-ms-thumb {
-		${pressed}
-		cursor: grabbing;
+		${thumbStyles}
+		transform: translateY(0.5px);
 	}
 
 	&:disabled::-webkit-slider-thumb {
-		background: ${WIN31_BUTTON_FACE};
-		border-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW}
-			${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW};
-		background-image: none;
-		box-shadow: none;
-	}
-
-	&:disabled::-webkit-slider-runnable-track {
-		background: #d0d0d0;
-		border-color: #a0a0a0 #e0e0e0 #e0e0e0 #a0a0a0;
+		background-image: ${thumb(true)};
 	}
 
 	&:disabled::-moz-range-thumb {
-		background: ${WIN31_BUTTON_FACE};
-		border-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW}
-			${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW};
-		background-image: none;
-		box-shadow: none;
-	}
-
-	&:disabled::-moz-range-track {
-		background: #d0d0d0;
-		border-color: #a0a0a0 #e0e0e0 #e0e0e0 #a0a0a0;
-	}
-
-	&:disabled::-ms-thumb {
-		background: ${WIN31_BUTTON_FACE};
-		border-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW}
-			${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW};
-		background-image: none;
-		box-shadow: none;
-	}
-
-	&:disabled::-ms-track {
-		background: #d0d0d0;
-		border-color: #a0a0a0 #e0e0e0 #e0e0e0 #a0a0a0;
+		background-image: ${thumb(true)};
 	}
 `;
 
@@ -173,40 +114,40 @@ export const Tooltip = styled.div<{
 	position: absolute;
 	bottom: 100%;
 	left: ${(props) => props.$leftPosition}%;
-	transform: translate(-50%, -12px);
-	background: ${WIN31_BUTTON_FACE};
-	${raised}
-	padding: 4px 8px;
-	font-size: ${FONT_SIZES.NORMAL};
-	font-weight: bold;
+	transform: translate(-50%, -4px);
+	background: #ffffe1;
+	border: 1px solid ${VGA_BLACK};
+	padding: 2px 3px;
+	font-size: 11px;
+	line-height: 13px;
 	color: ${VGA_BLACK};
 	pointer-events: none;
 	white-space: nowrap;
 	z-index: 10;
-	min-width: 32px;
 	text-align: center;
 
 	${(props) =>
 		props.$leftPosition < 10 &&
 		`
 		left: 10%;
-		transform: translate(-10%, -12px);
+		transform: translate(-10%, -4px);
 	`}
 
 	${(props) =>
 		props.$leftPosition > 90 &&
 		`
 		left: 90%;
-		transform: translate(-90%, -12px);
+		transform: translate(-90%, -4px);
 	`}
 `;
 
+// Tick marks sit under the thumb's point, as on a Windows trackbar.
 export const TickContainer = styled.div`
 	position: absolute;
-	top: 12px;
+	top: 25px;
 	left: 0;
 	right: 0;
-	height: 8px;
+	height: 4px;
 	pointer-events: none;
 `;
 
@@ -214,35 +155,34 @@ export const Tick = styled.div<{
 	$position: number;
 }>`
 	position: absolute;
-	left: ${(props) => props.$position}%;
-	transform: translateX(-50%);
+	left: ${(props) => thumbCentre(props.$position)};
 	width: 1px;
-	height: 6px;
-	background: ${WIN31_BUTTON_SHADOW};
+	height: 4px;
+	background: ${VGA_BLACK};
 `;
 
-export const MarksContainer = styled.div`
+export const MarksContainer = styled.div<{ $disabled?: boolean }>`
 	position: absolute;
-	top: 32px;
+	top: 31px;
 	left: 0;
 	right: 0;
-	height: 20px;
+	height: 13px;
 	pointer-events: none;
+	color: ${VGA_BLACK};
+	${(props) => props.$disabled && disabledText}
 `;
 
 export const Mark = styled.div<{
 	$position: number;
 }>`
 	position: absolute;
-	left: ${(props) => props.$position}%;
-	bottom: 15px;
+	left: ${(props) => thumbCentre(props.$position)};
+	top: 0;
 	transform: translateX(-50%);
 	font-family: ${SYSTEM_FONT};
-	font-size: ${FONT_SIZES.SMALL};
-	color: ${VGA_BLACK};
+	font-size: 11px;
+	line-height: 13px;
 	white-space: nowrap;
 	text-align: center;
-	background: ${WIN31_BUTTON_HIGHLIGHT};
-	padding: 2px 4px;
 	z-index: 5;
 `;

@@ -4,7 +4,7 @@ import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames as cx } from '../../utils/classNames';
 
-interface GroupProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface GroupProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
 	 * The content of the group.
 	 */
@@ -24,6 +24,11 @@ interface GroupProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * @default 'row'
 	 */
 	direction?: 'row' | 'column';
+	/**
+	 * Theme UI style object. Applied after the component's own styles.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 

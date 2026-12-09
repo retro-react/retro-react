@@ -32,11 +32,16 @@ export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 	 */
 	footer?: React.ReactNode;
 
+	/**
+	 * Theme UI style object. Applied after the component's own styles.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * Cards serve as a container for rich content, such as images and text.
+ * A container with an optional header, image and footer around its content.
  *
  * @example
  * <Card header="Hello World" image="getImageUrl()" footer="Goodbye World">

@@ -4,18 +4,14 @@ import {
 	HIGHLIGHT,
 	PRIMARY,
 	SECONDARY,
-	SHADE_3,
-	SHADE_6,
 	SUCCESS,
 	WARN,
+	WIN31_BUTTON_FACE,
+	WIN31_BUTTON_SHADOW,
 } from '../constants/colors';
 
 export type ComponentColors =
-	| 'primary'
-	| 'secondary'
-	| 'success'
-	| 'error'
-	| 'warn';
+	'primary' | 'secondary' | 'success' | 'error' | 'warn';
 
 export const colorOptions = [
 	'primary',
@@ -40,9 +36,9 @@ function getColorScheme(color: ComponentColors | string, theme?: Theme) {
 		case 'primary':
 			return PRIMARY;
 		case 'greyscale':
-			return SHADE_3;
+			return WIN31_BUTTON_FACE;
 		case 'greyscale-dark':
-			return SHADE_6;
+			return WIN31_BUTTON_SHADOW;
 		case 'highlight':
 			return HIGHLIGHT;
 		default:

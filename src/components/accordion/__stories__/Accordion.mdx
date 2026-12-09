@@ -1,0 +1,44 @@
+import {
+	Heading,
+	Markdown,
+	Meta,
+	Source,
+	Title,
+} from '@storybook/addon-docs/blocks';
+
+<Meta title="CSS/Accordion" />
+
+## Accordion CSS
+
+<Markdown>
+{`
+Target these class names from the sx prop or from your own stylesheet.
+
+| Class name          | Description                           |
+| ------------------- | ------------------------------------- |
+| 'accordion-root'    | The root element of the accordion.    |
+| 'accordion-header'  | The header element of the accordion.  |
+| 'accordion-content' | The content element of the accordion. |
+
+`}
+
+</Markdown>
+
+## Examples
+
+<Source
+	dark
+	language="tsx"
+	code={`
+    <Accordion 
+    sx={{
+      '& .accordion-header': {
+        backgroundColor: 'red',
+        color: 'blue',
+      },
+    }}
+    >
+    ...
+</Accordion>
+  `}
+/>

@@ -1,12 +1,8 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { ThemeUICSSObject } from 'theme-ui';
-import {
-	VGA_BLACK,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_HIGHLIGHT,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
+import { raised } from '../../constants/bevels';
+import { VGA_BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { TooltipVariants } from './Tooltip';
 
@@ -38,9 +34,8 @@ const getTooltipVariantStyles = (variant: TooltipVariants) => {
 	const infoStyles = css`
 		background: ${WIN31_BUTTON_FACE};
 		color: ${VGA_BLACK};
-		border: 2px solid;
-		border-color: ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW}
-			${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT};
+		${raised}
+		padding: 3px 4px;
 	`;
 
 	switch (variant) {
@@ -64,12 +59,14 @@ export const TooltipWrapper = styled.div`
 
 export const TooltipContent = styled.div<TooltipContentProps>`
 	position: fixed;
-	z-index: 1000;
+	/* Above modals (1001) and the menus and popovers at 1100. */
+	z-index: 1200;
 	font-family: ${SYSTEM_FONT};
-	font-size: ${FONT_SIZES.SMALL};
+	font-size: ${FONT_SIZES.NORMAL};
 	font-weight: normal;
+	line-height: 13px;
 	text-align: left;
-	padding: 4px 8px;
+	padding: 2px 3px;
 	border-radius: 0;
 	width: max-content;
 	max-width: 200px;

@@ -1,9 +1,17 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
 import { ToggleButton, ToggleButtonGroup } from '../index';
 
 const meta: Meta<typeof ToggleButtonGroup> = {
 	title: 'Components/ToggleButtonGroup',
 	component: ToggleButtonGroup,
+	decorators: [
+		(Story) => (
+			<div style={{ background: '#c0c0c0', padding: 16 }}>
+				<Story />
+			</div>
+		),
+	],
 	parameters: {
 		docs: {
 			description: {
@@ -93,5 +101,39 @@ export const Sizes: Story = {
 				<ToggleButton value="c">C</ToggleButton>
 			</ToggleButtonGroup>
 		</div>
+	),
+};
+
+export const Controlled: Story = {
+	render: () => {
+		const [value, setValue] = useState<string[]>(['left']);
+		return (
+			<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+				<ToggleButtonGroup
+					value={value}
+					onValueChange={setValue}
+					aria-label="Text alignment"
+				>
+					<ToggleButton value="left">Left</ToggleButton>
+					<ToggleButton value="center">Center</ToggleButton>
+					<ToggleButton value="right">Right</ToggleButton>
+				</ToggleButtonGroup>
+				<span>Selected: {value.join(', ')}</span>
+			</div>
+		);
+	},
+};
+
+export const Disabled: Story = {
+	render: () => (
+		<ToggleButtonGroup value={['a']}>
+			<ToggleButton value="a" disabled>
+				A
+			</ToggleButton>
+			<ToggleButton value="b" disabled>
+				B
+			</ToggleButton>
+			<ToggleButton value="c">C</ToggleButton>
+		</ToggleButtonGroup>
 	),
 };

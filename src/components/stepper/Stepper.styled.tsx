@@ -1,4 +1,6 @@
+import { css } from '@emotion/react';
 import styled from '@emotion/styled';
+import { raisedButton, sunken } from '../../constants/bevels';
 import {
 	VGA_BLACK,
 	VGA_WHITE,
@@ -8,37 +10,25 @@ import {
 	WIN31_BUTTON_SHADOW,
 } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
+import { disabledText } from '../../constants/states';
+import { StepperVariant } from './Stepper';
 
-export type StepperVariant = 'default' | 'process' | 'warning' | 'success';
-
-const getStepperColors = (variant: StepperVariant) => {
+// Marker colour of the current and completed steps, per variant.
+const getStepperColor = (variant: StepperVariant) => {
 	switch (variant) {
 		case 'process':
-			return {
-				active: '#008080',
-				completed: '#008000',
-				inactive: WIN31_BUTTON_SHADOW,
-			};
+			return '#008080';
 		case 'warning':
-			return {
-				active: '#800000',
-				completed: '#008000',
-				inactive: WIN31_BUTTON_SHADOW,
-			};
+			return '#800000';
 		case 'success':
-			return {
-				active: '#008000',
-				completed: '#008000',
-				inactive: WIN31_BUTTON_SHADOW,
-			};
+			return '#008000';
 		default:
-			return {
-				active: WIN31_BLUE,
-				completed: '#008000',
-				inactive: WIN31_BUTTON_SHADOW,
-			};
+			return WIN31_BLUE;
 	}
 };
+
+// 7x7 pixel tick, the one a Windows 95 check box draws, in white.
+const TICK = `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M6 0h1v3H6zM5 1h1v3H5zM4 2h1v3H4zM3 3h1v3H3zM2 4h1v3H2zM1 3h1v3H1zM0 2h1v3H0z'/%3E%3C/svg%3E")`;
 
 export const StepperWrapper = styled.div`
 	display: flex;
@@ -54,92 +44,57 @@ export const Step = styled.div<{
 	$completed: boolean;
 	$variant: StepperVariant;
 }>`
-	width: 28px;
-	height: 28px;
+	box-sizing: border-box;
+	width: 22px;
+	height: 22px;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	background: ${WIN31_BUTTON_FACE};
 	color: ${VGA_BLACK};
-	border: 2px solid;
-	border-color: ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW}
-		${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT};
+	${raisedButton}
 	font-family: ${SYSTEM_FONT};
-	font-size: ${FONT_SIZES.SMALL};
-	font-weight: bold;
+	font-size: ${FONT_SIZES.NORMAL};
+	font-weight: normal;
+	line-height: 1;
 	position: relative;
-
-	box-shadow: inset 1px 1px 0 ${WIN31_BUTTON_HIGHLIGHT},
-		inset -1px -1px 0 ${WIN31_BUTTON_SHADOW};
 
 	${({ $active, $variant }) =>
 		$active &&
-		`
-		background: ${getStepperColors($variant).active};
-		color: ${VGA_WHITE};
-		border-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT}
-			${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW};
-		box-shadow:
-			inset 1px 1px 0 ${WIN31_BUTTON_SHADOW},
-			inset -1px -1px 0 ${WIN31_BUTTON_HIGHLIGHT};
-		font-weight: bold;
-	`}
+		css`
+			${sunken}
+			background: ${getStepperColor($variant)};
+			color: ${VGA_WHITE};
+			font-weight: bold;
+		`}
 
 	${({ $completed, $active, $variant }) =>
 		$completed &&
 		!$active &&
-		`
-		background: ${getStepperColors($variant).completed};
-		color: ${VGA_WHITE};
-		border-color: ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW}
-			${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT};
-		box-shadow:
-			inset 1px 1px 0 ${WIN31_BUTTON_HIGHLIGHT},
-			inset -1px -1px 0 ${WIN31_BUTTON_SHADOW};
+		css`
+			background: ${getStepperColor($variant)} ${TICK} no-repeat center;
+		`}
 
-		&::after {
-			content: '✓';
-			position: absolute;
-			font-size: 12px;
-			font-weight: bold;
-		}
-	`}
-
-	${({ $active, $completed }) =>
-		!$active &&
-		!$completed &&
-		`
-		background: ${WIN31_BUTTON_SHADOW};
-		color: ${VGA_WHITE};
-		border-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW}
-			${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW};
-		box-shadow: none;
-		opacity: 0.7;
-	`}
+	${({ $active, $completed }) => !$active && !$completed && disabledText}
 `;
 
 export const StepConnector = styled.div<{
 	$variant: StepperVariant;
-	$showLabels: boolean;
 	$completed: boolean;
 }>`
 	flex: 1;
+	box-sizing: border-box;
 	height: 2px;
 	min-width: 40px;
-	background: ${WIN31_BUTTON_SHADOW};
-	margin: 14px 4px 0 4px;
-	position: relative;
-	border: 1px solid;
-	border-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT}
-		${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW};
+	margin: 10px 4px 0 4px;
+	/* Etched line: grey over white. */
+	border-top: 1px solid ${WIN31_BUTTON_SHADOW};
+	border-bottom: 1px solid ${WIN31_BUTTON_HIGHLIGHT};
 
 	${({ $completed, $variant }) =>
 		$completed &&
 		`
-		background: ${getStepperColors($variant).completed};
-		border-color: ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW}
-			${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT};
-		height: 3px;
+		border-color: ${getStepperColor($variant)};
 	`}
 `;
 
@@ -149,34 +104,16 @@ export const StepLabel = styled.p<{
 	$variant: StepperVariant;
 }>`
 	margin: 4px 0 0 0;
-	font-size: ${FONT_SIZES.TINY};
+	font-size: ${FONT_SIZES.NORMAL};
 	font-family: ${SYSTEM_FONT};
 	text-align: center;
 	max-width: 120px;
 	line-height: 1.2;
 	word-break: break-word;
+	color: ${VGA_BLACK};
+	font-weight: ${({ $active }) => ($active ? 'bold' : 'normal')};
 
-	${({ $active, $variant }) =>
-		$active &&
-		`
-		color: ${getStepperColors($variant).active};
-		font-weight: bold;
-	`}
-
-	${({ $completed, $active, $variant }) =>
-		$completed &&
-		!$active &&
-		`
-		color: ${getStepperColors($variant).completed};
-		font-weight: normal;
-	`}
-
-	${({ $active, $completed }) =>
-		!$active &&
-		!$completed &&
-		`
-		color: ${WIN31_BUTTON_SHADOW};
-	`}
+	${({ $active, $completed }) => !$active && !$completed && disabledText}
 `;
 
 export const StepWrapper = styled.div`
@@ -185,5 +122,5 @@ export const StepWrapper = styled.div`
 	align-items: center;
 	justify-content: flex-start;
 	position: relative;
-	min-height: 50px;
+	min-height: 44px;
 `;

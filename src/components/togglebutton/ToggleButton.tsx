@@ -9,43 +9,79 @@ import {
 } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
 import {
-	VGA_BLACK,
+	BLACK,
+	WHITE,
 	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_HIGHLIGHT,
 	WIN31_BUTTON_SHADOW,
 } from '../../constants/colors';
 import commonClassNames from '../../constants/commonClassNames';
+import { DITHER } from '../../constants/patterns';
 import { classNames } from '../../utils/classNames';
 import { Button, ButtonProps, ButtonSize } from '../button/Button';
 
-interface ToggleButtonProps extends ButtonProps {
+const EDGE_LIGHT = '#dfdfdf';
+
+export interface ToggleButtonProps extends ButtonProps {
+	/**
+	 * Identifies the button inside a `ToggleButtonGroup`. A button without a
+	 * string value is not managed by the group.
+	 *
+	 * @default undefined
+	 */
 	value?: string;
+	/**
+	 * Draws the button pressed in and sets `aria-pressed`. Inside a
+	 * `ToggleButtonGroup` the group sets it.
+	 *
+	 * @default false
+	 */
 	selected?: boolean;
 }
 
+/**
+ * A button that stays pressed in while `selected`. Use it inside a
+ * `ToggleButtonGroup`, or on its own with `selected` and `onClick`.
+ *
+ * @example
+ * <ToggleButton selected={bold} onClick={() => setBold(!bold)}>B</ToggleButton>
+ */
+
+const PAD_Y: Record<ButtonSize, number> = { small: 2, medium: 3, large: 5 };
+const PAD_X = 8;
+
+const RAISED_EDGE = {
+	borderColor: `${WHITE} ${BLACK} ${BLACK} ${WHITE}`,
+	boxShadow: `inset 1px 1px 0 ${EDGE_LIGHT}, inset -1px -1px 0 ${WIN31_BUTTON_SHADOW}`,
+};
+const PRESSED_EDGE = {
+	borderColor: `${BLACK} ${WHITE} ${WHITE} ${BLACK}`,
+	boxShadow: `inset 1px 1px 0 ${WIN31_BUTTON_SHADOW}, inset -1px -1px 0 ${EDGE_LIGHT}`,
+};
+
 export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(
 	({ selected = false, ...buttonProps }, ref) => {
+		const padY = PAD_Y[buttonProps.size ?? 'medium'];
+		const restPadding = `${padY}px ${PAD_X}px`;
+		const pressedPadding = `${padY + 1}px ${PAD_X - 1}px ${padY - 1}px ${PAD_X + 1}px`;
+
 		return (
 			<Button
+				aria-pressed={selected}
 				{...buttonProps}
 				sx={{
-					...buttonProps.sx,
-					minWidth: '28px',
-					padding: '2px 8px',
-					borderColor: selected
-						? `${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW}`
-						: `${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT}`,
-					backgroundColor: selected ? '#A0A0A0' : WIN31_BUTTON_FACE,
-					color: VGA_BLACK,
+					minWidth: '23px',
+					padding: selected ? pressedPadding : restPadding,
+					border: '1px solid',
+					...(selected ? PRESSED_EDGE : RAISED_EDGE),
+					backgroundColor: WIN31_BUTTON_FACE,
+					backgroundImage: selected ? DITHER : 'none',
+					color: BLACK,
 					filter: 'none',
-					'&:hover': {
-						backgroundColor: selected ? '#909090' : '#B0B0B0',
-						transform: 'none',
+					'&:active:not(:disabled)': {
+						...PRESSED_EDGE,
+						padding: pressedPadding,
 					},
-					'&:active': {
-						borderColor: `${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW}`,
-						backgroundColor: '#A0A0A0',
-					},
+					...buttonProps.sx,
 				}}
 				ref={ref}
 			/>
@@ -55,8 +91,7 @@ export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(
 
 ToggleButton.displayName = 'ToggleButton';
 
-export interface ToggleButtonGroupProps
-	extends React.HTMLAttributes<HTMLDivElement> {
+export interface ToggleButtonGroupProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
 	 * The children of this component, typically `ToggleButton` components.
 	 */
@@ -64,24 +99,34 @@ export interface ToggleButtonGroupProps
 
 	/**
 	 * The size of the buttons. It will be passed to the `ToggleButton` children.
+	 *
+	 * @default 'medium'
 	 */
 	size?: ButtonSize;
 
 	/**
 	 * An array of values of the selected buttons in this group.
 	 * It can be used to control the selection (controlled component).
+	 * Without it the group keeps its own selection, which starts empty.
+	 *
+	 * @default undefined
 	 */
 	value?: string[];
 
 	/**
 	 * A callback function that is called when the selected value changes.
 	 * The new selection (array of values of the selected buttons) is passed as argument.
+	 *
+	 * @default undefined
 	 */
 	onValueChange?: (value: string[]) => void;
 
 	/**
 	 * If true, multiple buttons can be selected.
-	 * If false (default), only one button can be selected.
+	 * If false (default), only one button can be selected, and clicking the
+	 * selected button leaves it selected.
+	 *
+	 * @default false
 	 */
 	multiple?: boolean;
 
@@ -93,8 +138,9 @@ export interface ToggleButtonGroupProps
 }
 
 /**
- * A group of toggle buttons. It can be used to select one or multiple values. It's a controlled component.
- * Uses `Button` to render the toggle buttons. You can apply the `Button` props to this component.
+ * A group of toggle buttons. It can be used to select one or multiple values.
+ * Pass `value` to control it, or leave it out and listen to `onValueChange`.
+ * `ToggleButton` renders a `Button`, so it accepts the `Button` props.
  *
  * @example
  * ```tsx
@@ -160,7 +206,10 @@ export const ToggleButtonGroup = forwardRef<
 				{...rest}
 			>
 				{Children.map(children, (child) => {
-					if (!isValidElement(child) || child.type !== ToggleButton) {
+					if (
+						!isValidElement<ToggleButtonProps>(child) ||
+						child.type !== ToggleButton
+					) {
 						return child;
 					}
 
@@ -170,10 +219,16 @@ export const ToggleButtonGroup = forwardRef<
 					}
 					const selected = selectedValues.includes(val);
 
-					return cloneElement(child as ReactElement, {
+					const childOnClick = (child.props as ToggleButtonProps).onClick;
+
+					return cloneElement(child as ReactElement<any>, {
 						size,
 						selected,
-						onClick: () => handleButtonClick(val),
+						onClick: (event: React.MouseEvent<HTMLButtonElement>) => {
+							childOnClick?.(event);
+							if (event.defaultPrevented) return;
+							handleButtonClick(val);
+						},
 					});
 				})}
 			</div>

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Group } from '../../../components/group';
 import { Chip } from '../index';
 
@@ -31,7 +31,7 @@ type Story = StoryObj<typeof Chip>;
 
 export const Default: Story = {
 	args: {
-		color: 'primary',
+		color: 'greyscale',
 		children: 'Active',
 	},
 };
@@ -52,7 +52,7 @@ export const Variants: Story = {
 
 export const Clickable: Story = {
 	args: {
-		color: 'primary',
+		color: 'greyscale',
 		children: 'Clickable Chip',
 		onClick: () => {},
 	},

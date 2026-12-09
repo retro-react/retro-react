@@ -1,6 +1,7 @@
 import { keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
+import { reducedMotion } from '../../constants/states';
 import { MarqueeSize } from './Marquee';
 
 const scroll = keyframes`
@@ -15,6 +16,16 @@ const scroll = keyframes`
 export const MarqueeWrapper = styled.div`
 	display: flex;
 	overflow: hidden;
+
+	/* Without the animation the text would be cut off, so it scrolls by hand
+	   and the copy that only exists to close the loop is dropped. */
+	@media (prefers-reduced-motion: reduce) {
+		overflow-x: auto;
+
+		.marquee-content-clone {
+			display: none;
+		}
+	}
 `;
 
 export const MarqueeTrack = styled.div<{
@@ -29,14 +40,13 @@ export const MarqueeTrack = styled.div<{
 	${(props) =>
 		props.$pauseOnHover &&
 		`
-		&:hover {
+		&:hover,
+		&:focus-within {
 			animation-play-state: paused;
 		}
 	`}
 
-	@media (prefers-reduced-motion: reduce) {
-		animation: none;
-	}
+	${reducedMotion}
 `;
 
 export const MarqueeContent = styled.div<{
@@ -52,8 +62,8 @@ export const MarqueeContent = styled.div<{
 		props.$size === 'small'
 			? FONT_SIZES.NORMAL
 			: props.$size === 'medium'
-			? FONT_SIZES.LARGE
-			: FONT_SIZES.XLARGE};
+				? FONT_SIZES.LARGE
+				: FONT_SIZES.XLARGE};
 	color: ${(props) => props.$color};
 	font-weight: 400;
 `;

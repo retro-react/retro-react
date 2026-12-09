@@ -25,23 +25,27 @@ export const Portal = ({ children, position }: PortalProps) => {
 		setMounted(true);
 		document.body.appendChild(element);
 
-		if (position) {
-			element.style.position = 'fixed';
-			if (position.top !== undefined) element.style.top = `${position.top}px`;
-			if (position.bottom !== undefined)
-				element.style.bottom = `${position.bottom}px`;
-			if (position.left !== undefined)
-				element.style.left = `${position.left}px`;
-			if (position.right !== undefined)
-				element.style.right = `${position.right}px`;
-		}
-
 		return () => {
 			if (element.parentNode === document.body) {
 				document.body.removeChild(element);
 			}
 		};
-	}, [position, element]);
+	}, [element]);
+
+	const { top, bottom, left, right } = position ?? {};
+	const isPositioned = position !== undefined;
+
+	useEffect(() => {
+		if (!element) return;
+
+		const px = (value?: number) => (value !== undefined ? `${value}px` : '');
+
+		element.style.position = isPositioned ? 'fixed' : '';
+		element.style.top = px(top);
+		element.style.bottom = px(bottom);
+		element.style.left = px(left);
+		element.style.right = px(right);
+	}, [element, isPositioned, top, bottom, left, right]);
 
 	return mounted && element ? ReactDOM.createPortal(children, element) : null;
 };

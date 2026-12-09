@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Container } from '../../../components/container';
 import { Stepper } from '../index';
 
@@ -9,7 +9,7 @@ const meta: Meta<typeof Stepper> = {
 		docs: {
 			description: {
 				component:
-					'Step-by-step progress indicator with Windows 3.1 styling, used to visualize multi-step flows such as checkout, onboarding or wizards.',
+					'Step-by-step progress indicator with Windows 95 styling, used to visualize multi-step flows such as checkout, onboarding or wizards.',
 			},
 		},
 	},

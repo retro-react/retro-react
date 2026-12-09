@@ -1,134 +1,93 @@
 import { css, keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
-import {
-	SHADE_3,
-	SHADE_4,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_HIGHLIGHT,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
+import { statusField } from '../../constants/bevels';
+import { WHITE, WIN31_BLUE, WIN31_BUTTON_FACE } from '../../constants/colors';
+import { reducedMotion } from '../../constants/states';
+import type { SkeletonEffect, SkeletonShape } from './Skeleton';
 
-// Authentic retro "loading" animation - more like old CRT scan lines
-const retroScanLines = keyframes`
+const scroll = keyframes`
   0% {
     background-position: 0 0;
   }
   100% {
-    background-position: 0 8px;
+    background-position: 0 4px;
   }
 `;
 
-// Authentic dithering pattern animation - like old graphics cards
-const ditherBlink = keyframes`
+const march = keyframes`
   0% {
-    opacity: 0.6;
-  }
-  50% {
-    opacity: 0.8;
+    background-position: 0 0;
   }
   100% {
-    opacity: 0.6;
+    background-position: 12px 0;
   }
 `;
 
-// Retro "processing" effect
-const retroProcessing = keyframes`
-  0% {
-    border-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW};
-  }
-  50% {
-    border-color: ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT};
-  }
-  100% {
-    border-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW};
-  }
-`;
+// White and grey checkerboard, the pattern Windows uses for scrollbar tracks.
+const DITHER = `url("data:image/svg+xml,${encodeURIComponent(
+	`<svg xmlns='http://www.w3.org/2000/svg' width='2' height='2' shape-rendering='crispEdges'><rect width='2' height='2' fill='${WIN31_BUTTON_FACE}'/><rect width='1' height='1' fill='${WHITE}'/><rect x='1' y='1' width='1' height='1' fill='${WHITE}'/></svg>`,
+)}")`;
+
+const toCssSize = (value: string | number) =>
+	typeof value === 'number' ? `${value}px` : value;
 
 export const StyledSkeleton = styled.div<{
-	$shape: string;
+	$shape: SkeletonShape;
 	$height: string | number;
-	$effect: string;
+	$effect: SkeletonEffect;
 }>`
-	/* Proper sizing to prevent overflow */
-	height: ${(props) => props.$height};
+	height: ${(props) => toCssSize(props.$height)};
 	width: 100%;
 	max-width: 100%;
 	box-sizing: border-box;
 
-	/* Base retro styling - authentic WIN31 inset appearance */
-	background: ${WIN31_BUTTON_FACE};
-	border: 2px solid;
-	border-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT}
-		${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW};
-
-	/* Remove modern effects */
-	border-radius: 0;
-	box-shadow: none;
+	background-color: ${WIN31_BUTTON_FACE};
+	${statusField}
 
 	margin-bottom: 8px;
 	position: relative;
 	overflow: hidden;
 
-	/* Circle shape for retro icons/avatars */
 	${(props) =>
 		props.$shape === 'circle' &&
 		css`
-			width: ${props.$height};
+			width: ${toCssSize(props.$height)};
 			border-radius: 50%;
 			flex-shrink: 0;
 		`};
 
-	/* Retro scan line effect - like old CRT monitors */
+	/* Still white and grey dither */
+	${(props) =>
+		props.$effect === 'dither' &&
+		css`
+			background-image: ${DITHER};
+		`};
+
+	/* White and grey lines that scroll down */
 	${(props) =>
 		props.$effect === 'scanlines' &&
 		css`
 			background-image: repeating-linear-gradient(
-				0deg,
-				${WIN31_BUTTON_FACE} 0px,
-				${WIN31_BUTTON_FACE} 2px,
-				${SHADE_3} 2px,
-				${SHADE_3} 4px
+				to bottom,
+				${WHITE} 0 2px,
+				${WIN31_BUTTON_FACE} 2px 4px
 			);
-			background-size: 100% 8px;
-			animation: ${retroScanLines} 1s infinite linear;
+			animation: ${scroll} 1s infinite steps(4);
+			${reducedMotion}
 		`};
 
-	/* Dithering pattern effect - authentic retro computer graphics */
-	${(props) =>
-		props.$effect === 'dither' &&
-		css`
-			background-image: repeating-linear-gradient(
-				45deg,
-				${WIN31_BUTTON_FACE} 0px,
-				${WIN31_BUTTON_FACE} 2px,
-				${SHADE_3} 2px,
-				${SHADE_3} 4px
-			);
-			animation: ${ditherBlink} 1.2s infinite ease-in-out;
-		`};
-
-	/* Processing effect - like old Windows progress bars */
+	/* Navy blocks like a progress bar, moving to the right */
 	${(props) =>
 		props.$effect === 'processing' &&
 		css`
-			background: ${WIN31_BUTTON_FACE};
-			animation: ${retroProcessing} 0.8s infinite ease-in-out;
-
 			&::after {
 				content: '';
 				position: absolute;
-				top: 2px;
-				left: 2px;
-				right: 2px;
-				bottom: 2px;
-				background-image: repeating-linear-gradient(
-					90deg,
-					${SHADE_4} 0px,
-					${SHADE_4} 2px,
-					transparent 2px,
-					transparent 6px
-				);
-				animation: ${retroScanLines} 0.5s infinite linear;
+				inset: 1px;
+				background: linear-gradient(90deg, ${WIN31_BLUE} 0 10px, transparent 0)
+					0 0 / 12px 100%;
+				animation: ${march} 0.6s infinite steps(6);
+				${reducedMotion}
 			}
 		`};
 `;

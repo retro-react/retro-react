@@ -1,5 +1,6 @@
+import { css, keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
-import { pressed, raised } from '../../constants/bevels';
+import { pressed, raisedButton, sunken } from '../../constants/bevels';
 import {
 	BLACK,
 	WHITE,
@@ -7,19 +8,25 @@ import {
 	WIN31_BUTTON_SHADOW,
 } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
+import {
+	disabledText,
+	focusVisible,
+	reducedMotion,
+} from '../../constants/states';
+
+const spin = keyframes`
+	from {
+		transform: rotate(0deg);
+	}
+	to {
+		transform: rotate(360deg);
+	}
+`;
 
 export const AccordionWrapper = styled.div`
 	font-family: ${SYSTEM_FONT};
 	margin-bottom: 2px;
-	border: 1px solid ${WIN31_BUTTON_SHADOW};
 	background-color: ${WIN31_BUTTON_FACE};
-
-	background-image: radial-gradient(
-		circle at 1px 1px,
-		rgba(0, 0, 0, 0.05) 1px,
-		transparent 0
-	);
-	background-size: 2px 2px;
 `;
 
 export const AccordionHeader = styled.button<{
@@ -29,32 +36,31 @@ export const AccordionHeader = styled.button<{
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	box-sizing: border-box;
+	min-height: 23px;
+	margin: 0;
 	background-color: ${WIN31_BUTTON_FACE};
-	${raised};
-	padding: 4px 8px;
-	font-size: ${FONT_SIZES.SMALL};
+	${raisedButton};
+	padding: 3px 6px;
+	font-size: ${FONT_SIZES.NORMAL};
 	font-weight: normal;
 	font-family: ${SYSTEM_FONT};
-	color: ${(props) => (props.$disabled ? WIN31_BUTTON_SHADOW : BLACK)};
+	line-height: 13px;
+	color: ${BLACK};
 	width: 100%;
-	outline: none;
 	cursor: ${(props) => (props.$disabled ? 'not-allowed' : 'pointer')};
 	text-align: left;
-	opacity: ${(props) => (props.$loading ? 0.7 : 1)};
 
 	&:active:not(:disabled) {
 		${pressed};
-		background-color: #a0a0a0;
+		padding: 4px 5px 2px 7px;
 	}
 
-	&:focus:not(:disabled) {
-		outline: 1px dotted ${BLACK};
-		outline-offset: -3px;
-	}
+	${focusVisible(-4)}
 
 	&:disabled {
-		background-color: ${WIN31_BUTTON_FACE};
 		cursor: not-allowed;
+		${disabledText}
 	}
 `;
 
@@ -69,7 +75,7 @@ export const AccordionHeaderContent = styled.div`
 export const AccordionIcon = styled.span`
 	display: inline-flex;
 	align-items: center;
-	font-size: 12px;
+	font-size: 11px;
 	line-height: 1;
 	flex-shrink: 0;
 `;
@@ -102,14 +108,10 @@ export const AccordionToggleIcon = styled.span<{
 
 	${(props) =>
 		props.$loading &&
-		`
-		animation: spin 1s linear infinite;
-
-		@keyframes spin {
-			0% { transform: rotate(0deg); }
-			100% { transform: rotate(360deg); }
-		}
-	`}
+		css`
+			animation: ${spin} 1s linear infinite;
+			${reducedMotion}
+		`}
 `;
 
 export const AccordionContent = styled.div<{
@@ -117,21 +119,28 @@ export const AccordionContent = styled.div<{
 	$maxHeight: string;
 	$animated?: boolean;
 }>`
-	background-color: ${WHITE};
-	border-top: 1px solid ${WIN31_BUTTON_SHADOW};
 	overflow: hidden;
 	max-height: ${(props) => (props.$isOpen ? props.$maxHeight : '0')};
+	/* Hidden when closed so its content leaves the tab order. */
+	visibility: ${(props) => (props.$isOpen ? 'visible' : 'hidden')};
 
 	${(props) =>
 		props.$animated &&
-		`
-		transition: max-height 0.15s ease-out;
-	`}
+		css`
+			transition:
+				max-height 0.15s ease-out,
+				visibility 0s linear ${props.$isOpen ? '0s' : '0.15s'};
+			${reducedMotion}
+		`}
 `;
 
 export const AccordionContentInner = styled.div`
-	padding: 8px 12px;
-	font-size: ${FONT_SIZES.SMALL};
+	box-sizing: border-box;
+	margin-top: 2px;
+	padding: 6px 8px;
+	background-color: ${WHITE};
+	${sunken}
+	font-size: ${FONT_SIZES.NORMAL};
 	line-height: 1.4;
 	color: ${BLACK};
 `;
@@ -147,14 +156,6 @@ export const LoadingContent = styled.div`
 
 export const LoadingSpinner = styled.span`
 	display: inline-block;
-	animation: spin 1s linear infinite;
-
-	@keyframes spin {
-		0% {
-			transform: rotate(0deg);
-		}
-		100% {
-			transform: rotate(360deg);
-		}
-	}
+	animation: ${spin} 1s linear infinite;
+	${reducedMotion}
 `;

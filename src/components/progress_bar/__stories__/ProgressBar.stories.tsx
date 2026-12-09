@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useEffect, useState } from 'react';
 import { Button } from '../../../components/button';
 import { Text } from '../../../components/text';
@@ -11,7 +11,7 @@ const meta: Meta<typeof ProgressBar> = {
 		docs: {
 			description: {
 				component:
-					'Windows 3.1 style progress bar with an inset border and diagonal stripe fill. Set `animated` for the classic "barber pole" effect.',
+					'Windows 95 style progress bar with an inset border and diagonal stripe fill. Set `animated` for the "barber pole" effect.',
 			},
 		},
 	},

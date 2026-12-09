@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Pager } from '../index';
 
 const meta: Meta<typeof Pager> = {
@@ -8,7 +8,7 @@ const meta: Meta<typeof Pager> = {
 		docs: {
 			description: {
 				component:
-					'A retro pager (beeper) display reminiscent of 80s/90s communication devices. Cycles through a list of messages with PREV/NEXT buttons.',
+					'A pager (beeper) display, like the ones people carried in the 80s and 90s. It cycles through a list of messages with PREV/NEXT buttons.',
 			},
 		},
 	},
@@ -87,5 +87,12 @@ export const Localized: Story = {
 					'Override `deviceLabel`, `prevLabel`, `nextLabel`, and `renderPageIndicator` for localization.',
 			},
 		},
+	},
+};
+
+export const Empty: Story = {
+	args: {
+		variant: 'default',
+		messages: [],
 	},
 };

@@ -32,13 +32,13 @@ export const WIN31_BUTTON_SHADOW = '#808080';
 export const WIN31_BUTTON_HIGHLIGHT = '#FFFFFF';
 export const WIN31_BLUE = '#000080';
 
-// Retro schemes (using authentic retro colors)
+// Semantic colours, taken from the 16-colour Windows palette
 export const PRIMARY = WIN31_BLUE; // Classic Windows blue
-export const SECONDARY = VGA_MAGENTA; // Classic magenta
-export const SUCCESS = CRT_GREEN; // Terminal green
-export const ERROR = VGA_RED; // Classic red
-export const WARN = VGA_YELLOW; // Classic yellow
-export const HIGHLIGHT = NEON_PINK; // 80s highlight
+export const SECONDARY = '#800080'; // Windows purple
+export const SUCCESS = '#008000'; // Windows green
+export const ERROR = '#800000'; // Windows maroon
+export const WARN = '#FFFF00'; // Windows yellow
+export const HIGHLIGHT = '#008080'; // Windows teal
 
 // Retro shades (based on VGA palette) - Only used shades
 export const SHADE_1 = VGA_WHITE;

@@ -1,18 +1,26 @@
-import { action } from '@storybook/addon-actions';
-import { ComponentMeta, ComponentStory } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-vite';
+import { action } from 'storybook/actions';
 import { Button } from '../index';
 
 export default {
 	title: 'Components/Button',
 	component: Button,
+	decorators: [
+		(Story) => (
+			<div style={{ background: '#c0c0c0', padding: 16 }}>
+				<Story />
+			</div>
+		),
+	],
 	argTypes: {
 		variant: {
 			control: { type: 'select' },
 			options: [
-				'primary',
 				'secondary',
+				'primary',
 				'success',
 				'warning',
+				'error',
 				'outline',
 				'flat',
 			],
@@ -29,37 +37,38 @@ export default {
 		},
 		disableClickEffect: {
 			control: 'boolean',
-			description: 'Disables the inset transform that occurs on click.',
+			description: 'Turns off the pressed look while the button is held.',
 		},
 		children: {
 			control: 'text',
 			description: 'Button label.',
 		},
 	},
-} as ComponentMeta<typeof Button>;
+} as Meta<typeof Button>;
 
-const Template: ComponentStory<typeof Button> = (args) => <Button {...args} />;
+const Template: StoryFn<typeof Button> = (args) => <Button {...args} />;
 
 export const Default = Template.bind({});
 Default.args = {
 	children: 'Save',
-	variant: 'primary',
+	variant: 'secondary',
 	size: 'medium',
 	onClick: action('clicked'),
 };
 
-export const Variants: ComponentStory<typeof Button> = () => (
+export const Variants: StoryFn<typeof Button> = () => (
 	<div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
-		<Button variant="primary">Primary</Button>
 		<Button variant="secondary">Secondary</Button>
+		<Button variant="primary">Primary</Button>
 		<Button variant="success">Success</Button>
 		<Button variant="warning">Warning</Button>
+		<Button variant="error">Error</Button>
 		<Button variant="outline">Outline</Button>
 		<Button variant="flat">Flat</Button>
 	</div>
 );
 
-export const Sizes: ComponentStory<typeof Button> = () => (
+export const Sizes: StoryFn<typeof Button> = () => (
 	<div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
 		<Button size="small">Small</Button>
 		<Button size="medium">Medium</Button>
@@ -67,8 +76,9 @@ export const Sizes: ComponentStory<typeof Button> = () => (
 	</div>
 );
 
-export const Disabled: ComponentStory<typeof Button> = () => (
+export const Disabled: StoryFn<typeof Button> = () => (
 	<div style={{ display: 'flex', gap: 8 }}>
+		<Button disabled>Secondary</Button>
 		<Button variant="primary" disabled>
 			Primary
 		</Button>
@@ -80,3 +90,22 @@ export const Disabled: ComponentStory<typeof Button> = () => (
 		</Button>
 	</div>
 );
+
+export const Loading: StoryFn<typeof Button> = () => (
+	<div style={{ display: 'flex', gap: 8 }}>
+		<Button variant="secondary" aria-busy="true">
+			Saving
+		</Button>
+		<Button variant="primary" aria-busy="true">
+			Copying
+		</Button>
+	</div>
+);
+Loading.parameters = {
+	docs: {
+		description: {
+			story:
+				'Set `aria-busy` to show the animated dots. The animation stops under `prefers-reduced-motion`.',
+		},
+	},
+};

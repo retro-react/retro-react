@@ -9,12 +9,14 @@ import * as Sc from './Switch.styled';
 export type SwitchVariant = 'rounded' | 'square';
 export type SwitchSize = 'small' | 'medium' | 'large';
 
-export interface SwitchProps
-	extends Omit<React.HTMLAttributes<HTMLLabelElement>, 'onChange'> {
+export interface SwitchProps extends Omit<
+	React.HTMLAttributes<HTMLLabelElement>,
+	'onChange'
+> {
 	/**
 	 * The variant of the Switch.
 	 *
-	 * @default 'rounded'
+	 * @default 'square'
 	 */
 	variant?: SwitchVariant;
 	/**
@@ -60,10 +62,14 @@ export interface SwitchProps
 	onChange?: React.ChangeEventHandler<HTMLInputElement>;
 	/**
 	 * The name of the underlying input, forwarded for form usage.
+	 *
+	 * @default undefined
 	 */
 	name?: string;
 	/**
 	 * The value of the underlying input, forwarded for form usage.
+	 *
+	 * @default undefined
 	 */
 	value?: string;
 	/**
@@ -72,11 +78,18 @@ export interface SwitchProps
 	 * @default 'Toggle switch'
 	 */
 	'aria-label'?: string;
+	/**
+	 * Theme-ui styling properties, applied to the root label.
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * Switches are used to toggle between two states.
+ * Switches are used to toggle between two states. The ref, `id`,
+ * `className` and any extra props go to the root `label`. The native
+ * checkbox inside it has `role="switch"`.
  *
  * @example
  * <Switch toggled={toggled} onChange={handleToggle} />
@@ -88,7 +101,7 @@ export const Switch = forwardRef<HTMLLabelElement, SwitchProps>(
 			sx,
 			className,
 			size = 'medium',
-			variant = 'rounded',
+			variant = 'square',
 			color = 'primary',
 			disabled = false,
 			toggled,

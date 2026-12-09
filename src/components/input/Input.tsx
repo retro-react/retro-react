@@ -1,5 +1,5 @@
 /** @jsxImportSource theme-ui */
-import { ForwardedRef, forwardRef } from 'react';
+import { ForwardedRef, forwardRef, useId } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
@@ -16,12 +16,12 @@ export type OmitSizeInputHTMLAttributes = Omit<
 export interface BaseInputProps extends OmitSizeInputHTMLAttributes {
 	/**
 	 * The variant of the Input.
-	 * - classic: Deep sunken Windows 95/98 dialog style with heavy inset shadow
-	 * - filled: Prominent raised 3D button-like appearance with outer shadow
-	 * - outlined: Clean flat design with simple border and focus ring
-	 * - terminal: Subtle dark terminal aesthetic with soft green text
+	 * - classic: sunken white Windows 95/98 field
+	 * - filled: raised grey, like a button
+	 * - outlined: flat white, with a plain 1px border
+	 * - terminal: dark background with green text
 	 *
-	 * @default 'filled'
+	 * @default 'classic'
 	 */
 	variant?: InputVariants;
 	/**
@@ -48,7 +48,8 @@ export interface BaseInputProps extends OmitSizeInputHTMLAttributes {
 	 */
 	helperText?: string;
 	/**
-	 * If `true`, the input is rendered in an error state.
+	 * If `true`, the input is marked invalid and `helperText` is shown as an
+	 * error message with a warning sign. The field keeps its sunken edge.
 	 *
 	 * @default false
 	 */
@@ -70,25 +71,23 @@ type SingleLineProps = BaseInputProps & {
 export type InputProps = MultilineProps | SingleLineProps;
 
 /**
- * Retro-themed inputs inspired by classic 90s computing aesthetics.
- *
- * Features four distinct authentic variants:
- * - Classic: Deep sunken Windows 95/98 dialog inputs with heavy inset shadows
- * - Filled: Prominent raised 3D button-style with outer drop shadows
- * - Outlined: Clean flat design with simple borders and focus rings
- * - Terminal: Subtle dark console style with soft phosphor green text
+ * A text input with four variants:
+ * - Classic: sunken white Windows 95/98 field (default)
+ * - Filled: raised grey, like a button
+ * - Outlined: flat white, with a plain 1px border
+ * - Terminal: dark background with green text
  *
  * @example
- * // Deep Windows 95 sunken style
- * <Input variant="classic" placeholder="Enter text..." />
+ * // Sunken Windows 95 field (default)
+ * <Input placeholder="Enter text..." />
  *
- * // Prominent 3D raised input (default)
- * <Input placeholder="Enter username..." />
+ * // Raised input
+ * <Input variant="filled" placeholder="Enter username..." />
  *
- * // Clean flat outlined style
+ * // Flat outlined style
  * <Input variant="outlined" placeholder="Search..." />
  *
- * // Subtle terminal style
+ * // Terminal style
  * <Input variant="terminal" placeholder="C:\> _" />
  *
  * // Multiline classic dialog
@@ -102,29 +101,38 @@ export const Input = forwardRef<
 		{
 			id,
 			className,
-			variant = 'filled',
+			variant = 'classic',
 			size = 'medium',
 			multiline = false,
 			label,
 			helperText,
 			error = false,
 			sx,
+			'aria-describedby': describedBy,
 			...rest
 		},
 		ref: ForwardedRef<HTMLInputElement | HTMLTextAreaElement>,
 	) => {
 		const Component = multiline ? 'textarea' : 'input';
+		const generatedId = useId();
+		const inputId = id ?? (label !== undefined ? generatedId : undefined);
+		const helperId =
+			helperText !== undefined ? `${generatedId}-helper` : undefined;
 
 		const input = (
 			<Sc.Input
 				as={Component}
-				// @ts-expect-error — ref type widens when `as` polymorphism switches between input and textarea
+				// @ts-expect-error ref type widens when `as` polymorphism switches between input and textarea
 				ref={ref}
-				id={id}
+				id={inputId}
 				$variant={variant}
 				$multiline={multiline}
 				$size={size}
+				$error={error}
+				aria-invalid={error || undefined}
+				aria-describedby={classNames(describedBy, helperId) || undefined}
 				className={classNames(
+					'input-root',
 					'retro-input-root',
 					`retro-input--${variant}`,
 					className,
@@ -140,10 +148,10 @@ export const Input = forwardRef<
 		}
 
 		return (
-			<Sc.InputContainer $variant={variant} $fullWidth={false}>
+			<Sc.InputContainer $variant={variant}>
 				{label !== undefined && (
 					<Sc.InputLabel
-						htmlFor={id}
+						htmlFor={inputId}
 						$variant={variant}
 						$required={!!rest.required}
 					>
@@ -151,9 +159,14 @@ export const Input = forwardRef<
 					</Sc.InputLabel>
 				)}
 				{input}
-				{helperText !== undefined && (
-					<Sc.InputHelperText $variant={variant} $error={error}>
-						{helperText}
+				{(helperText !== undefined || error) && (
+					<Sc.InputHelperText
+						id={helperId}
+						aria-hidden={helperText === undefined || undefined}
+						$variant={variant}
+						$error={error}
+					>
+						{helperText ?? '\u00a0'}
 					</Sc.InputHelperText>
 				)}
 			</Sc.InputContainer>

@@ -1,11 +1,8 @@
 import styled from '@emotion/styled';
 import { CRT_GREEN, SHADE_5, VGA_BLACK } from '../../constants/colors';
 import { CRT_FONT } from '../../constants/fonts';
-import {
-	crtEffect,
-	terminalBlink,
-	terminalGlow,
-} from '../../utils/retroEffects';
+import { reducedMotion } from '../../constants/states';
+import { crtEffect, terminalGlow } from '../../utils/retroEffects';
 
 export const Terminal = styled.div`
 	font-family: ${CRT_FONT};
@@ -27,10 +24,13 @@ export const Terminal = styled.div`
 	/* Apply authentic CRT effects */
 	${crtEffect}
 	${terminalGlow}
+	${reducedMotion}
 	
 	/* Authentic CRT border */
 	border: 4px solid ${SHADE_5};
-	box-shadow: inset 0 0 10px rgba(0, 255, 65, 0.3), 0 0 20px rgba(0, 0, 0, 0.8);
+	box-shadow:
+		inset 0 0 10px rgba(0, 255, 65, 0.3),
+		0 0 20px rgba(0, 0, 0, 0.8);
 
 	/* Authentic character spacing */
 	letter-spacing: 0.05em;
@@ -51,22 +51,4 @@ export const TerminalInput = styled.input`
 	outline: none;
 	width: 80%;
 	letter-spacing: 0.05em;
-
-	/* Glowing cursor effect */
-	&::after {
-		content: '_';
-		animation: ${terminalBlink} 1s infinite;
-		color: ${CRT_GREEN};
-		text-shadow: 0 0 5px ${CRT_GREEN};
-	}
-`;
-
-export const TerminalCursor = styled.span`
-	display: inline-block;
-	width: 8px;
-	height: 14px;
-	background-color: ${CRT_GREEN};
-	animation: ${terminalBlink} 1s infinite;
-	box-shadow: 0 0 5px ${CRT_GREEN};
-	margin-left: 2px;
 `;

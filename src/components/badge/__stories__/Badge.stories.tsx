@@ -1,4 +1,4 @@
-import { Meta, Story } from '@storybook/react';
+import { Meta, StoryFn } from '@storybook/react-vite';
 import { Badge, BadgeProps } from '../index';
 
 export default {
@@ -53,7 +53,7 @@ const Anchor = () => (
 	</div>
 );
 
-const Template: Story<BadgeProps> = (args) => (
+const Template: StoryFn<BadgeProps> = (args) => (
 	<Badge {...args}>
 		<Anchor />
 	</Badge>
@@ -79,4 +79,37 @@ Pulse.args = {
 	badgeContent: 3,
 	pulse: true,
 	size: 'medium',
+};
+
+export const Sizes: StoryFn<BadgeProps> = () => (
+	<div style={{ display: 'flex', gap: 32 }}>
+		<Badge badgeContent={4} size="small">
+			<Anchor />
+		</Badge>
+		<Badge badgeContent={4} size="medium">
+			<Anchor />
+		</Badge>
+		<Badge badgeContent={4} size="large">
+			<Anchor />
+		</Badge>
+	</div>
+);
+
+export const ShowZero: StoryFn<BadgeProps> = () => (
+	<div style={{ display: 'flex', gap: 32 }}>
+		<Badge badgeContent={0}>
+			<Anchor />
+		</Badge>
+		<Badge badgeContent={0} showZero>
+			<Anchor />
+		</Badge>
+	</div>
+);
+ShowZero.parameters = {
+	docs: {
+		description: {
+			story:
+				'A count of 0 hides the badge (left) unless `showZero` is set (right).',
+		},
+	},
 };

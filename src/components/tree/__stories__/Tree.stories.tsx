@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { Text } from '../../../components/text';
 import { Tree } from '../index';
@@ -10,7 +10,7 @@ const meta: Meta<typeof Tree> = {
 		docs: {
 			description: {
 				component:
-					'Hierarchical tree view styled after the Windows 3.1 File Manager. Supports expand/collapse, selection and arbitrary node content.',
+					'Hierarchical tree view styled after the Windows 95 Explorer. Supports expand/collapse, selection and arbitrary node content.',
 			},
 		},
 	},
@@ -67,7 +67,7 @@ const fileSystemData = [
 
 export const Default: Story = {
 	args: {
-		variant: 'file-manager',
+		variant: 'default',
 		defaultCollapsed: false,
 		data: fileSystemData,
 	},
@@ -92,7 +92,7 @@ export const Variants: Story = {
 			</div>
 			<div>
 				<Text variant="h6">Explorer</Text>
-				<Tree variant="explorer" data={fileSystemData} defaultCollapsed />
+				<Tree variant="explorer" data={fileSystemData} />
 			</div>
 		</div>
 	),
@@ -139,10 +139,32 @@ export const WithSelection: Story = {
 			<div>
 				<Text variant="body2">Selected: {selectedNode || 'None'}</Text>
 				<Tree
-					variant="file-manager"
+					variant="default"
 					selectedNode={selectedNode}
 					onNodeSelect={setSelectedNode}
 					data={fileSystemData}
+				/>
+			</div>
+		);
+	},
+};
+
+export const ControlledExpansion: Story = {
+	render: () => {
+		const [expanded, setExpanded] = React.useState<string[]>([]);
+		return (
+			<div>
+				<Text variant="body2">Expanded: {expanded.join(', ') || 'None'}</Text>
+				<Tree
+					data={fileSystemData}
+					expandedNodes={expanded}
+					onNodeToggle={(label, isExpanded) =>
+						setExpanded((current) =>
+							isExpanded
+								? [...current, label]
+								: current.filter((other) => other !== label),
+						)
+					}
 				/>
 			</div>
 		);

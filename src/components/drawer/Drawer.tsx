@@ -5,20 +5,22 @@ import React, {
 	useCallback,
 	useEffect,
 	useRef,
+	useState,
 } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
+import commonClassNames from '../../constants/commonClassNames';
+import { classNames } from '../../utils/classNames';
 import { ComponentColors } from '../../utils/getColorScheme';
+import { useOverlayKeys } from '../portal/overlayStack';
 import { Portal } from '../portal/Portal';
 import { Backdrop, DrawerContainer } from './Drawer.styled';
 
 export type DrawerDirection = 'left' | 'right';
 export type DrawerColors = ComponentColors | 'greyscale' | 'greyscale-dark';
 
-interface DrawerProps extends React.HTMLAttributes<HTMLDivElement> {
+export interface DrawerProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
 	 * Whether the drawer is visible or not.
-	 *
-	 * @default false
 	 */
 	isOpen: boolean;
 	/**
@@ -41,26 +43,31 @@ interface DrawerProps extends React.HTMLAttributes<HTMLDivElement> {
 	 */
 	direction?: DrawerDirection;
 	/**
-	 * The main color of the drawer.
+	 * Background colour of the panel. Without it the Drawer is a grey
+	 * `#c0c0c0` panel with black text.
 	 *
-	 * @default 'primary'
+	 * @default undefined
 	 */
 	color?: DrawerColors;
+	/**
+	 * Theme-ui styling properties
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * Drawers provide a flexible and effective way to display side content.
- * They can slide from the left or right side of the screen, providing additional space to place content.
- * With the `isOpen` prop, you can control the visibility of the Drawer and with the `setIsOpen` prop you can set its state.
+ * A panel that slides in from the left or right edge of the screen.
+ * `isOpen` controls whether it is visible, and the Drawer calls `setIsOpen` to close itself.
+ * `direction` sets the side it slides in from.
  *
- * Pressing the `Escape` key will close the Drawer.
- * The `direction` prop allows you to set the direction from which the drawer will appear.
+ * Pressing `Escape` closes the Drawer.
  *
  * @example
  * const [isOpen, setIsOpen] = useState(false);
  *
- * <Drawer isOpen={isOpen} setIsOpen={setIsOpen} direction="right" color="primary">
+ * <Drawer isOpen={isOpen} setIsOpen={setIsOpen} direction="right">
  *     Drawer Content
  * </Drawer>
  * <button onClick={() => setIsOpen(true)}>Open Drawer</button>
@@ -72,14 +79,21 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
 			setIsOpen,
 			onOpenChange,
 			direction = 'right',
-			color = 'primary',
+			color,
+			className,
 			sx,
 			children,
+			onMouseDownCapture,
+			onKeyDownCapture,
 			...rest
 		},
 		ref,
 	) => {
 		const drawerElement = useRef<HTMLDivElement | null>(null);
+		// Set by presses that reach the drawer through React. That includes
+		// children rendered in a portal, such as a context menu or popover,
+		// which the DOM `contains` check below cannot see.
+		const pressedInside = useRef(false);
 		const previouslyFocusedElement = useRef<Element | null>(null);
 
 		const requestClose = useCallback(() => {
@@ -87,11 +101,25 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
 			onOpenChange?.(false);
 		}, [setIsOpen, onOpenChange]);
 
+		const { isTopOverlay, markKeyFromInside } = useOverlayKeys(
+			isOpen,
+			drawerElement,
+			requestClose,
+		);
+
 		useEffect(() => {
 			if (!isOpen) return;
 
+			// Runs before React sees the press, so a flag left over from a press
+			// whose bubbling was stopped cannot hide the next one.
+			const resetPressedInside = () => {
+				pressedInside.current = false;
+			};
+
 			const handleClickOutside = (event: MouseEvent) => {
 				if (
+					!pressedInside.current &&
+					isTopOverlay() &&
 					drawerElement.current &&
 					!drawerElement.current.contains(event.target as Node)
 				) {
@@ -99,64 +127,32 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
 				}
 			};
 
+			document.addEventListener('mousedown', resetPressedInside, true);
 			document.addEventListener('mousedown', handleClickOutside);
 			return () => {
+				document.removeEventListener('mousedown', resetPressedInside, true);
 				document.removeEventListener('mousedown', handleClickOutside);
 			};
-		}, [isOpen, requestClose]);
+		}, [isOpen, requestClose, isTopOverlay]);
+
+		// Portal mounts its children one commit late, so focus handling keys off
+		// the mounted node as well as `isOpen`.
+		const [mountedElement, setMountedElement] = useState<HTMLDivElement | null>(
+			null,
+		);
 
 		useEffect(() => {
-			if (isOpen && drawerElement.current) {
-				previouslyFocusedElement.current = document.activeElement;
-				drawerElement.current.focus();
-				return () => {
-					(previouslyFocusedElement.current as HTMLElement)?.focus();
-				};
-			}
-		}, [isOpen]);
-
-		useEffect(() => {
-			if (!isOpen) return;
-
-			const handleFocusTrap = (event: KeyboardEvent) => {
-				if (event.key !== 'Tab' || !drawerElement.current) return;
-
-				const focusable = drawerElement.current.querySelectorAll<HTMLElement>(
-					'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])',
-				);
-				const elements = Array.from(focusable);
-				const first = elements[0] ?? drawerElement.current;
-				const last = elements[elements.length - 1] ?? drawerElement.current;
-				const active = document.activeElement;
-
-				if (event.shiftKey) {
-					if (active === first || active === drawerElement.current) {
-						event.preventDefault();
-						last.focus();
-					}
-				} else if (active === last) {
-					event.preventDefault();
-					first.focus();
-				}
+			if (!isOpen || !mountedElement) return;
+			previouslyFocusedElement.current = document.activeElement;
+			mountedElement.focus();
+			return () => {
+				(previouslyFocusedElement.current as HTMLElement | null)?.focus?.();
 			};
+		}, [isOpen, mountedElement]);
 
-			document.addEventListener('keydown', handleFocusTrap);
-			return () => document.removeEventListener('keydown', handleFocusTrap);
-		}, [isOpen]);
-
-		useEffect(() => {
-			if (!isOpen) return;
-			const handleKeyDown = (event: KeyboardEvent) => {
-				if (event.key === 'Escape') {
-					requestClose();
-				}
-			};
-
-			window.addEventListener('keydown', handleKeyDown);
-			return () => window.removeEventListener('keydown', handleKeyDown);
-		}, [isOpen, requestClose]);
-
-		const setRefs = (element: HTMLDivElement) => {
+		const setRefs = (element: HTMLDivElement | null) => {
+			// Set on the node because React 18 and 19 disagree on the `inert` prop.
+			element?.toggleAttribute('inert', !isOpen);
 			if (ref) {
 				if (typeof ref === 'function') {
 					ref(element);
@@ -165,11 +161,12 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
 				}
 			}
 			drawerElement.current = element;
+			setMountedElement(element);
 		};
 
 		const drawer = (
 			<>
-				{isOpen && <Backdrop onClick={requestClose} />}
+				{isOpen && <Backdrop />}
 				<DrawerContainer
 					ref={setRefs}
 					$isOpen={isOpen}
@@ -178,9 +175,19 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(
 					sx={sx}
 					role="dialog"
 					aria-modal="true"
+					aria-hidden={!isOpen || undefined}
 					tabIndex={-1}
 					data-state={isOpen ? 'open' : 'closed'}
+					className={classNames('drawer-root', className, commonClassNames)}
 					{...rest}
+					onMouseDownCapture={(event) => {
+						onMouseDownCapture?.(event);
+						pressedInside.current = true;
+					}}
+					onKeyDownCapture={(event) => {
+						onKeyDownCapture?.(event);
+						markKeyFromInside(event);
+					}}
 				>
 					{children}
 				</DrawerContainer>

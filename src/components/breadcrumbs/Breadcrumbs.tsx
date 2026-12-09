@@ -9,6 +9,7 @@ import {
 	BreadcrumbActive,
 	BreadcrumbAnchor,
 	BreadcrumbIcon,
+	BreadcrumbList,
 	BreadcrumbSeparator,
 	BreadcrumbsWrapper,
 	CopyButton,
@@ -18,14 +19,12 @@ import {
 export interface BreadcrumbItem {
 	/**
 	 * The text of the breadcrumb.
-	 *
-	 * @default ''
 	 */
 	text: string;
 	/**
-	 * The href of the breadcrumb.
+	 * The href of the breadcrumb. Without one the item only runs `onClick`.
 	 *
-	 * @default ''
+	 * @default undefined
 	 */
 	href?: string;
 	/**
@@ -54,19 +53,22 @@ export interface BreadcrumbItem {
 	disabled?: boolean;
 }
 
-export interface BreadcrumbsProps
-	extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onCopy'> {
+export interface BreadcrumbsProps extends Omit<
+	React.HTMLAttributes<HTMLDivElement>,
+	'onCopy'
+> {
 	/**
 	 * The items of the breadcrumb.
 	 *
 	 * @default []
 	 *
 	 * @example
-	 * <Breadcrumbs items={[{ text: 'Home', href: '/', icon: '🏠' }, { text: 'About', href: '/about', active: true }]} />
+	 * <Breadcrumbs items={[{ text: 'Home', href: '/', icon: <FolderIcon /> }, { text: 'About', href: '/about', active: true }]} />
 	 */
 	items?: BreadcrumbItem[];
 	/**
-	 * Maximum number of visible items before truncation.
+	 * Maximum number of visible items before truncation. With 3 or more, the
+	 * first item, an ellipsis and the last items are shown.
 	 *
 	 * @default undefined
 	 */
@@ -89,27 +91,26 @@ export interface BreadcrumbsProps
 	 * @default undefined
 	 */
 	onCopy?: (path: string) => void;
+	/**
+	 * Theme-ui styling properties
+	 *
+	 * @default undefined
+	 */
 	sx?: ThemeUICSSObject;
 }
 
 /**
- * Breadcrumbs are used to indicate the current page's location within a navigational hierarchy.
- * Features authentic retro styling with WIN31-inspired borders and typography.
+ * Breadcrumbs show where the current page sits in a hierarchy.
  *
- * Enhanced with:
- * - Icons support for visual hierarchy
- * - Truncation for long paths
- * - Copy path functionality
- * - Multiple separator styles
- * - Keyboard navigation
- * - Better accessibility
+ * Items can have icons. `maxItems` truncates long paths, `separator` picks
+ * the separator style, and `showCopyButton` adds a button that copies the path.
  *
  * @example
  * <Breadcrumbs
  *   items={[
- *     { text: 'Home', href: '/', icon: '🏠' },
- *     { text: 'Documents', href: '/docs', icon: '📁' },
- *     { text: 'Projects', active: true, icon: '📂' }
+ *     { text: 'Home', href: '/', icon: <FolderIcon /> },
+ *     { text: 'Documents', href: '/docs', icon: <FolderIcon /> },
+ *     { text: 'Projects', active: true, icon: <FolderIcon /> }
  *   ]}
  *   separator="arrow"
  *   showCopyButton
@@ -211,13 +212,13 @@ export const Breadcrumbs = forwardRef<HTMLDivElement, BreadcrumbsProps>(
 				aria-label="Breadcrumb navigation"
 				{...rest}
 			>
-				{displayItems.map((item, index) => (
-					<React.Fragment key={index}>
+				<BreadcrumbList className="breadcrumbs-list">
+					{displayItems.map((item, index) => (
 						<Breadcrumb
+							key={index}
 							$active={item.active}
 							$disabled={item.disabled}
 							className="breadcrumb"
-							role="listitem"
 						>
 							{item.text === '...' ? (
 								<TruncationIndicator
@@ -244,21 +245,22 @@ export const Breadcrumbs = forwardRef<HTMLDivElement, BreadcrumbsProps>(
 									onKeyDown={handleKeyDown(item)}
 									className="breadcrumb-anchor"
 									tabIndex={item.disabled ? -1 : 0}
+									aria-disabled={item.disabled || undefined}
 									aria-label={`Navigate to ${item.text}`}
 								>
 									{item.icon && <BreadcrumbIcon>{item.icon}</BreadcrumbIcon>}
 									{item.text || ''}
 								</BreadcrumbAnchor>
 							)}
-						</Breadcrumb>
 
-						{index < displayItems.length - 1 && (
-							<BreadcrumbSeparator $type={separator} aria-hidden="true">
-								{getSeparatorContent(separator)}
-							</BreadcrumbSeparator>
-						)}
-					</React.Fragment>
-				))}
+							{index < displayItems.length - 1 && (
+								<BreadcrumbSeparator $type={separator} aria-hidden="true">
+									{getSeparatorContent(separator)}
+								</BreadcrumbSeparator>
+							)}
+						</Breadcrumb>
+					))}
+				</BreadcrumbList>
 
 				{showCopyButton && (
 					<CopyButton
@@ -267,7 +269,7 @@ export const Breadcrumbs = forwardRef<HTMLDivElement, BreadcrumbsProps>(
 						aria-label="Copy breadcrumb path to clipboard"
 						type="button"
 					>
-						📋
+						Copy
 					</CopyButton>
 				)}
 			</BreadcrumbsWrapper>

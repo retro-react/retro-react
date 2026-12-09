@@ -1,14 +1,16 @@
 /** @jsxImportSource theme-ui */
 import React, { forwardRef } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
+import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
 import getColorScheme, { ComponentColors } from '../../utils/getColorScheme';
 import { SevenSegmentDisplayContainer } from './SevenSegmentDisplay.styled';
 
-interface SevenSegmentDisplayProps
-	extends React.HTMLAttributes<HTMLDivElement> {
+export interface SevenSegmentDisplayProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
-	 * The value to display on the seven segment display.
+	 * The value to display on the seven segment display. A negative value
+	 * gets a minus sign and a fractional value gets a decimal point. Anything
+	 * that is not a finite number shows as 0.
 	 *
 	 * @default 0
 	 */
@@ -20,24 +22,27 @@ interface SevenSegmentDisplayProps
 	 */
 	color?: ComponentColors | string;
 	/**
-	 * The thickness of the segments.
+	 * Extra thickness added to the segments as a border.
 	 *
 	 * @default 'none'
 	 */
 	segmentThickness?: 'none' | 'thin' | 'thick';
 	/**
-	 * The size of the segments.
+	 * The size of each digit: 16, 32 or 64 pixels wide and twice as tall.
 	 *
 	 * @default 'medium'
 	 */
 	size?: 'small' | 'medium' | 'large';
 	/**
-	 * Pad the displayed value with leading zeros up to this many digits.
-	 * If the value has more digits than this, all digits render.
+	 * Pad the whole-number part of the value with leading zeros up to this
+	 * many digits. If the value has more digits than this, all digits render.
 	 *
 	 * @default undefined
 	 */
 	digits?: number;
+	/**
+	 * Theme UI style object applied to the root element.
+	 */
 	sx?: ThemeUICSSObject;
 }
 
@@ -126,12 +131,11 @@ export const SevenSegmentDisplay = forwardRef<
 		const safeValue = Number.isFinite(value) ? value : 0;
 		const isNegative = safeValue < 0;
 
-		const rawDigits = Math.abs(safeValue).toString();
-		const padded =
-			digitCount && digitCount > rawDigits.length
-				? rawDigits.padStart(digitCount, '0')
-				: rawDigits;
-		const digits = padded.split('').filter((char) => char.match(/[0-9]/));
+		const [whole, fraction] = Math.abs(safeValue).toString().split('.');
+		const padded = digitCount ? whole.padStart(digitCount, '0') : whole;
+		const characters = (fraction ? `${padded}.${fraction}` : padded)
+			.split('')
+			.filter((char) => /[0-9.]/.test(char));
 
 		const colorScheme = getColorScheme(color);
 
@@ -149,9 +153,15 @@ export const SevenSegmentDisplay = forwardRef<
 
 		return (
 			<SevenSegmentDisplayContainer
-				className={classNames('seven-segment-display-root', className)}
+				className={classNames(
+					'seven-segment-display-root',
+					className,
+					commonClassNames,
+				)}
 				ref={ref}
 				sx={sx}
+				role="img"
+				aria-label={String(safeValue)}
 				{...rest}
 			>
 				{isNegative && (
@@ -178,7 +188,32 @@ export const SevenSegmentDisplay = forwardRef<
 						/>
 					</div>
 				)}
-				{digits.map((digit, index) => {
+				{characters.map((digit, index) => {
+					if (digit === '.') {
+						return (
+							<div
+								key={`retro-display-point-${index}`}
+								className="seven-segment-display-point"
+								style={{
+									display: 'inline-block',
+									position: 'relative',
+									width: `${segmentSize * 0.2}px`,
+									height: `${segmentSize * 2}px`,
+								}}
+							>
+								<div
+									style={{
+										position: 'absolute',
+										bottom: 0,
+										left: 0,
+										width: '100%',
+										height: '10%',
+										backgroundColor: colorScheme,
+									}}
+								/>
+							</div>
+						);
+					}
 					const activeSegments = segments[Number(digit)];
 					return (
 						<div
