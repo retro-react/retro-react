@@ -61,7 +61,7 @@
 	],
 	"scripts": {
 		"build": "tsup && npm run docs:llms",
-		"build:storybook": "npm run build && storybook build -o docs-build && cp llms.txt llms-full.txt docs-build/",
+		"build:storybook": "npm run build && storybook build -o docs-build && cp llms.txt llms-full.txt docs-build/ && touch docs-build/.nojekyll",
 		"changeset": "changeset",
 		"docs:llms": "node scripts/generate-llms.mjs",
 		"format": "prettier --write \"src/**/*.{ts,tsx,mdx}\"",
