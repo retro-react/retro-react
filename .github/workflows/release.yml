@@ -46,5 +46,8 @@ jobs:
           # changesets/action creates the GitHub Release itself when a publish happens.
           createGithubReleases: true
         env:
+          # The bot's "Version Packages" commit is not a conventional commit,
+          # so the local commit hooks must not run here.
+          HUSKY: 0
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
