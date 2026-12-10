@@ -5,6 +5,7 @@ import { SYSTEM_FONT } from '../../constants/fonts';
 import { disabledText, focusVisible } from '../../constants/states';
 import { SYS, SYS_FALLBACK } from '../../constants/system';
 import { glyph } from '../../themes/glyphs';
+import { fieldLabel } from '../input/fieldStyles';
 
 const THUMB_WIDTH = 11;
 const THUMB_HEIGHT = 21;
@@ -39,6 +40,11 @@ export const SliderWrapper = styled.div<{
 	font-family: ${SYSTEM_FONT};
 	padding-bottom: ${(props) =>
 		props.$hasMarks ? '20px' : props.$hasTicks ? '6px' : '0'};
+`;
+
+export const SliderLabel = styled.label<{ $disabled?: boolean }>`
+	${fieldLabel}
+	${(props) => props.$disabled && disabledText}
 `;
 
 const track = css`

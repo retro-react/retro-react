@@ -140,9 +140,15 @@ const placeholder = css`
 	}
 `;
 
+// A read-only field turns grey through this property rather than its own
+// background-color, so a background set through sx still wins. Emotion puts
+// sx into the field's main rule, which a :read-only rule would beat.
+const READ_ONLY_FACE = '--retro-field-read-only-face';
+const fieldFace = (face: string) => `var(${READ_ONLY_FACE}, ${face})`;
+
 const greyWhenInactive = css`
 	&:read-only:not(select) {
-		background-color: ${SYS.buttonFace};
+		${READ_ONLY_FACE}: ${SYS.buttonFace};
 	}
 
 	&:disabled {
@@ -172,7 +178,7 @@ export const fieldVariant = (variant: FieldVariant) => {
 			return css`
 				border: 1px solid ${SYS.buttonShadow};
 				box-shadow: none;
-				background-color: ${SYS.window};
+				background-color: ${fieldFace(SYS.window)};
 				color: ${SYS.windowText};
 				${placeholder}
 				outline: none;
@@ -210,7 +216,7 @@ export const fieldVariant = (variant: FieldVariant) => {
 		default:
 			return css`
 				${sunken}
-				background-color: ${SYS.window};
+				background-color: ${fieldFace(SYS.window)};
 				color: ${SYS.windowText};
 				${placeholder}
 				outline: none;

@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { ContextMenu } from '../../contextmenu';
+import { MenuItem, MenuSeparator } from '../../menu';
 import {
 	DocumentIcon,
 	FolderIcon,
@@ -173,6 +175,63 @@ export const OpenAndSelect: Story = {
 				/>
 				<p>Selected: {selectedIds.join(', ') || 'none'}</p>
 				<p>Opened: {opened}</p>
+			</div>
+		);
+	},
+};
+
+/**
+ * Right click, Shift+F10 or the ContextMenu key selects the item and calls
+ * `onItemContextMenu`. A right click on an item that is already part of a
+ * multiple selection keeps the selection. Wrap the list in a `ContextMenu`
+ * and choose its items from what is selected.
+ */
+export const WithContextMenu: Story = {
+	render: () => {
+		const [selectedIds, setSelectedIds] = useState<string[]>([]);
+		const [log, setLog] = useState('nothing yet');
+		const count = selectedIds.length;
+		return (
+			<div style={{ font: '11px sans-serif' }}>
+				<ContextMenu
+					menuLabel={count ? 'Selection' : 'Folder'}
+					menu={
+						count ? (
+							<>
+								<MenuItem onClick={() => setLog(`Open ${selectedIds}`)}>
+									Open
+								</MenuItem>
+								<MenuSeparator />
+								<MenuItem
+									onClick={() => setLog(`Delete ${selectedIds.join(', ')}`)}
+								>
+									Delete {count > 1 ? `${count} items` : ''}
+								</MenuItem>
+								<MenuItem disabled={count > 1}>Rename</MenuItem>
+							</>
+						) : (
+							<>
+								<MenuItem onClick={() => setLog('New Folder')}>
+									New Folder
+								</MenuItem>
+								<MenuItem onClick={() => setLog('Refresh')}>Refresh</MenuItem>
+							</>
+						)
+					}
+				>
+					<ListView
+						aria-label="Files"
+						items={toItems(files, 16)}
+						view="details"
+						columns={columns}
+						selectionMode="multiple"
+						selectedIds={selectedIds}
+						onSelectionChange={setSelectedIds}
+						onItemContextMenu={(item) => setLog(`Menu for ${item.id}`)}
+						sx={{ height: 180 }}
+					/>
+				</ContextMenu>
+				<p>Last action: {log}</p>
 			</div>
 		);
 	},

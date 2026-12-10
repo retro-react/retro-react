@@ -9,12 +9,14 @@ import React, {
 import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
+import { findChosenItem, getMenuItems, MENU } from '../menu/menuShared';
 import { Portal } from '../portal/Portal';
 import * as Sc from './ContextMenu.styled';
 
 export interface ContextMenuProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
-	 * The `MenuItem`s to show in the menu.
+	 * The `MenuItem`s to show in the menu. They can have icons, check marks,
+	 * shortcuts and submenus.
 	 */
 	menu: React.ReactNode;
 	/**
@@ -67,8 +69,6 @@ interface Point {
 	x: number;
 	y: number;
 }
-
-const ENABLED_ITEMS = '[role="menuitem"]:not([aria-disabled="true"])';
 
 /**
  * Wraps an area and shows a menu at the pointer on right click. Shift+F10
@@ -162,7 +162,7 @@ export const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(
 
 			const previous = document.activeElement as HTMLElement | null;
 			const first = focusFirstItem.current
-				? menuElement.querySelector<HTMLElement>(ENABLED_ITEMS)
+				? getMenuItems(menuElement)[0]
 				: null;
 			(first ?? menuElement).focus();
 
@@ -178,6 +178,14 @@ export const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(
 			const close = () => closeRef.current();
 			const onKeyDown = (event: KeyboardEvent) => {
 				if (event.key === 'Escape') {
+					// Escape in a submenu closes only the submenu, which Menu handles.
+					const target = event.target as Element | null;
+					if (
+						menuElement.contains(target) &&
+						target?.closest(MENU) !== menuElement
+					) {
+						return;
+					}
 					// Keeps an enclosing dialog from closing on the same key press.
 					event.stopPropagation();
 					close();
@@ -269,11 +277,9 @@ export const ContextMenu = forwardRef<HTMLDivElement, ContextMenuProps>(
 							className="contextmenu-menu"
 							onClick={(event) => {
 								// An item that prevented default keeps the menu open.
-								if (event.defaultPrevented) return;
-								const item = (event.target as HTMLElement).closest(
-									'[role="menuitem"]',
-								);
-								if (item && event.currentTarget.contains(item)) setOpen(false);
+								if (!event.defaultPrevented && findChosenItem(event)) {
+									setOpen(false);
+								}
 							}}
 						>
 							{items}

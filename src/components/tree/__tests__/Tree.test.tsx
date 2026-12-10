@@ -154,3 +154,105 @@ describe('Tree keyboard and ARIA', () => {
 		expect(item('Documents')).toHaveFocus();
 	});
 });
+
+describe('Tree node ids', () => {
+	const twins = [
+		{
+			id: 'work',
+			label: 'Work',
+			children: [{ id: 'work-notes', label: 'Notes' }],
+		},
+		{
+			id: 'home',
+			label: 'Home',
+			children: [{ id: 'home-notes', label: 'Notes' }],
+		},
+	];
+	const notes = () => screen.getAllByRole('treeitem', { name: 'Notes' });
+
+	it('selects by id, so nodes with the same label stay apart', async () => {
+		const onNodeSelect = vi.fn();
+		const { rerender } = render(
+			<Tree data={twins} onNodeSelect={onNodeSelect} />,
+		);
+		await userEvent.click(screen.getAllByText('Notes')[1]);
+		expect(onNodeSelect).toHaveBeenCalledWith('home-notes');
+
+		rerender(
+			<Tree
+				data={twins}
+				selectedNode="home-notes"
+				onNodeSelect={onNodeSelect}
+			/>,
+		);
+		expect(notes()[0]).toHaveAttribute('aria-selected', 'false');
+		expect(notes()[1]).toHaveAttribute('aria-selected', 'true');
+	});
+
+	it('expands by id when controlled and reports toggles by id', async () => {
+		const onNodeToggle = vi.fn();
+		render(
+			<Tree
+				data={twins}
+				expandedNodes={['home']}
+				onNodeToggle={onNodeToggle}
+			/>,
+		);
+		expect(screen.getByRole('treeitem', { name: 'Work' })).toHaveAttribute(
+			'aria-expanded',
+			'false',
+		);
+		expect(screen.getByRole('treeitem', { name: 'Home' })).toHaveAttribute(
+			'aria-expanded',
+			'true',
+		);
+		await userEvent.click(screen.getAllByText('+')[0]);
+		expect(onNodeToggle).toHaveBeenCalledWith('work', true);
+	});
+
+	it('keeps an uncontrolled node expanded when it moves', async () => {
+		const { rerender } = render(<Tree data={twins} defaultCollapsed />);
+		await userEvent.click(screen.getAllByText('+')[1]);
+		expect(screen.getByRole('treeitem', { name: 'Home' })).toHaveAttribute(
+			'aria-expanded',
+			'true',
+		);
+		rerender(<Tree data={[twins[1], twins[0]]} defaultCollapsed />);
+		expect(screen.getByRole('treeitem', { name: 'Home' })).toHaveAttribute(
+			'aria-expanded',
+			'true',
+		);
+		expect(screen.getByRole('treeitem', { name: 'Work' })).toHaveAttribute(
+			'aria-expanded',
+			'false',
+		);
+	});
+
+	it('still identifies nodes without an id by label', async () => {
+		const onNodeSelect = vi.fn();
+		render(<Tree data={data} onNodeSelect={onNodeSelect} />);
+		await userEvent.click(screen.getByText('Letter.doc'));
+		expect(onNodeSelect).toHaveBeenCalledWith('Letter.doc');
+	});
+
+	it('draws the icon a node provides', async () => {
+		render(
+			<Tree
+				data={[
+					{
+						label: 'Drive',
+						icon: <span data-testid="closed" />,
+						expandedIcon: <span data-testid="open" />,
+						collapsed: true,
+						children: [{ label: 'File', icon: <span data-testid="leaf" /> }],
+					},
+				]}
+			/>,
+		);
+		expect(screen.getByTestId('closed')).toBeInTheDocument();
+		await userEvent.click(screen.getByText('+'));
+		expect(screen.getByTestId('open')).toBeInTheDocument();
+		expect(screen.queryByTestId('closed')).not.toBeInTheDocument();
+		expect(screen.getByTestId('leaf')).toBeInTheDocument();
+	});
+});

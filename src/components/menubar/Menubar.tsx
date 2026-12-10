@@ -5,7 +5,6 @@ import React, {
 	useContext,
 	useEffect,
 	useId,
-	useLayoutEffect,
 	useRef,
 	useState,
 } from 'react';
@@ -13,6 +12,13 @@ import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
 import { Menu } from '../menu';
+import {
+	findChosenItem,
+	getMenuItems,
+	mergeRefs,
+	useIsomorphicLayoutEffect,
+	withMnemonic,
+} from '../menu/menuShared';
 import * as Sc from './Menubar.styled';
 
 export interface MenubarProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -22,6 +28,25 @@ export interface MenubarProps extends React.HTMLAttributes<HTMLDivElement> {
 	 * @default undefined
 	 */
 	children?: React.ReactNode;
+	/**
+	 * Where Alt plus a menu's `mnemonic` is listened for. The menubar answers
+	 * only while focus is inside this element. Leave it out to use the
+	 * closest `Window`, or the menubar's parent element outside a window.
+	 * When nothing on the page has focus, a menubar answers only if it is
+	 * the only one on the page.
+	 *
+	 * @default undefined
+	 */
+	mnemonicScope?: React.RefObject<HTMLElement | null>;
+	/**
+	 * Where focus goes when a menu closes because an item was chosen.
+	 * `'trigger'` focuses the menu title, `'previous'` the element that had
+	 * focus before the menubar was entered, and a ref that element. Escape
+	 * always returns focus to the menu title.
+	 *
+	 * @default 'trigger'
+	 */
+	returnFocus?: 'trigger' | 'previous' | React.RefObject<HTMLElement | null>;
 	/**
 	 * Theme-ui styling properties
 	 *
@@ -37,7 +62,8 @@ export interface MenubarMenuProps extends React.HTMLAttributes<HTMLDivElement> {
 	label: React.ReactNode;
 	/**
 	 * A letter of `label` to underline. Alt plus that letter opens the menu
-	 * from anywhere on the page. Underlining needs `label` to be a string.
+	 * while focus is inside the menubar's `mnemonicScope`. Underlining needs
+	 * `label` to be a string.
 	 *
 	 * @default undefined
 	 */
@@ -90,16 +116,18 @@ interface MenubarContextValue {
 	openIndex: number;
 	setOpen: (index: number | null, focus?: ItemFocus) => void;
 	setActive: (index: number) => void;
+	/** Moves focus after an item was chosen, `trigger` being the menu title. */
+	focusAfterChoice: (trigger: HTMLElement | null) => void;
 }
 
 const MenubarContext = createContext<MenubarContextValue | null>(null);
 
-const ENABLED_ITEMS =
-	'[role="menu"] [role="menuitem"]:not([aria-disabled="true"])';
-
 const focusItem = (root: HTMLElement | null, which: ItemFocus) => {
 	if (!root || !which) return;
-	const items = root.querySelectorAll<HTMLElement>(ENABLED_ITEMS);
+	// The first menu in document order is the dropdown, not a submenu.
+	const items = getMenuItems(
+		root.querySelector<HTMLElement>('.menubarmenu-dropdown [role="menu"]'),
+	);
 	items[which === 'first' ? 0 : items.length - 1]?.focus();
 };
 
@@ -115,10 +143,6 @@ const isEditable = (target: EventTarget | null) =>
 	target instanceof HTMLElement &&
 	(target.isContentEditable ||
 		target.matches('input, textarea, select, [role="textbox"]'));
-
-// Layout effects warn during server rendering in React 18.
-const useIsomorphicLayoutEffect =
-	typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 /**
  * A horizontal bar of pull-down menus, following the WAI-ARIA menubar
@@ -137,8 +161,40 @@ const useIsomorphicLayoutEffect =
  * </Menubar>
  */
 export const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
-	({ children, className, sx, onKeyDown, ...rest }, ref) => {
+	(
+		{
+			children,
+			className,
+			sx,
+			mnemonicScope,
+			returnFocus = 'trigger',
+			onKeyDown,
+			onFocus,
+			...rest
+		},
+		ref,
+	) => {
 		const rootRef = useRef<HTMLDivElement | null>(null);
+		// The element that had focus before focus entered the menubar.
+		const previousFocus = useRef<HTMLElement | null>(null);
+
+		const handleFocus = (event: React.FocusEvent<HTMLDivElement>) => {
+			onFocus?.(event);
+			const from = event.relatedTarget;
+			if (from instanceof HTMLElement && !rootRef.current?.contains(from)) {
+				previousFocus.current = from;
+			}
+		};
+
+		const focusAfterChoice = (trigger: HTMLElement | null) => {
+			const target =
+				returnFocus === 'trigger'
+					? trigger
+					: returnFocus === 'previous'
+						? previousFocus.current
+						: returnFocus.current;
+			(target?.isConnected ? target : trigger)?.focus();
+		};
 		const menus = flattenFragments(children).filter(
 			(child): child is React.ReactElement<MenubarMenuProps> =>
 				React.isValidElement(child),
@@ -281,6 +337,17 @@ export const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
 				if (event.getModifierState('AltGraph') || isEditable(event.target)) {
 					return;
 				}
+				const target = event.target as Node | null;
+				if (!target || target === document.body || target === document) {
+					// Nothing has focus, so no window can claim the key.
+					if (document.querySelectorAll('.menubar-root').length > 1) return;
+				} else {
+					const root = rootRef.current;
+					const scope = mnemonicScope
+						? mnemonicScope.current
+						: (root?.closest('.window-root') ?? root?.parentElement);
+					if (!scope?.contains(target)) return;
+				}
 				const index = menus.findIndex(({ props }) => {
 					if (!props.mnemonic || props.disabled) return false;
 					const letter = props.mnemonic.toLowerCase();
@@ -314,19 +381,13 @@ export const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
 
 		return (
 			<Sc.Menubar
-				ref={(node: HTMLDivElement | null) => {
-					rootRef.current = node;
-					if (typeof ref === 'function') {
-						ref(node);
-					} else if (ref) {
-						ref.current = node;
-					}
-				}}
+				ref={mergeRefs(rootRef, ref)}
 				role="menubar"
 				sx={sx}
 				className={classNames('menubar-root', className, commonClassNames)}
 				{...rest}
 				onKeyDown={handleKeyDown}
+				onFocus={handleFocus}
 			>
 				{menus.map((menu, index) => (
 					<MenubarContext.Provider
@@ -338,6 +399,7 @@ export const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
 							openIndex,
 							setOpen,
 							setActive: setActiveIndex,
+							focusAfterChoice,
 						}}
 					>
 						{menu}
@@ -378,7 +440,15 @@ export const MenubarMenu = forwardRef<HTMLDivElement, MenubarMenuProps>(
 		if (!context) {
 			throw new Error('MenubarMenu must be rendered inside a Menubar');
 		}
-		const { index, open, tabbable, openIndex, setOpen, setActive } = context;
+		const {
+			index,
+			open,
+			tabbable,
+			openIndex,
+			setOpen,
+			setActive,
+			focusAfterChoice,
+		} = context;
 
 		// Fixed positioning keeps the dropdown from being clipped by a scrolling
 		// ancestor such as a Window body.
@@ -406,11 +476,6 @@ export const MenubarMenu = forwardRef<HTMLDivElement, MenubarMenuProps>(
 				window.removeEventListener('resize', place);
 			};
 		}, [open]);
-
-		const mnemonicAt =
-			typeof label === 'string' && mnemonic
-				? label.toLowerCase().indexOf(mnemonic.toLowerCase())
-				: -1;
 
 		return (
 			<Sc.MenubarMenu
@@ -447,15 +512,7 @@ export const MenubarMenu = forwardRef<HTMLDivElement, MenubarMenuProps>(
 						setOpen(index);
 					}}
 				>
-					{typeof label === 'string' && mnemonicAt >= 0 ? (
-						<>
-							{label.slice(0, mnemonicAt)}
-							<Sc.Mnemonic>{label[mnemonicAt]}</Sc.Mnemonic>
-							{label.slice(mnemonicAt + 1)}
-						</>
-					) : (
-						label
-					)}
+					{withMnemonic(label, mnemonic)}
 				</Sc.Trigger>
 				{open && (
 					<Sc.Dropdown ref={dropdownRef} className="menubarmenu-dropdown">
@@ -464,12 +521,8 @@ export const MenubarMenu = forwardRef<HTMLDivElement, MenubarMenuProps>(
 							aria-labelledby={triggerId}
 							onClick={(event) => {
 								// An item that prevented default keeps the menu open.
-								if (event.defaultPrevented) return;
-								const item = (event.target as HTMLElement).closest(
-									'[role="menuitem"]',
-								);
-								if (!item || !event.currentTarget.contains(item)) return;
-								triggerRef.current?.focus();
+								if (event.defaultPrevented || !findChosenItem(event)) return;
+								focusAfterChoice(triggerRef.current);
 								setOpen(null);
 							}}
 						>

@@ -98,3 +98,12 @@ Disabled.args = {
 	disabled: true,
 	showTooltip: false,
 };
+
+/**
+ * `label` renders a `label` element above the track that names the input.
+ */
+export const WithLabel: StoryFn<typeof Slider> = () => (
+	<div style={{ width: 300 }}>
+		<Slider label="Speaker volume:" defaultValue={60} showTicks step={10} />
+	</div>
+);

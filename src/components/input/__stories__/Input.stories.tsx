@@ -128,6 +128,23 @@ export const ReadOnly: Story = {
 	},
 };
 
+export const ReadOnlyWithSx: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'A background set through `sx` wins over the grey of a read-only field.',
+			},
+		},
+	},
+	args: {
+		label: 'Computer name',
+		readOnly: true,
+		defaultValue: 'DESKTOP-95',
+		sx: { width: 260, backgroundColor: '#ffffe1' },
+	},
+};
+
 export const InARow: Story = {
 	render: () => (
 		<div style={{ display: 'grid', gap: 8 }}>

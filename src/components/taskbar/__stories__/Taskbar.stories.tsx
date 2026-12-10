@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
+import { action } from 'storybook/actions';
+import { userEvent, within } from 'storybook/test';
 import { DesktopIcon } from '../../desktopicon';
 import { ListView } from '../../listview';
+import { MenuItem } from '../../menu';
 import { StatusBar, StatusBarField } from '../../statusbar';
 import { Toolbar, ToolbarButton, ToolbarSeparator } from '../../toolbar';
 import { Window } from '../../window';
@@ -366,4 +369,106 @@ const DesktopScene = () => {
  */
 export const Desktop: Story = {
 	render: () => <DesktopScene />,
+};
+
+const start = action('start');
+const pickProgram = (name: string) => () => start(name);
+
+const programs = (
+	<>
+		<MenuItem
+			icon={<FolderIcon size={16} />}
+			submenu={
+				<>
+					<MenuItem
+						icon={<NotepadIcon size={16} />}
+						onClick={pickProgram('Notepad')}
+					>
+						Notepad
+					</MenuItem>
+					<MenuItem
+						icon={<DocumentIcon size={16} />}
+						onClick={pickProgram('WordPad')}
+					>
+						WordPad
+					</MenuItem>
+				</>
+			}
+		>
+			Accessories
+		</MenuItem>
+		<MenuItem
+			icon={<FolderIcon size={16} />}
+			submenu={<MenuItem>Solitaire</MenuItem>}
+		>
+			Games
+		</MenuItem>
+		<MenuItem icon={<FindIcon size={16} />} onClick={pickProgram('Explorer')}>
+			Explorer
+		</MenuItem>
+	</>
+);
+
+const startMenuWithSubmenus = (
+	<>
+		<StartMenuItem icon={<FolderIcon />} submenu={programs}>
+			Programs
+		</StartMenuItem>
+		<StartMenuItem
+			icon={<SettingsIcon />}
+			submenu={
+				<>
+					<MenuItem icon={<SettingsIcon size={16} />}>Control Panel</MenuItem>
+					<MenuItem icon={<ComputerIcon size={16} />}>Printers</MenuItem>
+				</>
+			}
+		>
+			Settings
+		</StartMenuItem>
+		<StartMenuItem icon={<HelpIcon />}>Help</StartMenuItem>
+		<StartMenuItem icon={<RunIcon />}>Run...</StartMenuItem>
+		<StartMenuSeparator />
+		<StartMenuItem icon={<ComputerIcon screen="#000" />}>
+			Shut Down...
+		</StartMenuItem>
+	</>
+);
+
+export const StartMenuWithSubmenus: Story = {
+	args: { position: 'absolute' },
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'Programs and Settings open submenus of `MenuItem`s with 16px icons. Hover an entry or press Right to open its submenu, and Left or Escape to close it. Choosing an item in any submenu closes the Start menu.',
+			},
+		},
+	},
+	render: (args) => (
+		<Stage height={420}>
+			<Taskbar {...args}>
+				<StartMenu banner="retro-react">{startMenuWithSubmenus}</StartMenu>
+				<TaskbarTray>
+					<TaskbarClock date={FOUR_TWENTY} />
+				</TaskbarTray>
+			</Taskbar>
+		</Stage>
+	),
+};
+
+export const StartMenuWithSubmenusOpen: Story = {
+	...StartMenuWithSubmenus,
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'The same Start menu, opened from the keyboard down to Accessories.',
+			},
+		},
+	},
+	play: async ({ canvasElement }) => {
+		const canvas = within(canvasElement);
+		canvas.getByRole('button', { name: 'Start' }).focus();
+		await userEvent.keyboard('{ArrowDown}{ArrowRight}{ArrowRight}');
+	},
 };

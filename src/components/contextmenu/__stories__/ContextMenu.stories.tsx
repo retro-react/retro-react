@@ -1,7 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
+import { userEvent, within } from 'storybook/test';
 import { Button } from '../../button';
-import { MenuItem } from '../../menu';
+import { MenuItem, MenuSeparator } from '../../menu';
 import { ContextMenu } from '../index';
 
 const pick = action('pick');
@@ -88,4 +89,86 @@ export const Disabled: Story = {
 			Disabled: the browser menu appears instead.
 		</ContextMenu>
 	),
+};
+
+export const WithSubmenu: Story = {
+	args: {
+		tabIndex: 0,
+		'aria-label': 'Desktop',
+		menu: [
+			<MenuItem
+				key="arrange"
+				submenu={
+					<>
+						<MenuItem radio checked onClick={() => pick('by Name')}>
+							by Name
+						</MenuItem>
+						<MenuItem radio onClick={() => pick('by Type')}>
+							by Type
+						</MenuItem>
+						<MenuItem radio onClick={() => pick('by Size')}>
+							by Size
+						</MenuItem>
+						<MenuSeparator />
+						<MenuItem checked onClick={() => pick('Auto Arrange')}>
+							Auto Arrange
+						</MenuItem>
+					</>
+				}
+			>
+				Arrange Icons
+			</MenuItem>,
+			<MenuItem key="line-up" onClick={() => pick('Line up Icons')}>
+				Line up Icons
+			</MenuItem>,
+			<MenuSeparator key="s1" />,
+			<MenuItem key="paste" disabled shortcut="Ctrl+V">
+				Paste
+			</MenuItem>,
+			<MenuItem
+				key="new"
+				submenu={
+					<>
+						<MenuItem onClick={() => pick('New folder')}>Folder</MenuItem>
+						<MenuItem onClick={() => pick('New shortcut')}>Shortcut</MenuItem>
+					</>
+				}
+			>
+				New
+			</MenuItem>,
+			<MenuSeparator key="s2" />,
+			<MenuItem key="properties" onClick={() => pick('Properties')}>
+				Properties
+			</MenuItem>,
+		],
+	},
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'Arrange Icons and New open submenus. Escape in a submenu closes only that submenu.',
+			},
+		},
+	},
+	render: (args) => (
+		<ContextMenu {...args} style={desktop}>
+			Right click anywhere on the desktop, or focus it and press Shift+F10.
+		</ContextMenu>
+	),
+};
+
+export const WithSubmenuOpen: Story = {
+	...WithSubmenu,
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'The same menu, opened from the keyboard with its first submenu.',
+			},
+		},
+	},
+	play: async ({ canvasElement }) => {
+		within(canvasElement).getByLabelText('Desktop').focus();
+		await userEvent.keyboard('{Shift>}{F10}{/Shift}{ArrowRight}');
+	},
 };

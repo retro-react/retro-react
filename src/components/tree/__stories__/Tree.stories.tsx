@@ -1,7 +1,12 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
 import { Text } from '../../../components/text';
-import { Tree } from '../index';
+import {
+	ComputerIcon,
+	DocumentIcon,
+	FolderIcon,
+} from '../../taskbar/__stories__/icons';
+import { Tree, TreeNodeData } from '../index';
 
 const meta: Meta<typeof Tree> = {
 	title: 'Components/Tree',
@@ -165,6 +170,79 @@ export const ControlledExpansion: Story = {
 								: current.filter((other) => other !== label),
 						)
 					}
+				/>
+			</div>
+		);
+	},
+};
+
+// An open folder on the same 16px grid as the story icons.
+const OpenFolderIcon = () => (
+	<svg
+		width={16}
+		height={16}
+		viewBox="0 0 16 16"
+		shapeRendering="crispEdges"
+		aria-hidden="true"
+	>
+		<path fill="#000" d="M1 2h6v2H1zM1 3h12v3H1zM1 6h14v8H1z" />
+		<path fill="#ffe680" d="M2 3h4v1H2zM2 4h10v2H2z" />
+		<path fill="#e8b800" d="M3 7h11v6H3z" />
+		<path fill="#a07800" d="M3 12h11v1H3z" />
+	</svg>
+);
+
+const folder = (
+	id: string,
+	label: string,
+	children: TreeNodeData[],
+): TreeNodeData => ({
+	id,
+	label,
+	icon: <FolderIcon size={16} />,
+	expandedIcon: <OpenFolderIcon />,
+	children,
+});
+
+const file = (id: string, label: string): TreeNodeData => ({
+	id,
+	label,
+	icon: <DocumentIcon size={16} />,
+});
+
+const projectData: TreeNodeData[] = [
+	{
+		id: 'pc',
+		label: 'My Computer',
+		icon: <ComputerIcon size={16} />,
+		children: [
+			folder('work', 'Work', [
+				folder('work-notes', 'Notes', [file('work-plan', 'plan.txt')]),
+			]),
+			folder('home', 'Home', [
+				folder('home-notes', 'Notes', [file('home-list', 'list.txt')]),
+			]),
+		],
+	},
+];
+
+/**
+ * Nodes with an `id` are selected, expanded and reported by that id, so the
+ * two folders called Notes stay apart. `icon` and `expandedIcon` replace the
+ * built-in folder and document pictures.
+ */
+export const WithIdsAndIcons: Story = {
+	render: () => {
+		const [selectedNode, setSelectedNode] = React.useState('home-notes');
+		return (
+			<div>
+				<Text variant="body2">Selected id: {selectedNode}</Text>
+				<Tree
+					aria-label="Folders"
+					variant="file-manager"
+					data={projectData}
+					selectedNode={selectedNode}
+					onNodeSelect={setSelectedNode}
 				/>
 			</div>
 		);

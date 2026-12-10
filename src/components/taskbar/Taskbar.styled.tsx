@@ -14,6 +14,7 @@ import {
 	selectedHighlight,
 } from '../../constants/states';
 import { SYS } from '../../constants/system';
+import { Glyph } from '../menu/menuShared';
 import type { TaskbarPosition } from './Taskbar';
 
 const buttonBase = css`
@@ -148,6 +149,7 @@ export const StartMenuList = styled.ul`
 `;
 
 export const StartMenuItem = styled.li`
+	position: relative;
 	display: flex;
 	align-items: center;
 	gap: 8px;
@@ -164,7 +166,8 @@ export const StartMenuItem = styled.li`
 	}
 
 	&:hover,
-	&:focus {
+	&:focus,
+	&[aria-expanded='true'] {
 		${selectedHighlight}
 	}
 
@@ -173,6 +176,11 @@ export const StartMenuItem = styled.li`
 		background-color: transparent;
 		cursor: default;
 	}
+`;
+
+/* Submenu arrow at the right edge of a Start menu row. */
+export const StartMenuArrow = styled(Glyph)`
+	right: 8px;
 `;
 
 export const StartMenuItemIcon = styled.span`

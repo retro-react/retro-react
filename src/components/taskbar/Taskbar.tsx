@@ -11,6 +11,16 @@ import {
 import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
+import { useSubmenuItem } from '../menu/Menu';
+import {
+	findChosenItem,
+	FocusReturn,
+	getMenuItems,
+	handleMenuKeyDown,
+	MenuLevelContext,
+	mergeRefs,
+	useMenuLevel,
+} from '../menu/menuShared';
 import * as Sc from './Taskbar.styled';
 
 export type TaskbarPosition = 'fixed' | 'absolute' | 'static';
@@ -164,6 +174,8 @@ export interface StartMenuProps extends React.HTMLAttributes<HTMLDivElement> {
 /**
  * A Start button with the menu that pops up above it. Arrow keys move through
  * the items, Escape, an outside click or picking an item closes the menu.
+ * A `StartMenuItem` with a `submenu` opens it to the side, the way Programs
+ * and Settings do.
  *
  * @example
  * <StartMenu banner="Retro 98">
@@ -199,9 +211,11 @@ export const StartMenu = forwardRef<HTMLDivElement, StartMenuProps>(
 		const rootRef = useRef<HTMLDivElement | null>(null);
 		const buttonRef = useRef<HTMLButtonElement>(null);
 		const menuRef = useRef<HTMLUListElement>(null);
+		const level = useMenuLevel();
 		// Where focus goes once the menu has rendered. Stays null when the menu
-		// is opened by the `open` prop so it does not steal focus on mount.
+		// is open on mount so it does not steal focus from the page.
 		const focusOnOpenRef = useRef<'first' | 'last' | 'menu' | null>(null);
+		const wasOpenRef = useRef(isOpen);
 
 		const setOpen = (next: boolean) => {
 			if (open === undefined) setInternalOpen(next);
@@ -210,12 +224,7 @@ export const StartMenu = forwardRef<HTMLDivElement, StartMenuProps>(
 		const setOpenRef = useRef(setOpen);
 		setOpenRef.current = setOpen;
 
-		const getItems = (): HTMLElement[] =>
-			Array.from(
-				menuRef.current?.querySelectorAll<HTMLElement>(
-					'[role="menuitem"]:not([aria-disabled="true"])',
-				) ?? [],
-			);
+		const getItems = () => getMenuItems(menuRef.current);
 
 		const closeAndRestoreFocus = () => {
 			setOpen(false);
@@ -223,8 +232,13 @@ export const StartMenu = forwardRef<HTMLDivElement, StartMenuProps>(
 		};
 
 		useEffect(() => {
+			const opened = isOpen && !wasOpenRef.current;
+			wasOpenRef.current = isOpen;
 			if (!isOpen) return;
-			const target = focusOnOpenRef.current;
+			// Opened through the `open` prop after mount, for example by a
+			// keyboard shortcut: focus goes to the first item as it would from
+			// the keyboard.
+			const target = focusOnOpenRef.current ?? (opened ? 'first' : null);
 			focusOnOpenRef.current = null;
 			if (target === 'menu') {
 				menuRef.current?.focus();
@@ -261,10 +275,6 @@ export const StartMenu = forwardRef<HTMLDivElement, StartMenuProps>(
 				return;
 			}
 
-			const items = getItems();
-			const currentIndex = items.indexOf(document.activeElement as HTMLElement);
-			const last = items.length - 1;
-
 			switch (event.key) {
 				case 'Escape':
 					event.preventDefault();
@@ -275,41 +285,14 @@ export const StartMenu = forwardRef<HTMLDivElement, StartMenuProps>(
 					// Focus goes back to Start first so Tab continues from there.
 					closeAndRestoreFocus();
 					break;
-				case 'ArrowDown':
-					event.preventDefault();
-					items[currentIndex >= last ? 0 : currentIndex + 1]?.focus();
-					break;
-				case 'ArrowUp':
-					event.preventDefault();
-					items[currentIndex <= 0 ? last : currentIndex - 1]?.focus();
-					break;
-				case 'Home':
-					event.preventDefault();
-					items[0]?.focus();
-					break;
-				case 'End':
-					event.preventDefault();
-					items[last]?.focus();
-					break;
-				case 'Enter':
-				case ' ':
-					if (currentIndex >= 0) {
-						event.preventDefault();
-						items[currentIndex].click();
-					}
-					break;
+				default:
+					handleMenuKeyDown(event, menuRef.current, null, level);
 			}
-		};
-
-		const setRefs = (node: HTMLDivElement | null) => {
-			rootRef.current = node;
-			if (typeof ref === 'function') ref(node);
-			else if (ref) ref.current = node;
 		};
 
 		return (
 			<Sc.StartMenu
-				ref={setRefs}
+				ref={mergeRefs(rootRef, ref)}
 				sx={sx}
 				data-state={isOpen ? 'open' : 'closed'}
 				className={classNames('startmenu-root', className, commonClassNames)}
@@ -348,11 +331,26 @@ export const StartMenu = forwardRef<HTMLDivElement, StartMenuProps>(
 							aria-labelledby={buttonId}
 							tabIndex={-1}
 							className="startmenu-list"
+							onClick={(event) => {
+								// Items of a submenu close the Start menu too. A
+								// StartMenuItem closes it itself.
+								const item = findChosenItem(event);
+								if (
+									item &&
+									!event.defaultPrevented &&
+									!item.classList.contains('startmenuitem-root')
+								) {
+									closeAndRestoreFocus();
+								}
+							}}
 						>
-							<StartMenuContext.Provider value={closeAndRestoreFocus}>
-								{children}
-							</StartMenuContext.Provider>
+							<MenuLevelContext.Provider value={level}>
+								<StartMenuContext.Provider value={closeAndRestoreFocus}>
+									{children}
+								</StartMenuContext.Provider>
+							</MenuLevelContext.Provider>
 						</Sc.StartMenuList>
+						<FocusReturn container={menuRef} to={buttonRef} />
 					</Sc.StartMenuPopup>
 				)}
 			</Sc.StartMenu>
@@ -376,6 +374,14 @@ export interface StartMenuItemProps extends React.LiHTMLAttributes<HTMLLIElement
 	 */
 	disabled?: boolean;
 	/**
+	 * The items of a submenu, usually `MenuItem`s with 16px icons. The item
+	 * then shows an arrow and opens the submenu on hover, click, Right or
+	 * Enter instead of closing the Start menu.
+	 *
+	 * @default undefined
+	 */
+	submenu?: React.ReactNode;
+	/**
 	 * Theme-ui styling properties
 	 *
 	 * @default undefined
@@ -385,54 +391,85 @@ export interface StartMenuItemProps extends React.LiHTMLAttributes<HTMLLIElement
 
 /**
  * One entry in a `StartMenu`. Picking it closes the menu unless `onClick`
- * calls `event.preventDefault()`.
+ * calls `event.preventDefault()` or the item has a `submenu`.
+ *
+ * @example
+ * <StartMenuItem
+ * 	icon={<ProgramsIcon />}
+ * 	submenu={<MenuItem icon={<NotepadIcon />}>Notepad</MenuItem>}
+ * >
+ * 	Programs
+ * </StartMenuItem>
  */
 export const StartMenuItem = forwardRef<HTMLLIElement, StartMenuItemProps>(
 	(
 		{
 			className,
 			children,
+			id,
 			icon,
 			disabled = false,
+			submenu,
 			sx,
 			onClick,
 			onMouseEnter,
+			onMouseLeave,
 			...rest
 		},
 		ref,
 	) => {
 		const closeMenu = useContext(StartMenuContext);
+		const sub = useSubmenuItem({ id, submenu, disabled });
 
 		return (
-			<Sc.StartMenuItem
-				ref={ref}
-				sx={sx}
-				role="menuitem"
-				tabIndex={-1}
-				aria-disabled={disabled || undefined}
-				className={classNames(
-					'startmenuitem-root',
-					className,
-					commonClassNames,
-				)}
-				{...rest}
-				onClick={(event) => {
-					if (disabled) return;
-					onClick?.(event);
-					if (!event.defaultPrevented) closeMenu?.();
-				}}
-				onMouseEnter={(event) => {
-					onMouseEnter?.(event);
-					// Moves the highlight with the pointer so that hover and
-					// keyboard focus never mark two items at once.
-					if (!event.defaultPrevented && !disabled) event.currentTarget.focus();
-				}}
-			>
-				<Sc.StartMenuItemIcon className="startmenuitem-icon" aria-hidden="true">
-					{icon}
-				</Sc.StartMenuItemIcon>
-				{children}
-			</Sc.StartMenuItem>
+			<>
+				<Sc.StartMenuItem
+					ref={mergeRefs(sub.anchorRef, ref)}
+					id={sub.itemId}
+					sx={sx}
+					role="menuitem"
+					tabIndex={-1}
+					{...sub.ariaProps}
+					aria-disabled={disabled || undefined}
+					className={classNames(
+						'startmenuitem-root',
+						className,
+						commonClassNames,
+					)}
+					{...rest}
+					onClick={(event) => {
+						if (disabled) return;
+						onClick?.(event);
+						if (event.defaultPrevented) return;
+						if (sub.hasSubmenu) sub.openSubmenu(event);
+						else closeMenu?.();
+					}}
+					onMouseEnter={(event) => {
+						onMouseEnter?.(event);
+						if (event.defaultPrevented) return;
+						sub.onMouseEnter();
+						// Moves the highlight with the pointer so that hover and
+						// keyboard focus never mark two items at once.
+						if (!disabled) event.currentTarget.focus();
+					}}
+					onMouseLeave={(event) => {
+						onMouseLeave?.(event);
+						sub.onMouseLeave();
+					}}
+				>
+					<Sc.StartMenuItemIcon
+						className="startmenuitem-icon"
+						aria-hidden="true"
+					>
+						{icon}
+					</Sc.StartMenuItemIcon>
+					{children}
+					{sub.hasSubmenu && (
+						<Sc.StartMenuArrow shape="arrow" disabled={disabled} />
+					)}
+				</Sc.StartMenuItem>
+				{sub.submenuElement}
+			</>
 		);
 	},
 );

@@ -110,3 +110,18 @@ describe('Slider value', () => {
 		expect(container.firstChild).toHaveClass('slider-root', 'mine');
 	});
 });
+
+describe('Slider label', () => {
+	it('names the slider with a label element', async () => {
+		render(<Slider label="Volume" defaultValue={10} />);
+		const slider = screen.getByRole('slider', { name: 'Volume' });
+		expect(slider).toHaveAttribute('id');
+		await userEvent.click(screen.getByText('Volume'));
+		expect(slider).toHaveFocus();
+	});
+
+	it('keeps an id that is passed in', () => {
+		render(<Slider id="speed" label="Speed" />);
+		expect(screen.getByLabelText('Speed')).toHaveAttribute('id', 'speed');
+	});
+});

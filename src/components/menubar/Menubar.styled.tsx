@@ -47,10 +47,6 @@ export const Trigger = styled.button`
 	}
 `;
 
-export const Mnemonic = styled.span`
-	text-decoration: underline;
-`;
-
 export const Dropdown = styled.div`
 	position: absolute;
 	top: 100%;

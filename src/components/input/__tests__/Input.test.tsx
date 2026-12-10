@@ -124,4 +124,19 @@ describe('Input error without helper text', () => {
 		// eslint-disable-next-line testing-library/no-container, testing-library/no-node-access
 		expect(container.querySelector('[aria-hidden="true"]')).not.toBeNull();
 	});
+
+	it('lets sx set the background of a read-only field', () => {
+		render(
+			<Input
+				placeholder="r"
+				readOnly
+				defaultValue="fixed"
+				sx={{ backgroundColor: 'rgb(255, 0, 0)' }}
+			/>,
+		);
+		expect(getComputedStyle(screen.getByPlaceholderText('r'))).toHaveProperty(
+			'backgroundColor',
+			'rgb(255, 0, 0)',
+		);
+	});
 });
