@@ -1,48 +1,49 @@
 import {
-	Heading,
+	Controls,
+	Description,
 	Markdown,
 	Meta,
+	Primary,
 	Source,
+	Stories,
+	Subtitle,
 	Title,
 } from '@storybook/addon-docs/blocks';
+import * as BreadcrumbsStories from './Breadcrumbs.stories';
 
-<Meta title="CSS/Breadcrumbs" />
+<Meta of={BreadcrumbsStories} />
 
-## Breadcrumbs CSS
+<Title />
+
+<Subtitle />
+
+<Description />
+
+<Primary />
+
+<Controls />
+
+<Stories />
+
+## Class names
+
+Every part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .breadcrumb'`. The root element also has the `retro-ui` class.
 
 <Markdown>
-{`
-Target these class names from the sx prop or from your own stylesheet.
-
-| Class name          | Description                                        |
-| ------------------- | -------------------------------------------------- |
-| 'breadcrumbs-root'  | The root element of the breadcrumbs.               |
-| 'breadcrumb'        | The breadcrumb element itself.                     |
-| 'breadcrumb-active' | The active breadcrumb item.                        |
-| 'breadcrumb-anchor' | The anchor element for non-active breadcrumb item. |
-
+	{`
+| Class name            | Applied to                                        |
+| --------------------- | ------------------------------------------------- |
+| \`breadcrumbs-root\`  | The root element of the breadcrumbs               |
+| \`breadcrumb\`        | The breadcrumb element itself                     |
+| \`breadcrumb-active\` | The active breadcrumb item                        |
+| \`breadcrumb-anchor\` | The anchor element for non-active breadcrumb item |
 `}
-
 </Markdown>
-
-## Examples
 
 <Source
 	dark
-	language="tsx"
-	code={`
-    <Breadcrumbs
-      sx={{
-        '& .breadcrumbs-root': {
-          backgroundColor: 'red',
-          color: 'blue',
-        },
-      }}
-      items={[
-        { text: 'Home', href: '/' },
-        { text: 'About', href: '/about' },
-        { text: 'Contact', active: true },
-      ]}
-    />
-  `}
+	language="css"
+	code={`.breadcrumb {
+	font-weight: bold;
+}`}
 />

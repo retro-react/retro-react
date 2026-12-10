@@ -1,47 +1,51 @@
 import {
-	Heading,
+	Controls,
+	Description,
 	Markdown,
 	Meta,
+	Primary,
 	Source,
+	Stories,
+	Subtitle,
 	Title,
 } from '@storybook/addon-docs/blocks';
+import * as CardStories from './Card.stories';
 
-<Meta title="CSS/Card" />
+<Meta of={CardStories} />
 
-## Card CSS
+<Title />
+
+<Subtitle />
+
+<Description />
+
+<Primary />
+
+<Controls />
+
+<Stories />
+
+## Class names
+
+Every part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .card-header'`. The root element also has the `retro-ui` class.
 
 <Markdown>
-{`
-Target these class names from the sx prop or from your own stylesheet.
-
-| Class name           | Description                            |
-| -------------------- | -------------------------------------- |
-| 'card-root'          | The root element of the card.          |
-| 'card-header'        | The header element of the card.        |
-| 'card-image-wrapper' | The image wrapper element of the card. |
-| 'card-image'         | The image element of the card.         |
-| 'card-content'       | The content element of the card.       |
-| 'card-footer'        | The footer element of the card.        |
-
+	{`
+| Class name             | Applied to                            |
+| ---------------------- | ------------------------------------- |
+| \`card-root\`          | The root element of the card          |
+| \`card-header\`        | The header element of the card        |
+| \`card-image-wrapper\` | The image wrapper element of the card |
+| \`card-image\`         | The image element of the card         |
+| \`card-content\`       | The content element of the card       |
+| \`card-footer\`        | The footer element of the card        |
 `}
-
 </Markdown>
-
-## Examples
 
 <Source
 	dark
-	language="tsx"
-	code={`
-    <Card 
-    sx={{
-      '& .card-root': {
-        backgroundColor: 'red',
-        color: 'blue',
-      },
-    }}
-    >
-    ...
-</Card>
-  `}
+	language="css"
+	code={`.card-header {
+	font-weight: bold;
+}`}
 />

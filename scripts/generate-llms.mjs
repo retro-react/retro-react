@@ -10,7 +10,7 @@ const pkg = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8'));
 const componentsDir = join(root, 'src/components');
 
 const GROUPS = {
-	'Desktop shell': ['taskbar', 'desktopicon', 'window'],
+	'Desktop shell': ['taskbar', 'desktopicon', 'window', 'windowmanager'],
 	'Menus and dialogs': [
 		'menubar',
 		'menu',
@@ -71,6 +71,7 @@ const GROUPS = {
 		'flexiblelayout',
 		'group',
 	],
+	Theming: ['colorschemeprovider'],
 	'Retro extras': [
 		'crt',
 		'terminal',
@@ -142,6 +143,10 @@ const docsByDirectory = new Map(
 	]),
 );
 
+const schemeCount = Object.keys(
+	createRequire(import.meta.url)(join(root, 'dist/index.js')).colorSchemes,
+).length;
+
 const header = `# ${pkg.name}
 
 > ${pkg.description}
@@ -155,8 +160,12 @@ const conventions = `## Conventions
 - The root element has the class \`retro-ui\` plus \`<name>-root\`, for example \`button-root\`.
 - Stateful components can be controlled (\`value\` or \`open\` with a change callback) or uncontrolled (\`defaultValue\` or \`defaultOpen\`). A few older components use their own prop names; the props listed for each component are the source of truth.
 - Event handlers you pass are called before the component's own. Call \`event.preventDefault()\` to skip the built-in handling.
+- Icons live in a separate entry point: \`import { FolderIcon } from '${pkg.name}/icons'\`. They are pixel icons with a \`size\` of 16 or 32 and a \`title\` prop for an accessible name.
+- Colour schemes: wrap any part of the app in \`<ColorSchemeProvider scheme={colorSchemes.brick}>\` to recolour it.
+- For the bitmap interface font, add \`import '${pkg.name}/fonts.css'\` once.
 - All modules are marked \`"use client"\`. In the Next.js App Router they can be imported from a Server Component file but render on the client.
 - The look is Windows 95 and 98: grey \`#c0c0c0\` surfaces, navy \`#000080\` selection, no rounded corners. \`Button\` is the grey push button by default; \`variant="primary"\` makes it navy.
+- Colours follow the Windows 95 and 98 colour schemes. Wrap any part of the tree in \`<ColorSchemeProvider scheme={colorSchemes.brick}>\` to change them, or put the result of \`getColorSchemeVariables(colorSchemes.brick)\` on \`:root\`. \`colorSchemes\` has ${schemeCount} schemes, among them \`windowsStandard\` (the default look), \`highContrastBlack\` and \`highContrastWhite\`. A custom scheme is an object of the same shape (\`ColorScheme\`).
 - Put app content inside \`Window\`. Use \`MessageBox\` for confirmations, \`Modal\` for custom dialogs, \`Menubar\` with \`MenubarMenu\` and \`MenuItem\` for application menus, and \`Taskbar\` with \`StartMenu\` for a desktop shell.
 `;
 

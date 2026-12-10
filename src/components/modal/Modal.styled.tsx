@@ -1,9 +1,13 @@
 import styled from '@emotion/styled';
 import { windowFrame } from '../../constants/bevels';
-import { VGA_BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { reducedMotion } from '../../constants/states';
-import getColorScheme, { ComponentColors } from '../../utils/getColorScheme';
+import { SYS } from '../../constants/system';
+import {
+	ComponentColors,
+	getTitleColor,
+	getTitleTextColor,
+} from '../../utils/getColorScheme';
 import { captionButton, titleBar, titleText } from '../window/Window.styled';
 
 export const Modal = styled.div<{
@@ -26,11 +30,11 @@ export const Modal = styled.div<{
 	${windowFrame}
 	/* Same frame as Window. */
 	padding: 2px;
-	background: ${WIN31_BUTTON_FACE};
+	background: ${SYS.buttonFace};
 
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 
 	opacity: ${(props) => (props.$open ? 1 : 0)};
 	visibility: ${(props) => (props.$open ? 'visible' : 'hidden')};
@@ -53,7 +57,8 @@ export const ModalTitleBar = styled.div<{
 	$color: ComponentColors | string;
 }>`
 	${titleBar}
-	background: ${(props) => getColorScheme(props.$color, props.theme)};
+	color: ${(props) => getTitleTextColor(props.$color, props.theme)};
+	background: ${(props) => getTitleColor(props.$color, props.theme)};
 `;
 
 export const ModalTitle = styled.span`
@@ -62,8 +67,8 @@ export const ModalTitle = styled.span`
 
 export const ModalContent = styled.div`
 	padding: 12px;
-	background: ${WIN31_BUTTON_FACE};
-	color: ${VGA_BLACK};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
 	line-height: 1.4;

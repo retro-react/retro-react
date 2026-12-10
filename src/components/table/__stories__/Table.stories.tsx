@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Table } from '../index';
 
 const meta: Meta<typeof Table> = {
-	title: 'Data Display/Table',
+	title: 'Data and feedback/Table',
+	id: 'data-display-table',
 	component: Table,
 	argTypes: {
 		color: {
@@ -90,6 +91,7 @@ export const Scrollable: Story = {
 		]),
 		bordered: true,
 		maxHeight: '240px',
+		'aria-label': 'Operators',
 	},
 };
 

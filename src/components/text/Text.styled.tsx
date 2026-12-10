@@ -4,6 +4,7 @@ import { CSSProperties } from 'react';
 import { RAINBOW_GRADIENT } from '../../constants/colors';
 import { SYSTEM_FONT } from '../../constants/fonts';
 import { reducedMotion } from '../../constants/states';
+import { SYS } from '../../constants/system';
 import { systemColor } from '../../constants/systemColors';
 import { terminalBlink } from '../../utils/retroEffects';
 import { fontSizeForVariant } from './responsiveVariants';
@@ -11,8 +12,9 @@ import { TextVariant } from './Text';
 
 // Named colors that would not read as text on a light surface.
 const TEXT_COLORS: Record<string, string> = {
-	warn: '#808000',
-	greyscale: '#808080',
+	// Darker than the palette's #808000, which is below 4.5:1 on white.
+	warn: '#707000',
+	greyscale: SYS.grayText,
 };
 
 export const Text = styled.div<{
@@ -40,8 +42,8 @@ export const Text = styled.div<{
 		props.$bevel
 			? `
 				text-shadow:
-					1px 1px 0 #ffffff,
-					2px 2px 0 #808080;
+					1px 1px 0 ${SYS.buttonHighlight},
+					2px 2px 0 ${SYS.buttonShadow};
 				font-weight: bold;
 			`
 			: ''}
@@ -54,9 +56,16 @@ export const Text = styled.div<{
 	}}
 	
 	color: ${(props) =>
-		props.theme?.colors?.[props.$color] ??
-		TEXT_COLORS[props.$color] ??
-		systemColor(props.$color, props.theme)};
+		// The default black stands for the text colour of the colour scheme.
+		props.$color === '#000000'
+			? SYS.buttonText
+			: // A colour the theme defines wins over the text colours below, as
+				// in 2.0.0. systemColor gives the theme's value, or for a value
+				// equal to defaultTheme's, the scheme colour that falls back to it.
+				props.theme?.colors?.[props.$color]
+				? systemColor(props.$color, props.theme)
+				: (TEXT_COLORS[props.$color] ??
+					systemColor(props.$color, props.theme))};
 	${(props) =>
 		props.$color === 'rainbow'
 			? css`

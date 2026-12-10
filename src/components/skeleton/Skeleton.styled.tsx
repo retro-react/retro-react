@@ -1,8 +1,9 @@
 import { css, keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import { statusField } from '../../constants/bevels';
-import { WHITE, WIN31_BLUE, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { reducedMotion } from '../../constants/states';
+import { SYS, SYS_FALLBACK } from '../../constants/system';
+import { glyph } from '../../themes/glyphs';
 import type { SkeletonEffect, SkeletonShape } from './Skeleton';
 
 const scroll = keyframes`
@@ -24,9 +25,12 @@ const march = keyframes`
 `;
 
 // White and grey checkerboard, the pattern Windows uses for scrollbar tracks.
-const DITHER = `url("data:image/svg+xml,${encodeURIComponent(
-	`<svg xmlns='http://www.w3.org/2000/svg' width='2' height='2' shape-rendering='crispEdges'><rect width='2' height='2' fill='${WIN31_BUTTON_FACE}'/><rect width='1' height='1' fill='${WHITE}'/><rect x='1' y='1' width='1' height='1' fill='${WHITE}'/></svg>`,
-)}")`;
+const DITHER = glyph(
+	'dither',
+	`url("data:image/svg+xml,${encodeURIComponent(
+		`<svg xmlns='http://www.w3.org/2000/svg' width='2' height='2' shape-rendering='crispEdges'><rect width='2' height='2' fill='${SYS_FALLBACK.buttonFace}'/><rect width='1' height='1' fill='${SYS_FALLBACK.buttonHighlight}'/><rect x='1' y='1' width='1' height='1' fill='${SYS_FALLBACK.buttonHighlight}'/></svg>`,
+	)}")`,
+);
 
 const toCssSize = (value: string | number) =>
 	typeof value === 'number' ? `${value}px` : value;
@@ -41,7 +45,7 @@ export const StyledSkeleton = styled.div<{
 	max-width: 100%;
 	box-sizing: border-box;
 
-	background-color: ${WIN31_BUTTON_FACE};
+	background-color: ${SYS.buttonFace};
 	${statusField}
 
 	margin-bottom: 8px;
@@ -69,8 +73,8 @@ export const StyledSkeleton = styled.div<{
 		css`
 			background-image: repeating-linear-gradient(
 				to bottom,
-				${WHITE} 0 2px,
-				${WIN31_BUTTON_FACE} 2px 4px
+				${SYS.buttonHighlight} 0 2px,
+				${SYS.buttonFace} 2px 4px
 			);
 			animation: ${scroll} 1s infinite steps(4);
 			${reducedMotion}
@@ -84,7 +88,11 @@ export const StyledSkeleton = styled.div<{
 				content: '';
 				position: absolute;
 				inset: 1px;
-				background: linear-gradient(90deg, ${WIN31_BLUE} 0 10px, transparent 0)
+				background: linear-gradient(
+						90deg,
+						${SYS.highlight} 0 10px,
+						transparent 0
+					)
 					0 0 / 12px 100%;
 				animation: ${march} 0.6s infinite steps(6);
 				${reducedMotion}

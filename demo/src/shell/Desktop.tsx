@@ -11,12 +11,13 @@ import { registry } from '../apps/registry';
 import { resolvePath } from '../fs/fileSystem';
 import { useFileSystem } from '../fs/FileSystemContext';
 import { README_PATH } from '../fs/seed';
-import { ComputerIcon, DocumentIcon } from '../icons';
+import { ComputerIcon, DocumentIcon, ShortcutIcon } from '../icons';
 import { useSettings } from '../settings/SettingsContext';
 import { TASKBAR_HEIGHT } from '../wm/AppWindow';
-import { useWindowManager } from '../wm/WindowManagerContext';
+import { type DesktopWindow, useDesktop } from '../wm/openApp';
 import { AboutDialog } from './AboutDialog';
 import { DesktopTaskbar } from './DesktopTaskbar';
+import { links, openLink } from './links';
 import { PowerOff } from './PowerOff';
 import { ShutDownDialog } from './ShutDownDialog';
 
@@ -45,7 +46,7 @@ const Icons = styled.div`
 const desktopIcons: AppId[] = [...programs, 'settings'];
 
 export const Desktop = () => {
-	const { state, open } = useWindowManager();
+	const { state, openApp } = useDesktop();
 	const { settings } = useSettings();
 	const { fs } = useFileSystem();
 	const [dialog, setDialog] = useState<'about' | 'shutDown' | null>(null);
@@ -64,8 +65,8 @@ export const Desktop = () => {
 					sx={{ position: 'absolute', inset: 0 }}
 					menu={
 						<>
-							<MenuItem onClick={() => open('settings')}>Settings</MenuItem>
-							<MenuItem onClick={() => open('run')}>Run...</MenuItem>
+							<MenuItem onClick={() => openApp('settings')}>Settings</MenuItem>
+							<MenuItem onClick={() => openApp('run')}>Run...</MenuItem>
 							<MenuSeparator />
 							<MenuItem onClick={() => setDialog('about')}>
 								About this desktop
@@ -81,7 +82,7 @@ export const Desktop = () => {
 									key={app}
 									icon={<Icon />}
 									label={name}
-									onOpen={() => open(app)}
+									onOpen={() => openApp(app)}
 								/>
 							);
 						})}
@@ -89,15 +90,26 @@ export const Desktop = () => {
 							<DesktopIcon
 								icon={<DocumentIcon />}
 								label={readme.name}
-								onOpen={() => open('notes', readme.id)}
+								onOpen={() => openApp('notes', readme.id)}
 							/>
 						)}
+						{links.map((link) => (
+							<DesktopIcon
+								key={link.url}
+								icon={<ShortcutIcon icon={link.icon} />}
+								label={link.label}
+								title={link.url}
+								onOpen={() => openLink(link)}
+							/>
+						))}
 					</Icons>
 				</ContextMenu>
 
 				{state.windows.map((win) => {
-					const App = registry[win.app];
-					return <App key={win.id} win={win} />;
+					// Skips a stored window from an older version of the demo.
+					if (!win.data || !(win.data.app in registry)) return null;
+					const App = registry[win.data.app];
+					return <App key={win.id} win={win as DesktopWindow} />;
 				})}
 			</WorkArea>
 

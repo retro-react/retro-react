@@ -2,7 +2,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Box } from '../components/box';
 
 const meta: Meta<typeof Box> = {
-	title: 'Overview/Retro Design Patterns',
+	title: 'Overview/Bevel patterns',
+	id: 'overview-retro-design-patterns',
+	tags: ['!autodocs'],
 	component: Box,
 	parameters: {
 		controls: { hideNoControlsWarning: true, disable: true },

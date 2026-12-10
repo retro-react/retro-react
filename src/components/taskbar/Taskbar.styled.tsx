@@ -6,14 +6,6 @@ import {
 	raisedButton,
 	statusField,
 } from '../../constants/bevels';
-import {
-	BLACK,
-	WHITE,
-	WIN31_BLUE,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_HIGHLIGHT,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { DITHER } from '../../constants/patterns';
 import {
@@ -21,6 +13,8 @@ import {
 	focusVisible,
 	selectedHighlight,
 } from '../../constants/states';
+import { SYS } from '../../constants/system';
+import { Glyph } from '../menu/menuShared';
 import type { TaskbarPosition } from './Taskbar';
 
 const buttonBase = css`
@@ -32,8 +26,8 @@ const buttonBase = css`
 	margin: 0;
 	padding: 0 4px;
 	${raisedButton}
-	background: ${WIN31_BUTTON_FACE};
-	color: ${BLACK};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
 	line-height: 1;
@@ -71,10 +65,10 @@ export const Taskbar = styled.div<{ $position: TaskbarPosition }>`
 	padding: 2px;
 	/* Only the top edge of the taskbar is on screen. */
 	border: 0;
-	border-top: 1px solid #dfdfdf;
-	box-shadow: inset 0 1px 0 ${WIN31_BUTTON_HIGHLIGHT};
-	background: ${WIN31_BUTTON_FACE};
-	color: ${BLACK};
+	border-top: 1px solid ${SYS.buttonLight};
+	box-shadow: inset 0 1px 0 ${SYS.buttonHighlight};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
 	user-select: none;
@@ -117,8 +111,8 @@ export const StartMenuPopup = styled.div`
 	min-width: 180px;
 	padding: 2px;
 	${raised}
-	background: ${WIN31_BUTTON_FACE};
-	color: ${BLACK};
+	background: ${SYS.menu};
+	color: ${SYS.menuText};
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
 	z-index: 1;
@@ -131,8 +125,8 @@ export const StartMenuBanner = styled.div`
 	box-sizing: border-box;
 	width: 21px;
 	padding: 4px 0;
-	background: ${WIN31_BLUE};
-	color: ${WHITE};
+	background: ${SYS.activeTitle};
+	color: ${SYS.activeTitleText};
 	font-size: ${FONT_SIZES.LARGE};
 	font-weight: bold;
 	line-height: 21px;
@@ -155,13 +149,14 @@ export const StartMenuList = styled.ul`
 `;
 
 export const StartMenuItem = styled.li`
+	position: relative;
 	display: flex;
 	align-items: center;
 	gap: 8px;
 	box-sizing: border-box;
 	min-height: 36px;
 	padding: 2px 24px 2px 6px;
-	color: ${BLACK};
+	color: ${SYS.menuText};
 	white-space: nowrap;
 	cursor: default;
 
@@ -171,7 +166,8 @@ export const StartMenuItem = styled.li`
 	}
 
 	&:hover,
-	&:focus {
+	&:focus,
+	&[aria-expanded='true'] {
 		${selectedHighlight}
 	}
 
@@ -180,6 +176,11 @@ export const StartMenuItem = styled.li`
 		background-color: transparent;
 		cursor: default;
 	}
+`;
+
+/* Submenu arrow at the right edge of a Start menu row. */
+export const StartMenuArrow = styled(Glyph)`
+	right: 8px;
 `;
 
 export const StartMenuItemIcon = styled.span`
@@ -194,8 +195,8 @@ export const StartMenuItemIcon = styled.span`
 export const StartMenuSeparator = styled.li`
 	height: 0;
 	margin: 3px 1px;
-	border-top: 1px solid ${WIN31_BUTTON_SHADOW};
-	border-bottom: 1px solid ${WIN31_BUTTON_HIGHLIGHT};
+	border-top: 1px solid ${SYS.buttonShadow};
+	border-bottom: 1px solid ${SYS.buttonHighlight};
 `;
 
 export const TaskbarButton = styled.button`
@@ -235,12 +236,12 @@ export const TaskbarTray = styled.div`
 	margin-left: auto;
 	padding: 0 8px;
 	${statusField}
-	background: ${WIN31_BUTTON_FACE};
+	background: ${SYS.buttonFace};
 `;
 
 export const TaskbarClock = styled.time`
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
-	color: ${BLACK};
+	color: ${SYS.buttonText};
 	white-space: nowrap;
 `;

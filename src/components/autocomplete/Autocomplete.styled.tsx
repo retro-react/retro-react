@@ -1,15 +1,10 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { pressed, raisedButton } from '../../constants/bevels';
-import {
-	VGA_BLACK,
-	VGA_WHITE,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { SYSTEM_FONT } from '../../constants/fonts';
 import { classicScrollbars } from '../../constants/scrollbars';
 import { focusVisible, selectedHighlight } from '../../constants/states';
+import { SYS } from '../../constants/system';
 import getColorScheme, { ComponentColors } from '../../utils/getColorScheme';
 import {
 	CLOSE_GLYPH,
@@ -47,7 +42,7 @@ export const AutocompleteInput = styled.input<{
 		if (!props.$color) return null;
 		const color =
 			props.$color === 'greyscale'
-				? WIN31_BUTTON_SHADOW
+				? SYS.buttonShadow
 				: getColorScheme(props.$color, props.theme);
 		return css`
 			&:focus {
@@ -66,8 +61,8 @@ export const AutocompleteDropdown = styled.div`
 	right: 0;
 	z-index: 1000;
 	box-sizing: border-box;
-	background: ${VGA_WHITE};
-	border: 1px solid ${VGA_BLACK};
+	background: ${SYS.window};
+	border: 1px solid ${SYS.windowFrame};
 	max-height: 200px;
 	overflow-y: auto;
 	display: block;
@@ -85,8 +80,8 @@ export const AutocompleteOption = styled.div<{
 	font-family: ${SYSTEM_FONT};
 	font-size: 11px;
 	line-height: 13px;
-	color: ${VGA_BLACK};
-	background: ${VGA_WHITE};
+	color: ${SYS.windowText};
+	background: ${SYS.window};
 	border: none;
 
 	${(props) => props.$highlighted && selectedHighlight}
@@ -100,7 +95,7 @@ export const AutocompleteStatus = styled.div`
 	padding: 1px 4px;
 	font-size: 11px;
 	line-height: 13px;
-	color: ${VGA_BLACK};
+	color: ${SYS.windowText};
 	cursor: default;
 `;
 
@@ -117,7 +112,7 @@ export const ClearButton = styled.button`
 	width: 16px;
 	margin: 0;
 	padding: 0;
-	background: ${CLOSE_GLYPH} center no-repeat ${WIN31_BUTTON_FACE};
+	background: ${CLOSE_GLYPH} center no-repeat ${SYS.buttonFace};
 	${raisedButton}
 	/* The X is drawn as a pixel glyph; the text child stays for readers. */
 	font-size: 0;
@@ -132,7 +127,7 @@ export const ClearButton = styled.button`
 	${focusVisible(-3)}
 
 	&:focus-visible {
-		outline-color: ${VGA_BLACK};
+		outline-color: ${SYS.windowFrame};
 	}
 
 	&:disabled {

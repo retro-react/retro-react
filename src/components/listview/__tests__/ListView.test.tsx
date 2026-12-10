@@ -1,6 +1,8 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createRef } from 'react';
+import { ContextMenu } from '../../contextmenu';
+import { MenuItem } from '../../menu';
 import { ListView } from '../ListView';
 
 const items = [
@@ -272,5 +274,120 @@ describe('ListView on mount', () => {
 			// jsdom has no scrollIntoView of its own.
 			delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
 		}
+	});
+});
+
+describe('ListView context menu', () => {
+	it('selects the item under a right click and reports it', async () => {
+		const onItemContextMenu = vi.fn();
+		renderList({ onItemContextMenu });
+		await userEvent.pointer({
+			keys: '[MouseRight]',
+			target: option('Cherry.txt'),
+		});
+		expect(selectedNames()).toEqual(['Cherry.txt']);
+		expect(onItemContextMenu).toHaveBeenCalledTimes(1);
+		expect(onItemContextMenu.mock.calls[0][0]).toMatchObject({ id: 'c' });
+		expect(onItemContextMenu.mock.calls[0][1].type).toBe('contextmenu');
+	});
+
+	it('keeps a multiple selection that contains the item', async () => {
+		renderList({
+			selectionMode: 'multiple',
+			defaultSelectedIds: ['a', 'c'],
+			onItemContextMenu: () => {},
+		});
+		await userEvent.pointer({
+			keys: '[MouseRight]',
+			target: option('Cherry.txt'),
+		});
+		expect(selectedNames()).toEqual(['Apple.txt', 'Cherry.txt']);
+		fireEvent.contextMenu(option('Banana.txt'));
+		expect(selectedNames()).toEqual(['Banana.txt']);
+	});
+
+	it('selects the row in details view', async () => {
+		const onItemContextMenu = vi.fn();
+		renderList({ view: 'details', columns, onItemContextMenu });
+		await userEvent.pointer({
+			keys: '[MouseRight]',
+			target: screen.getByText('2 KB'),
+		});
+		expect(screen.getByRole('row', { name: /Banana/ })).toHaveAttribute(
+			'aria-selected',
+			'true',
+		);
+		expect(onItemContextMenu.mock.calls[0][0]).toMatchObject({ id: 'b' });
+	});
+
+	it('reports the focused item on Shift+F10 and the ContextMenu key', async () => {
+		const onItemContextMenu = vi.fn();
+		renderList({ onItemContextMenu });
+		await userEvent.tab();
+		await userEvent.keyboard('{ArrowDown}{Shift>}{F10}{/Shift}');
+		expect(onItemContextMenu).toHaveBeenLastCalledWith(
+			expect.objectContaining({ id: 'b' }),
+			expect.objectContaining({ key: 'F10' }),
+		);
+		await userEvent.keyboard('{ArrowDown}{ContextMenu}');
+		expect(onItemContextMenu).toHaveBeenLastCalledWith(
+			expect.objectContaining({ id: 'c' }),
+			expect.objectContaining({ key: 'ContextMenu' }),
+		);
+		expect(selectedNames()).toEqual(['Cherry.txt']);
+	});
+
+	it('skips its own handling when the consumer prevents default', async () => {
+		const onItemContextMenu = vi.fn();
+		renderList({
+			onItemContextMenu,
+			onContextMenu: (event) => event.preventDefault(),
+		});
+		await userEvent.pointer({
+			keys: '[MouseRight]',
+			target: option('Cherry.txt'),
+		});
+		expect(onItemContextMenu).not.toHaveBeenCalled();
+		expect(screen.queryAllByRole('option', { selected: true })).toHaveLength(0);
+	});
+
+	it('leaves the selection alone on a right click without onItemContextMenu', async () => {
+		const onSelectionChange = vi.fn();
+		renderList({ defaultSelectedIds: ['a'], onSelectionChange });
+		await userEvent.pointer({
+			keys: '[MouseRight]',
+			target: option('Cherry.txt'),
+		});
+		// eslint-disable-next-line testing-library/no-node-access
+		const body = screen.getByRole('listbox').querySelector('.listview-body')!;
+		await userEvent.pointer({ keys: '[MouseRight]', target: body });
+		await userEvent.keyboard('{ContextMenu}');
+		expect(selectedNames()).toEqual(['Apple.txt']);
+		expect(onSelectionChange).not.toHaveBeenCalled();
+	});
+
+	it('clears the selection on a right click on the background', async () => {
+		renderList({ defaultSelectedIds: ['a'], onItemContextMenu: () => {} });
+		// eslint-disable-next-line testing-library/no-node-access
+		const body = screen.getByRole('listbox').querySelector('.listview-body')!;
+		await userEvent.pointer({ keys: '[MouseRight]', target: body });
+		expect(screen.queryAllByRole('option', { selected: true })).toHaveLength(0);
+	});
+
+	it('opens a surrounding ContextMenu for the selected item', async () => {
+		render(
+			<ContextMenu menu={<MenuItem>Open</MenuItem>}>
+				<ListView
+					aria-label="Files"
+					items={items}
+					view="list"
+					onItemContextMenu={() => {}}
+				/>
+			</ContextMenu>,
+		);
+		const damson = option('Damson.txt');
+		await userEvent.pointer({ keys: '[MouseRight]', target: damson });
+		expect(damson).toHaveAttribute('aria-selected', 'true');
+		expect(screen.getByRole('menu')).toBeInTheDocument();
 	});
 });

@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
-import { WHITE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { disabledText, selectedHighlight } from '../../constants/states';
+import { DESKTOP_TEXT } from '../../constants/system';
 
 export const DesktopIcon = styled.button`
 	display: inline-flex;
@@ -15,7 +15,8 @@ export const DesktopIcon = styled.button`
 	border: 0;
 	border-radius: 0;
 	background: transparent;
-	color: ${WHITE};
+	/* White on a dark desktop and black on a light one, as in Windows. */
+	color: ${DESKTOP_TEXT};
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.SMALL};
 	line-height: 1.2;

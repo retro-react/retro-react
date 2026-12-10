@@ -1,19 +1,14 @@
 import styled from '@emotion/styled';
 import { sunken } from '../../constants/bevels';
-import {
-	VGA_BLACK,
-	VGA_WHITE,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { focusVisible, selectedHighlight } from '../../constants/states';
+import { SYS } from '../../constants/system';
 
 export const Root = styled.div`
 	display: inline-block;
 	padding: 8px;
-	background: ${WIN31_BUTTON_FACE};
-	color: ${VGA_BLACK};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.SMALL};
 `;
@@ -44,7 +39,7 @@ export const Header = styled.div`
 export const Calendar = styled.div`
 	${sunken}
 	padding: 1px;
-	background: ${VGA_WHITE};
+	background: ${SYS.window};
 `;
 
 export const Grid = styled.table`
@@ -64,8 +59,8 @@ export const Weekday = styled.th`
 	height: 18px;
 	padding: 0;
 	text-align: center;
-	background: ${WIN31_BUTTON_FACE};
-	color: ${VGA_BLACK};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 	font-weight: normal;
 `;
 
@@ -79,14 +74,14 @@ export const Day = styled.button<{ $selected: boolean }>`
 	border: 0;
 	border-radius: 0;
 	background: transparent;
-	color: ${VGA_BLACK};
+	color: ${SYS.windowText};
 	font: inherit;
 	cursor: default;
 
 	${focusVisible(-1)}
 
 	&:disabled {
-		color: ${WIN31_BUTTON_SHADOW};
+		color: ${SYS.grayText};
 	}
 
 	${(props) => props.$selected && selectedHighlight}

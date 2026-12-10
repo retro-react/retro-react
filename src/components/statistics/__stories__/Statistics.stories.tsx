@@ -3,7 +3,8 @@ import { Flex } from 'theme-ui';
 import { Statistics } from '../index';
 
 const meta: Meta<typeof Statistics> = {
-	title: 'Data Display/Statistics',
+	title: 'More components/Statistics',
+	id: 'data-display-statistics',
 	component: Statistics,
 	argTypes: {
 		icon: { control: { disable: true } },

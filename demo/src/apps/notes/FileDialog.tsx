@@ -1,4 +1,4 @@
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useRef, useState } from 'react';
 import {
 	Button,
 	Input,
@@ -17,7 +17,6 @@ import {
 } from '../../fs/fileSystem';
 import { useFileSystem } from '../../fs/FileSystemContext';
 import { DocumentIcon, FolderIcon } from '../../icons';
-import { useFocusOnOpen } from '../../shell/useFocusOnOpen';
 
 const Form = styled.form`
 	display: grid;
@@ -81,7 +80,7 @@ export const FileDialog = ({
 	const [name, setName] = useState(initialName);
 	const [selectedIds, setSelectedIds] = useState<string[]>([]);
 	const [message, setMessage] = useState<Message | null>(null);
-	const nameRef = useFocusOnOpen<HTMLInputElement>();
+	const nameRef = useRef<HTMLInputElement>(null);
 
 	const folder = getFolder(fs, folderId) ?? getFolder(fs, ROOT_ID);
 	if (!folder) return null;
@@ -124,7 +123,12 @@ export const FileDialog = ({
 	};
 
 	return (
-		<Modal open onClose={onClose} title={isSave ? 'Save As' : 'Open'}>
+		<Modal
+			initialFocus={nameRef}
+			open
+			onClose={onClose}
+			title={isSave ? 'Save As' : 'Open'}
+		>
 			<Form onSubmit={submit}>
 				<Location>
 					<span>

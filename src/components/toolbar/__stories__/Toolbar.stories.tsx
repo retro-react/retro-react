@@ -4,7 +4,8 @@ import { Tooltip } from '../../tooltip';
 import { Toolbar, ToolbarButton, ToolbarSeparator } from '../index';
 
 const meta: Meta<typeof Toolbar> = {
-	title: 'Components/Toolbar',
+	title: 'App chrome/Toolbar',
+	id: 'components-toolbar',
 	component: Toolbar,
 	argTypes: {
 		size: {

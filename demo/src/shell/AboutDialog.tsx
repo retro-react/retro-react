@@ -1,6 +1,6 @@
+import { useRef } from 'react';
 import { Button, Modal, styled } from 'retro-react';
 import type { Icon } from '../icons';
-import { useFocusOnOpen } from './useFocusOnOpen';
 
 const Layout = styled.div`
 	display: flex;
@@ -36,10 +36,15 @@ export const AboutDialog = ({
 	name,
 	icon: Icon,
 }: AboutDialogProps) => {
-	const okButton = useFocusOnOpen<HTMLButtonElement>(open);
+	const okButton = useRef<HTMLButtonElement>(null);
 
 	return (
-		<Modal open={open} onClose={onClose} title={`About ${name}`}>
+		<Modal
+			initialFocus={okButton}
+			open={open}
+			onClose={onClose}
+			title={`About ${name}`}
+		>
 			<Layout>
 				<Icon />
 				<div>

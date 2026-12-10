@@ -1,6 +1,7 @@
 /** @jsxImportSource theme-ui */
 import { forwardRef, useEffect, useId, useState } from 'react';
 import { BLACK, WHITE } from '../../constants/colors';
+import { SYS } from '../../constants/system';
 import { classNames } from '../../utils/classNames';
 import { Button } from '../button';
 import { Modal, ModalProps } from '../modal';
@@ -76,9 +77,8 @@ export interface MessageBoxProps extends Omit<ModalProps, 'color'> {
 // The default button's black frame is drawn inside the button, with the
 // raised edge one pixel further in.
 const DEFAULT_FRAME = {
-	borderColor: BLACK,
-	boxShadow:
-		'inset 1px 1px 0 #ffffff, inset -1px -1px 0 #000000, inset 2px 2px 0 #dfdfdf, inset -2px -2px 0 #808080',
+	borderColor: SYS.windowFrame,
+	boxShadow: `inset 1px 1px 0 ${SYS.buttonHighlight}, inset -1px -1px 0 ${SYS.buttonDkShadow}, inset 2px 2px 0 ${SYS.buttonLight}, inset -2px -2px 0 ${SYS.buttonShadow}`,
 };
 
 const ACTIONS: Record<MessageBoxButtons, MessageBoxAction[]> = {

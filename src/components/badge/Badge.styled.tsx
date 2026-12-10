@@ -1,8 +1,8 @@
 import { css, keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
-import { WIN31_BUTTON_FACE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { reducedMotion } from '../../constants/states';
+import { SYS } from '../../constants/system';
 import { systemColor, systemTextColor } from '../../constants/systemColors';
 import { ComponentColors } from '../../utils/getColorScheme';
 import { BadgeSize } from './Badge';
@@ -34,8 +34,8 @@ export const Badge = styled.span<BadgeProps>`
 	line-height: 1;
 	box-sizing: border-box;
 	background: ${({ $color, theme }) => systemColor($color, theme)};
-	color: ${({ $color }) => systemTextColor($color)};
-	border: 1px solid ${WIN31_BUTTON_FACE};
+	color: ${({ $color, theme }) => systemTextColor($color, theme)};
+	border: 1px solid ${SYS.buttonFace};
 	border-radius: 0;
 	padding: 0 2px;
 

@@ -1,5 +1,5 @@
 /** @jsxImportSource theme-ui */
-import { forwardRef, useEffect, useRef, useState } from 'react';
+import { forwardRef, useEffect, useId, useRef, useState } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
@@ -72,6 +72,13 @@ export interface SliderProps extends Omit<
 	 */
 	marks?: Record<number, string>;
 	/**
+	 * Text shown above the slider and used as the accessible name of the
+	 * input, through a `label` element.
+	 *
+	 * @default undefined
+	 */
+	label?: React.ReactNode;
+	/**
 	 * Theme-ui styling properties, applied to the native input.
 	 *
 	 * @default undefined
@@ -121,6 +128,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
 			showTooltip = true,
 			showTicks = false,
 			marks,
+			label,
 			onChange,
 			disabled = false,
 			onMouseDown,
@@ -133,6 +141,8 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
 		},
 		ref,
 	) => {
+		const generatedId = useId();
+		const inputId = id ?? (label !== undefined ? generatedId : undefined);
 		const isControlled = value !== undefined;
 		const [internalValue, setInternalValue] = useState(defaultValue);
 		const [isDragging, setIsDragging] = useState(false);
@@ -247,12 +257,8 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
 		const shouldShowTooltip =
 			showTooltip && (isDragging || isHovering || isKeyboardFocused);
 
-		return (
-			<Sc.SliderWrapper
-				className={classNames('slider-root', className, commonClassNames)}
-				$hasTicks={showTicks && tickMarks.length > 0}
-				$hasMarks={!!marks}
-			>
+		const body = (
+			<>
 				{shouldShowTooltip && (
 					<Sc.Tooltip $leftPosition={tooltipPosition}>
 						{marks?.[currentValue] || currentValue}
@@ -279,7 +285,7 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
 
 				<Sc.Slider
 					ref={setRefs}
-					id={id}
+					id={inputId}
 					className="slider-input"
 					sx={sx}
 					// Screen readers hear the mark's label instead of the bare number.
@@ -299,6 +305,39 @@ export const Slider = forwardRef<HTMLInputElement, SliderProps>(
 					onBlur={handleBlur}
 					disabled={disabled}
 				/>
+			</>
+		);
+
+		const hasTicks = showTicks && tickMarks.length > 0;
+
+		if (label === undefined) {
+			return (
+				<Sc.SliderWrapper
+					className={classNames('slider-root', className, commonClassNames)}
+					$hasTicks={hasTicks}
+					$hasMarks={!!marks}
+				>
+					{body}
+				</Sc.SliderWrapper>
+			);
+		}
+
+		// The ticks, marks and tooltip are placed against the track, so they
+		// get a box of their own below the label.
+		return (
+			<Sc.SliderWrapper
+				className={classNames('slider-root', className, commonClassNames)}
+			>
+				<Sc.SliderLabel
+					htmlFor={inputId}
+					className="slider-label"
+					$disabled={disabled}
+				>
+					{label}
+				</Sc.SliderLabel>
+				<Sc.SliderWrapper $hasTicks={hasTicks} $hasMarks={!!marks}>
+					{body}
+				</Sc.SliderWrapper>
 			</Sc.SliderWrapper>
 		);
 	},

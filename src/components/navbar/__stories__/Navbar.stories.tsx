@@ -6,7 +6,8 @@ import { SYSTEM_FONT } from '../../../constants/fonts';
 import { Navbar, NavItem, NavLogo, NavMenu } from '../Navbar';
 
 const meta: Meta<typeof Navbar> = {
-	title: 'Layout/Navbar',
+	title: 'More components/Navbar',
+	id: 'layout-navbar',
 	component: Navbar,
 	parameters: {
 		docs: {

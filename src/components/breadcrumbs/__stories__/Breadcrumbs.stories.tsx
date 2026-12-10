@@ -8,7 +8,8 @@ import {
 import { Breadcrumbs } from '../index';
 
 const meta: Meta<typeof Breadcrumbs> = {
-	title: 'Components/Breadcrumbs',
+	title: 'More components/Breadcrumbs',
+	id: 'components-breadcrumbs',
 	component: Breadcrumbs,
 	parameters: { layout: 'padded' },
 	argTypes: {
@@ -56,10 +57,26 @@ export const Default: Story = {
 export const Separators: Story = {
 	render: (args) => (
 		<div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-			<Breadcrumbs {...args} separator="arrow" />
-			<Breadcrumbs {...args} separator="backslash" />
-			<Breadcrumbs {...args} separator="dot" />
-			<Breadcrumbs {...args} separator="pipe" />
+			<Breadcrumbs
+				{...args}
+				separator="arrow"
+				aria-label="Breadcrumbs, arrow separator"
+			/>
+			<Breadcrumbs
+				{...args}
+				separator="backslash"
+				aria-label="Breadcrumbs, backslash separator"
+			/>
+			<Breadcrumbs
+				{...args}
+				separator="dot"
+				aria-label="Breadcrumbs, dot separator"
+			/>
+			<Breadcrumbs
+				{...args}
+				separator="pipe"
+				aria-label="Breadcrumbs, pipe separator"
+			/>
 		</div>
 	),
 	args: {

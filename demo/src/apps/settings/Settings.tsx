@@ -3,7 +3,7 @@ import { Button, styled, Tab, TabContent, Tabs } from 'retro-react';
 import type { Settings as SettingsValues } from '../../settings/settings';
 import { useSettings } from '../../settings/SettingsContext';
 import { type AppProps, AppWindow } from '../../wm/AppWindow';
-import { useWindowManager } from '../../wm/WindowManagerContext';
+import { useDesktop } from '../../wm/openApp';
 import { AppearanceTab } from './AppearanceTab';
 import { DateTimeTab } from './DateTimeTab';
 import { DesktopTab } from './DesktopTab';
@@ -28,7 +28,7 @@ const panel = { minHeight: 290 };
 
 export const Settings = ({ win }: AppProps) => {
 	const { settings, setSettings } = useSettings();
-	const { dispatch } = useWindowManager();
+	const { close: closeWindow } = useDesktop();
 	const [draft, setDraft] = useState(settings);
 
 	const changed = (Object.keys(draft) as (keyof SettingsValues)[]).some(
@@ -36,7 +36,7 @@ export const Settings = ({ win }: AppProps) => {
 	);
 	const onChange = (patch: Partial<SettingsValues>) =>
 		setDraft((current) => ({ ...current, ...patch }));
-	const close = () => dispatch({ type: 'close', id: win.id });
+	const close = () => closeWindow(win.id);
 
 	return (
 		<AppWindow win={win}>

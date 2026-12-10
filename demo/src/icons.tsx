@@ -202,3 +202,59 @@ export const DetailsViewIcon = ({ size }: IconProps) => (
 		/>
 	</Pixels>
 );
+
+export const PackageIcon = ({ size }: IconProps) => (
+	<Pixels size={size}>
+		<path fill="#000" d="M3 1h10v1H3zM2 2h12v3H2zM1 5h14v10H1z" />
+		<path fill="#e0a860" d="M4 2h8v1H4zM3 3h10v2H3z" />
+		<path fill="#c08040" d="M2 6h12v8H2z" />
+		<path fill="#804000" d="M7 3h2v2H7zM2 6h12v1H2z" />
+		<path fill="#f0e0b0" d="M7 6h2v8H7z" />
+		<path fill="#fff" d="M3 9h3v3H3z" />
+		<path fill="#000" d="M4 10h1v1H4z" />
+	</Pixels>
+);
+
+export const CodeIcon = ({ size }: IconProps) => (
+	<Pixels size={size}>
+		<path fill="#000" d="M1 2h14v12H1z" />
+		<path fill="#fff" d="M2 5h12v8H2z" />
+		<path fill="#000080" d="M2 3h12v2H2z" />
+		<path fill="#c0c0c0" d="M12 3h1v1h-1z" />
+		<path
+			fill="#008000"
+			d="M5 7h1v1H5zM4 8h1v1H4zM3 9h1v1H3zM4 10h1v1H4zM5 11h1v1H5zM10 7h1v1h-1zM11 8h1v1h-1zM12 9h1v1h-1zM11 10h1v1h-1zM10 11h1v1h-1z"
+		/>
+		<path fill="#000" d="M8 7h1v2H8zM7 9h1v3H7z" />
+	</Pixels>
+);
+
+/**
+ * The arrow in the bottom-left corner that marks a shortcut, drawn over an
+ * icon.
+ */
+export const ShortcutIcon = ({
+	icon: Base,
+	size = 32,
+}: IconProps & { icon: Icon }) => (
+	<span
+		style={{
+			position: 'relative',
+			display: 'inline-block',
+			width: size,
+			height: size,
+		}}
+	>
+		<Base size={size} />
+		<span style={{ position: 'absolute', left: 0, top: 0 }}>
+			<Pixels size={size}>
+				<path fill="#000" d="M0 8h8v8H0z" />
+				<path fill="#fff" d="M1 9h6v6H1z" />
+				<path
+					fill="#000"
+					d="M3 9h4v1H3zM4 10h3v1H4zM3 11h4v1H3zM2 12h3v1H2zM6 12h1v1H6zM1 13h3v1H1zM1 14h2v1H1z"
+				/>
+			</Pixels>
+		</span>
+	</span>
+);

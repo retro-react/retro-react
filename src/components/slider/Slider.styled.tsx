@@ -1,29 +1,28 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { sunken } from '../../constants/bevels';
-import {
-	VGA_BLACK,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { SYSTEM_FONT } from '../../constants/fonts';
 import { disabledText, focusVisible } from '../../constants/states';
+import { SYS, SYS_FALLBACK } from '../../constants/system';
+import { glyph } from '../../themes/glyphs';
+import { fieldLabel } from '../input/fieldStyles';
 
 const THUMB_WIDTH = 11;
 const THUMB_HEIGHT = 21;
 
 // The 11x21 trackbar thumb with its point at the bottom. A disabled thumb
-// has a dithered face.
+// has a dithered face. The built-in images are in Windows Standard; a colour
+// scheme replaces them.
 const thumb = (disabled = false) =>
 	`url("data:image/svg+xml,${encodeURIComponent(
 		`<svg xmlns='http://www.w3.org/2000/svg' width='11' height='21'>` +
 			`<defs><pattern id='d' width='2' height='2' patternUnits='userSpaceOnUse'><path d='M0 0h1v1H0zM1 1h1v1H1z' fill='#fff'/></pattern></defs>` +
 			`<path d='M0 0v16h2v2h2v2h1v-1H3v-2H1V1h9V0z' fill='#fff'/>` +
-			`<path d='M1 1v15h1v1h1v1h1v1h2v-1h1v-1h1v-1h1V1z' fill='${WIN31_BUTTON_FACE}'/>` +
+			`<path d='M1 1v15h1v1h1v1h1v1h2v-1h1v-1h1v-1h1V1z' fill='${SYS_FALLBACK.buttonFace}'/>` +
 			(disabled
 				? `<path d='M1 1v15h1v1h1v1h1v1h2v-1h1v-1h1v-1h1V1z' fill='url(#d)'/>`
 				: '') +
-			`<path d='M9 1h1v15H8v2H6v2H5v-1h2v-2h2z' fill='${WIN31_BUTTON_SHADOW}'/>` +
+			`<path d='M9 1h1v15H8v2H6v2H5v-1h2v-2h2z' fill='${SYS_FALLBACK.buttonShadow}'/>` +
 			`<path d='M10 0h1v16H9v2H7v2H5v1h1v-2h2v-2h2z' fill='#000'/>` +
 			`</svg>`,
 	)}")`;
@@ -43,11 +42,16 @@ export const SliderWrapper = styled.div<{
 		props.$hasMarks ? '20px' : props.$hasTicks ? '6px' : '0'};
 `;
 
+export const SliderLabel = styled.label<{ $disabled?: boolean }>`
+	${fieldLabel}
+	${(props) => props.$disabled && disabledText}
+`;
+
 const track = css`
 	box-sizing: border-box;
 	width: 100%;
 	height: 4px;
-	background: ${VGA_BLACK};
+	background: ${SYS.buttonDkShadow};
 	${sunken}
 `;
 
@@ -58,7 +62,7 @@ const thumbStyles = css`
 	border: 0;
 	border-radius: 0;
 	box-shadow: none;
-	background: ${thumb()} no-repeat;
+	background: ${glyph('thumb', thumb())} no-repeat;
 `;
 
 export const Slider = styled.input<{
@@ -99,11 +103,11 @@ export const Slider = styled.input<{
 	}
 
 	&:disabled::-webkit-slider-thumb {
-		background-image: ${thumb(true)};
+		background-image: ${glyph('thumb-disabled', thumb(true))};
 	}
 
 	&:disabled::-moz-range-thumb {
-		background-image: ${thumb(true)};
+		background-image: ${glyph('thumb-disabled', thumb(true))};
 	}
 `;
 
@@ -115,12 +119,12 @@ export const Tooltip = styled.div<{
 	bottom: 100%;
 	left: ${(props) => props.$leftPosition}%;
 	transform: translate(-50%, -4px);
-	background: #ffffe1;
-	border: 1px solid ${VGA_BLACK};
+	background: ${SYS.infoBk};
+	border: 1px solid ${SYS.windowFrame};
 	padding: 2px 3px;
 	font-size: 11px;
 	line-height: 13px;
-	color: ${VGA_BLACK};
+	color: ${SYS.infoText};
 	pointer-events: none;
 	white-space: nowrap;
 	z-index: 10;
@@ -158,7 +162,7 @@ export const Tick = styled.div<{
 	left: ${(props) => thumbCentre(props.$position)};
 	width: 1px;
 	height: 4px;
-	background: ${VGA_BLACK};
+	background: ${SYS.buttonText};
 `;
 
 export const MarksContainer = styled.div<{ $disabled?: boolean }>`
@@ -168,7 +172,7 @@ export const MarksContainer = styled.div<{ $disabled?: boolean }>`
 	right: 0;
 	height: 13px;
 	pointer-events: none;
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 	${(props) => props.$disabled && disabledText}
 `;
 

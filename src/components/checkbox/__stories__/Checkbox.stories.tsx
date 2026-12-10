@@ -4,7 +4,8 @@ import { action } from 'storybook/actions';
 import { Checkbox } from '../index';
 
 export default {
-	title: 'Forms/Checkbox',
+	title: 'Form controls/Checkbox',
+	id: 'forms-checkbox',
 	component: Checkbox,
 	decorators: [
 		(Story) => (
@@ -88,8 +89,8 @@ export const States: StoryFn<typeof Checkbox> = () => (
 
 export const WithoutLabel: StoryFn<typeof Checkbox> = () => (
 	<div style={{ display: 'flex', gap: 8 }}>
-		<Checkbox color="primary" defaultChecked />
-		<Checkbox color="success" defaultChecked />
-		<Checkbox color="error" defaultChecked />
+		<Checkbox aria-label="Primary" color="primary" defaultChecked />
+		<Checkbox aria-label="Success" color="success" defaultChecked />
+		<Checkbox aria-label="Error" color="error" defaultChecked />
 	</div>
 );

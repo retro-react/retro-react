@@ -42,6 +42,34 @@ jobs:
           node --input-type=module -e "import './dist/index.mjs'"
 
       - name: Check the published package shape
-        run: npx publint && npx --yes @arethetypeswrong/cli --pack .
+        run: npx publint && npx --yes @arethetypeswrong/cli --pack . --exclude-entrypoints fonts.css
 
       - run: npm run build:storybook
+
+      # Runs axe on every story and fails on serious or critical problems.
+      # Accepted exceptions are listed in scripts/a11y-allowlist.json.
+      - run: npm run a11y:stories
+
+  next-example:
+    name: Next.js App Router example
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+          cache: 'npm'
+
+      - run: npm ci
+
+      - run: npm run build
+
+      - run: npm pack --pack-destination examples/next-app
+
+      - name: Build the example against the packed tarball
+        working-directory: examples/next-app
+        run: |
+          mv retro-react-*.tgz retro-react.tgz
+          npm install --no-audit --no-fund ./retro-react.tgz
+          npm run build

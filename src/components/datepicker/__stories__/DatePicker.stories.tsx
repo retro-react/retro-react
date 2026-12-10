@@ -4,7 +4,8 @@ import { action } from 'storybook/actions';
 import { DatePicker } from '../index';
 
 const meta: Meta<typeof DatePicker> = {
-	title: 'Components/DatePicker',
+	title: 'Form controls/DatePicker',
+	id: 'components-datepicker',
 	component: DatePicker,
 	argTypes: {
 		weekStartsOn: {

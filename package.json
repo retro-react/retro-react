@@ -38,7 +38,9 @@
 	},
 	"homepage": "https://retro-react.github.io/retro-react",
 	"license": "MIT",
-	"sideEffects": false,
+	"sideEffects": [
+		"*.css"
+	],
 	"exports": {
 		".": {
 			"import": {
@@ -49,17 +51,31 @@
 				"types": "./dist/index.d.ts",
 				"default": "./dist/index.js"
 			}
-		}
+		},
+		"./icons": {
+			"import": {
+				"types": "./dist/icons/index.d.mts",
+				"default": "./dist/icons/index.mjs"
+			},
+			"require": {
+				"types": "./dist/icons/index.d.ts",
+				"default": "./dist/icons/index.js"
+			}
+		},
+		"./fonts.css": "./fonts/fonts.css",
+		"./package.json": "./package.json"
 	},
 	"main": "dist/index.js",
 	"module": "dist/index.mjs",
 	"types": "dist/index.d.ts",
 	"files": [
 		"dist",
+		"fonts",
 		"llms.txt",
 		"llms-full.txt"
 	],
 	"scripts": {
+		"a11y:stories": "node scripts/a11y-stories.mjs docs-build",
 		"build": "tsup && npm run docs:llms",
 		"build:demo": "vite build demo",
 		"build:storybook": "npm run build && storybook build -o docs-build && vite build demo && cp llms.txt llms-full.txt docs-build/ && touch docs-build/.nojekyll",
@@ -136,5 +152,12 @@
 	},
 	"engines": {
 		"node": ">=18"
+	},
+	"typesVersions": {
+		"*": {
+			"icons": [
+				"./dist/icons/index.d.ts"
+			]
+		}
 	}
 }

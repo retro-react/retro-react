@@ -3,7 +3,8 @@ import { Text } from '../../../components/text';
 import { Box } from '../index';
 
 export default {
-	title: 'Components/Box',
+	title: 'Layout/Box',
+	id: 'components-box',
 	component: Box,
 	argTypes: {
 		variant: {

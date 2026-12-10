@@ -83,7 +83,7 @@ Type `doom.exe`, press OK, and you get the answer Windows usually gave:
 
 ## Components
 
-There are about 90 of them. The screenshots below are Storybook stories from this repository, captured in Chrome.
+There are about 95 of them. The screenshots below are Storybook stories from this repository, captured in Chrome.
 
 An Explorer window is a `Window` holding a `Menubar`, a `Toolbar`, a `Tree`, a `ListView` in details view and a `StatusBar`:
 
@@ -129,7 +129,7 @@ The rest has nothing to do with Windows but comes from the same decade: a `CRT` 
 
 | Group             | Components                                                                                                                                                                                                  |
 | ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Desktop shell     | `Taskbar`, `StartMenu`, `TaskbarButton`, `TaskbarTray`, `TaskbarClock`, `DesktopIcon`, `Window`                                                                                                             |
+| Desktop shell     | `Taskbar`, `StartMenu`, `TaskbarButton`, `TaskbarTray`, `TaskbarClock`, `TaskbarWindowList`, `DesktopIcon`, `Window`, `WindowManager`, `ManagedWindow`, `ColorSchemeProvider`                               |
 | Menus and dialogs | `Menubar`, `Menu`, `ContextMenu`, `MessageBox`, `Modal`, `Drawer`, `Popover`, `Tooltip`                                                                                                                     |
 | App chrome        | `Toolbar`, `StatusBar`, `ListView`, `Tree`, `Tabs`, `Navbar`, `Breadcrumbs`, `Scrollbar`                                                                                                                    |
 | Form controls     | `Button`, `ButtonGroup`, `ToggleButton`, `Input`, `PasswordInput`, `TextArea`, `NumberInput`, `Select`, `Autocomplete`, `Checkbox`, `Radio`, `Switch`, `Slider`, `DatePicker`, `GroupBox`, `DocumentUpload` |
@@ -141,6 +141,67 @@ The rest has nothing to do with Windows but comes from the same decade: a `CRT` 
 
 The [Storybook](https://retro-react.github.io/retro-react/) has every component with its props and live controls.
 
+## Colour schemes
+
+The 21 schemes from Display Properties are included, with their original values: Windows Standard, Brick, Desert, Eggplant, Rose, Slate, Storm, the High Contrast ones and the rest. Wrap the whole app or any part of it:
+
+```tsx
+import { ColorSchemeProvider, colorSchemes, Window } from 'retro-react';
+
+<ColorSchemeProvider scheme={colorSchemes.brick}>
+	<Window title="Brick">...</Window>
+</ColorSchemeProvider>;
+```
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/retro-react/retro-react/main/docs/images/color-schemes.png" alt="The same pair of windows and a message box drawn in each of the 21 colour schemes" width="840">
+</p>
+
+A scheme is a plain object, so you can write your own. Without a provider nothing changes: the components use Windows Standard.
+
+## Icons
+
+81 pixel icons drawn for this project, each at 16px and 37 of them also at 32px. They live in their own entry point, so you only bundle the ones you import:
+
+```tsx
+import { FolderIcon, SaveIcon } from 'retro-react/icons';
+
+<FolderIcon size={32} title="Documents" />;
+```
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/retro-react/retro-react/main/docs/images/icons.png" alt="The icon set: files and devices, toolbar actions, status signs, media controls and applications" width="840">
+</p>
+
+## Windows and the taskbar
+
+`Window` has minimise, maximise and close buttons. `WindowManager` keeps track of which windows are open, which one is active and how they stack, and `TaskbarWindowList` draws a taskbar button for each:
+
+```tsx
+import {
+	emptyWindowManagerState,
+	ManagedWindow,
+	Taskbar,
+	TaskbarWindowList,
+	WindowManager,
+} from 'retro-react';
+
+const [state, setState] = useState(emptyWindowManagerState);
+
+<WindowManager state={state} onStateChange={setState}>
+	{state.windows.map((w) => (
+		<ManagedWindow key={w.id} windowId={w.id} resizable>
+			...
+		</ManagedWindow>
+	))}
+	<Taskbar>
+		<TaskbarWindowList />
+	</Taskbar>
+</WindowManager>;
+```
+
+The [live demo](https://retro-react.github.io/retro-react/demo/) is built this way. Its source is in [`demo/`](https://github.com/retro-react/retro-react/tree/main/demo).
+
 ## Why this one
 
 The proportions come from the 1995 Windows Interface Guidelines: four-colour bevels, 75x23 buttons, 13px check boxes, 18px title bars and 11px MS Sans Serif. A pressed button moves its label one pixel down and to the right, and keyboard focus is a dotted rectangle.
@@ -151,7 +212,7 @@ Most stateful components can be controlled or left to manage themselves, with `v
 
 Bundlers keep only what you import. A lone `Button` adds about 10 KB minified on top of Emotion.
 
-The test suite has over 600 tests and runs on every pull request.
+The test suite has over 800 tests and runs on every pull request, along with an accessibility check of every example and a build of a Next.js app that uses the package.
 
 ## Styling and theming
 
@@ -203,24 +264,10 @@ const Panel = styled.div`
 
 Windows 95 drew its interface in MS Sans Serif at 8 points, a bitmap font no current system ships. The components ask for `'Pixelated MS Sans Serif'` first and fall back to Tahoma, which is close and is installed on both Windows and macOS.
 
-For the real thing, load the bitmap recreation from [98.css](https://github.com/jdan/98.css) (MIT). Nothing else needs to change:
+For the real thing, import the bundled bitmap font once, anywhere in your app:
 
-```css
-@font-face {
-	font-family: 'Pixelated MS Sans Serif';
-	font-weight: 400;
-	src: url('https://unpkg.com/98.css@0.1.21/dist/ms_sans_serif.woff2')
-		format('woff2');
-}
-@font-face {
-	font-family: 'Pixelated MS Sans Serif';
-	font-weight: 700;
-	src: url('https://unpkg.com/98.css@0.1.21/dist/ms_sans_serif_bold.woff2')
-		format('woff2');
-}
-.retro-ui {
-	-webkit-font-smoothing: none;
-}
+```tsx
+import 'retro-react/fonts.css';
 ```
 
 The screenshots on this page use it. `CRT` and `Terminal` look best with [VT323](https://fonts.google.com/specimen/VT323) and fall back to Courier New without it.
@@ -260,7 +307,7 @@ Bug reports and pull requests are welcome. [CONTRIBUTING.md](https://github.com/
 
 <p align="center">
   <sub>
-    The bitmap font is from <a href="https://github.com/jdan/98.css">98.css</a> (MIT). Sizes and spacing follow <i>The Windows Interface Guidelines for Software Design</i> (Microsoft Press, 1995).<br>
+    The bundled bitmap font is from <a href="https://github.com/jdan/98.css">98.css</a> (MIT). Sizes and spacing follow <i>The Windows Interface Guidelines for Software Design</i> (Microsoft Press, 1995).<br>
     Windows is a trademark of Microsoft. This project is not affiliated with Microsoft.
   </sub>
 </p>

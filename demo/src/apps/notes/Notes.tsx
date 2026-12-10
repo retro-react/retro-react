@@ -4,7 +4,7 @@ import { getFile, pathOf } from '../../fs/fileSystem';
 import { useFileSystem } from '../../fs/FileSystemContext';
 import { AboutDialog } from '../../shell/AboutDialog';
 import { type AppProps, AppWindow } from '../../wm/AppWindow';
-import { useWindowManager } from '../../wm/WindowManagerContext';
+import { useDesktop } from '../../wm/openApp';
 import { manifest } from '../manifest';
 import { type FileChoice, FileDialog } from './FileDialog';
 import { type NotesCommands, NotesMenubar } from './NotesMenubar';
@@ -28,8 +28,8 @@ const fillWindow = {
 
 export const Notes = ({ win }: AppProps) => {
 	const { fs, write, createFile } = useFileSystem();
-	const { activeId, dispatch } = useWindowManager();
-	const file = getFile(fs, win.target);
+	const { activeId, close, retarget } = useDesktop();
+	const file = getFile(fs, win.data.target);
 	const [text, setText] = useState(file?.content ?? '');
 	const [wrap, setWrap] = useState(true);
 	const [dialog, setDialog] = useState<Dialog | null>(null);
@@ -40,9 +40,9 @@ export const Notes = ({ win }: AppProps) => {
 
 	const proceed = (next: Next | undefined) => {
 		setDialog(next === 'open' ? { type: 'open' } : null);
-		if (next === 'close') dispatch({ type: 'close', id: win.id });
+		if (next === 'close') close(win.id);
 		if (next === 'new') {
-			dispatch({ type: 'retarget', id: win.id });
+			retarget(win);
 			setText('');
 		}
 	};
@@ -66,21 +66,21 @@ export const Notes = ({ win }: AppProps) => {
 	) => {
 		if (existing) {
 			write(existing.id, text);
-			dispatch({ type: 'retarget', id: win.id, target: existing.id });
+			retarget(win, existing.id);
 		} else {
 			const result = createFile(folderId, name, text);
 			if (!result.ok) {
 				setDialog({ type: 'error', text: result.error });
 				return;
 			}
-			dispatch({ type: 'retarget', id: win.id, target: result.id });
+			retarget(win, result.id);
 		}
 		proceed(next);
 	};
 
 	const openFile = ({ file: chosen }: FileChoice) => {
 		if (!chosen) return;
-		dispatch({ type: 'retarget', id: win.id, target: chosen.id });
+		retarget(win, chosen.id);
 		setText(chosen.content);
 		setDialog(null);
 	};

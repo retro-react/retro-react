@@ -1,10 +1,10 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { pressed, raisedButton, sunken } from '../../constants/bevels';
-import { BLACK, WHITE, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { classicScrollbars } from '../../constants/scrollbars';
 import { focusVisible, selectedHighlight } from '../../constants/states';
+import { SYS } from '../../constants/system';
 import type { ListViewMode } from './ListView';
 
 export const ListView = styled.div`
@@ -14,8 +14,8 @@ export const ListView = styled.div`
 	${sunken}
 	/* Keeps the content off the inner line of the edge */
 	padding: 1px;
-	background: ${WHITE};
-	color: ${BLACK};
+	background: ${SYS.window};
+	color: ${SYS.windowText};
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
 	line-height: 1.2;
@@ -62,8 +62,8 @@ const headerCell = css`
 	margin: 0;
 	padding: 0 5px;
 	${raisedButton}
-	background: ${WIN31_BUTTON_FACE};
-	color: ${BLACK};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 	font: inherit;
 	text-align: left;
 	white-space: nowrap;

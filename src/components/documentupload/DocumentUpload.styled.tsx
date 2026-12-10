@@ -6,15 +6,10 @@ import {
 	statusField,
 	sunken,
 } from '../../constants/bevels';
-import {
-	VGA_BLACK,
-	VGA_WHITE,
-	WIN31_BLUE,
-	WIN31_BUTTON_FACE,
-} from '../../constants/colors';
 import { SYSTEM_FONT } from '../../constants/fonts';
 import { SPACING } from '../../constants/spacing';
 import { disabledText, focusVisible } from '../../constants/states';
+import { SYS } from '../../constants/system';
 import getColorScheme from '../../utils/getColorScheme';
 import type { UploadColor } from './DocumentUpload';
 
@@ -39,8 +34,8 @@ export const DropzoneWrapper = styled.label<{
 	max-width: 100%;
 	min-height: 96px;
 	box-sizing: border-box;
-	background: ${WIN31_BUTTON_FACE};
-	color: ${VGA_BLACK};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 	font-family: ${SYSTEM_FONT};
 	font-size: 11px;
 	font-weight: normal;
@@ -49,7 +44,7 @@ export const DropzoneWrapper = styled.label<{
 	transition: none;
 
 	& > span:first-of-type {
-		background: ${(props) => (props.$disabled ? WIN31_BUTTON_FACE : VGA_WHITE)};
+		background: ${(props) => (props.$disabled ? SYS.buttonFace : SYS.window)};
 
 		${(props) =>
 			props.$isDragOver &&
@@ -57,7 +52,7 @@ export const DropzoneWrapper = styled.label<{
 				outline: 1px dotted
 					${
 						props.$color === 'primary'
-							? VGA_BLACK
+							? SYS.windowText
 							: getColorScheme(props.$color, props.theme)
 					};
 				outline-offset: -4px;
@@ -89,7 +84,7 @@ export const HiddenInput = styled.input`
 
 	/* The well shows the focus on the input's behalf. */
 	&:focus-visible + span {
-		outline: 1px dotted ${VGA_BLACK};
+		outline: 1px dotted ${SYS.windowFrame};
 		outline-offset: -4px;
 	}
 `;
@@ -126,12 +121,12 @@ const text = css`
 
 export const UploadText = styled.p`
 	${text}
-	color: ${VGA_BLACK};
+	color: ${SYS.windowText};
 `;
 
 export const SubText = styled.p`
 	${text}
-	color: ${VGA_BLACK};
+	color: ${SYS.windowText};
 `;
 
 export const ProgressWrapper = styled.div`
@@ -141,7 +136,7 @@ export const ProgressWrapper = styled.div`
 	align-items: flex-start;
 	gap: ${SPACING.SM};
 	font-family: ${SYSTEM_FONT};
-	color: ${VGA_BLACK};
+	color: ${SYS.windowText};
 `;
 
 export const ProgressText = styled.div`
@@ -155,13 +150,13 @@ export const ProgressBar = styled.div`
 	box-sizing: border-box;
 	height: 16px;
 	padding: 2px;
-	background: ${WIN31_BUTTON_FACE};
+	background: ${SYS.buttonFace};
 	${statusField}
 `;
 
 export const ProgressBlock = styled.span<{ $filled: boolean }>`
 	width: 8px;
-	background: ${(props) => (props.$filled ? WIN31_BLUE : 'transparent')};
+	background: ${(props) => (props.$filled ? SYS.highlight : 'transparent')};
 
 	@media (forced-colors: active) {
 		forced-color-adjust: none;
@@ -176,7 +171,7 @@ export const FileSelectedWrapper = styled.div`
 	gap: ${SPACING.LG};
 	width: 100%;
 	max-width: 100%;
-	color: ${VGA_BLACK};
+	color: ${SYS.windowText};
 	box-sizing: border-box;
 	overflow: hidden;
 
@@ -203,12 +198,12 @@ export const FileHeader = styled.div`
 
 export const FileType = styled.span<{ $color?: UploadColor }>`
 	${text}
-	color: ${VGA_BLACK};
+	color: ${SYS.windowText};
 `;
 
 export const FileStatus = styled.span`
 	${text}
-	color: ${VGA_BLACK};
+	color: ${SYS.windowText};
 `;
 
 export const FileName = styled.span`
@@ -237,8 +232,8 @@ export const RemoveButton = styled.button<{ $color?: UploadColor }>`
 	margin: 0 0 0 auto;
 	padding: 3px 12px;
 	${raisedButton};
-	background: ${WIN31_BUTTON_FACE};
-	color: ${VGA_BLACK};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 	font-size: 11px;
 	line-height: 1;
 	font-family: ${SYSTEM_FONT};

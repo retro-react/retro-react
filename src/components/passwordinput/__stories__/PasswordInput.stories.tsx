@@ -3,7 +3,8 @@ import React from 'react';
 import { PasswordInput } from '../PasswordInput';
 
 export default {
-	title: 'Forms/PasswordInput',
+	title: 'Form controls/PasswordInput',
+	id: 'forms-passwordinput',
 	component: PasswordInput,
 	decorators: [
 		(Story) => (

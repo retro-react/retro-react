@@ -4,7 +4,8 @@ import { Text } from '../../../components/text';
 import { Background } from '../index';
 
 const meta: Meta<typeof Background> = {
-	title: 'Components/Background',
+	title: 'Retro extras/Background',
+	id: 'components-background',
 	component: Background,
 	argTypes: {
 		color: {

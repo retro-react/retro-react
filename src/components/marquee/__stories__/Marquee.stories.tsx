@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Marquee } from '../index';
 
 const meta: Meta<typeof Marquee> = {
-	title: 'Components/Marquee',
+	title: 'Retro extras/Marquee',
+	id: 'components-marquee',
 	component: Marquee,
 	argTypes: {
 		size: {

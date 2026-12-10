@@ -1,9 +1,9 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { pressed, raisedButton } from '../../constants/bevels';
-import { VGA_BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { SYSTEM_FONT } from '../../constants/fonts';
 import { disabledText, focusVisible } from '../../constants/states';
+import { SYS } from '../../constants/system';
 import {
 	fieldBase,
 	fieldSize,
@@ -56,11 +56,11 @@ export const PasswordToggleButton = styled.button<{
 	margin: 0;
 	padding: 0;
 	${raisedButton}
-	background: ${WIN31_BUTTON_FACE};
+	background: ${SYS.buttonFace};
 	font-family: ${SYSTEM_FONT};
 	font-size: 9px;
 	line-height: 1;
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 	cursor: pointer;
 	display: flex;
 	align-items: center;

@@ -38,17 +38,30 @@ export interface ScrollbarProps extends React.HTMLAttributes<HTMLDivElement> {
  * `::-webkit-scrollbar` pseudo element. Other browsers show their native
  * scrollbars.
  *
+ * The element that scrolls is yours. Give it `tabIndex={0}`, a role and a
+ * name so that keyboard users can reach and scroll it.
+ *
  * @example
  * // Windows 95 scrollbar
  * <Scrollbar variant="default">
- * 	<div style={{ height: 200, overflow: 'auto' }}>
+ * 	<div
+ * 		tabIndex={0}
+ * 		role="region"
+ * 		aria-label="Release notes"
+ * 		style={{ height: 200, overflow: 'auto' }}
+ * 	>
  * 		Long content here...
  * 	</div>
  * </Scrollbar>
  *
  * // Terminal style scrollbar
  * <Scrollbar variant="terminal">
- * 	<div style={{ height: 200, overflow: 'auto' }}>
+ * 	<div
+ * 		tabIndex={0}
+ * 		role="region"
+ * 		aria-label="Log"
+ * 		style={{ height: 200, overflow: 'auto' }}
+ * 	>
  * 		Terminal content...
  * 	</div>
  * </Scrollbar>

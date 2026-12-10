@@ -3,7 +3,8 @@ import { Flex } from 'theme-ui';
 import { Divider } from '../index';
 
 const meta: Meta<typeof Divider> = {
-	title: 'Components/Divider',
+	title: 'Layout/Divider',
+	id: 'components-divider',
 	component: Divider,
 	argTypes: {
 		color: {

@@ -3,7 +3,8 @@ import { action } from 'storybook/actions';
 import { TextArea } from '../index';
 
 const meta: Meta<typeof TextArea> = {
-	title: 'Components/TextArea',
+	title: 'Form controls/TextArea',
+	id: 'components-textarea',
 	component: TextArea,
 	argTypes: {
 		size: {

@@ -169,4 +169,63 @@ describe('Table', () => {
 		expect(ref.current).toHaveAttribute('id', 'people');
 		expect(ref.current).toHaveClass('table-root', 'retro-ui', 'mine');
 	});
+
+	describe('scrolling wrapper', () => {
+		const sizes = (scrollHeight: number, clientHeight: number) => {
+			vi.spyOn(HTMLElement.prototype, 'scrollHeight', 'get').mockReturnValue(
+				scrollHeight,
+			);
+			vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockReturnValue(
+				clientHeight,
+			);
+		};
+		// eslint-disable-next-line testing-library/no-node-access
+		const wrapper = () => screen.getByRole('table').parentElement;
+
+		afterEach(() => vi.restoreAllMocks());
+
+		it('is a named region with a tab stop when the rows overflow', async () => {
+			sizes(500, 240);
+			render(
+				<Table
+					aria-label="People"
+					headers={headers}
+					data={data}
+					maxHeight="240px"
+				/>,
+			);
+			const region = screen.getByRole('region', { name: 'People' });
+			expect(region).toHaveAttribute('tabindex', '0');
+			expect(region).toContainElement(screen.getByRole('table'));
+			await userEvent.tab();
+			expect(region).toHaveFocus();
+		});
+
+		it('is a tab stop without a role when the table has no name', () => {
+			sizes(500, 240);
+			render(<Table headers={headers} data={data} maxHeight="240px" />);
+			expect(wrapper()).toHaveAttribute('tabindex', '0');
+			expect(screen.queryByRole('region')).not.toBeInTheDocument();
+		});
+
+		it('is not a tab stop when the rows fit', () => {
+			sizes(240, 240);
+			render(
+				<Table
+					aria-label="People"
+					headers={headers}
+					data={data}
+					maxHeight="240px"
+				/>,
+			);
+			expect(wrapper()).not.toHaveAttribute('tabindex');
+			expect(screen.queryByRole('region')).not.toBeInTheDocument();
+		});
+
+		it('is not a tab stop without maxHeight', () => {
+			sizes(500, 240);
+			render(<Table aria-label="People" headers={headers} data={data} />);
+			expect(wrapper()).not.toHaveAttribute('tabindex');
+		});
+	});
 });

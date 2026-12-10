@@ -1,12 +1,7 @@
 import { css, Global } from '@emotion/react';
-import {
-	VGA_BLACK,
-	VGA_GREEN,
-	VGA_YELLOW,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
+import { VGA_BLACK, VGA_GREEN, VGA_YELLOW } from '../../constants/colors';
 import { classicScrollbarRules } from '../../constants/scrollbars';
+import { SYS } from '../../constants/system';
 import { ScrollbarVariant } from './Scrollbar';
 
 // Matches the root's own scrollbar as well as those of its descendants.
@@ -69,7 +64,7 @@ const getScrollbarStyles = (variant: ScrollbarVariant) =>
 		? getTerminalStyles(variant)
 		: classicScrollbarRules(
 				(pseudo) => scoped(variant, pseudo),
-				variant === 'windows' ? WIN31_BUTTON_SHADOW : WIN31_BUTTON_FACE,
+				variant === 'windows' ? SYS.buttonShadow : SYS.buttonFace,
 			);
 
 interface GlobalScrollbarStylesProps {

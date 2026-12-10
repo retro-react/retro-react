@@ -4,42 +4,24 @@ import {
 	StartMenuItem,
 	StartMenuSeparator,
 	Taskbar,
-	TaskbarButton,
 	TaskbarClock,
 	TaskbarTray,
+	TaskbarWindowList,
 } from 'retro-react';
 import { manifest, programs } from '../apps/manifest';
-import { BookIcon, PowerIcon } from '../icons';
+import { PowerIcon } from '../icons';
 import { formatClock } from '../settings/settings';
 import { useSettings } from '../settings/SettingsContext';
-import { useWindowTitle } from '../wm/useWindowTitle';
-import type { WindowState } from '../wm/windowManager';
-import { useWindowManager } from '../wm/WindowManagerContext';
-
-const DOCS_URL = 'https://retro-react.github.io/retro-react/';
-
-const WindowButton = ({ win }: { win: WindowState }) => {
-	const { activeId, dispatch } = useWindowManager();
-	const title = useWindowTitle(win);
-	const Icon = manifest[win.app].icon;
-	const active = activeId === win.id;
-
-	return (
-		<TaskbarButton
-			icon={<Icon size={16} />}
-			active={active}
-			// As on the original taskbar: the active window's button minimizes it.
-			onClick={() =>
-				dispatch({ type: active ? 'minimize' : 'focus', id: win.id })
-			}
-		>
-			{title}
-		</TaskbarButton>
-	);
-};
+import {
+	type AppWindowData,
+	type DesktopWindow,
+	useDesktop,
+} from '../wm/openApp';
+import { WindowTitle } from '../wm/useWindowTitle';
+import { links, openLink } from './links';
 
 export const DesktopTaskbar = ({ onShutDown }: { onShutDown: () => void }) => {
-	const { state, open } = useWindowManager();
+	const { openApp } = useDesktop();
 	const { settings } = useSettings();
 	const startMenu = useRef<HTMLDivElement>(null);
 
@@ -63,35 +45,47 @@ export const DesktopTaskbar = ({ onShutDown }: { onShutDown: () => void }) => {
 				{programs.map((app) => {
 					const { name, icon: Icon } = manifest[app];
 					return (
-						<StartMenuItem key={app} icon={<Icon />} onClick={() => open(app)}>
+						<StartMenuItem
+							key={app}
+							icon={<Icon />}
+							onClick={() => openApp(app)}
+						>
 							{name}
 						</StartMenuItem>
 					);
 				})}
 				<StartMenuSeparator />
 				<StartMenuItem
-					icon={<BookIcon />}
-					onClick={() => window.open(DOCS_URL, '_blank', 'noopener')}
-				>
-					Documentation
-				</StartMenuItem>
-				<StartMenuItem
 					icon={<settingsApp.icon />}
-					onClick={() => open('settings')}
+					onClick={() => openApp('settings')}
 				>
 					Settings
 				</StartMenuItem>
-				<StartMenuItem icon={<run.icon />} onClick={() => open('run')}>
+				<StartMenuItem icon={<run.icon />} onClick={() => openApp('run')}>
 					Run...
 				</StartMenuItem>
+				<StartMenuSeparator />
+				{links.map((link) => (
+					<StartMenuItem
+						key={link.url}
+						icon={<link.icon />}
+						onClick={() => openLink(link)}
+					>
+						{link.label}
+					</StartMenuItem>
+				))}
 				<StartMenuSeparator />
 				<StartMenuItem icon={<PowerIcon />} onClick={onShutDown}>
 					Shut Down...
 				</StartMenuItem>
 			</StartMenu>
-			{state.windows.map((win) => (
-				<WindowButton key={win.id} win={win} />
-			))}
+			<TaskbarWindowList<AppWindowData>
+				getLabel={(win) => <WindowTitle win={win as DesktopWindow} />}
+				getIcon={(win) => {
+					const Icon = win.data && manifest[win.data.app]?.icon;
+					return Icon && <Icon size={16} />;
+				}}
+			/>
 			{settings.showClock && (
 				<TaskbarTray>
 					<TaskbarClock

@@ -127,3 +127,42 @@ describe('Modal closing and structure', () => {
 		expect(close).toHaveFocus();
 	});
 });
+
+describe('Modal initialFocus', () => {
+	it('focuses the element of a ref', async () => {
+		const Harness = () => {
+			const field = React.useRef<HTMLInputElement>(null);
+			return (
+				<Modal open title="x" initialFocus={field}>
+					<button>first</button>
+					<input aria-label="Name" ref={field} />
+				</Modal>
+			);
+		};
+		render(<Harness />);
+		await waitFor(() => expect(screen.getByLabelText('Name')).toHaveFocus());
+	});
+
+	it('focuses the element a selector matches', async () => {
+		render(
+			<Modal open title="x" initialFocus="[name='ok']">
+				<button>first</button>
+				<button name="ok">OK</button>
+			</Modal>,
+		);
+		await waitFor(() =>
+			expect(screen.getByRole('button', { name: 'OK' })).toHaveFocus(),
+		);
+	});
+
+	it('falls back to the close button when the selector matches nothing', async () => {
+		render(
+			<Modal open title="x" initialFocus="#missing">
+				<button>first</button>
+			</Modal>,
+		);
+		await waitFor(() =>
+			expect(screen.getByLabelText('Close Modal')).toHaveFocus(),
+		);
+	});
+});

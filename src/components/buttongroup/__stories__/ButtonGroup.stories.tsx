@@ -3,7 +3,8 @@ import { Button } from '../../../index';
 import { ButtonGroup } from '../index';
 
 const meta: Meta<typeof ButtonGroup> = {
-	title: 'Components/ButtonGroup',
+	title: 'Form controls/ButtonGroup',
+	id: 'components-buttongroup',
 	component: ButtonGroup,
 	decorators: [
 		(Story) => (

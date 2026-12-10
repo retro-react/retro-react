@@ -1,13 +1,8 @@
 import styled from '@emotion/styled';
-import {
-	BLACK,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_HIGHLIGHT,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { DITHER } from '../../constants/patterns';
 import { disabledText, focusVisible } from '../../constants/states';
+import { SYS } from '../../constants/system';
 import type { ToolbarSize } from './Toolbar';
 
 // Width and height of a button. Medium is the 24x22 Windows 95 toolbar
@@ -27,8 +22,8 @@ export const Toolbar = styled.div<{ $size: ToolbarSize }>`
 	gap: 0;
 	box-sizing: border-box;
 	padding: 2px;
-	background: ${WIN31_BUTTON_FACE};
-	color: ${BLACK};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
 	user-select: none;
@@ -48,7 +43,7 @@ export const ToolbarButton = styled.button`
 	border: 1px solid transparent;
 	border-radius: 0;
 	background: transparent;
-	color: ${BLACK};
+	color: ${SYS.buttonText};
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
 	line-height: 1;
@@ -59,14 +54,14 @@ export const ToolbarButton = styled.button`
 	/* The thin one-line edge of a flat toolbar button. */
 	&:hover:not(:disabled),
 	&:focus-visible {
-		border-color: ${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW}
-			${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT};
+		border-color: ${SYS.buttonHighlight} ${SYS.buttonShadow} ${SYS.buttonShadow}
+			${SYS.buttonHighlight};
 	}
 
 	&:active:not(:disabled),
 	&[aria-pressed='true'] {
-		border-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_HIGHLIGHT}
-			${WIN31_BUTTON_HIGHLIGHT} ${WIN31_BUTTON_SHADOW};
+		border-color: ${SYS.buttonShadow} ${SYS.buttonHighlight}
+			${SYS.buttonHighlight} ${SYS.buttonShadow};
 		padding: 3px 2px 1px 4px;
 	}
 
@@ -85,6 +80,6 @@ export const ToolbarSeparator = styled.div`
 	align-self: stretch;
 	width: 0;
 	margin: 2px 3px;
-	border-left: 1px solid ${WIN31_BUTTON_SHADOW};
-	border-right: 1px solid ${WIN31_BUTTON_HIGHLIGHT};
+	border-left: 1px solid ${SYS.buttonShadow};
+	border-right: 1px solid ${SYS.buttonHighlight};
 `;

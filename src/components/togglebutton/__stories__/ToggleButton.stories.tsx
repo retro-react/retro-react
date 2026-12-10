@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { ToggleButton, ToggleButtonGroup } from '../index';
 
 const meta: Meta<typeof ToggleButtonGroup> = {
-	title: 'Components/ToggleButtonGroup',
+	title: 'Form controls/ToggleButtonGroup',
+	id: 'components-togglebuttongroup',
 	component: ToggleButtonGroup,
 	decorators: [
 		(Story) => (

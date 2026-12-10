@@ -8,7 +8,8 @@ import {
 import { DesktopIcon } from '../index';
 
 const meta: Meta<typeof DesktopIcon> = {
-	title: 'Components/DesktopIcon',
+	title: 'Desktop shell/DesktopIcon',
+	id: 'components-desktopicon',
 	component: DesktopIcon,
 	parameters: {
 		layout: 'fullscreen',

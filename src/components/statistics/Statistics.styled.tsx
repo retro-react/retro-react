@@ -1,10 +1,10 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { pressed, raised, raisedButton } from '../../constants/bevels';
-import { VGA_BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { SPACING } from '../../constants/spacing';
 import { focusVisible } from '../../constants/states';
+import { SYS } from '../../constants/system';
 import { StatisticsSize, StatisticsVariant } from './Statistics';
 
 export const StatisticsWrapper = styled.div<{
@@ -21,7 +21,7 @@ export const StatisticsWrapper = styled.div<{
 	justify-content: center;
 	margin: ${SPACING.XL};
 	${raised}
-	background-color: ${WIN31_BUTTON_FACE};
+	background-color: ${SYS.buttonFace};
 	padding: ${({ $size }) =>
 		$size === 'small' ? SPACING.LG : $size === 'medium' ? SPACING.XL : '24px'};
 	min-width: ${({ $size }) =>
@@ -41,7 +41,7 @@ export const StatisticsWrapper = styled.div<{
 			};
 			`}
 
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 
 	@media (max-width: 768px) {
 		margin: ${SPACING.MD};
@@ -114,7 +114,7 @@ export const StatNumber = styled.span<{
 	display: inline-block;
 	vertical-align: middle;
 	text-align: center;
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 `;
 
 export const StatSuffix = styled.span<{
@@ -125,7 +125,7 @@ export const StatSuffix = styled.span<{
 		$size === 'small' ? '19px' : $size === 'medium' ? '26px' : '32px'};
 	margin-left: ${SPACING.XXS};
 	font-weight: normal;
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 `;
 
 export const StatPrefix = styled.span<{
@@ -136,7 +136,7 @@ export const StatPrefix = styled.span<{
 		$size === 'small' ? '19px' : $size === 'medium' ? '26px' : '32px'};
 	margin-right: ${SPACING.XXS};
 	font-weight: normal;
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 `;
 
 export const StatLabel = styled.span<{
@@ -152,7 +152,7 @@ export const StatLabel = styled.span<{
 	overflow: hidden;
 	text-overflow: ellipsis;
 	white-space: nowrap;
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 	font-weight: normal;
 	max-width: 100%;
 	display: inline-block;

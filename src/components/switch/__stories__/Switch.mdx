@@ -1,44 +1,49 @@
 import {
-	Heading,
+	Controls,
+	Description,
 	Markdown,
 	Meta,
+	Primary,
 	Source,
+	Stories,
+	Subtitle,
 	Title,
 } from '@storybook/addon-docs/blocks';
+import * as SwitchStories from './Switch.stories';
 
-<Meta title="CSS/Switch" />
+<Meta of={SwitchStories} />
 
-## Switch CSS
+<Title />
+
+<Subtitle />
+
+<Description />
+
+<Primary />
+
+<Controls />
+
+<Stories />
+
+## Class names
+
+Every part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .switch-input'`. The root element also has the `retro-ui` class.
 
 <Markdown>
-{`
-Target these class names from the sx prop or from your own stylesheet.
-
-| Class name              | Description                                    |
-| ----------------------- | ---------------------------------------------- |
-| 'switch-root'           | The root element of the Switch component.      |
-| 'switch-input'          | The checkbox input element inside the Switch.  |
-| 'switch-rounded-slider' | The slider element with the "rounded" variant. |
-| 'switch-square-slider'  | The slider element with the "square" variant.  |
-
+	{`
+| Class name                | Applied to                                    |
+| ------------------------- | --------------------------------------------- |
+| \`switch-root\`           | The root element of the Switch component      |
+| \`switch-input\`          | The checkbox input element inside the Switch  |
+| \`switch-rounded-slider\` | The slider element with the "rounded" variant |
+| \`switch-square-slider\`  | The slider element with the "square" variant  |
 `}
-
 </Markdown>
-
-## Examples
 
 <Source
 	dark
-	language="tsx"
-	code={`
-<Switch
-  sx={{
-    '& .switch-root': { backgroundColor: 'transparent' },
-    '& .switch-input': { opacity: 0.5 },
-    '& .switch-rounded-slider': { backgroundColor: 'red' },
-  }}
-  toggled={true}
-  onChange={(e) => console.log(e.target.checked)}
-/>
-    `}
+	language="css"
+	code={`.switch-input {
+	font-weight: bold;
+}`}
 />

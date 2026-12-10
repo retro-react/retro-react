@@ -32,6 +32,9 @@ choose Shut Down from the Start menu.
 To use the components in your own project:
 
   npm install retro-react
+
+The shortcuts on the desktop and in the Start menu open the package
+on npm, the source code on GitHub and the documentation.
 `;
 
 const SEED: SeedEntry[] = [

@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { CRT } from '../CRT';
 
 const meta: Meta<typeof CRT> = {
-	title: 'Components/CRT',
+	title: 'Retro extras/CRT',
+	id: 'components-crt',
 	component: CRT,
 	parameters: { layout: 'centered' },
 	argTypes: {

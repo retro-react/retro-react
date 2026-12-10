@@ -1,7 +1,8 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
-import { CRT_GREEN, VGA_BLACK } from '../../constants/colors';
+import { CRT_GREEN } from '../../constants/colors';
 import { TERMINAL_FONT } from '../../constants/fonts';
+import { SYS } from '../../constants/system';
 import {
 	fieldBase,
 	fieldError,
@@ -54,7 +55,7 @@ export const InputContainer = styled.div<{
 	${(props) =>
 		props.$variant === 'terminal' &&
 		css`
-			background: ${VGA_BLACK};
+			background: ${SYS.buttonText};
 			padding: 4px;
 			border: 4px solid #333;
 		`}

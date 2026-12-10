@@ -1,8 +1,8 @@
 import styled from '@emotion/styled';
 import { groove } from '../../constants/bevels';
-import { VGA_BLACK } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { disabledText } from '../../constants/states';
+import { SYS } from '../../constants/system';
 
 export const GroupBox = styled.fieldset`
 	${groove}
@@ -11,7 +11,7 @@ export const GroupBox = styled.fieldset`
 	min-width: 0;
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.SMALL};
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 
 	&:disabled > legend {
 		${disabledText}

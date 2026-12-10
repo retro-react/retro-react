@@ -1,5 +1,5 @@
 /** @jsxImportSource theme-ui */
-import React, { forwardRef, useCallback, useRef, useState } from 'react';
+import React, { forwardRef, useCallback, useId, useRef, useState } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
 import { classNames } from '../../utils/classNames';
@@ -65,28 +65,29 @@ export interface TreeProps extends React.HTMLAttributes<HTMLDivElement> {
 	 */
 	defaultCollapsed?: boolean;
 	/**
-	 * Label of the selected node. Selection is always controlled: update this
-	 * from `onNodeSelect`.
+	 * Label of the selected node, or its `id` when the node has one.
+	 * Selection is always controlled: update this from `onNodeSelect`.
 	 *
 	 * @default undefined
 	 */
 	selectedNode?: string;
 	/**
-	 * Fires with the node's label on click, Enter and Space.
+	 * Fires with the node's label, or its `id` when it has one, on click,
+	 * Enter and Space.
 	 *
 	 * @default undefined
 	 */
 	onNodeSelect?: (nodeLabel: string) => void;
 	/**
-	 * Set of expanded node labels (for controlled expand state).
-	 * When provided, the Tree's expand/collapse state is controlled.
+	 * Set of expanded node labels, or ids for nodes that have one (for
+	 * controlled expand state). When provided, the Tree's expand/collapse state is controlled.
 	 *
 	 * @default undefined
 	 */
 	expandedNodes?: string[];
 	/**
-	 * Fires with the node's label and its next expanded state when a node is
-	 * expanded or collapsed.
+	 * Fires with the node's label, or its `id` when it has one, and its next
+	 * expanded state when a node is expanded or collapsed.
 	 *
 	 * @default undefined
 	 */
@@ -102,9 +103,30 @@ export interface TreeProps extends React.HTMLAttributes<HTMLDivElement> {
 export type TreeNodeData = {
 	/**
 	 * Text of the node. Selection and controlled expansion identify a node by
-	 * this label, so labels should be unique within a tree.
+	 * this label unless it has an `id`, so labels of nodes without an id
+	 * should be unique within a tree.
 	 */
 	label: string;
+	/**
+	 * Identifies the node for selection, expansion and the callbacks in place
+	 * of its label. Give nodes an id when two of them can share a label.
+	 *
+	 * @default undefined
+	 */
+	id?: string;
+	/**
+	 * Icon shown before the label, 16 by 16 pixels. Replaces the folder or
+	 * document picture.
+	 *
+	 * @default undefined
+	 */
+	icon?: React.ReactNode;
+	/**
+	 * Icon shown while the node is expanded. Falls back to `icon`.
+	 *
+	 * @default undefined
+	 */
+	expandedIcon?: React.ReactNode;
 	/** Extra content rendered under the label. */
 	content?: React.ReactNode;
 	/** Child nodes. A node with children can be expanded and collapsed. */
@@ -123,6 +145,7 @@ interface TreeNodeProps {
 	node: TreeNodeData;
 	$variant: TreeVariant;
 	$path: string;
+	$idPrefix: string;
 	$selectedNode?: string;
 	$expanded: boolean;
 	$focusedPath: string | null;
@@ -163,10 +186,22 @@ const fileIcon = (
 	</svg>
 );
 
+/** What selection, expansion and the callbacks identify a node by. */
+const keyOf = (node: TreeNodeData) => node.id ?? node.label;
+
+/**
+ * What internal state and React keys identify a node by: its id when it has
+ * one, so that state follows a node that moves, else its position. The
+ * prefixes keep an id such as "root.1" apart from the path of another node.
+ */
+const stateKeyOf = (node: TreeNodeData | undefined, path: string) =>
+	node?.id !== undefined ? `id:${node.id}` : `path:${path}`;
+
 const TreeNode: React.FC<TreeNodeProps> = ({
 	node,
 	$variant,
 	$path,
+	$idPrefix,
 	$selectedNode,
 	$expanded,
 	$focusedPath,
@@ -178,18 +213,19 @@ const TreeNode: React.FC<TreeNodeProps> = ({
 }) => {
 	const hasChildren = !!node.children && node.children.length > 0;
 	const collapsed = hasChildren ? !$expanded : false;
-	const isSelected = $selectedNode === node.label;
+	const isSelected = $selectedNode === keyOf(node);
+	const labelId = `${$idPrefix}-${$path}`;
 
 	const handleToggle = (e: React.MouseEvent) => {
 		e.stopPropagation();
 		if (hasChildren) {
-			$onToggle($path, node.label);
+			$onToggle($path, keyOf(node));
 		}
 	};
 
 	const handleSelect = () => {
 		$onFocusNode($path);
-		$onNodeSelect?.(node.label);
+		$onNodeSelect?.(keyOf(node));
 	};
 
 	return (
@@ -198,8 +234,9 @@ const TreeNode: React.FC<TreeNodeProps> = ({
 			$variant={$variant}
 			className="tree-node"
 			role="treeitem"
-			// Without this the name would include the text of every descendant.
-			aria-label={node.label}
+			// Names the item by its own label. Without this the name could
+			// include the text of every descendant.
+			aria-labelledby={labelId}
 			aria-expanded={hasChildren ? !collapsed : undefined}
 			aria-selected={isSelected}
 			tabIndex={$focusedPath === $path ? 0 : -1}
@@ -226,9 +263,17 @@ const TreeNode: React.FC<TreeNodeProps> = ({
 					<ExpandSpacer aria-hidden="true" />
 				)}
 				<NodeIcon aria-hidden="true">
-					{hasChildren ? (collapsed ? folderIcon : openFolderIcon) : fileIcon}
+					{hasChildren
+						? collapsed
+							? (node.icon ?? folderIcon)
+							: (node.expandedIcon ?? node.icon ?? openFolderIcon)
+						: (node.icon ?? fileIcon)}
 				</NodeIcon>
-				<NodeText className="tree-node-text" $selected={isSelected}>
+				<NodeText
+					id={labelId}
+					className="tree-node-text"
+					$selected={isSelected}
+				>
 					{node.label}
 				</NodeText>
 			</NodeLabel>
@@ -251,9 +296,10 @@ const TreeNode: React.FC<TreeNodeProps> = ({
 								const childPath = `${$path}.${index}`;
 								return (
 									<TreeNode
-										key={childPath}
+										key={stateKeyOf(child, childPath)}
 										node={child}
 										$path={childPath}
+										$idPrefix={$idPrefix}
 										$variant={$variant}
 										$selectedNode={$selectedNode}
 										$expanded={$isExpanded(childPath)}
@@ -287,7 +333,7 @@ const collectExpandedPaths = (
 			const expanded =
 				node.collapsed !== undefined ? !node.collapsed : !defaultCollapsed;
 			if (expanded) {
-				acc.add(path);
+				acc.add(stateKeyOf(node, path));
 			}
 			collectExpandedPaths(node.children ?? [], defaultCollapsed, path, acc);
 		}
@@ -325,6 +371,26 @@ const getNodeByPath = (
 		current = node?.children;
 	}
 	return node;
+};
+
+/** The current path of the node a state key names, or null. */
+const findPathByKey = (
+	nodes: TreeNodeData[],
+	key: string,
+	prefix = 'root',
+): string | null => {
+	if (key.startsWith('path:')) {
+		const path = key.slice('path:'.length);
+		const node = getNodeByPath(nodes, path);
+		return node && node.id === undefined ? path : null;
+	}
+	for (let index = 0; index < nodes.length; index++) {
+		const path = `${prefix}.${index}`;
+		if (stateKeyOf(nodes[index], path) === key) return path;
+		const found = findPathByKey(nodes[index].children ?? [], key, path);
+		if (found) return found;
+	}
+	return null;
 };
 
 /**
@@ -370,16 +436,27 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(
 		const [internalExpanded, setInternalExpanded] = useState<Set<string>>(() =>
 			collectExpandedPaths(data, defaultCollapsed, 'root', new Set()),
 		);
-		const [focusedPath, setFocusedPath] = useState<string | null>(null);
+		// The focused node by its state key, so that focus follows a node with
+		// an id when the data is reordered, as React keeps its element.
+		const [focusedKey, setFocusedKey] = useState<string | null>(null);
+		const focusedPath = focusedKey ? findPathByKey(data, focusedKey) : null;
+		const setFocusedPath = useCallback(
+			(path: string) =>
+				setFocusedKey(stateKeyOf(getNodeByPath(data, path), path)),
+			[data],
+		);
 		const nodeRefs = useRef<Map<string, HTMLElement>>(new Map());
+		const idPrefix = useId();
 
 		const isExpanded = useCallback(
 			(path: string) => {
 				if (isExpandControlled) {
 					const node = getNodeByPath(data, path);
-					return node ? !!expandedNodes?.includes(node.label) : false;
+					return node ? !!expandedNodes?.includes(keyOf(node)) : false;
 				}
-				return internalExpanded.has(path);
+				return internalExpanded.has(
+					stateKeyOf(getNodeByPath(data, path), path),
+				);
 			},
 			[isExpandControlled, expandedNodes, internalExpanded, data],
 		);
@@ -388,12 +465,13 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(
 			(path: string, label: string) => {
 				const currentlyExpanded = isExpanded(path);
 				if (!isExpandControlled) {
+					const stateKey = stateKeyOf(getNodeByPath(data, path), path);
 					setInternalExpanded((prev) => {
 						const next = new Set(prev);
 						if (currentlyExpanded) {
-							next.delete(path);
+							next.delete(stateKey);
 						} else {
-							next.add(path);
+							next.add(stateKey);
 						}
 						return next;
 					});
@@ -405,7 +483,14 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(
 					nodeRefs.current.get(path)?.focus();
 				}
 			},
-			[isExpanded, isExpandControlled, onNodeToggle, focusedPath],
+			[
+				isExpanded,
+				isExpandControlled,
+				onNodeToggle,
+				focusedPath,
+				setFocusedPath,
+				data,
+			],
 		);
 
 		const registerNode = useCallback((path: string, el: HTMLElement | null) => {
@@ -416,10 +501,13 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(
 			}
 		}, []);
 
-		const focusNode = useCallback((path: string) => {
-			setFocusedPath(path);
-			nodeRefs.current.get(path)?.focus();
-		}, []);
+		const focusNode = useCallback(
+			(path: string) => {
+				setFocusedPath(path);
+				nodeRefs.current.get(path)?.focus();
+			},
+			[setFocusedPath],
+		);
 
 		const visible = collectVisiblePaths(data, 'root', isExpanded, [], null);
 
@@ -464,7 +552,7 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(
 				const current = visible[currentIndex];
 				if (current.hasChildren && !isExpanded(current.path)) {
 					const node = getNodeByPath(data, current.path);
-					if (node) handleToggle(current.path, node.label);
+					if (node) handleToggle(current.path, keyOf(node));
 				} else if (currentIndex < visible.length - 1) {
 					focusNode(visible[currentIndex + 1].path);
 				}
@@ -474,7 +562,7 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(
 				const current = visible[currentIndex];
 				if (current.hasChildren && isExpanded(current.path)) {
 					const node = getNodeByPath(data, current.path);
-					if (node) handleToggle(current.path, node.label);
+					if (node) handleToggle(current.path, keyOf(node));
 				} else if (current.parentPath) {
 					focusNode(current.parentPath);
 				}
@@ -488,7 +576,7 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(
 				e.preventDefault();
 				if (currentIndex < 0) return;
 				const node = getNodeByPath(data, visible[currentIndex].path);
-				if (node) onNodeSelect?.(node.label);
+				if (node) onNodeSelect?.(keyOf(node));
 			}
 		};
 
@@ -508,9 +596,10 @@ export const Tree = forwardRef<HTMLDivElement, TreeProps>(
 					const path = `root.${index}`;
 					return (
 						<TreeNode
-							key={path}
+							key={stateKeyOf(node, path)}
 							node={node}
 							$path={path}
+							$idPrefix={idPrefix}
 							$variant={variant}
 							$selectedNode={selectedNode}
 							$expanded={isExpanded(path)}

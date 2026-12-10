@@ -5,7 +5,8 @@ import { Text } from '../../text';
 import { Slider } from '../index';
 
 export default {
-	title: 'Forms/Slider',
+	title: 'Form controls/Slider',
+	id: 'forms-slider',
 	component: Slider,
 	decorators: [
 		(Story) => (
@@ -42,7 +43,11 @@ const Template: StoryFn<typeof Slider> = (args) => {
 			<Text variant="paragraph" style={{ marginBottom: 10 }}>
 				Volume: {args.value}%
 			</Text>
-			<Slider {...args} onChange={(value) => updateArgs({ value })} />
+			<Slider
+				aria-label="Volume"
+				{...args}
+				onChange={(value) => updateArgs({ value })}
+			/>
 		</div>
 	);
 };
@@ -77,6 +82,7 @@ export const WithMarks: StoryFn<typeof Slider> = () => {
 				Graphics quality: {labels[value]}
 			</Text>
 			<Slider
+				aria-label="Graphics quality"
 				value={value}
 				min={0}
 				max={3}
@@ -98,3 +104,12 @@ Disabled.args = {
 	disabled: true,
 	showTooltip: false,
 };
+
+/**
+ * `label` renders a `label` element above the track that names the input.
+ */
+export const WithLabel: StoryFn<typeof Slider> = () => (
+	<div style={{ width: 300 }}>
+		<Slider label="Speaker volume:" defaultValue={60} showTicks step={10} />
+	</div>
+);

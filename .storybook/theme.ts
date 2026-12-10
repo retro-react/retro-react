@@ -13,19 +13,18 @@ export default create({
 	colorPrimary: PRIMARY,
 	colorSecondary: PRIMARY,
 
-	// Light chrome, navy accents
+	// Light chrome with navy accents
 	appBg: VGA_WHITE,
 	appContentBg: VGA_WHITE,
 	appBorderColor: WIN31_BUTTON_SHADOW,
 	appBorderRadius: 0,
 
-	// Title bar — classic Win95 navy
+	// Toolbar in title bar navy
 	barBg: PRIMARY,
 	barTextColor: VGA_WHITE,
 	barSelectedColor: VGA_WHITE,
 	barHoverColor: '#3030c0',
 
-	// Typography
 	fontBase: '"MS Sans Serif", "Tahoma", "Geneva", "Verdana", sans-serif',
 	fontCode: '"Courier New", "Consolas", "Monaco", monospace',
 
@@ -33,19 +32,22 @@ export default create({
 	textInverseColor: VGA_WHITE,
 	textMutedColor: WIN31_BUTTON_SHADOW,
 
-	// Form fields — sunken Win95 style
 	inputBg: VGA_WHITE,
 	inputBorder: WIN31_BUTTON_SHADOW,
 	inputTextColor: VGA_BLACK,
 	inputBorderRadius: 0,
 
-	// Buttons in toolbar
 	buttonBg: WIN31_BUTTON_FACE,
 	buttonBorder: WIN31_BUTTON_SHADOW,
 	booleanBg: WIN31_BUTTON_FACE,
 	booleanSelectedBg: PRIMARY,
 
-	brandTitle: 'Retro React',
+	// The brand renders as HTML: the pixel computer from retro-react/icons
+	// (the same drawing as the favicon) and the package name.
+	brandTitle:
+		'<span style="display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px">' +
+		'<img src="./favicon.svg" width="32" height="32" alt="" style="image-rendering:pixelated" />' +
+		'retro-react</span>',
 	brandUrl: 'https://github.com/retro-react/retro-react',
-	brandTarget: '_self',
+	brandTarget: '_blank',
 });

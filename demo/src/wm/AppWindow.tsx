@@ -1,14 +1,13 @@
-import { type KeyboardEvent, type ReactNode, useEffect, useRef } from 'react';
-import { Window } from 'retro-react';
+import type { KeyboardEvent, ReactNode } from 'react';
+import { ManagedWindow } from 'retro-react';
 import { manifest } from '../apps/manifest';
+import type { DesktopWindow } from './openApp';
 import { useViewport } from './useViewport';
 import { useWindowTitle } from './useWindowTitle';
-import { type WindowState, zIndexOf } from './windowManager';
-import { useWindowManager } from './WindowManagerContext';
 
 /** Every app component gets the window it runs in. */
 export interface AppProps {
-	win: WindowState;
+	win: DesktopWindow;
 }
 
 export const TASKBAR_HEIGHT = 28;
@@ -38,9 +37,9 @@ interface AppWindowProps extends AppProps {
 }
 
 /**
- * The library's `Window` wired to the window manager: stacking, the active
- * title bar, dragging, resizing and keyboard focus. Put `data-autofocus` on
- * the element that should take focus when the window comes to the front.
+ * The library's `ManagedWindow` with the app's icon, title and chrome. Put
+ * `data-autofocus` on the element that should take focus when the window
+ * first comes to the front.
  */
 export const AppWindow = ({
 	win,
@@ -48,22 +47,16 @@ export const AppWindow = ({
 	onClose,
 	onKeyDown,
 }: AppWindowProps) => {
-	const { state, activeId, dispatch } = useWindowManager();
 	const title = useWindowTitle(win);
 	const viewport = useViewport();
-	const ref = useRef<HTMLDivElement>(null);
 
-	const { icon: Icon, chrome, width: defaultWidth } = manifest[win.app];
+	const {
+		icon: Icon,
+		chrome,
+		width: defaultWidth,
+		minimizable,
+	} = manifest[win.data.app];
 	const isApp = chrome === 'app';
-	const active = activeId === win.id;
-
-	useEffect(() => {
-		const element = ref.current;
-		if (!active || !element || element.contains(document.activeElement)) {
-			return;
-		}
-		(element.querySelector<HTMLElement>('[data-autofocus]') ?? element).focus();
-	}, [active]);
 
 	// Stored geometry is kept as the user left it and fitted to the viewport
 	// here, so a window saved on a wide screen is still reachable on a phone.
@@ -76,36 +69,25 @@ export const AppWindow = ({
 	};
 
 	return (
-		<Window
-			ref={ref}
+		<ManagedWindow
+			windowId={win.id}
 			title={title}
 			icon={<Icon size={16} />}
-			active={active}
-			onActivate={() => dispatch({ type: 'focus', id: win.id })}
 			bounds="parent"
 			position={position}
-			onPositionChange={(next) =>
-				dispatch({ type: 'move', id: win.id, position: next })
-			}
 			resizable={isApp}
+			minimizable={minimizable}
 			minSize={MIN_SIZE}
 			size={height === undefined ? undefined : { width, height }}
-			onSizeChange={(size) => dispatch({ type: 'resize', id: win.id, size })}
-			onClose={onClose ?? (() => dispatch({ type: 'close', id: win.id }))}
-			onKeyDown={(event) => {
-				onKeyDown?.(event);
-				// Window closes on Escape unless the event was handled. Only
-				// dialogs should close that way.
-				if (isApp && event.key === 'Escape') event.preventDefault();
-			}}
+			onClose={onClose}
+			// Only dialogs close on Escape. Apps use it themselves.
+			closeOnEscape={!isApp}
+			onKeyDown={onKeyDown}
 			sx={isApp ? flushContent : undefined}
-			style={{
-				width,
-				zIndex: zIndexOf(state, win.id),
-				display: win.minimized ? 'none' : undefined,
-			}}
+			// A dialog sets only its width; its height follows the content.
+			style={win.maximized ? undefined : { width }}
 		>
 			{children}
-		</Window>
+		</ManagedWindow>
 	);
 };

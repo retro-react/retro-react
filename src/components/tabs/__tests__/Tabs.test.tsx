@@ -193,3 +193,45 @@ describe('Tab ref', () => {
 		expect(second).toHaveFocus();
 	});
 });
+
+describe('Tabs children', () => {
+	const pages = [
+		{ label: 'General', body: 'General page' },
+		{ label: 'Advanced', body: 'Advanced page' },
+	];
+
+	it('accepts arrays from map and fragments', async () => {
+		const showExtra = false;
+		render(
+			<Tabs>
+				{pages.map((page) => (
+					<Tab key={page.label} label={page.label}>
+						{page.label}
+					</Tab>
+				))}
+				<>
+					<Tab label="About">About</Tab>
+					{showExtra && <Tab label="Extra">Extra</Tab>}
+				</>
+				{pages.map((page) => (
+					<TabContent key={page.label} label={page.label}>
+						{page.body}
+					</TabContent>
+				))}
+				<>
+					<TabContent label="About">About page</TabContent>
+				</>
+			</Tabs>,
+		);
+		expect(screen.getAllByRole('tab').map((tab) => tab.textContent)).toEqual([
+			'General',
+			'Advanced',
+			'About',
+		]);
+		expect(screen.getByRole('tabpanel')).toHaveTextContent('General page');
+		await userEvent.click(screen.getByRole('tab', { name: 'About' }));
+		expect(screen.getByRole('tabpanel')).toHaveTextContent('About page');
+		await userEvent.keyboard('{ArrowLeft}');
+		expect(screen.getByRole('tabpanel')).toHaveTextContent('Advanced page');
+	});
+});

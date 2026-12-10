@@ -1,15 +1,10 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { sunken } from '../../constants/bevels';
-import {
-	VGA_BLACK,
-	VGA_WHITE,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { classicScrollbars } from '../../constants/scrollbars';
 import { selectedHighlight } from '../../constants/states';
+import { SYS } from '../../constants/system';
 
 export type TreeVariant = 'default' | 'file-manager' | 'explorer';
 
@@ -22,7 +17,7 @@ const LINE_X = 9;
 const LINE_Y = 8;
 
 const dots = (direction: 'bottom' | 'right') =>
-	`repeating-linear-gradient(to ${direction}, ${WIN31_BUTTON_SHADOW} 0 1px, transparent 1px 2px)`;
+	`repeating-linear-gradient(to ${direction}, ${SYS.buttonShadow} 0 1px, transparent 1px 2px)`;
 
 // Dotted connector lines: a vertical one down the column of each node and a
 // horizontal one from it to the node's icon.
@@ -73,14 +68,14 @@ export const NodeIcon = styled.span`
 	margin-right: 2px;
 `;
 
-export const TreeContainer = styled.section<{
+export const TreeContainer = styled.div<{
 	$variant: TreeVariant;
 }>`
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
 	background: ${({ $variant }) =>
-		$variant === 'explorer' ? WIN31_BUTTON_FACE : VGA_WHITE};
-	color: ${VGA_BLACK};
+		$variant === 'explorer' ? SYS.buttonFace : SYS.window};
+	color: ${({ $variant }) => ($variant === 'explorer' ? SYS.buttonText : SYS.windowText)};
 
 	${sunken}
 
@@ -95,7 +90,7 @@ export const TreeContainer = styled.section<{
 	${({ $variant }) => $variant !== 'file-manager' && connectors}
 `;
 
-export const TreeNodeContainer = styled.section<{
+export const TreeNodeContainer = styled.div<{
 	$collapsed: boolean;
 	$variant: TreeVariant;
 }>`
@@ -103,7 +98,7 @@ export const TreeNodeContainer = styled.section<{
 	font-size: ${FONT_SIZES.NORMAL};
 	box-sizing: border-box;
 	background: transparent;
-	color: ${VGA_BLACK};
+	color: inherit;
 	border: none;
 	padding: 0;
 	margin: 0;
@@ -183,11 +178,11 @@ export const ExpandIcon = styled.span<{
 	width: 9px;
 	height: 9px;
 	margin: 0 ${INDENT - LINE_X - 5}px 0 ${LINE_X - 4}px;
-	border: 1px solid ${WIN31_BUTTON_SHADOW};
-	background-color: ${VGA_WHITE};
-	background-image: linear-gradient(${VGA_BLACK}, ${VGA_BLACK})
+	border: 1px solid ${SYS.buttonShadow};
+	background-color: ${SYS.window};
+	background-image: linear-gradient(${SYS.windowText}, ${SYS.windowText})
 		${({ $collapsed }) =>
-			$collapsed && `, linear-gradient(${VGA_BLACK}, ${VGA_BLACK})`};
+			$collapsed && `, linear-gradient(${SYS.windowText}, ${SYS.windowText})`};
 	background-size: 5px 1px ${({ $collapsed }) => $collapsed && ', 1px 5px'};
 	background-position: center;
 	background-repeat: no-repeat;

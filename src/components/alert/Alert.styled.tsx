@@ -1,10 +1,11 @@
 import { css, keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import { pressed, raised, raisedButton } from '../../constants/bevels';
-import { VGA_BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { focusVisible, reducedMotion } from '../../constants/states';
+import { SYS } from '../../constants/system';
 import { systemColor } from '../../constants/systemColors';
+import { glyph } from '../../themes/glyphs';
 import type { AlertColor, AlertPosition } from './Alert';
 
 const slideInLeft = keyframes`
@@ -46,8 +47,8 @@ export const Alert = styled.div<{
 	font-family: ${SYSTEM_FONT};
 	font-weight: normal;
 	${raised};
-	background: ${WIN31_BUTTON_FACE};
-	color: ${VGA_BLACK};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 	width: 100%;
 	min-height: 32px;
 
@@ -79,14 +80,17 @@ export const Alert = styled.div<{
 export const Title = styled.div`
 	font-weight: bold;
 	margin-bottom: 4px;
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 	font-family: ${SYSTEM_FONT};
 `;
 
 // The 8x7 X of a caption button.
-const CLOSE_GLYPH = `url("data:image/svg+xml,${encodeURIComponent(
-	"<svg xmlns='http://www.w3.org/2000/svg' width='8' height='7' shape-rendering='crispEdges'><path d='M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z'/></svg>",
-)}")`;
+const CLOSE_GLYPH = glyph(
+	'close',
+	`url("data:image/svg+xml,${encodeURIComponent(
+		"<svg xmlns='http://www.w3.org/2000/svg' width='8' height='7' shape-rendering='crispEdges'><path d='M0 0h2v1h1v1h2V1h1V0h2v1H7v1H6v1H5v1h1v1h1v1h1v1H6V6H5V5H3v1H2v1H0V6h1V5h1V4h1V3H2V2H1V1H0z'/></svg>",
+	)}")`,
+);
 
 // Drawn like the close button of a window caption.
 export const CloseButton = styled.button<{ $color: AlertColor }>`
@@ -99,8 +103,8 @@ export const CloseButton = styled.button<{ $color: AlertColor }>`
 	margin: 0;
 	padding: 0;
 	${raisedButton};
-	background: ${WIN31_BUTTON_FACE} ${CLOSE_GLYPH} no-repeat 3px 2px;
-	color: ${VGA_BLACK};
+	background: ${SYS.buttonFace} ${CLOSE_GLYPH} no-repeat 3px 2px;
+	color: ${SYS.buttonText};
 
 	&:active {
 		${pressed};

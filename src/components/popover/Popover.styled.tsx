@@ -1,8 +1,8 @@
 import styled from '@emotion/styled';
 import { windowFrame } from '../../constants/bevels';
-import { VGA_BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { SPACING } from '../../constants/spacing';
+import { SYS } from '../../constants/system';
 
 const POPOVER_WIDTH = '200px';
 // Above modals (1001) so a popover opened inside a dialog stays visible.
@@ -17,12 +17,12 @@ export const PopoverContent = styled.div<{
 	z-index: ${POPOVER_Z_INDEX};
 	width: ${POPOVER_WIDTH};
 
-	background: ${WIN31_BUTTON_FACE};
+	background: ${SYS.buttonFace};
 	${windowFrame}
 
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 
 	transform: translate(-50%, 10px);
 

@@ -47,11 +47,13 @@ import { TypewriterText } from '../components/typewritertext';
 import { WordArt } from '../components/wordart';
 
 const meta: Meta = {
-	title: 'Overview/Retro Components',
+	title: 'Overview/Components at a glance',
+	id: 'overview-retro-components',
+	tags: ['!autodocs'],
 	parameters: {
 		docs: {
 			description: {
-				component: 'Every component in the library, on one page.',
+				component: 'Most of the components in the library, on one page.',
 			},
 		},
 		layout: 'fullscreen',
@@ -245,6 +247,7 @@ export const ComponentsOverview: StoryFn = () => {
 				<ComponentSection title="Autocomplete">
 					<div style={{ width: '300px' }}>
 						<Autocomplete
+							aria-label="Search"
 							suggestions={[
 								'Vinyl records',
 								'Cassette tapes',
@@ -301,6 +304,7 @@ export const ComponentsOverview: StoryFn = () => {
 					<div style={{ width: '300px' }}>
 						<Label>Value: {sliderValue}</Label>
 						<Slider
+							aria-label="Value"
 							value={sliderValue}
 							min={0}
 							max={100}
@@ -449,7 +453,11 @@ export const ComponentsOverview: StoryFn = () => {
 					<FlexContainer gap={20}>
 						<div>
 							<Label>Progress Bar:</Label>
-							<ProgressBar value={65} style={{ width: '200px' }} />
+							<ProgressBar
+								value={65}
+								aria-label="Progress"
+								style={{ width: '200px' }}
+							/>
 						</div>
 						<div>
 							<Label>Loading Spinners:</Label>
@@ -546,7 +554,7 @@ export const ComponentsOverview: StoryFn = () => {
 				<ComponentSection title="Navbar">
 					<Navbar variant="default">
 						<NavLogo>
-							<Text variant="body2" color="#ffffff" sx={{ fontWeight: 'bold' }}>
+							<Text variant="body2" sx={{ fontWeight: 'bold' }}>
 								RetroApp
 							</Text>
 						</NavLogo>
@@ -684,7 +692,7 @@ export const ComponentsOverview: StoryFn = () => {
 						typingSpeed={80}
 						repeat
 						showCursor
-						color="#008000"
+						color="#004000"
 					/>
 				</ComponentSection>
 

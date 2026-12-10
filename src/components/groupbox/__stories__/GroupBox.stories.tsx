@@ -4,7 +4,8 @@ import { Input } from '../../input';
 import { GroupBox } from '../index';
 
 const meta: Meta<typeof GroupBox> = {
-	title: 'Components/GroupBox',
+	title: 'Form controls/GroupBox',
+	id: 'components-groupbox',
 	component: GroupBox,
 	decorators: [
 		(Story) => (

@@ -5,6 +5,7 @@ import {
 	type SerializedStyles,
 } from '@emotion/react';
 import { CRT_GREEN, CRT_SCAN_LINE, VGA_BLACK } from '../constants/colors';
+import { SYS } from '../constants/system';
 
 // CRT Scanline effect
 export const scanlines: Keyframes = keyframes`
@@ -109,25 +110,28 @@ export const terminalGlow: SerializedStyles = css`
 export const retroBorder = {
 	raised: css`
 		border: 2px solid;
-		border-color: #ffffff #808080 #808080 #ffffff;
-		background: #c0c0c0;
+		border-color: ${SYS.buttonHighlight} ${SYS.buttonShadow} ${SYS.buttonShadow}
+			${SYS.buttonHighlight};
+		background: ${SYS.buttonFace};
 	`,
 
 	sunken: css`
 		border: 2px solid;
-		border-color: #808080 #ffffff #ffffff #808080;
-		background: #c0c0c0;
+		border-color: ${SYS.buttonShadow} ${SYS.buttonHighlight}
+			${SYS.buttonHighlight} ${SYS.buttonShadow};
+		background: ${SYS.buttonFace};
 	`,
 
 	flat: css`
-		border: 1px solid #808080;
-		background: #c0c0c0;
+		border: 1px solid ${SYS.buttonShadow};
+		background: ${SYS.buttonFace};
 	`,
 
 	thick: css`
 		border: 3px solid;
-		border-color: #ffffff #000000 #000000 #ffffff;
-		background: #c0c0c0;
+		border-color: ${SYS.buttonHighlight} ${SYS.buttonDkShadow}
+			${SYS.buttonDkShadow} ${SYS.buttonHighlight};
+		background: ${SYS.buttonFace};
 	`,
 };
 
@@ -181,7 +185,8 @@ export const vgaColorLimit: SerializedStyles = css`
 // Authentic retro button press effect
 export const retroButtonPress: SerializedStyles = css`
 	&:active {
-		border-color: #808080 #ffffff #ffffff #808080;
+		border-color: ${SYS.buttonShadow} ${SYS.buttonHighlight}
+			${SYS.buttonHighlight} ${SYS.buttonShadow};
 		transform: translate(1px, 1px);
 		box-shadow: none;
 	}

@@ -4,7 +4,8 @@ import { action } from 'storybook/actions';
 import { Select } from '../index';
 
 export default {
-	title: 'Forms/Select',
+	title: 'Form controls/Select',
+	id: 'forms-select',
 	component: Select,
 	decorators: [
 		(Story) => (
@@ -86,9 +87,12 @@ export const Variants: StoryFn<typeof Select> = () => (
 		<Select variant="outlined" label="Outlined">
 			{countries}
 		</Select>
-		<Select variant="terminal" label="Terminal">
-			{countries}
-		</Select>
+		{/* The terminal look is drawn for a dark screen, label included. */}
+		<div style={{ background: '#000000', padding: 8 }}>
+			<Select variant="terminal" label="Terminal">
+				{countries}
+			</Select>
+		</div>
 	</div>
 );
 

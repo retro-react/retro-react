@@ -3,7 +3,8 @@ import { action } from 'storybook/actions';
 import { Button } from '../index';
 
 export default {
-	title: 'Components/Button',
+	title: 'Form controls/Button',
+	id: 'components-button',
 	component: Button,
 	decorators: [
 		(Story) => (

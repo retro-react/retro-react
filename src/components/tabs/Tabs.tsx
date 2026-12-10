@@ -3,6 +3,8 @@ import {
 	Children,
 	cloneElement,
 	forwardRef,
+	Fragment,
+	isValidElement,
 	useId,
 	useRef,
 	useState,
@@ -22,6 +24,27 @@ const getElementRef = (element: React.ReactElement<any>) =>
 
 export type TabsChildren =
 	React.ReactElement<TabProps> | React.ReactElement<TabContentProps>;
+
+/**
+ * What `Tabs` accepts as children: `Tab` and `TabContent` elements, also
+ * inside fragments and arrays such as the result of `.map()`. `null`,
+ * `undefined` and `false` are skipped, so conditional tabs work.
+ */
+export type TabsChildrenNode =
+	TabsChildren | null | undefined | false | Iterable<TabsChildrenNode>;
+
+// Children.toArray flattens arrays but keeps fragments as one child.
+const flattenChildren = (
+	children: React.ReactNode,
+): React.ReactElement<any>[] =>
+	Children.toArray(children).flatMap((child) =>
+		isValidElement<{ children?: React.ReactNode }>(child) &&
+		child.type === Fragment
+			? flattenChildren(child.props.children)
+			: isValidElement(child)
+				? [child]
+				: [],
+	);
 
 export interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
@@ -43,9 +66,10 @@ export interface TabsProps extends React.HTMLAttributes<HTMLDivElement> {
 	 */
 	onTabChange?: (label: string) => void;
 	/**
-	 * The content of the tabs (only Tab and TabContent components).
+	 * The content of the tabs: `Tab` and `TabContent` elements, directly or
+	 * inside fragments and arrays.
 	 */
-	children: TabsChildren | TabsChildren[];
+	children: TabsChildren | TabsChildren[] | TabsChildrenNode;
 	/**
 	 * Theme-ui styling properties
 	 *
@@ -93,7 +117,7 @@ export const Tabs = forwardRef<HTMLDivElement, TabsProps>(
 		},
 		ref,
 	) => {
-		const childArray = Children.toArray(children) as React.ReactElement<any>[];
+		const childArray = flattenChildren(children as React.ReactNode);
 
 		const tabs = childArray.filter(
 			(child) => child && child.type === Tab,

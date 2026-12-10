@@ -1,0 +1,146 @@
+import { Canvas, Markdown, Meta, Source } from '@storybook/addon-docs/blocks';
+import * as ColorSchemeStories from './ColorSchemeProvider.stories';
+
+<Meta title="Overview/Colour schemes" />
+
+# Colour schemes
+
+Windows 95 and 98 shipped a list of colour schemes in Display Properties, on the Appearance tab. The library has the same list in `colorSchemes`, and every component draws with the colours of the scheme that applies to it.
+
+With no scheme applied the components use Windows Standard: grey `#c0c0c0` faces and navy `#000080` title bars and selection. You do not need a provider for that.
+
+The same windows in all 21 schemes. The [Appearance picker](?path=/story/components-colorschemeprovider--appearance-picker) story lets you switch between them.
+
+<Canvas of={ColorSchemeStories.AllSchemes} />
+
+## Apply a scheme to part of the page
+
+Wrap the part in a `ColorSchemeProvider`. It renders a `div` with `display: contents`, so it does not affect layout. Dialogs, menus and tooltips opened from inside it use the same scheme, although they are rendered into `document.body`.
+
+<Source
+	dark
+	language="tsx"
+	code={`
+import { ColorSchemeProvider, colorSchemes, Window } from 'retro-react';
+
+<ColorSchemeProvider scheme={colorSchemes.brick}>
+  <Window title="Brick">A window in the Brick scheme.</Window>
+</ColorSchemeProvider>
+`}
+/>
+
+Providers can be nested and can sit side by side, so two windows on one page can have different schemes. A nested provider may pass only the entries it wants to change. The rest come from the provider around it.
+
+<Source
+	dark
+	language="tsx"
+	code={`
+<ColorSchemeProvider scheme={colorSchemes.marine}>
+  <Window title="Marine" />
+  <ColorSchemeProvider scheme={{ activeTitle: '#800000' }}>
+    <Window title="Marine with a maroon title bar" />
+  </ColorSchemeProvider>
+</ColorSchemeProvider>
+`}
+/>
+
+## Apply a scheme to the whole page
+
+Put one provider around the app. If you would rather not add an element, `getColorSchemeVariables` returns the scheme as CSS custom properties and you can set them on `:root` yourself.
+
+<Source
+	dark
+	language="tsx"
+	code={`
+import { colorSchemes, getColorSchemeVariables } from 'retro-react';
+
+const variables = getColorSchemeVariables(colorSchemes.rainyDay);
+for (const [name, value] of Object.entries(variables)) {
+document.documentElement.style.setProperty(name, value);
+}
+`}
+/>
+
+On the server, pass the same object as the `style` of the root element. The result is plain strings, so it renders without a browser.
+
+<Source
+	dark
+	language="tsx"
+	code={`
+// app/layout.tsx in Next.js
+<html style={getColorSchemeVariables(colorSchemes.rainyDay) as React.CSSProperties}>
+`}
+/>
+
+## Write your own scheme
+
+A scheme is an object with one colour for each Windows system colour the components use. Start from a shipped scheme and change what you need. Any CSS colour works as a value.
+
+<Source
+	dark
+	language="tsx"
+	code={`
+import { type ColorScheme, colorSchemes } from 'retro-react';
+
+const windows2000: ColorScheme = {
+...colorSchemes.windowsStandard,
+buttonFace: '#d4d0c8',
+buttonLight: '#d4d0c8',
+buttonDkShadow: '#404040',
+menu: '#d4d0c8',
+activeTitle: '#0a246a',
+highlight: '#0a246a',
+desktop: '#3a6ea5',
+};
+`}
+/>
+
+## The entries of a scheme
+
+<Markdown>
+	{`
+| Entry | CSS custom property | Used for |
+| --- | --- | --- |
+| \`buttonFace\` | \`--retro-button-face\` | Face of buttons, windows, dialogs and bars |
+| \`buttonText\` | \`--retro-button-text\` | Text on a face, and arrows and close crosses |
+| \`buttonHighlight\` | \`--retro-button-highlight\` | Lightest line of a 3D edge |
+| \`buttonLight\` | \`--retro-button-light\` | Second light line of a 3D edge |
+| \`buttonShadow\` | \`--retro-button-shadow\` | Dark line of a 3D edge |
+| \`buttonDkShadow\` | \`--retro-button-dk-shadow\` | Darkest line of a 3D edge |
+| \`grayText\` | \`--retro-gray-text\` | Disabled text |
+| \`window\` | \`--retro-window\` | Background of fields, lists and trees |
+| \`windowText\` | \`--retro-window-text\` | Text in fields and lists, ticks and radio dots |
+| \`windowFrame\` | \`--retro-window-frame\` | One pixel frames, such as a tooltip border |
+| \`activeTitle\` | \`--retro-active-title\` | Title bar of the active window |
+| \`activeTitleText\` | \`--retro-active-title-text\` | Text on the active title bar |
+| \`inactiveTitle\` | \`--retro-inactive-title\` | Title bar of an inactive window |
+| \`inactiveTitleText\` | \`--retro-inactive-title-text\` | Text on an inactive title bar |
+| \`highlight\` | \`--retro-highlight\` | Selected items, progress blocks, primary buttons |
+| \`highlightText\` | \`--retro-highlight-text\` | Text on a selected item |
+| \`menu\` | \`--retro-menu\` | Background of menus |
+| \`menuText\` | \`--retro-menu-text\` | Text in menus |
+| \`infoBk\` | \`--retro-info-bk\` | Background of tooltips |
+| \`infoText\` | \`--retro-info-text\` | Text in tooltips |
+| \`desktop\` | \`--retro-desktop\` | The desktop. No component paints it; use it for your own background |
+| \`appWorkspace\` | \`--retro-app-workspace\` | Background behind documents. For your own use |
+| \`scrollbar\` | \`--retro-scrollbar\` | Scrollbar track |
+`}
+</Markdown>
+
+You can use the custom properties in your own styles, for example `background: var(--retro-desktop, #008080)` for a desktop that follows the scheme.
+
+`getColorSchemeVariables` also returns a few properties that it works out from the colours: `--retro-gray-text-shadow` (the offset copy that embosses disabled text), `--retro-desktop-text` (black or white, for icon labels on the desktop) and a `--retro-glyph-*` image for each arrow, tick and close cross. The glyphs are small images, and an image cannot read a colour property, so the function redraws them in the colours of the scheme. Set a scheme through the provider or this function instead of writing the colour properties by hand, or the glyphs keep their Windows Standard colours.
+
+## Schemes and the theme
+
+`ThemeProvider` and `defaultTheme` work as before. The semantic colours `secondary`, `success`, `error` and `warn` do not belong to a scheme and stay the same in all of them.
+
+`primary` is the selection colour. By default it follows the scheme: a title bar uses `activeTitle`, and selection, progress bars and primary buttons use `highlight`. If your theme sets `colors.primary` to a colour of its own, the components that take a `color` prop use that colour in every scheme.
+
+## High contrast
+
+The four high contrast schemes of Windows are included. Title, selection, disabled, menu and tooltip text all come from scheme entries, so they stay readable on a black or white face. Icons, such as the folder in a tree or the sign in a message box, keep their own colours in every scheme.
+
+## Where the values come from
+
+The values are the ones Windows shipped. They were copied from the ReactOS registry defaults (`boot/bootdata/hivedef.inf`), which reproduce the Windows scheme list. The source file `src/themes/colorSchemes.ts` has the details.

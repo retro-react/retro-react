@@ -1,5 +1,12 @@
 /** @jsxImportSource theme-ui */
-import { forwardRef, useCallback, useEffect, useMemo, useState } from 'react';
+import {
+	forwardRef,
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
 import { arrowIcon } from '../../assets/svg';
 import commonClassNames from '../../constants/commonClassNames';
@@ -115,6 +122,10 @@ export interface TableProps extends React.HTMLAttributes<HTMLTableElement> {
 	/**
 	 * The maximum height of the table. If the table exceeds this height, it will become scrollable. This is useful if you want to render a table with a
 	 * large number of rows. This is not virtualized.
+	 *
+	 * While the rows overflow, the scrolling wrapper is a tab stop. When the
+	 * table has an `aria-label` or `aria-labelledby`, the wrapper is also a
+	 * region with the same name.
 	 *
 	 * @default undefined
 	 */
@@ -251,6 +262,32 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(
 				: sortedData;
 		}, [pagination, pageSize, page, sortedData]);
 
+		// A wrapper that scrolls gets a tab stop, so keyboard users can scroll it.
+		const wrapperRef = useRef<HTMLDivElement>(null);
+		const [overflows, setOverflows] = useState(false);
+		useEffect(() => {
+			const wrapper = wrapperRef.current;
+			if (!maxHeight || !wrapper) {
+				setOverflows(false);
+				return;
+			}
+			const measure = () =>
+				setOverflows(
+					wrapper.scrollHeight > wrapper.clientHeight ||
+						wrapper.scrollWidth > wrapper.clientWidth,
+				);
+			measure();
+			if (typeof ResizeObserver === 'undefined') return;
+			const observer = new ResizeObserver(measure);
+			observer.observe(wrapper);
+			if (wrapper.firstElementChild)
+				observer.observe(wrapper.firstElementChild);
+			return () => observer.disconnect();
+		}, [maxHeight]);
+		const tableLabel = rest['aria-label'];
+		const tableLabelledBy = rest['aria-labelledby'];
+		const named = !!(tableLabel || tableLabelledBy);
+
 		const handleRowKeyDown = (
 			event: React.KeyboardEvent<HTMLTableRowElement>,
 			row: TableCellValue[],
@@ -265,7 +302,16 @@ export const Table = forwardRef<HTMLTableElement, TableProps>(
 
 		return (
 			<>
-				<TableWrapper $maxHeight={maxHeight} className="table-wrapper">
+				<TableWrapper
+					ref={wrapperRef}
+					$maxHeight={maxHeight}
+					className="table-wrapper"
+					tabIndex={overflows ? 0 : undefined}
+					// A named region when the table has a name to reuse.
+					role={overflows && named ? 'region' : undefined}
+					aria-label={overflows && named ? tableLabel : undefined}
+					aria-labelledby={overflows && named ? tableLabelledBy : undefined}
+				>
 					<TableContainer
 						$color={color}
 						$bordered={bordered}

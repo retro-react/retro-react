@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Size } from './windowManager';
+import type { WindowSize as Size } from 'retro-react';
 
 const read = (): Size => ({
 	width: window.innerWidth,

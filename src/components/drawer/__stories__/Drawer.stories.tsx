@@ -5,7 +5,8 @@ import { Text } from '../../../components/text/Text';
 import { Drawer } from '../Drawer';
 
 const meta: Meta<typeof Drawer> = {
-	title: 'Components/Drawer',
+	title: 'Menus and dialogs/Drawer',
+	id: 'components-drawer',
 	component: Drawer,
 	argTypes: {
 		isOpen: { control: { disable: true } },

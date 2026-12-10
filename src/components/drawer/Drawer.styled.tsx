@@ -1,13 +1,24 @@
 import styled from '@emotion/styled';
 import { windowFrame } from '../../constants/bevels';
-import { BLACK, WHITE, WIN31_BUTTON_FACE } from '../../constants/colors';
+import { BLACK, WHITE } from '../../constants/colors';
 import { SYSTEM_FONT } from '../../constants/fonts';
 import { reducedMotion } from '../../constants/states';
+import { SYS } from '../../constants/system';
 import getColorScheme from '../../utils/getColorScheme';
 import { DrawerDirection } from './Drawer';
 
+// What a colour name of the colour scheme resolves to, with the text colour
+// that goes with it. These are CSS variables, so their brightness cannot be
+// measured here.
+const SCHEME_TEXT: Record<string, string> = {
+	[SYS.highlight]: SYS.highlightText,
+	[SYS.buttonFace]: SYS.buttonText,
+	[SYS.buttonShadow]: WHITE,
+};
+
 /** Black or white, whichever reads better on a hex background. */
 const readableTextColor = (background: string) => {
+	if (background in SCHEME_TEXT) return SCHEME_TEXT[background];
 	const hex = /^#([0-9a-f]{6})$/i.exec(background)?.[1];
 	if (!hex) return 'inherit';
 	const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16));
@@ -29,8 +40,8 @@ export const DrawerContainer = styled.div<{
 		// Without a colour the panel is plain grey window chrome.
 		if (!$color) {
 			return `
-				background-color: ${WIN31_BUTTON_FACE};
-				color: ${BLACK};
+				background-color: ${SYS.buttonFace};
+				color: ${SYS.buttonText};
 			`;
 		}
 		const background = getColorScheme($color, theme);

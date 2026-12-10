@@ -3,7 +3,8 @@ import { Text } from '../../../components/text';
 import { Card } from '../index';
 
 export default {
-	title: 'Components/Card',
+	title: 'Layout/Card',
+	id: 'components-card',
 	component: Card,
 	argTypes: {
 		header: {

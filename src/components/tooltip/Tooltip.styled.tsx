@@ -2,8 +2,8 @@ import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { ThemeUICSSObject } from 'theme-ui';
 import { raised } from '../../constants/bevels';
-import { VGA_BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
+import { SYS } from '../../constants/system';
 import { TooltipVariants } from './Tooltip';
 
 interface TooltipContentProps {
@@ -14,26 +14,26 @@ interface TooltipContentProps {
 
 const getTooltipVariantStyles = (variant: TooltipVariants) => {
 	const defaultStyles = css`
-		background: #ffffe1;
-		color: ${VGA_BLACK};
-		border: 1px solid ${VGA_BLACK};
+		background: ${SYS.infoBk};
+		color: ${SYS.infoText};
+		border: 1px solid ${SYS.windowFrame};
 	`;
 
 	const helpStyles = css`
 		background: #e1f5ff;
-		color: ${VGA_BLACK};
+		color: #000000;
 		border: 1px solid #0066cc;
 	`;
 
 	const warningStyles = css`
 		background: #ffe1e1;
-		color: ${VGA_BLACK};
+		color: #000000;
 		border: 1px solid #cc0000;
 	`;
 
 	const infoStyles = css`
-		background: ${WIN31_BUTTON_FACE};
-		color: ${VGA_BLACK};
+		background: ${SYS.buttonFace};
+		color: ${SYS.buttonText};
 		${raised}
 		padding: 3px 4px;
 	`;

@@ -3,7 +3,8 @@ import { Group } from '../../../components/group';
 import { Chip } from '../index';
 
 const meta: Meta<typeof Chip> = {
-	title: 'Components/Chip',
+	title: 'More components/Chip',
+	id: 'components-chip',
 	component: Chip,
 	argTypes: {
 		color: {

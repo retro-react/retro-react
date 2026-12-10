@@ -15,7 +15,8 @@ const suggestions = [
 ];
 
 export default {
-	title: 'Forms/Autocomplete',
+	title: 'Form controls/Autocomplete',
+	id: 'forms-autocomplete',
 	component: Autocomplete,
 	decorators: [
 		(Story) => (

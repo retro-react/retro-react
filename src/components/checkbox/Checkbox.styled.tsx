@@ -1,15 +1,12 @@
 import styled from '@emotion/styled';
 import { Flex } from 'theme-ui';
 import { sunken } from '../../constants/bevels';
-import {
-	VGA_BLACK,
-	WHITE,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
+import { BLACK } from '../../constants/colors';
 import { SYSTEM_FONT } from '../../constants/fonts';
 import { DITHER } from '../../constants/patterns';
 import { disabledText, focusVisible } from '../../constants/states';
+import { SYS, SYS_FALLBACK } from '../../constants/system';
+import { glyph } from '../../themes/glyphs';
 import getColorScheme from '../../utils/getColorScheme';
 import type { CheckboxColor } from './Checkbox';
 
@@ -18,6 +15,13 @@ const tick = (color: string) =>
 	`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7'%3E%3Cpath d='M7 0H6v1H5v1H4v1H3v1H2V3H1V2H0v3h1v1h1v1h1V6h1V5h1V4h1V3h1V0z' fill='${encodeURIComponent(
 		color,
 	)}'/%3E%3C/svg%3E")`;
+
+const GREY = SYS_FALLBACK.buttonShadow;
+
+// An image cannot read a CSS variable, so a colour that follows the colour
+// scheme is drawn in its Windows Standard value.
+const tickColor = (color: string) =>
+	/^var\(--[\w-]+, (.+)\)$/.exec(color)?.[1] ?? color;
 
 export const Checkbox = styled.input<{
 	$color: CheckboxColor;
@@ -33,7 +37,7 @@ export const Checkbox = styled.input<{
 	height: 13px;
 	width: 13px;
 	cursor: pointer;
-	background-color: ${WHITE};
+	background-color: ${SYS.window};
 	${sunken}
 
 	&::before {
@@ -44,13 +48,12 @@ export const Checkbox = styled.input<{
 		width: 7px;
 		height: 7px;
 		opacity: 0;
-		/* The tick is black unless a colour other than the default is asked for. */
+		/* The tick is black, or the text colour of the colour scheme, unless a
+		   colour other than the default is asked for. */
 		background-image: ${(props) =>
-			tick(
-				props.$color === 'primary'
-					? VGA_BLACK
-					: getColorScheme(props.$color, props.theme),
-			)};
+			props.$color === 'primary'
+				? glyph('tick', tick(BLACK))
+				: tick(tickColor(getColorScheme(props.$color, props.theme)))};
 	}
 
 	&:checked::before {
@@ -59,17 +62,17 @@ export const Checkbox = styled.input<{
 
 	/* Third state: a dithered box with a grey tick. */
 	&:indeterminate {
-		background-color: ${WIN31_BUTTON_FACE};
+		background-color: ${SYS.buttonFace};
 		background-image: ${DITHER};
 
 		&::before {
 			opacity: 1;
-			background-image: ${tick(WIN31_BUTTON_SHADOW)};
+			background-image: ${glyph('tick-gray', tick(GREY))};
 		}
 	}
 
 	&:active:not([disabled]) {
-		background-color: ${WIN31_BUTTON_FACE};
+		background-color: ${SYS.buttonFace};
 		background-image: none;
 	}
 
@@ -77,11 +80,11 @@ export const Checkbox = styled.input<{
 
 	&:disabled {
 		cursor: not-allowed;
-		background-color: ${WIN31_BUTTON_FACE};
+		background-color: ${SYS.buttonFace};
 		background-image: none;
 
 		&::before {
-			background-image: ${tick(WIN31_BUTTON_SHADOW)};
+			background-image: ${glyph('tick-gray', tick(GREY))};
 		}
 	}
 `;
@@ -100,12 +103,12 @@ export const CheckboxLabel = styled.label<{
 	font-family: ${SYSTEM_FONT};
 	font-size: 11px;
 	line-height: 13px;
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 	${(props) => props.$disabled && disabledText}
 	${(props) => props.$disabled && 'cursor: not-allowed;'}
 
 	&:active input:not([disabled]) {
-		background-color: ${WIN31_BUTTON_FACE};
+		background-color: ${SYS.buttonFace};
 		background-image: none;
 	}
 

@@ -1,8 +1,7 @@
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useRef, useState } from 'react';
 import { Button, Modal, Radio, RadioGroup, styled } from 'retro-react';
 import { PowerIcon } from '../icons';
 import { clearStoredState } from '../storage';
-import { useFocusOnOpen } from './useFocusOnOpen';
 
 const Layout = styled.div`
 	display: flex;
@@ -45,7 +44,7 @@ export const ShutDownDialog = ({
 }: ShutDownDialogProps) => {
 	const [choice, setChoice] = useState<Choice>('shutDown');
 
-	const checked = useFocusOnOpen<HTMLInputElement>(open);
+	const checked = useRef<HTMLInputElement>(null);
 
 	const confirm = (event: FormEvent) => {
 		event.preventDefault();
@@ -59,7 +58,12 @@ export const ShutDownDialog = ({
 	};
 
 	return (
-		<Modal open={open} onClose={onClose} title="Shut Down">
+		<Modal
+			initialFocus={checked}
+			open={open}
+			onClose={onClose}
+			title="Shut Down"
+		>
 			<form onSubmit={confirm}>
 				<Layout>
 					<PowerIcon />

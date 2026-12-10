@@ -4,7 +4,8 @@ import { action } from 'storybook/actions';
 import { NumberInput } from '../index';
 
 const meta: Meta<typeof NumberInput> = {
-	title: 'Components/NumberInput',
+	title: 'Form controls/NumberInput',
+	id: 'components-numberinput',
 	component: NumberInput,
 	argTypes: {
 		size: {

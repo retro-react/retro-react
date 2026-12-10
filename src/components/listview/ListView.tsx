@@ -102,6 +102,20 @@ export interface ListViewProps extends React.HTMLAttributes<HTMLDivElement> {
 	 */
 	sortDirection?: ListViewSortDirection;
 	/**
+	 * Fires when the user asks for the context menu of an item: right click,
+	 * Shift+F10 or the ContextMenu key. The item is selected first; an item
+	 * that is already part of a multiple selection keeps that selection, and
+	 * a right click on the empty background clears it. Without this callback
+	 * a right click leaves the selection alone. The event is not cancelled,
+	 * so a `ContextMenu` around the list still opens.
+	 *
+	 * @default undefined
+	 */
+	onItemContextMenu?: (
+		item: ListViewItem,
+		event: React.MouseEvent<HTMLElement> | React.KeyboardEvent<HTMLElement>,
+	) => void;
+	/**
 	 * Theme UI style object. Applied after the component's own styles.
 	 *
 	 * @default undefined
@@ -141,8 +155,10 @@ export const ListView = forwardRef<HTMLDivElement, ListViewProps>(
 			onSort,
 			sortKey,
 			sortDirection = 'ascending',
+			onItemContextMenu,
 			sx,
 			onKeyDown,
+			onContextMenu,
 			...rest
 		},
 		ref,
@@ -227,6 +243,39 @@ export const ListView = forwardRef<HTMLDivElement, ListViewProps>(
 			return wrapAt < 0 ? elements.length : wrapAt;
 		};
 
+		// Windows keeps a multiple selection when the menu is asked for on one
+		// of its items, and selects the item alone otherwise.
+		const selectForMenu = (index: number) => {
+			const item = items[index];
+			if (selected.includes(item.id)) {
+				setActiveId(item.id);
+			} else {
+				moveTo(index, 'replace');
+			}
+			return item;
+		};
+
+		const handleContextMenu = (event: React.MouseEvent<HTMLDivElement>) => {
+			onContextMenu?.(event);
+			// Without a callback a right click leaves the selection alone.
+			if (event.defaultPrevented || !onItemContextMenu) return;
+			const element = (event.target as HTMLElement).closest('.listview-item');
+			if (!element || !bodyRef.current?.contains(element)) {
+				// Like a click, a right click on the empty background clears the
+				// selection.
+				if (event.target === bodyRef.current && selected.length > 0) {
+					commit([]);
+				}
+				return;
+			}
+			const index = Array.from(
+				bodyRef.current.querySelectorAll('.listview-item'),
+			).indexOf(element);
+			if (index < 0) return;
+			const item = selectForMenu(index);
+			onItemContextMenu(item, event);
+		};
+
 		const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
 			onKeyDown?.(event);
 			// Keys pressed on a header button belong to that button.
@@ -234,6 +283,15 @@ export const ListView = forwardRef<HTMLDivElement, ListViewProps>(
 				return;
 			}
 			if (items.length === 0) return;
+
+			if (
+				onItemContextMenu &&
+				(event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey))
+			) {
+				const item = selectForMenu(activeIndex);
+				onItemContextMenu(item, event);
+				return;
+			}
 
 			const modifier = event.ctrlKey || event.metaKey;
 			const last = items.length - 1;
@@ -336,6 +394,7 @@ export const ListView = forwardRef<HTMLDivElement, ListViewProps>(
 				className={classNames('listview-root', className, commonClassNames)}
 				{...rest}
 				onKeyDown={handleKeyDown}
+				onContextMenu={handleContextMenu}
 			>
 				{isDetails && (
 					<Sc.Header role="rowgroup" className="listview-header">

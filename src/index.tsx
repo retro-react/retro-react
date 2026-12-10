@@ -2,6 +2,20 @@
 export { ThemeProvider } from '@emotion/react';
 export { default as defaultTheme } from './themes/defaultTheme';
 
+// Colour schemes
+export {
+	colorSchemes,
+	colorSchemeNames,
+	colorSchemeVariables,
+	getColorSchemeVariables,
+} from './themes/colorSchemes';
+export type {
+	ColorScheme,
+	ColorSchemeName,
+	ColorSchemeVariable,
+} from './themes/colorSchemes';
+export * from './components/colorschemeprovider';
+
 // Styled
 export { default as styled } from '@emotion/styled';
 export { css } from '@emotion/react';
@@ -81,3 +95,4 @@ export * from './components/numberinput';
 export * from './components/textarea';
 export * from './components/groupbox';
 export * from './components/datepicker';
+export * from './components/windowmanager';

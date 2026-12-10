@@ -1,0 +1,92 @@
+[
+	{
+		"story": "components-colorschemeprovider--appearance-picker",
+		"rule": "color-contrast",
+		"reason": "Inactive title bar text, historical scheme values, reproduced as shipped"
+	},
+	{
+		"story": "components-colorschemeprovider--custom-scheme",
+		"rule": "color-contrast",
+		"reason": "Inactive title bar text, historical scheme values, reproduced as shipped"
+	},
+	{
+		"story": "components-taskbar--desktop",
+		"rule": "color-contrast",
+		"reason": "Inactive title bar text, historical scheme values, reproduced as shipped"
+	},
+	{
+		"story": "components-window--caption-buttons",
+		"rule": "color-contrast",
+		"reason": "Inactive title bar text, historical scheme values, reproduced as shipped"
+	},
+	{
+		"story": "components-window--many-windows",
+		"rule": "color-contrast",
+		"reason": "Inactive title bar text, historical scheme values, reproduced as shipped"
+	},
+	{
+		"story": "components-windowmanager--controlled",
+		"rule": "color-contrast",
+		"reason": "Inactive title bar text, historical scheme values, reproduced as shipped"
+	},
+	{
+		"story": "components-windowmanager--default",
+		"rule": "color-contrast",
+		"reason": "Inactive title bar text, historical scheme values, reproduced as shipped"
+	},
+	{
+		"story": "showcase-readme--hero",
+		"rule": "color-contrast",
+		"reason": "Inactive title bar text, historical scheme values, reproduced as shipped"
+	},
+	{
+		"story": "components-colorschemeprovider--high-contrast",
+		"rule": "label-content-name-mismatch",
+		"reason": "Tree item named by its own label through aria-labelledby; axe counts the expanded child items as its visible text"
+	},
+	{
+		"story": "components-colorschemeprovider--standard-matches-default",
+		"rule": "label-content-name-mismatch",
+		"reason": "Tree item named by its own label through aria-labelledby; axe counts the expanded child items as its visible text"
+	},
+	{
+		"story": "components-tree--default",
+		"rule": "label-content-name-mismatch",
+		"reason": "Tree item named by its own label through aria-labelledby; axe counts the expanded child items as its visible text"
+	},
+	{
+		"story": "components-tree--variants",
+		"rule": "label-content-name-mismatch",
+		"reason": "Tree item named by its own label through aria-labelledby; axe counts the expanded child items as its visible text"
+	},
+	{
+		"story": "components-tree--with-content",
+		"rule": "label-content-name-mismatch",
+		"reason": "Tree item named by its own label through aria-labelledby; axe counts the expanded child items as its visible text"
+	},
+	{
+		"story": "components-tree--with-ids-and-icons",
+		"rule": "label-content-name-mismatch",
+		"reason": "Tree item named by its own label through aria-labelledby; axe counts the expanded child items as its visible text"
+	},
+	{
+		"story": "components-tree--with-selection",
+		"rule": "label-content-name-mismatch",
+		"reason": "Tree item named by its own label through aria-labelledby; axe counts the expanded child items as its visible text"
+	},
+	{
+		"story": "icons--in-use",
+		"rule": "label-content-name-mismatch",
+		"reason": "Tree item named by its own label through aria-labelledby; axe counts the expanded child items as its visible text"
+	},
+	{
+		"story": "overview-retro-components--components-overview",
+		"rule": "label-content-name-mismatch",
+		"reason": "Tree item named by its own label through aria-labelledby; axe counts the expanded child items as its visible text"
+	},
+	{
+		"story": "showcase-readme--explorer",
+		"rule": "label-content-name-mismatch",
+		"reason": "Tree item named by its own label through aria-labelledby; axe counts the expanded child items as its visible text"
+	}
+]

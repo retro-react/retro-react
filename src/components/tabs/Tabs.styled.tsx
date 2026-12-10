@@ -1,20 +1,15 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { raised } from '../../constants/bevels';
-import {
-	VGA_BLACK,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_HIGHLIGHT,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { disabledText, focusVisible } from '../../constants/states';
+import { SYS } from '../../constants/system';
 
 export const TabsWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
 	font-family: ${SYSTEM_FONT};
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 `;
 
 export const TabList = styled.div`
@@ -37,12 +32,13 @@ export const TabItem = styled.button<{
 
 	/* Raised on the top, left and right. The panel below closes the tab. */
 	border: 1px solid;
-	border-color: #dfdfdf #000000 transparent #dfdfdf;
+	border-color: ${SYS.buttonLight} ${SYS.buttonDkShadow} transparent
+		${SYS.buttonLight};
 	border-bottom: 0;
 	border-radius: 0;
 	box-shadow:
-		inset -1px 0 0 ${WIN31_BUTTON_SHADOW},
-		inset 1px 1px 0 ${WIN31_BUTTON_HIGHLIGHT};
+		inset -1px 0 0 ${SYS.buttonShadow},
+		inset 1px 1px 0 ${SYS.buttonHighlight};
 	/* Cuts one pixel off each top corner. */
 	clip-path: polygon(
 		1px 0,
@@ -55,8 +51,8 @@ export const TabItem = styled.button<{
 		1px 1px
 	);
 
-	background: ${WIN31_BUTTON_FACE};
-	color: ${VGA_BLACK};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
@@ -82,7 +78,7 @@ export const TabItem = styled.button<{
 				right: 1px;
 				bottom: -2px;
 				height: 2px;
-				background: ${WIN31_BUTTON_FACE};
+				background: ${SYS.buttonFace};
 			}
 		`}
 
@@ -98,8 +94,8 @@ export const TabContent = styled.div`
 	box-sizing: border-box;
 	padding: 12px;
 	${raised}
-	background: ${WIN31_BUTTON_FACE};
-	color: ${VGA_BLACK};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
 	line-height: 1.4;

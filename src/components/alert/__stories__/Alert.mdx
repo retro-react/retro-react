@@ -1,43 +1,47 @@
 import {
-	Heading,
+	Controls,
+	Description,
 	Markdown,
 	Meta,
+	Primary,
 	Source,
+	Stories,
+	Subtitle,
 	Title,
 } from '@storybook/addon-docs/blocks';
+import * as AlertStories from './Alert.stories';
 
-<Meta title="CSS/Alert" />
+<Meta of={AlertStories} />
 
-## Alert CSS
+<Title />
+
+<Subtitle />
+
+<Description />
+
+<Primary />
+
+<Controls />
+
+<Stories />
+
+## Class names
+
+Every part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .alert-title'`. The root element also has the `retro-ui` class.
 
 <Markdown>
-{`
-Target these class names from the sx prop or from your own stylesheet.
-
-| Class name    | Description                     |
-| ------------- | ------------------------------- |
-| 'alert-root'  | The root element of the alert.  |
-| 'alert-title' | The title element of the alert. |
-
+	{`
+| Class name      | Applied to                     |
+| --------------- | ------------------------------ |
+| \`alert-root\`  | The root element of the alert  |
+| \`alert-title\` | The title element of the alert |
 `}
-
 </Markdown>
-
-## Examples
 
 <Source
 	dark
-	language="tsx"
-	code={`
-    <Alert 
-    sx={{
-      '& .alert-title': {
-        backgroundColor: 'red',
-        color: 'blue',
-      },
-    }}
-    >
-    ...
-</Alert>
-  `}
+	language="css"
+	code={`.alert-title {
+	font-weight: bold;
+}`}
 />

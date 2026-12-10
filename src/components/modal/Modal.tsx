@@ -46,6 +46,15 @@ export interface ModalProps extends React.HTMLAttributes<HTMLDivElement> {
 	 */
 	onClose?: (event: React.MouseEvent | KeyboardEvent | Event) => void;
 	/**
+	 * The element that receives focus when the Modal opens: a ref, or a CSS
+	 * selector matched inside the Modal, for example `'[name="email"]'`.
+	 * When it is not set or matches nothing, the first focusable element
+	 * gets focus, which is the title bar close button.
+	 *
+	 * @default undefined
+	 */
+	initialFocus?: React.RefObject<HTMLElement | null> | string;
+	/**
 	 * Theme-ui styling properties
 	 *
 	 * @default undefined
@@ -57,7 +66,8 @@ export interface ModalProps extends React.HTMLAttributes<HTMLDivElement> {
  * Modals are used to display content in a layer above the app.
  * They are centered on the screen and can be triggered by a button.
  *
- * Focus moves into the Modal when it opens, Tab stays inside it and focus
+ * Focus moves into the Modal when it opens (to `initialFocus` when set, else
+ * to the first focusable element), Tab stays inside it and focus
  * returns to the previously focused element when it closes. Pressing
  * `Escape` calls `onClose`.
  *
@@ -74,6 +84,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
 			children,
 			open = false,
 			onClose,
+			initialFocus,
 			color = 'primary',
 			backdrop = true,
 			title = 'Dialog',
@@ -87,6 +98,8 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
 		const titleId = `${id ?? generatedId}-title`;
 		const modalElement = useRef<HTMLDivElement | null>(null);
 		const previouslyFocusedElement = useRef<Element | null>(null);
+		const initialFocusRef = useRef(initialFocus);
+		initialFocusRef.current = initialFocus;
 
 		// Portal mounts its children one commit late, so focus handling keys off
 		// the mounted node rather than `open`.
@@ -117,8 +130,14 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(
 
 			previouslyFocusedElement.current = document.activeElement;
 
+			// Read once, when the Modal opens.
+			const initialFocus = initialFocusRef.current;
+			const requested =
+				typeof initialFocus === 'string'
+					? mountedElement.querySelector<HTMLElement>(initialFocus)
+					: initialFocus?.current;
 			const focusable = mountedElement.querySelectorAll<HTMLElement>(FOCUSABLE);
-			(focusable[0] ?? mountedElement).focus();
+			(requested ?? focusable[0] ?? mountedElement).focus();
 
 			return () => {
 				(previouslyFocusedElement.current as HTMLElement | null)?.focus?.();

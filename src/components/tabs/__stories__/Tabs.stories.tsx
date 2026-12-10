@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { Tab, TabContent, Tabs } from '../index';
 
 const meta: Meta<typeof Tabs> = {
-	title: 'Components/Tabs',
+	title: 'App chrome/Tabs',
+	id: 'components-tabs',
 	component: Tabs,
 	argTypes: {
 		children: { control: false },
@@ -95,6 +96,37 @@ export const WithClickHandler: Story = {
 			</Tab>
 			<TabContent label="open">This tab can be selected.</TabContent>
 			<TabContent label="locked">This content is never shown.</TabContent>
+		</Tabs>
+	),
+};
+
+const pages = [
+	{ label: 'General', body: 'System: retro-react 2.1' },
+	{ label: 'Device Manager', body: 'View devices by type.' },
+	{ label: 'Performance', body: 'Your system is configured for best speed.' },
+];
+
+export const FromAnArray: Story = {
+	parameters: {
+		docs: {
+			description: {
+				story:
+					'Tabs built with `.map()`, mixed with a fragment. Arrays and fragments of `Tab` and `TabContent` are flattened.',
+			},
+		},
+	},
+	render: () => (
+		<Tabs>
+			{pages.map((page) => (
+				<Tab key={page.label} label={page.label}>
+					{page.label}
+				</Tab>
+			))}
+			{pages.map((page) => (
+				<TabContent key={page.label} label={page.label}>
+					{page.body}
+				</TabContent>
+			))}
 		</Tabs>
 	),
 };

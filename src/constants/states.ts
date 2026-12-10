@@ -1,5 +1,5 @@
 import { css } from '@emotion/react';
-import { WHITE, WIN31_BLUE, WIN31_BUTTON_SHADOW } from './colors';
+import { GRAY_TEXT_SHADOW, SYS } from './system';
 
 /**
  * Dotted focus rectangle, shown for keyboard focus only.
@@ -18,14 +18,17 @@ export const focusVisible = (offset = -4) => css`
 
 /** Embossed grey text used for disabled labels. */
 export const disabledText = css`
-	color: ${WIN31_BUTTON_SHADOW};
-	text-shadow: 1px 1px 0 ${WHITE};
+	color: ${SYS.grayText};
+	text-shadow: 1px 1px 0 ${GRAY_TEXT_SHADOW};
 `;
 
-/** Navy selection highlight that maps to system colours in high contrast. */
+/**
+ * Selection highlight, navy with white text unless a colour scheme says
+ * otherwise. It maps to the system colours in forced-colors mode.
+ */
 export const selectedHighlight = css`
-	background-color: ${WIN31_BLUE};
-	color: ${WHITE};
+	background-color: ${SYS.highlight};
+	color: ${SYS.highlightText};
 
 	@media (forced-colors: active) {
 		forced-color-adjust: none;

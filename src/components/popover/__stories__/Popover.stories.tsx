@@ -5,7 +5,8 @@ import { Text } from '../../text';
 import { Popover, PopoverButton, PopoverContent } from '../index';
 
 const meta: Meta<typeof Popover> = {
-	title: 'Components/Popover',
+	title: 'Menus and dialogs/Popover',
+	id: 'components-popover',
 	component: Popover,
 	parameters: {
 		docs: {

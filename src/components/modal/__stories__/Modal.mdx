@@ -1,42 +1,47 @@
 import {
-	Heading,
+	Controls,
+	Description,
 	Markdown,
 	Meta,
+	Primary,
 	Source,
+	Stories,
+	Subtitle,
 	Title,
 } from '@storybook/addon-docs/blocks';
+import * as ModalStories from './Modal.stories';
 
-<Meta title="CSS/Modal" />
+<Meta of={ModalStories} />
 
-## Modal CSS
+<Title />
+
+<Subtitle />
+
+<Description />
+
+<Primary />
+
+<Controls />
+
+<Stories />
+
+## Class names
+
+Every part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .modal-close-button'`. The root element also has the `retro-ui` class.
 
 <Markdown>
-{`
-Target these class names from the sx prop or from your own stylesheet.
-
-| Class name           | Description                    |
-| -------------------- | ------------------------------ |
-| 'modal-root'         | The root element of the modal. |
-| 'modal-close-button' | The close button element.      |
-
+	{`
+| Class name             | Applied to                    |
+| ---------------------- | ----------------------------- |
+| \`modal-root\`         | The root element of the modal |
+| \`modal-close-button\` | The close button element      |
 `}
-
 </Markdown>
-
-## Examples
 
 <Source
 	dark
-	language="tsx"
-	code={`
-    <Modal 
-    sx={{
-      '& .modal-close-button': {
-        backgroundColor: 'red',
-      },
-    }}
-    >
-    ...
-</Modal>
-  `}
+	language="css"
+	code={`.modal-close-button {
+	font-weight: bold;
+}`}
 />

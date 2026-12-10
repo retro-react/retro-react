@@ -70,6 +70,23 @@ describe('Tree keyboard and ARIA', () => {
 		expect(screen.getAllByRole('treeitem')).toHaveLength(4);
 	});
 
+	it('labels each node by its own visible label element', () => {
+		render(
+			<>
+				<Tree data={data} />
+				<Tree data={data} />
+			</>,
+		);
+		const [first, second] = screen.getAllByRole('treeitem', {
+			name: 'Documents',
+		});
+		expect(first).not.toHaveAttribute('aria-label');
+		const labelId = first.getAttribute('aria-labelledby') ?? '';
+		// eslint-disable-next-line testing-library/no-node-access
+		expect(document.getElementById(labelId)).toHaveTextContent(/^Documents$/);
+		expect(second.getAttribute('aria-labelledby')).not.toBe(labelId);
+	});
+
 	it('moves to the first and last visible node with Home and End', async () => {
 		render(<Tree data={data} />);
 		await userEvent.tab();
@@ -152,5 +169,146 @@ describe('Tree keyboard and ARIA', () => {
 		await userEvent.tab();
 		await userEvent.keyboard('{ArrowDown}');
 		expect(item('Documents')).toHaveFocus();
+	});
+});
+
+describe('Tree node ids', () => {
+	const twins = [
+		{
+			id: 'work',
+			label: 'Work',
+			children: [{ id: 'work-notes', label: 'Notes' }],
+		},
+		{
+			id: 'home',
+			label: 'Home',
+			children: [{ id: 'home-notes', label: 'Notes' }],
+		},
+	];
+	const notes = () => screen.getAllByRole('treeitem', { name: 'Notes' });
+
+	it('selects by id, so nodes with the same label stay apart', async () => {
+		const onNodeSelect = vi.fn();
+		const { rerender } = render(
+			<Tree data={twins} onNodeSelect={onNodeSelect} />,
+		);
+		await userEvent.click(screen.getAllByText('Notes')[1]);
+		expect(onNodeSelect).toHaveBeenCalledWith('home-notes');
+
+		rerender(
+			<Tree
+				data={twins}
+				selectedNode="home-notes"
+				onNodeSelect={onNodeSelect}
+			/>,
+		);
+		expect(notes()[0]).toHaveAttribute('aria-selected', 'false');
+		expect(notes()[1]).toHaveAttribute('aria-selected', 'true');
+	});
+
+	it('expands by id when controlled and reports toggles by id', async () => {
+		const onNodeToggle = vi.fn();
+		render(
+			<Tree
+				data={twins}
+				expandedNodes={['home']}
+				onNodeToggle={onNodeToggle}
+			/>,
+		);
+		expect(screen.getByRole('treeitem', { name: 'Work' })).toHaveAttribute(
+			'aria-expanded',
+			'false',
+		);
+		expect(screen.getByRole('treeitem', { name: 'Home' })).toHaveAttribute(
+			'aria-expanded',
+			'true',
+		);
+		await userEvent.click(screen.getAllByText('+')[0]);
+		expect(onNodeToggle).toHaveBeenCalledWith('work', true);
+	});
+
+	it('keeps an uncontrolled node expanded when it moves', async () => {
+		const { rerender } = render(<Tree data={twins} defaultCollapsed />);
+		await userEvent.click(screen.getAllByText('+')[1]);
+		expect(screen.getByRole('treeitem', { name: 'Home' })).toHaveAttribute(
+			'aria-expanded',
+			'true',
+		);
+		rerender(<Tree data={[twins[1], twins[0]]} defaultCollapsed />);
+		expect(screen.getByRole('treeitem', { name: 'Home' })).toHaveAttribute(
+			'aria-expanded',
+			'true',
+		);
+		expect(screen.getByRole('treeitem', { name: 'Work' })).toHaveAttribute(
+			'aria-expanded',
+			'false',
+		);
+	});
+
+	it('still identifies nodes without an id by label', async () => {
+		const onNodeSelect = vi.fn();
+		render(<Tree data={data} onNodeSelect={onNodeSelect} />);
+		await userEvent.click(screen.getByText('Letter.doc'));
+		expect(onNodeSelect).toHaveBeenCalledWith('Letter.doc');
+	});
+
+	it('draws the icon a node provides', async () => {
+		render(
+			<Tree
+				data={[
+					{
+						label: 'Drive',
+						icon: <span data-testid="closed" />,
+						expandedIcon: <span data-testid="open" />,
+						collapsed: true,
+						children: [{ label: 'File', icon: <span data-testid="leaf" /> }],
+					},
+				]}
+			/>,
+		);
+		expect(screen.getByTestId('closed')).toBeInTheDocument();
+		await userEvent.click(screen.getByText('+'));
+		expect(screen.getByTestId('open')).toBeInTheDocument();
+		expect(screen.queryByTestId('closed')).not.toBeInTheDocument();
+		expect(screen.getByTestId('leaf')).toBeInTheDocument();
+	});
+
+	it('keeps keyboard focus on a node with an id when the nodes swap', async () => {
+		const onNodeSelect = vi.fn();
+		const pair = [
+			{ id: 'a', label: 'Alpha' },
+			{ id: 'b', label: 'Beta' },
+		];
+		const { rerender } = render(
+			<Tree data={pair} onNodeSelect={onNodeSelect} />,
+		);
+		await userEvent.tab();
+		expect(item('Alpha')).toHaveFocus();
+		rerender(<Tree data={[pair[1], pair[0]]} onNodeSelect={onNodeSelect} />);
+		expect(item('Alpha')).toHaveFocus();
+		expect(item('Alpha')).toHaveAttribute('tabindex', '0');
+		expect(item('Beta')).toHaveAttribute('tabindex', '-1');
+		await userEvent.keyboard('{Enter}');
+		expect(onNodeSelect).toHaveBeenLastCalledWith('a');
+		await userEvent.keyboard('{ArrowUp}');
+		expect(item('Beta')).toHaveFocus();
+	});
+
+	it('keeps an id that looks like a path apart from that path', async () => {
+		const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+		render(
+			<Tree
+				defaultCollapsed
+				data={[
+					{ id: 'root.1', label: 'First', children: [{ label: 'One' }] },
+					{ label: 'Second', children: [{ label: 'Two' }] },
+				]}
+			/>,
+		);
+		await userEvent.click(screen.getAllByText('+')[0]);
+		expect(item('First')).toHaveAttribute('aria-expanded', 'true');
+		expect(item('Second')).toHaveAttribute('aria-expanded', 'false');
+		expect(error).not.toHaveBeenCalled();
+		error.mockRestore();
 	});
 });
