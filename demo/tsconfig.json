@@ -1,0 +1,14 @@
+{
+	"extends": "../tsconfig.json",
+	"compilerOptions": {
+		"paths": {
+			"retro-react": ["../src/index.tsx"]
+		}
+	},
+	"include": [
+		"src",
+		"vite.config.mts",
+		"../src/emotion.d.ts",
+		"../vitest.setup.ts"
+	]
+}
