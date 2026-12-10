@@ -1,5 +1,60 @@
 # retro-react
 
+## 2.1.0
+
+### Minor Changes
+
+- ab70bb6: Add the Windows 95 and 98 colour schemes.
+
+  - `colorSchemes` has 21 schemes from Display Properties > Appearance: Windows Standard, Brick, Desert, Eggplant, High Contrast #1, #2, Black and White, Lilac, Maple, Marine, Plum, Pumpkin, Rainy Day, Red White and Blue, Rose, Slate, Spruce, Storm, Teal and Wheat. `colorSchemeNames` has their display names.
+  - `<ColorSchemeProvider scheme={colorSchemes.brick}>` applies a scheme to the components inside it. It adds no box to the layout, can be nested, and dialogs, menus and tooltips that open from inside it use the same scheme.
+  - `getColorSchemeVariables(scheme)` returns the scheme as CSS custom properties (`--retro-button-face`, `--retro-highlight` and so on), to set on `:root` or on any element. `useColorScheme()` reads the current scheme in a component.
+  - A custom scheme is an object with the same keys as `ColorScheme`.
+
+  Nothing changes unless you apply a scheme: with no provider the components look as they did in 2.0. `theme.colors.primary` still overrides the selection colour. Without that override, `primary` now follows the scheme, so title bars, selection and primary buttons change together.
+
+- bed084b: Menus and lists.
+
+  - `MenuItem` has new props: `shortcut` for a key hint on the right, `checked` for a check mark, `radio` for a bullet, `icon` for a 16px picture, and `mnemonic` for an underlined access key that chooses the item when you press its letter. Checked items use the `menuitemcheckbox` and `menuitemradio` roles with `aria-checked`. The check mark, bullet and arrow are drawn in the text colour, so they follow the colour scheme.
+  - `MenuItem` and `StartMenuItem` take a `submenu`, which is the nested items. A submenu opens to the side after a short hover, or on click, Right or Enter. Left or Escape closes only that level and puts focus back on its item. A submenu opens to the left when there is no room on the right. Submenus work in `Menu`, `Menubar`, `ContextMenu` and `StartMenu`, and can be nested to any depth.
+  - `Menu` keyboard navigation now includes check box and radio items, and typing a letter moves to the next item that starts with it.
+  - `Menubar` has a new `mnemonicScope` prop for pages with more than one menubar. By default Alt plus a mnemonic works anywhere on the page, as before. Pass `mnemonicScope="window"` to answer only while focus is inside the menubar's window (or its parent element outside a window), or pass a ref to an element. With a scope and nothing focused, a menubar only answers if it is the only one on the page. The new `returnFocus` prop decides where focus goes after an item is chosen: the menu title (the default), the element that had focus before, or an element you pass as a ref.
+  - `StartMenu` moves focus to its first item when a controlled `open` changes to true. If `open` changes to false while focus is inside the menu, focus goes back to the Start button.
+  - `ListView`: with the new `onItemContextMenu(item, event)`, a right click, Shift+F10 or the ContextMenu key selects the item under it and calls it. If the item is already part of a multiple selection, the selection is kept, and a right click on the empty background clears the selection. Without the callback, a right click does what it did before.
+  - `Tree` nodes accept an optional `id`. When a node has one, it is used for selection, expansion and the callbacks in place of the label, so two nodes with the same name no longer collide. Each node can also have its own `icon` and `expandedIcon`.
+  - `Tabs` accepts arrays and fragments of `Tab` and `TabContent`, such as the result of `.map()`.
+  - `Input`: a background set through `sx` now wins over the grey background of a read-only field.
+  - `Slider` has a new `label` prop that renders a label naming the slider.
+
+- 7741e84: Add `retro-react/icons`, a set of 81 pixel icons drawn for this library and released under MIT: folders, files, drives, printer, recycle bin, toolbar actions (new, open, save, cut, copy, paste, undo, find and more), dialog symbols (information, warning, error, question), media controls and application icons.
+
+  Every icon has a 16 pixel drawing, and 37 of the desktop icons also have their own 32 pixel drawing. Each is a separate named export, so a bundler keeps only the ones you import.
+
+  ```tsx
+  import { FolderIcon, SaveIcon } from 'retro-react/icons';
+
+  <FolderIcon size={32} />
+  <SaveIcon title="Save" />
+  ```
+
+  `size` takes 16, 32 or a whole multiple of them. With `title` the icon gets `role="img"` and that accessible name; without it the icon is `aria-hidden`. Toolbar glyphs such as `BackIcon`, `UndoIcon` and the media controls use `currentColor`, so they grey out with a disabled button. `createIcon` builds your own icons from the same pixel map format.
+
+- ac451a8: Add window management. `Window` gets Minimize, Maximize and Restore buttons in its title bar (`onMinimize`, `minimizable`, `maximized`, `defaultMaximized`, `onMaximizedChange`, `maximizable`), a double click on the title bar to maximize, translatable button names (`captionLabels`) and `closeOnEscape`. A maximized window fills the viewport, or its positioned ancestor with `bounds="parent"`, and returns to its old position and size when restored.
+
+  New `WindowManager`, `useWindowManager` and `ManagedWindow` track a set of windows: opening and closing by id, stacking, one active window, minimize and maximize, cascading positions, and focus moving to the window that becomes active. The state is plain data and can be controlled with `state` and `onStateChange`, for example to save it. `TaskbarWindowList` puts a `TaskbarButton` for each window in a `Taskbar`; clicking the active window's button minimizes it and clicking another restores and activates it. `windowManagerReducer` and `getActiveWindowId` are exported for apps that build the state themselves.
+
+  `Modal` gets `initialFocus`, a ref or a selector for the element to focus when it opens.
+
+### Patch Changes
+
+- 6825d2a: Accessibility fixes found by running axe on every story.
+
+  - `Tree` names each item through `aria-labelledby` pointing at its label, in place of an `aria-label` copy of the label. The name is unchanged. The tree and its items are now `div` elements instead of `section`, which may not take the `tree` and `treeitem` roles.
+  - `Table` with `maxHeight`: while the rows overflow, the scrolling wrapper is a tab stop, so keyboard users can scroll it. When the table has an `aria-label` or `aria-labelledby`, the wrapper is also a region with that name.
+  - `Avatar`, `Chip` and `Badge` with `color="greyscale-dark"` use black text. White on the 50% grey was below a 4.5:1 contrast.
+  - `Text` with `color="warn"` is a little darker (#707000 instead of #808000) so that it reaches 4.5:1 on white.
+  - Stories now label every field, slider and progress bar, and the Scrollbar examples make their scrolling area focusable.
+
 ## 2.0.0
 
 ### Major Changes

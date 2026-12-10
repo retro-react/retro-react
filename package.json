@@ -1,6 +1,6 @@
 {
 	"name": "retro-react",
-	"version": "2.0.0",
+	"version": "2.1.0",
 	"type": "commonjs",
 	"private": false,
 	"description": "React components that look like Windows 95 and 98: windows, taskbar, menus, dialogs and form controls, typed and tree-shakable.",
