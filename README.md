@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://retro-react.github.io/retro-react/?path=/story/components-taskbar--desktop">Live demo</a>
+  <a href="https://retro-react.github.io/retro-react/demo/">Live demo</a>
   ·
   <a href="https://retro-react.github.io/retro-react/?path=/docs/overview-introduction--docs">Docs</a>
   ·
@@ -247,14 +247,6 @@ node_modules/retro-react/llms-full.txt
 ## Upgrading from 1.x
 
 Version 2.0 removes and renames no prop, export or class name, so your code keeps compiling. What changes is how it looks: `Button` is grey by default, `Modal` no longer dims the page, and the neon colours are gone from the standard controls. React 18 is now the minimum. The [changelog](https://github.com/retro-react/retro-react/blob/main/CHANGELOG.md) lists every visual and markup change.
-
-## Related projects
-
-[98.css](https://github.com/jdan/98.css) is the same look as a single CSS file with no JavaScript. Use it if you want to style your own HTML. retro-react is React components with the behaviour included, and it borrows 98.css's font.
-
-[React95](https://github.com/React95/React95) is another React library for the Windows 95 look and is worth comparing before you choose.
-
-If the decade you miss is a later one, the 98.css README points to [XP.css](https://botoxparty.github.io/XP.css/) and [7.css](https://khang-nd.github.io/7.css/).
 
 ## Contributing
 

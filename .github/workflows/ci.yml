@@ -32,6 +32,8 @@ jobs:
 
       - run: npm test
 
+      - run: npm run test:demo
+
       - run: npm run build
 
       - name: Load both module formats

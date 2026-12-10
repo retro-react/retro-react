@@ -61,18 +61,21 @@
 	],
 	"scripts": {
 		"build": "tsup && npm run docs:llms",
-		"build:storybook": "npm run build && storybook build -o docs-build && cp llms.txt llms-full.txt docs-build/ && touch docs-build/.nojekyll",
+		"build:demo": "vite build demo",
+		"build:storybook": "npm run build && storybook build -o docs-build && vite build demo && cp llms.txt llms-full.txt docs-build/ && touch docs-build/.nojekyll",
 		"changeset": "changeset",
+		"demo": "vite demo",
 		"docs:llms": "node scripts/generate-llms.mjs",
-		"format": "prettier --write \"src/**/*.{ts,tsx,mdx}\"",
-		"lint": "eslint src",
+		"format": "prettier --write \"src/**/*.{ts,tsx,mdx}\" \"demo/**/*.{ts,tsx,md,html}\"",
+		"lint": "eslint src demo",
 		"prepare": "husky",
 		"prepublishOnly": "npm run build",
 		"release": "changeset publish",
 		"storybook": "storybook dev -p 6006",
 		"test": "vitest run",
+		"test:demo": "vitest run --root demo",
 		"test:watch": "vitest",
-		"typecheck": "tsc --noEmit"
+		"typecheck": "tsc --noEmit && tsc --noEmit -p demo"
 	},
 	"lint-staged": {
 		"*.{js,jsx,ts,tsx}": [
