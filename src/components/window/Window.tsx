@@ -25,6 +25,38 @@ export interface WindowSize {
 
 export type WindowBounds = 'viewport' | 'parent' | false;
 
+/** Accessible names of the title bar buttons. */
+export interface WindowCaptionLabels {
+	minimize: string;
+	maximize: string;
+	restore: string;
+	close: string;
+}
+
+const DEFAULT_CAPTION_LABELS: WindowCaptionLabels = {
+	minimize: 'Minimize window',
+	maximize: 'Maximize window',
+	restore: 'Restore window',
+	close: 'Close window',
+};
+
+const CaptionGlyph = ({ name }: { name: keyof typeof Sc.CAPTION_GLYPHS }) => {
+	const { width, height, left, top, d } = Sc.CAPTION_GLYPHS[name];
+	return (
+		<svg
+			width={width}
+			height={height}
+			viewBox={`0 0 ${width} ${height}`}
+			shapeRendering="crispEdges"
+			aria-hidden="true"
+			focusable="false"
+			style={{ left, top }}
+		>
+			<path fillRule="evenodd" d={d} />
+		</svg>
+	);
+};
+
 export interface WindowProps extends Omit<
 	React.HTMLAttributes<HTMLDivElement>,
 	'title' | 'onDragStart' | 'onDragEnd'
@@ -111,6 +143,55 @@ export interface WindowProps extends Omit<
 	 */
 	onClose?: () => void;
 	/**
+	 * Close the window when Escape is pressed inside it. Turn it off for an
+	 * application window whose content uses Escape itself.
+	 *
+	 * @default true
+	 */
+	closeOnEscape?: boolean;
+	/**
+	 * Show the Minimize button. The Window does not hide itself: `onMinimize`
+	 * decides what minimizing means, for example a `WindowManager` moves the
+	 * window to the taskbar.
+	 *
+	 * @default true when `onMinimize` is set, otherwise false
+	 */
+	minimizable?: boolean;
+	/**
+	 * Fires when the user clicks the Minimize button.
+	 */
+	onMinimize?: () => void;
+	/**
+	 * Show the Maximize button, which becomes Restore while the window is
+	 * maximized, and let a double click on the title bar toggle the state.
+	 *
+	 * @default true when `maximized` or `onMaximizedChange` is set, otherwise false
+	 */
+	maximizable?: boolean;
+	/**
+	 * Controlled maximized state. A maximized window fills the viewport, or
+	 * its nearest positioned ancestor when `bounds` is `'parent'`. It cannot
+	 * be dragged or resized. Its position and size are kept, so restoring
+	 * puts it back where it was.
+	 */
+	maximized?: boolean;
+	/**
+	 * Initial maximized state when uncontrolled.
+	 *
+	 * @default false
+	 */
+	defaultMaximized?: boolean;
+	/**
+	 * Fires with the new state when the user maximizes or restores the window.
+	 */
+	onMaximizedChange?: (maximized: boolean) => void;
+	/**
+	 * Accessible names of the title bar buttons, for translations.
+	 *
+	 * @default { minimize: 'Minimize window', maximize: 'Maximize window', restore: 'Restore window', close: 'Close window' }
+	 */
+	captionLabels?: Partial<WindowCaptionLabels>;
+	/**
 	 * Marks the window as the active one. The title bar darkens and z-index
 	 * drops when inactive. Pass it to control the active state.
 	 *
@@ -186,6 +267,11 @@ function clampPosition(
  * or Escape. Position, size and active state each work controlled or
  * uncontrolled.
  *
+ * Minimize and Maximize buttons appear when you ask for them with
+ * `onMinimize` or `minimizable`, and `onMaximizedChange`, `maximized` or
+ * `maximizable`. To manage several windows with a taskbar, use
+ * `WindowManager` and `ManagedWindow`.
+ *
  * @example
  * <Window title="Notepad" defaultPosition={{ x: 80, y: 60 }} onClose={close}>
  * 	Window content
@@ -213,6 +299,14 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 			resizable = false,
 			closable = true,
 			onClose,
+			closeOnEscape = true,
+			minimizable,
+			onMinimize,
+			maximizable,
+			maximized,
+			defaultMaximized = false,
+			onMaximizedChange,
+			captionLabels,
 			active,
 			defaultActive = true,
 			onActivate,
@@ -224,10 +318,31 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 			style,
 			onMouseDown,
 			onKeyDown,
+			onDoubleClick,
 			...rest
 		},
 		ref,
 	) => {
+		const labels = { ...DEFAULT_CAPTION_LABELS, ...captionLabels };
+		const showMinimize = minimizable ?? onMinimize !== undefined;
+		const showMaximize =
+			maximizable ??
+			(maximized !== undefined || onMaximizedChange !== undefined);
+
+		const isMaximizedControlled = maximized !== undefined;
+		const [internalMaximized, setInternalMaximized] =
+			useState(defaultMaximized);
+		const isMaximized = isMaximizedControlled
+			? (maximized as boolean)
+			: internalMaximized;
+		const canDrag = draggable && !isMaximized;
+
+		const toggleMaximized = () => {
+			const next = !isMaximized;
+			if (!isMaximizedControlled) setInternalMaximized(next);
+			onMaximizedChange?.(next);
+		};
+
 		const reactId = useId().replace(/:/g, '');
 		const titleId = `window-${id ?? reactId}-title`;
 
@@ -333,7 +448,7 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 		const handleTitlePointerDown = (
 			event: React.PointerEvent<HTMLDivElement>,
 		) => {
-			if (!draggable) return;
+			if (!canDrag) return;
 			const target = event.target as HTMLElement;
 			if (target.closest('button, a, [data-no-drag]')) return;
 			event.preventDefault();
@@ -463,7 +578,7 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 		const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
 			onKeyDown?.(event);
 			if (event.defaultPrevented) return;
-			if (event.key === 'Escape' && closable && onClose) {
+			if (event.key === 'Escape' && closeOnEscape && closable && onClose) {
 				event.stopPropagation();
 				onClose();
 			}
@@ -483,17 +598,29 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 				role="region"
 				aria-labelledby={titleId}
 				data-state={isActive ? 'active' : 'inactive'}
+				data-maximized={isMaximized ? '' : undefined}
 				tabIndex={-1}
 				$active={isActive}
 				className={classNames('window-root', className, commonClassNames)}
 				{...rest}
 				style={{
-					left: currentPosition.x,
-					top: currentPosition.y,
-					...(currentSize && {
-						width: currentSize.width,
-						height: currentSize.height,
-					}),
+					...(isMaximized
+						? {
+								// Fills the nearest positioned ancestor, or the viewport.
+								position: bounds === 'parent' ? 'absolute' : 'fixed',
+								left: 0,
+								top: 0,
+								width: '100%',
+								height: '100%',
+							}
+						: {
+								left: currentPosition.x,
+								top: currentPosition.y,
+								...(currentSize && {
+									width: currentSize.width,
+									height: currentSize.height,
+								}),
+							}),
 					...style,
 				}}
 				onMouseDown={(event) => {
@@ -503,11 +630,23 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 					activate();
 				}}
 				onKeyDown={handleKeyDown}
+				onDoubleClick={(event) => {
+					onDoubleClick?.(event);
+					if (event.defaultPrevented || !showMaximize) return;
+					const target = event.target as HTMLElement;
+					// As in Windows, a double click on the title bar maximizes.
+					if (
+						target.closest('.window-titlebar') &&
+						!target.closest('button, a, [data-no-drag]')
+					) {
+						toggleMaximized();
+					}
+				}}
 			>
 				<Sc.WindowTitleBar
 					$color={color}
 					$active={isActive}
-					$draggable={draggable}
+					$draggable={canDrag}
 					className="window-titlebar"
 					onPointerDown={handleTitlePointerDown}
 					onPointerMove={handleTitlePointerMove}
@@ -521,6 +660,40 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 						{title}
 					</Sc.WindowTitle>
 					<Sc.WindowControls className="window-controls">
+						{(showMinimize || showMaximize) && (
+							<Sc.WindowSizeControls className="window-size-controls">
+								{showMinimize && (
+									<Sc.WindowSizeButton
+										type="button"
+										onClick={(e) => {
+											e.stopPropagation();
+											onMinimize?.();
+										}}
+										aria-label={labels.minimize}
+										className="window-minimize-button"
+									>
+										<CaptionGlyph name="minimize" />
+									</Sc.WindowSizeButton>
+								)}
+								{showMaximize && (
+									<Sc.WindowSizeButton
+										type="button"
+										onClick={(e) => {
+											e.stopPropagation();
+											toggleMaximized();
+										}}
+										aria-label={isMaximized ? labels.restore : labels.maximize}
+										className={
+											isMaximized
+												? 'window-restore-button'
+												: 'window-maximize-button'
+										}
+									>
+										<CaptionGlyph name={isMaximized ? 'restore' : 'maximize'} />
+									</Sc.WindowSizeButton>
+								)}
+							</Sc.WindowSizeControls>
+						)}
 						{closable && (
 							<Sc.WindowButton
 								type="button"
@@ -528,7 +701,7 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 									e.stopPropagation();
 									onClose?.();
 								}}
-								aria-label="Close window"
+								aria-label={labels.close}
 								className="window-close-button"
 							/>
 						)}
@@ -539,7 +712,7 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 					{children}
 				</Sc.WindowContent>
 
-				{resizable && (
+				{resizable && !isMaximized && (
 					<Sc.WindowResizeHandle
 						className="window-resize-handle"
 						onPointerDown={handleResizePointerDown}

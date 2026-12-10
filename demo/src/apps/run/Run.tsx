@@ -4,7 +4,7 @@ import { resolvePath } from '../../fs/fileSystem';
 import { useFileSystem } from '../../fs/FileSystemContext';
 import { RunIcon } from '../../icons';
 import { type AppProps, AppWindow } from '../../wm/AppWindow';
-import { useWindowManager } from '../../wm/WindowManagerContext';
+import { useDesktop } from '../../wm/openApp';
 import { type AppId, manifest } from '../manifest';
 
 const Intro = styled.div`
@@ -36,11 +36,11 @@ const appNamed = (name: string): AppId | undefined =>
 
 export const Run = ({ win }: AppProps) => {
 	const { fs } = useFileSystem();
-	const { open, dispatch } = useWindowManager();
+	const { openApp, close: closeWindow } = useDesktop();
 	const [command, setCommand] = useState('');
 	const [missing, setMissing] = useState<string | null>(null);
 
-	const close = () => dispatch({ type: 'close', id: win.id });
+	const close = () => closeWindow(win.id);
 
 	const run = (event: FormEvent) => {
 		event.preventDefault();
@@ -50,9 +50,9 @@ export const Run = ({ win }: AppProps) => {
 		const app = appNamed(name.toLowerCase());
 		const node = resolvePath(fs, name);
 		if (app) {
-			open(app);
+			openApp(app);
 		} else if (node) {
-			open(node.kind === 'folder' ? 'files' : 'notes', node.id);
+			openApp(node.kind === 'folder' ? 'files' : 'notes', node.id);
 		} else {
 			setMissing(name);
 			return;

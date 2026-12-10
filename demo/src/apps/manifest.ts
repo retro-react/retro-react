@@ -20,6 +20,8 @@ export interface AppManifest {
 	width: number;
 	/** Starting height of an `app` window. A dialog is as tall as its content. */
 	height?: number;
+	/** Has a Minimize button in its title bar. */
+	minimizable: boolean;
 }
 
 export const manifest: Record<AppId, AppManifest> = {
@@ -29,6 +31,7 @@ export const manifest: Record<AppId, AppManifest> = {
 		chrome: 'app',
 		width: 620,
 		height: 400,
+		minimizable: true,
 	},
 	notes: {
 		name: 'Notes',
@@ -36,20 +39,29 @@ export const manifest: Record<AppId, AppManifest> = {
 		chrome: 'app',
 		width: 440,
 		height: 340,
+		minimizable: true,
 	},
 	calculator: {
 		name: 'Calculator',
 		icon: CalculatorIcon,
 		chrome: 'dialog',
 		width: 232,
+		minimizable: true,
 	},
 	settings: {
 		name: 'Settings',
 		icon: SettingsIcon,
 		chrome: 'dialog',
 		width: 440,
+		minimizable: false,
 	},
-	run: { name: 'Run', icon: RunIcon, chrome: 'dialog', width: 340 },
+	run: {
+		name: 'Run',
+		icon: RunIcon,
+		chrome: 'dialog',
+		width: 340,
+		minimizable: false,
+	},
 };
 
 /** Apps listed on the desktop and at the top of the Start menu. */

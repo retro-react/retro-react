@@ -130,6 +130,25 @@ export const WindowTitleBar = styled.div<{
 	cursor: ${(props) => (props.$draggable ? 'move' : 'default')};
 `;
 
+/** The caption glyphs, on the pixel grid of a 16x14 caption button. */
+export const CAPTION_GLYPHS = {
+	minimize: { width: 6, height: 2, left: 3, top: 8, d: 'M0 0h6v2H0z' },
+	maximize: {
+		width: 9,
+		height: 9,
+		left: 2,
+		top: 1,
+		d: 'M0 0h9v9H0zM1 2v6h7V2z',
+	},
+	restore: {
+		width: 8,
+		height: 9,
+		left: 2,
+		top: 1,
+		d: 'M2 0h6v6H6V5h1V2H3v1H2zM0 3h6v6H0zM1 5v3h4V5z',
+	},
+} as const;
+
 export const WindowIcon = styled.span`
 	display: inline-flex;
 	align-items: center;
@@ -154,6 +173,35 @@ export const WindowControls = styled.div`
 
 export const WindowButton = styled.button`
 	${captionButton}
+`;
+
+/** Minimize and Maximize sit edge to edge, 2px away from Close. */
+export const WindowSizeControls = styled.div`
+	display: flex;
+	flex-shrink: 0;
+`;
+
+/**
+ * Minimize, Maximize and Restore. The glyph is an inline SVG drawn in
+ * `currentColor`, so it follows the colour scheme's button text.
+ */
+export const WindowSizeButton = styled.button`
+	${captionButton}
+	position: relative;
+	background-image: none;
+
+	&:active:not(:disabled) {
+		background-image: none;
+	}
+
+	& > svg {
+		position: absolute;
+		fill: currentColor;
+	}
+
+	&:active:not(:disabled) > svg {
+		transform: translate(1px, 1px);
+	}
 `;
 
 export const WindowContent = styled.div`

@@ -1,3 +1,4 @@
+import { useRef } from 'react';
 import { Button, Modal, styled, Tab, TabContent, Tabs } from 'retro-react';
 import {
 	descendantsOf,
@@ -8,7 +9,6 @@ import {
 import { useFileSystem } from '../../fs/FileSystemContext';
 import { formatModified, formatSize, typeOf } from '../../fs/format';
 import { DocumentIcon, FolderIcon } from '../../icons';
-import { useFocusOnOpen } from '../../shell/useFocusOnOpen';
 
 const Heading = styled.div`
 	display: flex;
@@ -62,7 +62,7 @@ interface PropertiesDialogProps {
 
 export const PropertiesDialog = ({ node, onClose }: PropertiesDialogProps) => {
 	const { fs } = useFileSystem();
-	const okButton = useFocusOnOpen<HTMLButtonElement>();
+	const okButton = useRef<HTMLButtonElement>(null);
 	const Icon = node.kind === 'folder' ? FolderIcon : DocumentIcon;
 	const path = pathOf(fs, node.id);
 	const isRoot = node.parentId === null;
@@ -88,7 +88,12 @@ export const PropertiesDialog = ({ node, onClose }: PropertiesDialogProps) => {
 				];
 
 	return (
-		<Modal open onClose={onClose} title={`${node.name} Properties`}>
+		<Modal
+			initialFocus={okButton}
+			open
+			onClose={onClose}
+			title={`${node.name} Properties`}
+		>
 			<Tabs sx={{ width: 300, maxWidth: '100%' }}>
 				<Tab label="General">General</Tab>
 				<Tab label="Statistics">Statistics</Tab>

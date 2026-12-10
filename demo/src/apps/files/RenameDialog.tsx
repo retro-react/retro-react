@@ -1,8 +1,7 @@
-import { type FormEvent, useState } from 'react';
+import { type FormEvent, useRef, useState } from 'react';
 import { Button, Input, Modal, styled } from 'retro-react';
 import type { FsNode } from '../../fs/fileSystem';
 import { useFileSystem } from '../../fs/FileSystemContext';
-import { useFocusOnOpen } from '../../shell/useFocusOnOpen';
 
 const Form = styled.form`
 	display: grid;
@@ -26,7 +25,7 @@ export const RenameDialog = ({ node, onClose }: RenameDialogProps) => {
 	const { rename } = useFileSystem();
 	const [name, setName] = useState(node.name);
 	const [error, setError] = useState<string | null>(null);
-	const field = useFocusOnOpen<HTMLInputElement>();
+	const field = useRef<HTMLInputElement>(null);
 
 	const submit = (event: FormEvent) => {
 		event.preventDefault();
@@ -36,7 +35,7 @@ export const RenameDialog = ({ node, onClose }: RenameDialogProps) => {
 	};
 
 	return (
-		<Modal open onClose={onClose} title="Rename">
+		<Modal initialFocus={field} open onClose={onClose} title="Rename">
 			<Form onSubmit={submit}>
 				<Input
 					ref={field}

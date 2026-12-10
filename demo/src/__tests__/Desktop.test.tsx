@@ -153,4 +153,41 @@ describe('desktop', () => {
 			'#000080',
 		);
 	});
+
+	it('opens the project links from their desktop shortcuts', async () => {
+		const user = userEvent.setup();
+		const open = vi.spyOn(window, 'open').mockReturnValue(null);
+		render(<App />);
+
+		await user.dblClick(screen.getByRole('button', { name: 'GitHub' }));
+		expect(open).toHaveBeenLastCalledWith(
+			'https://github.com/retro-react/retro-react',
+			'_blank',
+			'noopener,noreferrer',
+		);
+
+		screen.getByRole('button', { name: 'retro-react on npm' }).focus();
+		await user.keyboard('{Enter}');
+		expect(open).toHaveBeenLastCalledWith(
+			'https://www.npmjs.com/package/retro-react',
+			'_blank',
+			'noopener,noreferrer',
+		);
+		open.mockRestore();
+	});
+
+	it('maximizes an app window and restores it', async () => {
+		const user = userEvent.setup();
+		render(<App />);
+		const notes = windowNamed('Read me.txt - Notes');
+
+		await user.click(
+			within(notes).getByRole('button', { name: 'Maximize window' }),
+		);
+		expect(notes).toHaveAttribute('data-maximized');
+		await user.click(
+			within(notes).getByRole('button', { name: 'Restore window' }),
+		);
+		expect(notes).not.toHaveAttribute('data-maximized');
+	});
 });

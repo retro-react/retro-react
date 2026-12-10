@@ -95,3 +95,4 @@ export * from './components/numberinput';
 export * from './components/textarea';
 export * from './components/groupbox';
 export * from './components/datepicker';
+export * from './components/windowmanager';

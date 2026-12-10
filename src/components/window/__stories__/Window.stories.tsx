@@ -167,3 +167,66 @@ export const WithIcon: Story = {
 		</Stage>
 	),
 };
+
+export const CaptionButtons: Story = {
+	render: () => {
+		const [minimized, setMinimized] = useState(0);
+		return (
+			<Stage>
+				<Window
+					title="Minimize, Maximize and Close"
+					defaultPosition={{ x: 40, y: 40 }}
+					defaultSize={{ width: 320, height: 140 }}
+					resizable
+					onMinimize={() => setMinimized((count) => count + 1)}
+					maximizable
+				>
+					<Text>
+						Minimize was clicked {minimized} times. Maximize fills the viewport;
+						double click the title bar to toggle it.
+					</Text>
+				</Window>
+				<Window
+					title="Minimize only"
+					defaultPosition={{ x: 40, y: 200 }}
+					defaultSize={{ width: 320, height: 100 }}
+					minimizable
+					defaultActive={false}
+				>
+					<Text>Each button shows only when it is asked for.</Text>
+				</Window>
+				<Window
+					title="Maximize only"
+					defaultPosition={{ x: 380, y: 200 }}
+					defaultSize={{ width: 280, height: 100 }}
+					maximizable
+					closable={false}
+					defaultActive={false}
+				>
+					<Text>No Close button here.</Text>
+				</Window>
+			</Stage>
+		);
+	},
+};
+
+export const Maximized: Story = {
+	render: () => (
+		<Stage>
+			<Window
+				title="Maximized window"
+				defaultPosition={{ x: 80, y: 60 }}
+				defaultSize={{ width: 360, height: 220 }}
+				resizable
+				minimizable
+				maximizable
+				defaultMaximized
+			>
+				<Text>
+					The Restore button puts the window back at its earlier position and
+					size.
+				</Text>
+			</Window>
+		</Stage>
+	),
+};

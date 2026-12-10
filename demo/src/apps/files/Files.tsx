@@ -27,7 +27,7 @@ import { formatModified, formatSize, typeOf } from '../../fs/format';
 import { DocumentIcon, FolderIcon } from '../../icons';
 import { AboutDialog } from '../../shell/AboutDialog';
 import { type AppProps, AppWindow } from '../../wm/AppWindow';
-import { useWindowManager } from '../../wm/WindowManagerContext';
+import { useDesktop } from '../../wm/openApp';
 import { manifest } from '../manifest';
 import type { FilesCommands } from './commands';
 import { FilesMenubar } from './FilesMenubar';
@@ -60,10 +60,10 @@ const fill = { display: 'flex', flex: 1, minWidth: 0 } as const;
 
 export const Files = ({ win }: AppProps) => {
 	const { fs, createFolder, createFile, remove } = useFileSystem();
-	const { activeId, open, dispatch } = useWindowManager();
+	const { activeId, openApp, close, retarget } = useDesktop();
 
 	// The folder may have been deleted from another window.
-	const folderId = getFolder(fs, win.target)?.id ?? ROOT_ID;
+	const folderId = getFolder(fs, win.data.target)?.id ?? ROOT_ID;
 	const [view, setView] = useState<ListViewMode>('details');
 	const [sort, setSort] = useState<Sort>({
 		key: 'name',
@@ -82,14 +82,14 @@ export const Files = ({ win }: AppProps) => {
 		dialog && 'id' in dialog ? getNode(fs, dialog.id) : undefined;
 
 	const navigate = (id: string) => {
-		dispatch({ type: 'retarget', id: win.id, target: id });
+		retarget(win, id);
 		setSelectedId(null);
 		// Keeps the folder visible in the tree.
 		setExpanded((current) => new Set([...current, ...ancestorsOf(fs, id)]));
 	};
 
 	const openNode = (node: FsNode) =>
-		node.kind === 'folder' ? navigate(node.id) : open('notes', node.id);
+		node.kind === 'folder' ? navigate(node.id) : openApp('notes', node.id);
 
 	/** Selects a new item and asks for its name, as Explorer did. */
 	const created = (result: FsResult) => {
@@ -119,7 +119,7 @@ export const Files = ({ win }: AppProps) => {
 		properties: () =>
 			setDialog({ type: 'properties', id: selected?.id ?? folderId }),
 		setView,
-		close: () => dispatch({ type: 'close', id: win.id }),
+		close: () => close(win.id),
 		about: () => setDialog({ type: 'about' }),
 	};
 

@@ -135,3 +135,182 @@ describe('Window consumer overrides', () => {
 		expect(onClose).not.toHaveBeenCalled();
 	});
 });
+
+describe('Window caption buttons', () => {
+	it('shows only Close by default', () => {
+		render(<Window title="Notes" />);
+		expect(screen.getAllByRole('button')).toHaveLength(1);
+		expect(
+			screen.getByRole('button', { name: 'Close window' }),
+		).toBeInTheDocument();
+	});
+
+	it('shows Minimize when asked by handler or flag, and hides it with the flag', () => {
+		const onMinimize = vi.fn();
+		const { rerender } = render(
+			<Window title="Notes" onMinimize={onMinimize} />,
+		);
+		fireEvent.click(screen.getByRole('button', { name: 'Minimize window' }));
+		expect(onMinimize).toHaveBeenCalledTimes(1);
+
+		rerender(
+			<Window title="Notes" onMinimize={onMinimize} minimizable={false} />,
+		);
+		expect(
+			screen.queryByRole('button', { name: 'Minimize window' }),
+		).not.toBeInTheDocument();
+
+		rerender(<Window title="Notes" minimizable />);
+		expect(
+			screen.getByRole('button', { name: 'Minimize window' }),
+		).toBeInTheDocument();
+	});
+
+	it('shows Maximize when maximized state is wired or the flag is set', () => {
+		const { rerender } = render(
+			<Window title="Notes" onMaximizedChange={() => undefined} />,
+		);
+		expect(
+			screen.getByRole('button', { name: 'Maximize window' }),
+		).toBeInTheDocument();
+		rerender(<Window title="Notes" maximizable />);
+		expect(
+			screen.getByRole('button', { name: 'Maximize window' }),
+		).toBeInTheDocument();
+		rerender(
+			<Window
+				title="Notes"
+				onMaximizedChange={() => undefined}
+				maximizable={false}
+			/>,
+		);
+		expect(
+			screen.queryByRole('button', { name: 'Maximize window' }),
+		).not.toBeInTheDocument();
+	});
+
+	it('takes translated button labels', () => {
+		render(
+			<Window
+				title="Notes"
+				minimizable
+				maximizable
+				captionLabels={{ minimize: 'Réduire', close: 'Fermer' }}
+			/>,
+		);
+		expect(screen.getByRole('button', { name: 'Réduire' })).toBeInTheDocument();
+		expect(screen.getByRole('button', { name: 'Fermer' })).toBeInTheDocument();
+		expect(
+			screen.getByRole('button', { name: 'Maximize window' }),
+		).toBeInTheDocument();
+	});
+
+	it('maximizes to fill the viewport and restores the old geometry', () => {
+		const onMaximizedChange = vi.fn();
+		render(
+			<Window
+				title="Notes"
+				resizable
+				defaultPosition={{ x: 12, y: 34 }}
+				defaultSize={{ width: 300, height: 200 }}
+				onMaximizedChange={onMaximizedChange}
+			/>,
+		);
+		const region = screen.getByRole('region');
+		fireEvent.click(screen.getByRole('button', { name: 'Maximize window' }));
+		expect(onMaximizedChange).toHaveBeenLastCalledWith(true);
+		expect(region).toHaveStyle({
+			position: 'fixed',
+			left: '0px',
+			top: '0px',
+			width: '100%',
+			height: '100%',
+		});
+		// No resizing or dragging while maximized.
+		// eslint-disable-next-line testing-library/no-node-access
+		expect(region.querySelector('.window-resize-handle')).toBeNull();
+		pointer('pointerDown', titleBar(), 50, 50);
+		pointer('pointerMove', titleBar(), 150, 150);
+		pointer('pointerUp', titleBar(), 150, 150);
+		expect(region).toHaveStyle({ left: '0px', top: '0px' });
+
+		fireEvent.click(screen.getByRole('button', { name: 'Restore window' }));
+		expect(onMaximizedChange).toHaveBeenLastCalledWith(false);
+		expect(region).toHaveStyle({
+			left: '12px',
+			top: '34px',
+			width: '300px',
+			height: '200px',
+		});
+	});
+
+	it('fills its positioned ancestor when bounds is parent', () => {
+		render(
+			<Window title="Notes" bounds="parent" defaultMaximized maximizable />,
+		);
+		expect(screen.getByRole('region')).toHaveStyle({
+			position: 'absolute',
+			width: '100%',
+		});
+	});
+
+	it('follows the controlled maximized prop', () => {
+		const onMaximizedChange = vi.fn();
+		render(
+			<Window
+				title="Notes"
+				maximized={false}
+				onMaximizedChange={onMaximizedChange}
+				defaultPosition={{ x: 12, y: 34 }}
+			/>,
+		);
+		fireEvent.click(screen.getByRole('button', { name: 'Maximize window' }));
+		expect(onMaximizedChange).toHaveBeenCalledWith(true);
+		expect(screen.getByRole('region')).toHaveStyle({ left: '12px' });
+	});
+
+	it('toggles maximized on a title bar double click', async () => {
+		render(
+			<Window title="Notes" maximizable defaultPosition={{ x: 12, y: 34 }} />,
+		);
+		await userEvent.dblClick(screen.getByText('Notes'));
+		expect(
+			screen.getByRole('button', { name: 'Restore window' }),
+		).toBeInTheDocument();
+		await userEvent.dblClick(screen.getByText('Notes'));
+		expect(
+			screen.getByRole('button', { name: 'Maximize window' }),
+		).toBeInTheDocument();
+	});
+
+	it('ignores a title bar double click when it cannot maximize or the consumer prevents it', async () => {
+		const onMaximizedChange = vi.fn();
+		const { rerender } = render(<Window title="Notes" />);
+		await userEvent.dblClick(screen.getByText('Notes'));
+		expect(screen.getByRole('region')).not.toHaveAttribute('data-maximized');
+
+		rerender(
+			<Window
+				title="Notes"
+				onMaximizedChange={onMaximizedChange}
+				onDoubleClick={(event) => event.preventDefault()}
+			/>,
+		);
+		await userEvent.dblClick(screen.getByText('Notes'));
+		expect(onMaximizedChange).not.toHaveBeenCalled();
+	});
+
+	it('keeps Escape for the content when closeOnEscape is false', async () => {
+		const onClose = vi.fn();
+		render(
+			<Window title="Notes" onClose={onClose} closeOnEscape={false}>
+				<button>inside</button>
+			</Window>,
+		);
+		screen.getByText('inside').focus();
+		await userEvent.keyboard('{Escape}');
+		expect(onClose).not.toHaveBeenCalled();
+		await userEvent.click(screen.getByRole('button', { name: 'Close window' }));
+		expect(onClose).toHaveBeenCalledTimes(1);
+	});
+});
