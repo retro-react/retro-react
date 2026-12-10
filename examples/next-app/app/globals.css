@@ -1,0 +1,20 @@
+@font-face {
+	font-family: 'Pixelated MS Sans Serif';
+	font-weight: 400;
+	src: url('https://unpkg.com/98.css@0.1.21/dist/ms_sans_serif.woff2')
+		format('woff2');
+}
+@font-face {
+	font-family: 'Pixelated MS Sans Serif';
+	font-weight: 700;
+	src: url('https://unpkg.com/98.css@0.1.21/dist/ms_sans_serif_bold.woff2')
+		format('woff2');
+}
+.retro-ui {
+	-webkit-font-smoothing: none;
+}
+body {
+	margin: 0;
+	padding: 24px;
+	background: #008080;
+}

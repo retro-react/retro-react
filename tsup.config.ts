@@ -31,7 +31,7 @@ const addUseClient = (extension: '.mjs' | '.js') => async () => {
 // tsup sets `baseUrl` for its declaration build, which TypeScript 6 reports
 // as deprecated.
 const dts: Options['dts'] = {
-	entry: 'src/index.tsx',
+	entry: ['src/index.tsx', 'src/icons/index.ts'],
 	compilerOptions: { ignoreDeprecations: '6.0' },
 };
 
@@ -42,7 +42,11 @@ export default defineConfig([
 		// own chunk. With `sideEffects: false`, a consumer's bundler then drops
 		// the chunks it does not import. A single-file bundle cannot be shaken
 		// because top-level `styled()` calls count as side effects.
-		entry: ['src/index.tsx', 'src/components/*/index.tsx'],
+		entry: [
+			'src/index.tsx',
+			'src/icons/index.ts',
+			'src/components/*/index.tsx',
+		],
 		format: 'esm',
 		splitting: true,
 		// tsup's rollup `treeshake` pass prunes exports per chunk and breaks
@@ -55,7 +59,7 @@ export default defineConfig([
 	},
 	{
 		...shared,
-		entry: ['src/index.tsx'],
+		entry: ['src/index.tsx', 'src/icons/index.ts'],
 		format: 'cjs',
 		splitting: false,
 		treeshake: true,
