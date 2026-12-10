@@ -137,7 +137,12 @@ export const windowManagerReducer = <TData>(
 		if (action.id !== undefined && state.stack.includes(action.id)) {
 			return raise(state, action.id);
 		}
-		const id = action.id ?? `window-${state.nextId}`;
+		// A generated id skips any id already in use, explicit ones included.
+		let next = state.nextId;
+		if (action.id === undefined) {
+			while (state.stack.includes(`window-${next}`)) next++;
+		}
+		const id = action.id ?? `window-${next}`;
 		const win: ManagedWindowState<TData> = {
 			id,
 			position: action.position ?? getCascadePosition(state.nextId - 1),
@@ -150,7 +155,7 @@ export const windowManagerReducer = <TData>(
 		return {
 			windows: [...state.windows, win],
 			stack: [...state.stack, id],
-			nextId: state.nextId + 1,
+			nextId: next + 1,
 		};
 	}
 

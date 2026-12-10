@@ -634,9 +634,11 @@ export const Window = forwardRef<HTMLDivElement, WindowProps>(
 					onDoubleClick?.(event);
 					if (event.defaultPrevented || !showMaximize) return;
 					const target = event.target as HTMLElement;
-					// As in Windows, a double click on the title bar maximizes.
+					// As in Windows, a double click on the title bar maximizes. The
+					// title bar of a window nested inside this one is not ours.
 					if (
 						target.closest('.window-titlebar') &&
+						target.closest('.window-root') === event.currentTarget &&
 						!target.closest('button, a, [data-no-drag]')
 					) {
 						toggleMaximized();

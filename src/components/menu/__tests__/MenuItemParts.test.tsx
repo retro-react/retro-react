@@ -110,6 +110,26 @@ describe('MenuItem parts', () => {
 		await userEvent.keyboard('z');
 		expect(screen.getByText('Paste')).toHaveFocus();
 	});
+
+	it('leaves letters typed into a field inside an item to the field', async () => {
+		const onPrint = vi.fn();
+		render(
+			<Menu>
+				<MenuItem>
+					<input aria-label="Find" />
+				</MenuItem>
+				<MenuItem>Paste</MenuItem>
+				<MenuItem mnemonic="r" onClick={onPrint}>
+					Print
+				</MenuItem>
+			</Menu>,
+		);
+		await userEvent.click(screen.getByRole('textbox', { name: 'Find' }));
+		await userEvent.keyboard('pr');
+		expect(screen.getByRole('textbox', { name: 'Find' })).toHaveFocus();
+		expect(screen.getByRole('textbox', { name: 'Find' })).toHaveValue('pr');
+		expect(onPrint).not.toHaveBeenCalled();
+	});
 });
 
 const Programs = ({ onCalc }: { onCalc?: () => void }) => (
@@ -220,6 +240,25 @@ describe('MenuItem submenu', () => {
 		fireEvent.mouseEnter(item('Run...'));
 		act(() => vi.advanceTimersByTime(SUBMENU_DELAY));
 		expect(screen.getAllByRole('menu')).toHaveLength(1);
+	});
+
+	it('moves focus into a submenu that hovering opened on Right or Enter', () => {
+		vi.useFakeTimers();
+		render(<Programs />);
+		item('Programs').focus();
+		fireEvent.mouseEnter(item('Programs'));
+		act(() => vi.advanceTimersByTime(SUBMENU_DELAY));
+		expect(item('Accessories')).toBeInTheDocument();
+		expect(item('Programs')).toHaveFocus();
+		fireEvent.keyDown(item('Programs'), { key: 'ArrowRight' });
+		expect(item('Accessories')).toHaveFocus();
+
+		item('Settings').focus();
+		fireEvent.mouseEnter(item('Settings'));
+		act(() => vi.advanceTimersByTime(SUBMENU_DELAY));
+		expect(item('Settings')).toHaveFocus();
+		fireEvent.keyDown(item('Settings'), { key: 'Enter' });
+		expect(item('Control Panel')).toHaveFocus();
 	});
 
 	it('does not open when the pointer passes over quickly', () => {

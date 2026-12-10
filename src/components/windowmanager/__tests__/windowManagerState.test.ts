@@ -156,6 +156,17 @@ describe('windowManagerReducer', () => {
 		expect(state.windows[0].id).toBe('window-2');
 	});
 
+	it('does not generate an id that an explicit one already uses', () => {
+		const state = run(open('window-2'), { type: 'open' }, { type: 'open' });
+		expect(state.stack).toEqual(['window-2', 'window-3', 'window-4']);
+
+		const closed = windowManagerReducer(state, {
+			type: 'close',
+			id: 'window-2',
+		});
+		expect(closed.stack).toEqual(['window-3', 'window-4']);
+	});
+
 	it('returns the same state for a window that is not open', () => {
 		const state = run(open('a'));
 

@@ -86,9 +86,12 @@ export const Variants: StoryFn<typeof Select> = () => (
 		<Select variant="outlined" label="Outlined">
 			{countries}
 		</Select>
-		<Select variant="terminal" label="Terminal">
-			{countries}
-		</Select>
+		{/* The terminal look is drawn for a dark screen, label included. */}
+		<div style={{ background: '#000000', padding: 8 }}>
+			<Select variant="terminal" label="Terminal">
+				{countries}
+			</Select>
+		</div>
 	</div>
 );
 

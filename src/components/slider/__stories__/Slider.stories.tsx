@@ -42,7 +42,11 @@ const Template: StoryFn<typeof Slider> = (args) => {
 			<Text variant="paragraph" style={{ marginBottom: 10 }}>
 				Volume: {args.value}%
 			</Text>
-			<Slider {...args} onChange={(value) => updateArgs({ value })} />
+			<Slider
+				aria-label="Volume"
+				{...args}
+				onChange={(value) => updateArgs({ value })}
+			/>
 		</div>
 	);
 };
@@ -77,6 +81,7 @@ export const WithMarks: StoryFn<typeof Slider> = () => {
 				Graphics quality: {labels[value]}
 			</Text>
 			<Slider
+				aria-label="Graphics quality"
 				value={value}
 				min={0}
 				max={3}

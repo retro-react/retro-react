@@ -295,6 +295,7 @@ describe('ListView context menu', () => {
 		renderList({
 			selectionMode: 'multiple',
 			defaultSelectedIds: ['a', 'c'],
+			onItemContextMenu: () => {},
 		});
 		await userEvent.pointer({
 			keys: '[MouseRight]',
@@ -350,8 +351,23 @@ describe('ListView context menu', () => {
 		expect(screen.queryAllByRole('option', { selected: true })).toHaveLength(0);
 	});
 
+	it('leaves the selection alone on a right click without onItemContextMenu', async () => {
+		const onSelectionChange = vi.fn();
+		renderList({ defaultSelectedIds: ['a'], onSelectionChange });
+		await userEvent.pointer({
+			keys: '[MouseRight]',
+			target: option('Cherry.txt'),
+		});
+		// eslint-disable-next-line testing-library/no-node-access
+		const body = screen.getByRole('listbox').querySelector('.listview-body')!;
+		await userEvent.pointer({ keys: '[MouseRight]', target: body });
+		await userEvent.keyboard('{ContextMenu}');
+		expect(selectedNames()).toEqual(['Apple.txt']);
+		expect(onSelectionChange).not.toHaveBeenCalled();
+	});
+
 	it('clears the selection on a right click on the background', async () => {
-		renderList({ defaultSelectedIds: ['a'] });
+		renderList({ defaultSelectedIds: ['a'], onItemContextMenu: () => {} });
 		// eslint-disable-next-line testing-library/no-node-access
 		const body = screen.getByRole('listbox').querySelector('.listview-body')!;
 		await userEvent.pointer({ keys: '[MouseRight]', target: body });
@@ -361,7 +377,12 @@ describe('ListView context menu', () => {
 	it('opens a surrounding ContextMenu for the selected item', async () => {
 		render(
 			<ContextMenu menu={<MenuItem>Open</MenuItem>}>
-				<ListView aria-label="Files" items={items} view="list" />
+				<ListView
+					aria-label="Files"
+					items={items}
+					view="list"
+					onItemContextMenu={() => {}}
+				/>
 			</ContextMenu>,
 		);
 		const damson = option('Damson.txt');

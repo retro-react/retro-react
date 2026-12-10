@@ -35,7 +35,12 @@ Those were the days of AOL Instant Messenger, of Saturday morning cartoons, and 
 
 const ScrollBox = ({ variant }: { variant: ScrollbarVariant }) => (
 	<Scrollbar variant={variant}>
+		{/* A scrolling area needs a tab stop and a name for keyboard users. */}
 		<div
+			// eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- keyboard scrolling
+			tabIndex={0}
+			role="region"
+			aria-label={`Sample text, ${variant} scrollbar`}
 			style={{
 				width: 260,
 				height: 220,

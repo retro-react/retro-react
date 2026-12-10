@@ -158,7 +158,7 @@ describe('Menubar returnFocus', () => {
 const TwoWindows = () => (
 	<>
 		<div className="window-root" data-testid="one">
-			<Menubar>
+			<Menubar mnemonicScope="window">
 				<MenubarMenu label="File" mnemonic="F">
 					<MenuItem>One</MenuItem>
 				</MenubarMenu>
@@ -166,7 +166,7 @@ const TwoWindows = () => (
 			<button>in one</button>
 		</div>
 		<div className="window-root" data-testid="two">
-			<Menubar>
+			<Menubar mnemonicScope="window">
 				<MenubarMenu label="File" mnemonic="F">
 					<MenuItem>Two</MenuItem>
 				</MenubarMenu>
@@ -178,7 +178,21 @@ const TwoWindows = () => (
 );
 
 describe('Menubar mnemonic scope', () => {
-	it('answers Alt+letter only in the window that has focus', async () => {
+	it('answers Alt+letter from anywhere on the page by default', async () => {
+		render(
+			<>
+				<div>
+					<Bar />
+				</div>
+				<button>elsewhere</button>
+			</>,
+		);
+		screen.getByRole('button', { name: 'elsewhere' }).focus();
+		await userEvent.keyboard('{Alt>}h{/Alt}');
+		expect(item('About')).toHaveFocus();
+	});
+
+	it('answers Alt+letter only in the window that has focus with a window scope', async () => {
 		render(<TwoWindows />);
 		screen.getByRole('button', { name: 'in two' }).focus();
 		await userEvent.keyboard('{Alt>}f{/Alt}');

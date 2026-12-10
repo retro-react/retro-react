@@ -54,8 +54,9 @@ describe('Avatar naming and image', () => {
 		expect(screen.getByRole('img', { name: 'AB' })).toHaveStyle(
 			'color: var(--retro-button-text, #000000)',
 		);
+		// White on the 50% grey is 3.9:1, below 4.5:1. Black is 5.3:1.
 		expect(screen.getByRole('img', { name: 'CD' })).toHaveStyle(
-			'color: rgb(255, 255, 255)',
+			'color: rgb(0, 0, 0)',
 		);
 	});
 

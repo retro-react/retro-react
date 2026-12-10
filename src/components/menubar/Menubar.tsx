@@ -15,6 +15,7 @@ import { Menu } from '../menu';
 import {
 	findChosenItem,
 	getMenuItems,
+	isEditable,
 	mergeRefs,
 	useIsomorphicLayoutEffect,
 	withMnemonic,
@@ -29,15 +30,17 @@ export interface MenubarProps extends React.HTMLAttributes<HTMLDivElement> {
 	 */
 	children?: React.ReactNode;
 	/**
-	 * Where Alt plus a menu's `mnemonic` is listened for. The menubar answers
-	 * only while focus is inside this element. Leave it out to use the
-	 * closest `Window`, or the menubar's parent element outside a window.
-	 * When nothing on the page has focus, a menubar answers only if it is
-	 * the only one on the page.
+	 * Where Alt plus a menu's `mnemonic` is listened for. Leave it out to
+	 * listen on the whole page. Pass a ref to answer only while focus is
+	 * inside that element, or `'window'` to answer only while focus is inside
+	 * the closest `Window`, or the menubar's parent element outside a window.
+	 * Use a scope when a page has more than one menubar. With a scope and
+	 * nothing focused on the page, a menubar answers only if it is the only
+	 * one on the page.
 	 *
 	 * @default undefined
 	 */
-	mnemonicScope?: React.RefObject<HTMLElement | null>;
+	mnemonicScope?: React.RefObject<HTMLElement | null> | 'window';
 	/**
 	 * Where focus goes when a menu closes because an item was chosen.
 	 * `'trigger'` focuses the menu title, `'previous'` the element that had
@@ -138,11 +141,6 @@ const flattenFragments = (children: React.ReactNode): React.ReactNode[] =>
 			? flattenFragments(child.props.children)
 			: [child],
 	);
-
-const isEditable = (target: EventTarget | null) =>
-	target instanceof HTMLElement &&
-	(target.isContentEditable ||
-		target.matches('input, textarea, select, [role="textbox"]'));
 
 /**
  * A horizontal bar of pull-down menus, following the WAI-ARIA menubar
@@ -337,16 +335,22 @@ export const Menubar = forwardRef<HTMLDivElement, MenubarProps>(
 				if (event.getModifierState('AltGraph') || isEditable(event.target)) {
 					return;
 				}
+				// Without a scope the whole page is listened on, as in 2.0.0.
 				const target = event.target as Node | null;
-				if (!target || target === document.body || target === document) {
-					// Nothing has focus, so no window can claim the key.
-					if (document.querySelectorAll('.menubar-root').length > 1) return;
-				} else {
-					const root = rootRef.current;
-					const scope = mnemonicScope
-						? mnemonicScope.current
-						: (root?.closest('.window-root') ?? root?.parentElement);
-					if (!scope?.contains(target)) return;
+				if (mnemonicScope) {
+					if (!target || target === document.body || target === document) {
+						// Nothing has focus, so no window can claim the key.
+						if (document.querySelectorAll('.menubar-root').length > 1) {
+							return;
+						}
+					} else {
+						const root = rootRef.current;
+						const scope =
+							mnemonicScope === 'window'
+								? (root?.closest('.window-root') ?? root?.parentElement)
+								: mnemonicScope.current;
+						if (!scope?.contains(target)) return;
+					}
 				}
 				const index = menus.findIndex(({ props }) => {
 					if (!props.mnemonic || props.disabled) return false;

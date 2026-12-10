@@ -39,7 +39,7 @@ export const Default: Story = {
 			<Text sx={{ ...label, mb: 2, fontWeight: 'bold' }}>
 				File Download Progress
 			</Text>
-			<ProgressBar {...args} />
+			<ProgressBar aria-label="File download" {...args} />
 			<Text sx={{ ...label, mt: 2 }}>{args.value}% complete</Text>
 		</div>
 	),
@@ -52,7 +52,7 @@ export const Animated: Story = {
 			<Text sx={{ ...label, mb: 2, fontWeight: 'bold' }}>
 				Installing Program Manager...
 			</Text>
-			<ProgressBar {...args} />
+			<ProgressBar aria-label="Installing" {...args} />
 		</div>
 	),
 };
@@ -65,7 +65,7 @@ export const Steps: Story = {
 			{[0, 25, 50, 75, 100].map((v) => (
 				<div key={v}>
 					<Text sx={{ ...label, mb: 1 }}>{v}%</Text>
-					<ProgressBar value={v} />
+					<ProgressBar aria-label={`Example at ${v}%`} value={v} />
 				</div>
 			))}
 		</div>
@@ -96,7 +96,11 @@ export const Interactive: Story = {
 				<Text sx={{ ...label, mb: 2, fontWeight: 'bold' }}>
 					Copying files... {progress}%
 				</Text>
-				<ProgressBar value={progress} animated={isRunning} />
+				<ProgressBar
+					aria-label="Copying files"
+					value={progress}
+					animated={isRunning}
+				/>
 				<div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
 					<Button
 						onClick={() => {

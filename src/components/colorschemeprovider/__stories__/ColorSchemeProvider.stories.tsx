@@ -159,7 +159,7 @@ export const Default: Story = {
 					<Checkbox defaultChecked label="Checked" />
 					<Checkbox disabled label="Disabled" />
 					<Slider aria-label="Volume" defaultValue={40} />
-					<ProgressBar value={60} />
+					<ProgressBar aria-label="Progress" value={60} />
 					<div style={{ display: 'flex', gap: 6 }}>
 						<Button variant="primary">Primary</Button>
 						<Button>OK</Button>
@@ -432,7 +432,7 @@ const Controls = ({ title }: { title: string }) => {
 							}}
 						>
 							<Slider aria-label="Level" defaultValue={30} />
-							<ProgressBar value={45} />
+							<ProgressBar aria-label="Progress" value={45} />
 							<Stepper steps={['One', 'Two', 'Three']} activeStep={1} />
 							<div style={{ display: 'flex', gap: 6, alignItems: 'center' }}>
 								<Chip color="primary">Chip</Chip>

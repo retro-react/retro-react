@@ -19,7 +19,9 @@ export const SYSTEM_COLORS: Record<string, string> = {
 	'greyscale-dark': '#808080',
 };
 
-const LIGHT = ['warn', 'greyscale'];
+// Fills that take black text. White on the 50% grey of `greyscale-dark` is
+// below a 4.5:1 contrast.
+const DARK_TEXT = ['warn', 'greyscale', 'greyscale-dark'];
 
 /** Fill for a colour name. A theme colour of the same name wins. */
 export const systemColor = (color: string, theme?: Theme): string => {
@@ -36,5 +38,5 @@ export const systemTextColor = (color: string, theme?: Theme): string => {
 		if (color === 'primary') return SYS.highlightText;
 		if (color === 'greyscale') return SYS.buttonText;
 	}
-	return LIGHT.includes(color) ? BLACK : WHITE;
+	return DARK_TEXT.includes(color) ? BLACK : WHITE;
 };

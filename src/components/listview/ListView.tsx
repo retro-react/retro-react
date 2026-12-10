@@ -104,8 +104,10 @@ export interface ListViewProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
 	 * Fires when the user asks for the context menu of an item: right click,
 	 * Shift+F10 or the ContextMenu key. The item is selected first; an item
-	 * that is already part of a multiple selection keeps that selection. The
-	 * event is not cancelled, so a `ContextMenu` around the list still opens.
+	 * that is already part of a multiple selection keeps that selection, and
+	 * a right click on the empty background clears it. Without this callback
+	 * a right click leaves the selection alone. The event is not cancelled,
+	 * so a `ContextMenu` around the list still opens.
 	 *
 	 * @default undefined
 	 */
@@ -255,7 +257,8 @@ export const ListView = forwardRef<HTMLDivElement, ListViewProps>(
 
 		const handleContextMenu = (event: React.MouseEvent<HTMLDivElement>) => {
 			onContextMenu?.(event);
-			if (event.defaultPrevented) return;
+			// Without a callback a right click leaves the selection alone.
+			if (event.defaultPrevented || !onItemContextMenu) return;
 			const element = (event.target as HTMLElement).closest('.listview-item');
 			if (!element || !bodyRef.current?.contains(element)) {
 				// Like a click, a right click on the empty background clears the
@@ -269,9 +272,8 @@ export const ListView = forwardRef<HTMLDivElement, ListViewProps>(
 				bodyRef.current.querySelectorAll('.listview-item'),
 			).indexOf(element);
 			if (index < 0) return;
-			// Selects even when there is no callback to tell.
 			const item = selectForMenu(index);
-			onItemContextMenu?.(item, event);
+			onItemContextMenu(item, event);
 		};
 
 		const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -283,11 +285,11 @@ export const ListView = forwardRef<HTMLDivElement, ListViewProps>(
 			if (items.length === 0) return;
 
 			if (
-				event.key === 'ContextMenu' ||
-				(event.key === 'F10' && event.shiftKey)
+				onItemContextMenu &&
+				(event.key === 'ContextMenu' || (event.key === 'F10' && event.shiftKey))
 			) {
 				const item = selectForMenu(activeIndex);
-				onItemContextMenu?.(item, event);
+				onItemContextMenu(item, event);
 				return;
 			}
 

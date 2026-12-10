@@ -283,6 +283,19 @@ describe('Window caption buttons', () => {
 		).toBeInTheDocument();
 	});
 
+	it('maximizes only the window whose title bar was double clicked', async () => {
+		const outer = vi.fn();
+		const inner = vi.fn();
+		render(
+			<Window title="Outer" maximizable onMaximizedChange={outer}>
+				<Window title="Inner" maximizable onMaximizedChange={inner} />
+			</Window>,
+		);
+		await userEvent.dblClick(screen.getByText('Inner'));
+		expect(inner).toHaveBeenCalledWith(true);
+		expect(outer).not.toHaveBeenCalled();
+	});
+
 	it('ignores a title bar double click when it cannot maximize or the consumer prevents it', async () => {
 		const onMaximizedChange = vi.fn();
 		const { rerender } = render(<Window title="Notes" />);

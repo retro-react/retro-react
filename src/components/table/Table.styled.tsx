@@ -36,7 +36,9 @@ export const TableWrapper = styled.div<{ $maxHeight?: string }>`
 	/* Keeps the content off the inner line of the edge */
 	padding: 1px;
 	background-color: ${SYS.window};
+	color: ${SYS.windowText};
 	${classicScrollbars}
+	${focusVisible(-2)}
 	${({ $maxHeight }) =>
 		$maxHeight &&
 		`

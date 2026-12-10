@@ -4,6 +4,8 @@ import { action } from 'storybook/actions';
 import { userEvent, within } from 'storybook/test';
 import { MenuItem, MenuSeparator } from '../../menu';
 import { Modal } from '../../modal';
+import { TextArea } from '../../textarea';
+import { Window } from '../../window';
 import { Menubar, MenubarMenu } from '../index';
 
 const meta: Meta<typeof Menubar> = {
@@ -305,4 +307,52 @@ export const WithItemPartsOpen: Story = {
 		await userEvent.click(canvas.getByRole('menuitem', { name: 'View' }));
 		await userEvent.keyboard('{ArrowDown}{End}{ArrowRight}{End}{ArrowRight}');
 	},
+};
+
+const ScopedWindow = ({ title, x }: { title: string; x: number }) => (
+	<Window
+		title={title}
+		defaultPosition={{ x, y: 16 }}
+		defaultSize={{ width: 240, height: 180 }}
+		draggable={false}
+		bounds={false}
+	>
+		<div style={{ margin: -8 }}>
+			<Menubar mnemonicScope="window">
+				<MenubarMenu label="File" mnemonic="F">
+					<MenuItem onClick={() => pick(`${title}: New`)}>New</MenuItem>
+					<MenuItem onClick={() => pick(`${title}: Open`)}>Open...</MenuItem>
+				</MenubarMenu>
+				<MenubarMenu label="Help" mnemonic="H">
+					<MenuItem onClick={() => pick(`${title}: About`)}>About</MenuItem>
+				</MenubarMenu>
+			</Menubar>
+			<TextArea
+				aria-label={`${title} text`}
+				rows={5}
+				sx={{ display: 'block', width: '100%', resize: 'none' }}
+			/>
+		</div>
+	</Window>
+);
+
+/**
+ * Two windows with a menubar each. With `mnemonicScope="window"`, Alt+F
+ * opens the File menu of the window that has focus. Without a scope every
+ * menubar on the page answers Alt plus its letters.
+ */
+export const MnemonicsInTwoWindows: Story = {
+	render: () => (
+		<div
+			style={{
+				position: 'relative',
+				// Makes the fixed windows position themselves inside this box.
+				transform: 'translate(0)',
+				height: 220,
+			}}
+		>
+			<ScopedWindow title="Notes 1" x={16} />
+			<ScopedWindow title="Notes 2" x={272} />
+		</div>
+	),
 };

@@ -110,10 +110,30 @@ export const Sizes: Story = {
 export const Disabled: Story = {
 	render: () => (
 		<div style={{ display: 'grid', gap: 12, width: 320 }}>
-			<Input variant="classic" disabled defaultValue="Classic" />
-			<Input variant="filled" disabled defaultValue="Filled" />
-			<Input variant="outlined" disabled defaultValue="Outlined" />
-			<Input variant="terminal" disabled defaultValue="Terminal" />
+			<Input
+				aria-label="Classic"
+				variant="classic"
+				disabled
+				defaultValue="Classic"
+			/>
+			<Input
+				aria-label="Filled"
+				variant="filled"
+				disabled
+				defaultValue="Filled"
+			/>
+			<Input
+				aria-label="Outlined"
+				variant="outlined"
+				disabled
+				defaultValue="Outlined"
+			/>
+			<Input
+				aria-label="Terminal"
+				variant="terminal"
+				disabled
+				defaultValue="Terminal"
+			/>
 		</div>
 	),
 };
@@ -154,16 +174,19 @@ export const InARow: Story = {
 					style={{ display: 'flex', alignItems: 'center', gap: 6 }}
 				>
 					<Input
+						aria-label={`Input, ${size}`}
 						size={size}
 						defaultValue="Input"
 						sx={{ minWidth: 90, width: 90 }}
 					/>
 					<PasswordInput
+						aria-label={`Password, ${size}`}
 						size={size}
 						defaultValue="secret"
 						sx={{ input: { minWidth: 90, width: 90 } }}
 					/>
 					<Select
+						aria-label={`Select, ${size}`}
 						size={size}
 						defaultValue="a"
 						clearable={false}
@@ -172,12 +195,18 @@ export const InARow: Story = {
 						<option value="a">Select</option>
 					</Select>
 					<Autocomplete
+						aria-label={`Autocomplete, ${size}`}
 						size={size}
 						defaultValue="Autocomplete"
 						clearable={false}
 						sx={{ input: { minWidth: 100, width: 100 } }}
 					/>
-					<NumberInput size={size} defaultValue={95} sx={{ width: 60 }} />
+					<NumberInput
+						aria-label={`Number, ${size}`}
+						size={size}
+						defaultValue={95}
+						sx={{ width: 60 }}
+					/>
 					<Button size={size}>Button</Button>
 				</div>
 			))}

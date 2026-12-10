@@ -233,6 +233,7 @@ interface SubmenuProps {
 	labelledBy: string | undefined;
 	anchor: React.RefObject<HTMLElement | null>;
 	focusFirst: boolean;
+	focusRequest: number;
 	onClose: () => void;
 	children: React.ReactNode;
 }
@@ -247,6 +248,7 @@ const Submenu = ({
 	labelledBy,
 	anchor,
 	focusFirst,
+	focusRequest,
 	onClose,
 	children,
 }: SubmenuProps) => {
@@ -280,7 +282,6 @@ const Submenu = ({
 			menu.style.top = `${top - origin.top}px`;
 		};
 		place();
-		if (focusFirst) getMenuItems(menu)[0]?.focus();
 		window.addEventListener('scroll', place, true);
 		window.addEventListener('resize', place);
 		return () => {
@@ -288,6 +289,12 @@ const Submenu = ({
 			window.removeEventListener('resize', place);
 		};
 	}, []);
+
+	// Runs after placement on mount, and again when the keyboard asks to
+	// enter a submenu that hovering already opened.
+	useIsomorphicLayoutEffect(() => {
+		if (focusFirst) getMenuItems(menuRef.current)[0]?.focus();
+	}, [focusRequest]);
 
 	return (
 		<Sc.SubmenuSlot role="none" className="menu-submenu">
@@ -358,6 +365,7 @@ export const useSubmenuItem = ({
 				labelledBy={itemId}
 				anchor={anchorRef}
 				focusFirst={level.focusFirst}
+				focusRequest={level.focusRequest}
 				onClose={() => {
 					anchorRef.current?.focus();
 					level.open(null);

@@ -46,10 +46,9 @@ jobs:
 
       - run: npm run build:storybook
 
-      # Reports accessibility problems in every story. Not blocking yet:
-      # remove continue-on-error once the current findings are fixed.
+      # Runs axe on every story and fails on serious or critical problems.
+      # Accepted exceptions are listed in scripts/a11y-allowlist.json.
       - run: npm run a11y:stories
-        continue-on-error: true
 
   next-example:
     name: Next.js App Router example

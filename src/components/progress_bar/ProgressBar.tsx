@@ -37,8 +37,8 @@ export interface ProgressBarProps extends React.HTMLAttributes<HTMLDivElement> {
  * or `aria-labelledby`.
  *
  * @example
- * <ProgressBar value={50} />
- * <ProgressBar value={75} animated />
+ * <ProgressBar aria-label="Copying files" value={50} />
+ * <ProgressBar aria-label="Installing" value={75} animated />
  */
 export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
 	(

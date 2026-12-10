@@ -68,7 +68,7 @@ export const NodeIcon = styled.span`
 	margin-right: 2px;
 `;
 
-export const TreeContainer = styled.section<{
+export const TreeContainer = styled.div<{
 	$variant: TreeVariant;
 }>`
 	font-family: ${SYSTEM_FONT};
@@ -90,7 +90,7 @@ export const TreeContainer = styled.section<{
 	${({ $variant }) => $variant !== 'file-manager' && connectors}
 `;
 
-export const TreeNodeContainer = styled.section<{
+export const TreeNodeContainer = styled.div<{
 	$collapsed: boolean;
 	$variant: TreeVariant;
 }>`

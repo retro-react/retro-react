@@ -33,7 +33,7 @@ export const Default: Story = {
 			<LayoutHeader>
 				<Text variant="h4">Dashboard</Text>
 			</LayoutHeader>
-			<LayoutSidebarLeft>
+			<LayoutSidebarLeft aria-label="Sections">
 				<ul style={{ paddingLeft: 16 }}>
 					<li>Home</li>
 					<li>Reports</li>
@@ -46,7 +46,7 @@ export const Default: Story = {
 					smaller screens, sidebars stack above and below the main area.
 				</Text>
 			</LayoutMain>
-			<LayoutSidebarRight>
+			<LayoutSidebarRight aria-label="Activity">
 				<Text variant="paragraph">Activity feed</Text>
 			</LayoutSidebarRight>
 			<LayoutFooter>

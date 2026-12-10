@@ -6,14 +6,14 @@ import { SYSTEM_FONT } from '../../constants/fonts';
 import { reducedMotion } from '../../constants/states';
 import { SYS } from '../../constants/system';
 import { systemColor } from '../../constants/systemColors';
-import { themeOverride } from '../../utils/getColorScheme';
 import { terminalBlink } from '../../utils/retroEffects';
 import { fontSizeForVariant } from './responsiveVariants';
 import { TextVariant } from './Text';
 
 // Named colors that would not read as text on a light surface.
 const TEXT_COLORS: Record<string, string> = {
-	warn: '#808000',
+	// Darker than the palette's #808000, which is below 4.5:1 on white.
+	warn: '#707000',
 	greyscale: SYS.grayText,
 };
 
@@ -59,9 +59,13 @@ export const Text = styled.div<{
 		// The default black stands for the text colour of the colour scheme.
 		props.$color === '#000000'
 			? SYS.buttonText
-			: (themeOverride(props.$color, props.theme) ??
-				TEXT_COLORS[props.$color] ??
-				systemColor(props.$color, props.theme))};
+			: // A colour the theme defines wins over the text colours below, as
+				// in 2.0.0. systemColor gives the theme's value, or for a value
+				// equal to defaultTheme's, the scheme colour that falls back to it.
+				props.theme?.colors?.[props.$color]
+				? systemColor(props.$color, props.theme)
+				: (TEXT_COLORS[props.$color] ??
+					systemColor(props.$color, props.theme))};
 	${(props) =>
 		props.$color === 'rainbow'
 			? css`

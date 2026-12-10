@@ -90,6 +90,7 @@ export const Scrollable: Story = {
 		]),
 		bordered: true,
 		maxHeight: '240px',
+		'aria-label': 'Operators',
 	},
 };
 

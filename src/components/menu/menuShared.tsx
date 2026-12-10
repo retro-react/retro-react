@@ -70,6 +70,11 @@ export interface MenuLevel {
 	openId: string | null;
 	/** Whether the open submenu moves focus to its first item. */
 	focusFirst: boolean;
+	/**
+	 * Changes with every request to open a submenu, so an open submenu can
+	 * take focus when the keyboard asks for it again.
+	 */
+	focusRequest: number;
 	/** Whether the items of this level leave room for icons. */
 	gutter: boolean;
 	open: (id: string | null, focusFirst?: boolean) => void;
@@ -84,9 +89,12 @@ export const MenuLevelContext = createContext<MenuLevel | null>(null);
 export const SubmenuCloseContext = createContext<(() => void) | null>(null);
 
 export const useMenuLevel = (gutter = false): MenuLevel => {
-	const [state, setState] = useState<{ id: string; focus: boolean } | null>(
-		null,
-	);
+	const [state, setState] = useState<{
+		id: string;
+		focus: boolean;
+		request: number;
+	} | null>(null);
+	const requests = useRef(0);
 	const openIdRef = useRef<string | null>(null);
 	openIdRef.current = state?.id ?? null;
 	const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -97,11 +105,16 @@ export const useMenuLevel = (gutter = false): MenuLevel => {
 		const cancelHover = () => clearTimeout(timer.current);
 		const open = (id: string | null, focusFirst = false) => {
 			cancelHover();
-			setState(id === null ? null : { id, focus: focusFirst });
+			setState(
+				id === null
+					? null
+					: { id, focus: focusFirst, request: ++requests.current },
+			);
 		};
 		return {
 			openId: state?.id ?? null,
 			focusFirst: state?.focus ?? false,
+			focusRequest: state?.request ?? 0,
 			gutter,
 			open,
 			cancelHover,
@@ -134,6 +147,12 @@ export const FocusReturn = ({
 	}, []);
 	return null;
 };
+
+/** Whether keys typed on `target` enter text. */
+export const isEditable = (target: EventTarget | null) =>
+	target instanceof HTMLElement &&
+	(target.isContentEditable ||
+		target.matches('input, textarea, select, [role="textbox"]'));
 
 const isLetter = (event: React.KeyboardEvent) =>
 	event.key.length === 1 &&
@@ -205,7 +224,8 @@ export const handleMenuKeyDown = (
 			return;
 	}
 
-	if (!isLetter(event)) return;
+	// Letters typed into a field inside an item belong to the field.
+	if (!isLetter(event) || isEditable(event.target)) return;
 	const letter = event.key.toLowerCase();
 	const byMnemonic = items.filter(
 		(item) => item.dataset['mnemonic'] === letter,
