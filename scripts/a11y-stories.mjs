@@ -127,12 +127,15 @@ async function launchChrome() {
 			'--remote-debugging-port=0',
 			`--user-data-dir=${dir}`,
 			'--window-size=1024,768',
+			// CI runners (GitHub's Ubuntu images among them) do not allow
+			// Chrome's sandbox for an unprivileged process.
+			...(process.env.CI ? ['--no-sandbox', '--disable-dev-shm-usage'] : []),
 			'about:blank',
 		],
 		{ stdio: 'ignore' },
 	);
 	const portFile = join(dir, 'DevToolsActivePort');
-	for (let i = 0; i < 100 && !existsSync(portFile); i++)
+	for (let i = 0; i < 300 && !existsSync(portFile); i++)
 		await new Promise((r) => setTimeout(r, 100));
 	if (!existsSync(portFile)) throw new Error('Chrome did not start.');
 	const [port] = readFileSync(portFile, 'utf8').split('\n');

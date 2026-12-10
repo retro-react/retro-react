@@ -144,7 +144,8 @@ export const LoadingContent = styled.div`
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	color: ${SYS.grayText};
+	/* Status text, not a disabled control: grey on white is too faint. */
+	color: ${SYS.windowText};
 	font-style: italic;
 	padding: 8px 0;
 `;
