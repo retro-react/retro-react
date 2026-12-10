@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { TypewriterText } from '../index';
 
 const meta: Meta<typeof TypewriterText> = {
-	title: 'Components/TypewriterText',
+	title: 'Retro extras/TypewriterText',
+	id: 'components-typewritertext',
 	component: TypewriterText,
 	argTypes: {
 		text: { description: 'Text to be typed out character by character.' },

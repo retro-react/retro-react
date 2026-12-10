@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Menu, MenuItem, MenuSeparator } from '../index';
 
 const meta: Meta<typeof Menu> = {
-	title: 'Components/Menu',
+	title: 'Menus and dialogs/Menu',
+	id: 'components-menu',
 	component: Menu,
 };
 

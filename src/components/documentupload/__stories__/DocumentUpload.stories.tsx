@@ -3,7 +3,8 @@ import { useEffect, useRef } from 'react';
 import { DocumentUpload } from '../index';
 
 const meta: Meta<typeof DocumentUpload> = {
-	title: 'Forms/DocumentUpload',
+	title: 'Form controls/DocumentUpload',
+	id: 'forms-documentupload',
 	component: DocumentUpload,
 	decorators: [
 		(Story) => (

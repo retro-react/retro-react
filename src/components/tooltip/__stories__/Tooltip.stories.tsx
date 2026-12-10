@@ -3,7 +3,8 @@ import { Button } from '../../../components/button';
 import { Tooltip } from '../Tooltip';
 
 const meta: Meta<typeof Tooltip> = {
-	title: 'Components/Tooltip',
+	title: 'Menus and dialogs/Tooltip',
+	id: 'components-tooltip',
 	component: Tooltip,
 	argTypes: {
 		variant: {

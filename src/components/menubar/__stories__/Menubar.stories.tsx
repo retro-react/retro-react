@@ -9,7 +9,8 @@ import { Window } from '../../window';
 import { Menubar, MenubarMenu } from '../index';
 
 const meta: Meta<typeof Menubar> = {
-	title: 'Components/Menubar',
+	title: 'Menus and dialogs/Menubar',
+	id: 'components-menubar',
 	component: Menubar,
 	subcomponents: { MenubarMenu },
 	parameters: { layout: 'fullscreen' },

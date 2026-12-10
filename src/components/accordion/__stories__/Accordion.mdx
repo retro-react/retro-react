@@ -1,44 +1,48 @@
 import {
-	Heading,
+	Controls,
+	Description,
 	Markdown,
 	Meta,
+	Primary,
 	Source,
+	Stories,
+	Subtitle,
 	Title,
 } from '@storybook/addon-docs/blocks';
+import * as AccordionStories from './Accordion.stories';
 
-<Meta title="CSS/Accordion" />
+<Meta of={AccordionStories} />
 
-## Accordion CSS
+<Title />
+
+<Subtitle />
+
+<Description />
+
+<Primary />
+
+<Controls />
+
+<Stories />
+
+## Class names
+
+Every part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .accordion-header'`. The root element also has the `retro-ui` class.
 
 <Markdown>
-{`
-Target these class names from the sx prop or from your own stylesheet.
-
-| Class name          | Description                           |
-| ------------------- | ------------------------------------- |
-| 'accordion-root'    | The root element of the accordion.    |
-| 'accordion-header'  | The header element of the accordion.  |
-| 'accordion-content' | The content element of the accordion. |
-
+	{`
+| Class name            | Applied to                           |
+| --------------------- | ------------------------------------ |
+| \`accordion-root\`    | The root element of the accordion    |
+| \`accordion-header\`  | The header element of the accordion  |
+| \`accordion-content\` | The content element of the accordion |
 `}
-
 </Markdown>
-
-## Examples
 
 <Source
 	dark
-	language="tsx"
-	code={`
-    <Accordion 
-    sx={{
-      '& .accordion-header': {
-        backgroundColor: 'red',
-        color: 'blue',
-      },
-    }}
-    >
-    ...
-</Accordion>
-  `}
+	language="css"
+	code={`.accordion-header {
+	font-weight: bold;
+}`}
 />

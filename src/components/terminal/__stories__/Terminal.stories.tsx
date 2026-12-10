@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Terminal } from '../index';
 
 const meta: Meta<typeof Terminal> = {
-	title: 'Experimental/Terminal',
+	title: 'Retro extras/Terminal',
+	id: 'experimental-terminal',
 	component: Terminal,
 	argTypes: {
 		prompt: {

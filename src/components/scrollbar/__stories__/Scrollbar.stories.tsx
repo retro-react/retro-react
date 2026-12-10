@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Scrollbar, ScrollbarVariant } from '../index';
 
 const meta: Meta<typeof Scrollbar> = {
-	title: 'Components/Scrollbar',
+	title: 'App chrome/Scrollbar',
+	id: 'components-scrollbar',
 	component: Scrollbar,
 	parameters: {
 		docs: {

@@ -21,9 +21,15 @@ import {
 } from '../index';
 
 const meta: Meta<typeof WindowManager> = {
-	title: 'Components/WindowManager',
+	title: 'Desktop shell/WindowManager',
+	id: 'components-windowmanager',
 	component: WindowManager,
-	parameters: { layout: 'fullscreen' },
+	parameters: {
+		layout: 'fullscreen',
+		// These stories fill the viewport, so the Docs page shows them in
+		// fixed-height frames.
+		docs: { story: { inline: false, height: '480px' } },
+	},
 };
 export default meta;
 type Story = StoryObj<typeof WindowManager>;

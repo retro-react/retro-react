@@ -47,11 +47,13 @@ import { TypewriterText } from '../components/typewritertext';
 import { WordArt } from '../components/wordart';
 
 const meta: Meta = {
-	title: 'Overview/Retro Components',
+	title: 'Overview/Components at a glance',
+	id: 'overview-retro-components',
+	tags: ['!autodocs'],
 	parameters: {
 		docs: {
 			description: {
-				component: 'Every component in the library, on one page.',
+				component: 'Most of the components in the library, on one page.',
 			},
 		},
 		layout: 'fullscreen',

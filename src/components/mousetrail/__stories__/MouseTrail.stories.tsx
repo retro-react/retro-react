@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { MouseTrail } from '../index';
 
 const meta: Meta<typeof MouseTrail> = {
-	title: 'Components/MouseTrail',
+	title: 'Retro extras/MouseTrail',
+	id: 'components-mousetrail',
 	component: MouseTrail,
 	argTypes: {
 		particleSize: {

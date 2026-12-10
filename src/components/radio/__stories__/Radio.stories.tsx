@@ -4,7 +4,8 @@ import { Text } from '../../../components/text';
 import { Radio, RadioGroup } from '../index';
 
 const meta: Meta<typeof RadioGroup> = {
-	title: 'Forms/RadioGroup',
+	title: 'Form controls/RadioGroup',
+	id: 'forms-radiogroup',
 	component: RadioGroup,
 	decorators: [
 		(Story) => (

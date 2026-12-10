@@ -26,7 +26,8 @@ const desktopMenu = [
 ];
 
 const meta: Meta<typeof ContextMenu> = {
-	title: 'Components/ContextMenu',
+	title: 'Menus and dialogs/ContextMenu',
+	id: 'components-contextmenu',
 	component: ContextMenu,
 	parameters: { layout: 'fullscreen' },
 	args: {

@@ -4,7 +4,8 @@ import { action } from 'storybook/actions';
 import { Checkbox } from '../index';
 
 export default {
-	title: 'Forms/Checkbox',
+	title: 'Form controls/Checkbox',
+	id: 'forms-checkbox',
 	component: Checkbox,
 	decorators: [
 		(Story) => (

@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { Carousel } from '../index';
 
 const meta: Meta<typeof Carousel> = {
-	title: 'Components/Carousel',
+	title: 'More components/Carousel',
+	id: 'components-carousel',
 	component: Carousel,
 	argTypes: {
 		interval: {

@@ -11,6 +11,7 @@ import {
 
 const meta: Meta<typeof FlexibleLayout> = {
 	title: 'Layout/FlexibleLayout',
+	id: 'layout-flexiblelayout',
 	component: FlexibleLayout,
 	argTypes: {
 		children: { control: false },

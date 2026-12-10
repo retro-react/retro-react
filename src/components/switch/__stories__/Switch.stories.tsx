@@ -4,7 +4,8 @@ import { useArgs } from 'storybook/preview-api';
 import { Switch } from '../index';
 
 const meta: Meta<typeof Switch> = {
-	title: 'Forms/Switch',
+	title: 'Form controls/Switch',
+	id: 'forms-switch',
 	component: Switch,
 	decorators: [
 		(Story) => (

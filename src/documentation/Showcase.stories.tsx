@@ -62,6 +62,8 @@ import { WordArt } from '../components/wordart';
  */
 const meta: Meta = {
 	title: 'Showcase/README',
+	id: 'showcase-readme',
+	tags: ['!autodocs'],
 	parameters: { layout: 'fullscreen' },
 };
 export default meta;

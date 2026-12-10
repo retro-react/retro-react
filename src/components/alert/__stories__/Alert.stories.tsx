@@ -4,7 +4,8 @@ import { Flex } from 'theme-ui';
 import { Alert } from '../index';
 
 export default {
-	title: 'Components/Alert',
+	title: 'Data and feedback/Alert',
+	id: 'components-alert',
 	component: Alert,
 	argTypes: {
 		color: {

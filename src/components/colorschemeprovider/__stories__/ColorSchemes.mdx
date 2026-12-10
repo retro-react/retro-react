@@ -1,12 +1,17 @@
-import { Markdown, Meta, Source } from '@storybook/addon-docs/blocks';
+import { Canvas, Markdown, Meta, Source } from '@storybook/addon-docs/blocks';
+import * as ColorSchemeStories from './ColorSchemeProvider.stories';
 
-<Meta title="Overview/Colour Schemes" />
+<Meta title="Overview/Colour schemes" />
 
 # Colour schemes
 
 Windows 95 and 98 shipped a list of colour schemes in Display Properties, on the Appearance tab. The library has the same list in `colorSchemes`, and every component draws with the colours of the scheme that applies to it.
 
 With no scheme applied the components use Windows Standard: grey `#c0c0c0` faces and navy `#000080` title bars and selection. You do not need a provider for that.
+
+The same windows in all 21 schemes. The [Appearance picker](?path=/story/components-colorschemeprovider--appearance-picker) story lets you switch between them.
+
+<Canvas of={ColorSchemeStories.AllSchemes} />
 
 ## Apply a scheme to part of the page
 
@@ -138,4 +143,4 @@ The four high contrast schemes of Windows are included. Title, selection, disabl
 
 ## Where the values come from
 
-The values are the ones Windows shipped. They were copied from the ReactOS registry defaults (`boot/bootdata/hivedef.inf`), which reproduce the Windows scheme list, and checked against the themes of the same names in react95. The source file `src/themes/colorSchemes.ts` has the details.
+The values are the ones Windows shipped. They were copied from the ReactOS registry defaults (`boot/bootdata/hivedef.inf`), which reproduce the Windows scheme list. The source file `src/themes/colorSchemes.ts` has the details.

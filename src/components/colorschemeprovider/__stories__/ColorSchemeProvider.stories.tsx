@@ -37,7 +37,8 @@ import { Window } from '../../window';
 import { ColorSchemeProvider } from '../index';
 
 const meta: Meta<typeof ColorSchemeProvider> = {
-	title: 'Components/ColorSchemeProvider',
+	title: 'Desktop shell/ColorSchemeProvider',
+	id: 'components-colorschemeprovider',
 	component: ColorSchemeProvider,
 	parameters: {
 		layout: 'fullscreen',

@@ -1,0 +1,127 @@
+import { Markdown, Meta, Source } from '@storybook/addon-docs/blocks';
+
+<Meta title="Overview/Styling" id="overview-global-styles" />
+
+# Styling
+
+The components draw themselves. You don't import a stylesheet or wrap the app in a provider. When you want to change how they look, the sections below go from the smallest change to the largest.
+
+## The `sx` prop
+
+Every component takes an `sx` prop for one-off changes:
+
+<Source
+	dark
+	language="tsx"
+	code={`<Button sx={{ minWidth: 120 }}>Send</Button>`}
+/>
+
+`sx` is a [Theme UI](https://theme-ui.com/sx-prop) style object. A small bare number on a margin or padding is read as a step on its spacing scale, so write `'8px'` when you mean eight pixels. Nested selectors work too, which is how you reach the parts inside a component:
+
+<Source
+	dark
+	language="tsx"
+	code={`<Accordion title="Settings" sx={{ '& .accordion-header': { fontWeight: 'bold' } }}>
+  ...
+</Accordion>`}
+/>
+
+## Class names
+
+Every component renders with two class names on its root element:
+
+- `retro-ui` is on every component in the library.
+- `<name>-root` is specific to the component: `button-root`, `window-root`, `modal-root` and so on.
+
+So a plain stylesheet can restyle the whole library or one component:
+
+<Source
+	dark
+	language="css"
+	code={`.window-root {
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4);
+}
+
+.button-root {
+letter-spacing: 0.5px;
+}`}
+/>
+
+Components with named inner parts list them under "Class names" on their Docs page, for example [Card](?path=/docs/components-card--docs), [Table](?path=/docs/data-display-table--docs) and [Tree](?path=/docs/components-tree--docs).
+
+## Colour schemes
+
+Chrome colours (faces, bevels, title bars, selection, menus, tooltips) come from the active colour scheme. They are CSS custom properties such as `--retro-button-face`, so you can read them in your own styles and they follow the scheme:
+
+<Source
+	dark
+	language="css"
+	code={`.my-desktop {
+  background: var(--retro-desktop, #008080);
+}`}
+/>
+
+[Colour schemes](?path=/docs/overview-colour-schemes--docs) lists the 21 schemes, the entries of a scheme and how to apply one.
+
+## The theme
+
+Colour names such as `primary`, which components accept in their `color` props, are looked up in a theme. To change them, spread `defaultTheme` and pass the result to `ThemeProvider`. This turns every navy title bar teal:
+
+<Source
+	dark
+	language="tsx"
+	code={`import { defaultTheme, ThemeProvider } from 'retro-react';
+
+const theme = {
+...defaultTheme,
+colors: { ...defaultTheme.colors, primary: '#008080' },
+};
+
+export default function App({ children }: { children: React.ReactNode }) {
+  return <ThemeProvider theme={theme}>{children}</ThemeProvider>;
+}`}
+/>
+
+`defaultTheme` has these groups. `RetroTheme` is its type.
+
+<Markdown>
+	{`
+| Group | Keys |
+| --- | --- |
+| \`colors\` | \`primary\` (#000080), \`secondary\` (#800080), \`success\` (#008000), \`error\` (#800000), \`warn\` (#FFFF00), \`text\`, \`greyscale\`, \`greyscale-dark\`, \`none\` |
+| \`shades\` | \`shade1\` (white) to \`shade6\` (black) |
+| \`gui\` | \`buttonFace\`, \`buttonShadow\`, \`buttonHighlight\`, \`windowBackground\` |
+| \`terminal\` | \`background\`, \`foreground\` |
+`}
+</Markdown>
+
+Setting `colors.primary` to a colour of its own makes components that take a `color` prop use that colour in every colour scheme. Without it, `primary` follows the scheme.
+
+## Your own components
+
+Styles are written with [Emotion](https://emotion.sh), which installs along with the package. `styled`, `css` and `useTheme` are re-exported, so you can build your own pieces in the same style with one import:
+
+<Source
+	dark
+	language="tsx"
+	code={`import { styled } from 'retro-react';
+
+const Panel = styled.div\`
+background: var(--retro-button-face, #c0c0c0);
+border: 2px solid;
+border-color: #fff #808080 #808080 #fff;
+padding: 8px 12px;
+\`;`}
+/>
+
+[Bevel patterns](?path=/story/overview-retro-design-patterns--raised-panel) shows the raised, sunken and flat edges on `Box`.
+
+## Fonts
+
+Windows 95 drew its interface in MS Sans Serif at 8 points, a bitmap font that no current system ships. The components ask for `'Pixelated MS Sans Serif'` first and fall back to Tahoma. For the bitmap font, import the bundled stylesheet once, anywhere in your app:
+
+<Source dark language="tsx" code={`import 'retro-react/fonts.css';`} />
+
+The bitmap font is from [98.css](https://github.com/jdan/98.css) and is MIT licensed.
+
+`CRT` and `Terminal` look best with [VT323](https://fonts.google.com/specimen/VT323) and fall back to Courier New without it.

@@ -71,7 +71,9 @@ interface GalleryArgs {
 }
 
 const meta: Meta<GalleryArgs> = {
-	title: 'Icons',
+	title: 'Overview/Icons',
+	id: 'icons',
+	tags: ['!autodocs'],
 	args: { zoom: 1 },
 	argTypes: {
 		zoom: { control: { type: 'select' }, options: [1, 2, 3, 4] },

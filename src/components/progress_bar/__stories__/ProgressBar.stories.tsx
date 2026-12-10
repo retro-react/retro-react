@@ -5,7 +5,8 @@ import { Text } from '../../../components/text';
 import { ProgressBar } from '../index';
 
 const meta: Meta<typeof ProgressBar> = {
-	title: 'Components/ProgressBar',
+	title: 'Data and feedback/ProgressBar',
+	id: 'components-progressbar',
 	component: ProgressBar,
 	parameters: {
 		docs: {

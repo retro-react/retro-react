@@ -2,7 +2,8 @@ import { Meta, StoryFn } from '@storybook/react-vite';
 import { Badge, BadgeProps } from '../index';
 
 export default {
-	title: 'Components/Badge',
+	title: 'More components/Badge',
+	id: 'components-badge',
 	component: Badge,
 	argTypes: {
 		color: {

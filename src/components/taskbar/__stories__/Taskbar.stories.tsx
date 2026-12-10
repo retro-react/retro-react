@@ -31,10 +31,14 @@ import {
 } from './icons';
 
 const meta: Meta<typeof Taskbar> = {
-	title: 'Components/Taskbar',
+	title: 'Desktop shell/Taskbar',
+	id: 'components-taskbar',
 	component: Taskbar,
 	parameters: {
 		layout: 'fullscreen',
+		// These stories fill the viewport, so the Docs page shows them in
+		// fixed-height frames.
+		docs: { story: { inline: false, height: '480px' } },
 	},
 };
 export default meta;

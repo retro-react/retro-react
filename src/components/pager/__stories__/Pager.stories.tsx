@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Pager } from '../index';
 
 const meta: Meta<typeof Pager> = {
-	title: 'Components/Pager',
+	title: 'Retro extras/Pager',
+	id: 'components-pager',
 	component: Pager,
 	parameters: {
 		docs: {

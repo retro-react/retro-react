@@ -10,7 +10,8 @@ import {
 import { ListView, ListViewItem, ListViewSortDirection } from '../index';
 
 const meta: Meta<typeof ListView> = {
-	title: 'Components/ListView',
+	title: 'App chrome/ListView',
+	id: 'components-listview',
 	component: ListView,
 	argTypes: {
 		view: {

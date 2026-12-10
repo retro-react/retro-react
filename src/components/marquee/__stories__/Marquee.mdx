@@ -1,43 +1,48 @@
 import {
-	Heading,
+	Controls,
+	Description,
 	Markdown,
 	Meta,
+	Primary,
 	Source,
+	Stories,
+	Subtitle,
 	Title,
 } from '@storybook/addon-docs/blocks';
+import * as MarqueeStories from './Marquee.stories';
 
-<Meta title="CSS/Marquee" />
+<Meta of={MarqueeStories} />
 
-## Marquee CSS
+<Title />
+
+<Subtitle />
+
+<Description />
+
+<Primary />
+
+<Controls />
+
+<Stories />
+
+## Class names
+
+Every part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .marquee-content'`. The root element also has the `retro-ui` class.
 
 <Markdown>
-{`
-Target these class names from the sx prop or from your own stylesheet.
-
-| Class name              | Description                                                   |
-| ----------------------- | ------------------------------------------------------------- |
-| 'marquee-root'          | The root element of the marquee.                              |
-| 'marquee-content'       | Both copies of the scrolling content.                         |
-| 'marquee-content-clone' | The second copy, which closes the loop and is hidden from AT. |
-
+	{`
+| Class name                | Applied to                                                   |
+| ------------------------- | ------------------------------------------------------------ |
+| \`marquee-root\`          | The root element of the marquee                              |
+| \`marquee-content\`       | Both copies of the scrolling content                         |
+| \`marquee-content-clone\` | The second copy, which closes the loop and is hidden from AT |
 `}
-
 </Markdown>
-
-## Examples
 
 <Source
 	dark
-	language="tsx"
-	code={`
-    <Marquee
-      sx={{
-        backgroundColor: 'red',
-        '& .marquee-content': {
-          color: 'blue',
-        },
-      }}>
-    The quick brown fox jumps over the lazy dog.
-</Marquee>
-  `}
+	language="css"
+	code={`.marquee-content {
+	font-weight: bold;
+}`}
 />

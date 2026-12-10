@@ -8,7 +8,8 @@ import {
 import { Breadcrumbs } from '../index';
 
 const meta: Meta<typeof Breadcrumbs> = {
-	title: 'Components/Breadcrumbs',
+	title: 'More components/Breadcrumbs',
+	id: 'components-breadcrumbs',
 	component: Breadcrumbs,
 	parameters: { layout: 'padded' },
 	argTypes: {

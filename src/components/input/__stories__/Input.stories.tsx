@@ -8,7 +8,8 @@ import { Select } from '../../select';
 import { Input } from '../index';
 
 const meta: Meta<typeof Input> = {
-	title: 'Forms/Input',
+	title: 'Form controls/Input',
+	id: 'forms-input',
 	component: Input,
 	decorators: [
 		(Story) => (

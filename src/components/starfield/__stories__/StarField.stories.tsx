@@ -4,7 +4,8 @@ import { Text } from '../../../components/text';
 import { StarField } from '../index';
 
 const meta: Meta<typeof StarField> = {
-	title: 'Experimental/StarField',
+	title: 'Retro extras/StarField',
+	id: 'experimental-starfield',
 	component: StarField,
 	argTypes: {
 		starColor: {

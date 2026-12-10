@@ -4,7 +4,8 @@ import { Button } from '../../button';
 import { StatusBar, StatusBarField } from '../index';
 
 const meta: Meta<typeof StatusBar> = {
-	title: 'Components/StatusBar',
+	title: 'App chrome/StatusBar',
+	id: 'components-statusbar',
 	component: StatusBar,
 	decorators: [
 		(Story) => (

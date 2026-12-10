@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { WordArt } from '../index';
 
 const meta: Meta<typeof WordArt> = {
-	title: 'Components/WordArt',
+	title: 'Retro extras/WordArt',
+	id: 'components-wordart',
 	component: WordArt,
 	parameters: {
 		docs: {

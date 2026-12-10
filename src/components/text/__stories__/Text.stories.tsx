@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Text } from '../index';
 
 const meta: Meta<typeof Text> = {
-	title: 'Components/Text',
+	title: 'Retro extras/Text',
+	id: 'components-text',
 	component: Text,
 	argTypes: {
 		color: { control: 'color' },

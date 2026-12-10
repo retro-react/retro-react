@@ -1,49 +1,51 @@
 import {
-	Heading,
+	Controls,
+	Description,
 	Markdown,
 	Meta,
+	Primary,
 	Source,
+	Stories,
+	Subtitle,
 	Title,
 } from '@storybook/addon-docs/blocks';
+import * as StatisticsStories from './Statistics.stories';
 
-<Meta title="CSS/Statistics" />
+<Meta of={StatisticsStories} />
 
-## Statistics CSS
+<Title />
+
+<Subtitle />
+
+<Description />
+
+<Primary />
+
+<Controls />
+
+<Stories />
+
+## Class names
+
+Every part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .statistics-icon-container'`. The root element also has the `retro-ui` class.
 
 <Markdown>
-{`
-Target these class names from the sx prop or from your own stylesheet.
-
-| Class name                  | Description                                                       |
-| --------------------------- | ----------------------------------------------------------------- |
-| 'statistics-root'           | The root element of the Statistics component.                     |
-| 'statistics-icon-container' | The container for the icon in the Statistics component.           |
-| 'statistics-number'         | The element that displays the number in the Statistics component. |
-| 'statistics-prefix'         | The prefix to the number in the Statistics component.             |
-| 'statistics-suffix'         | The suffix to the number in the Statistics component.             |
-| 'statistics-label'          | The label element of the Statistics component.                    |
-
+	{`
+| Class name                    | Applied to                                                       |
+| ----------------------------- | ---------------------------------------------------------------- |
+| \`statistics-root\`           | The root element of the Statistics component                     |
+| \`statistics-icon-container\` | The container for the icon in the Statistics component           |
+| \`statistics-number\`         | The element that displays the number in the Statistics component |
+| \`statistics-prefix\`         | The prefix to the number in the Statistics component             |
+| \`statistics-suffix\`         | The suffix to the number in the Statistics component             |
+| \`statistics-label\`          | The label element of the Statistics component                    |
 `}
-
 </Markdown>
-
-## Examples
 
 <Source
 	dark
-	language="tsx"
-	code={`
-<Statistics
-  sx={{
-    '& .statistics-root': { backgroundColor: 'transparent' },
-    '& .statistics-icon-container': { opacity: 0.5 },
-    '& .statistics-number': { color: 'red' },
-    '& .statistics-prefix': { fontWeight: 'bold' },
-    '& .statistics-suffix': { fontWeight: 'bold' },
-    '& .statistics-label': { textTransform: 'uppercase' },
-  }}
-  number={1234}
-  label="Users"
-/>
-    `}
+	language="css"
+	code={`.statistics-icon-container {
+	font-weight: bold;
+}`}
 />

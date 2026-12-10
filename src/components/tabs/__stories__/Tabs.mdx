@@ -1,45 +1,49 @@
 import {
-	Heading,
+	Controls,
+	Description,
 	Markdown,
 	Meta,
+	Primary,
 	Source,
+	Stories,
+	Subtitle,
 	Title,
 } from '@storybook/addon-docs/blocks';
+import * as TabsStories from './Tabs.stories';
 
-<Meta title="CSS/Tabs" />
+<Meta of={TabsStories} />
 
-## Tabs CSS
+<Title />
+
+<Subtitle />
+
+<Description />
+
+<Primary />
+
+<Controls />
+
+<Stories />
+
+## Class names
+
+Every part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .tabs-header'`. The root element also has the `retro-ui` class.
 
 <Markdown>
-{`
-Target these class names from the sx prop or from your own stylesheet.
-
-| Class name    | Description                                          |
-| ------------- | ---------------------------------------------------- |
-| 'tabs-root'   | The root element of the Tabs component.              |
-| 'tabs-header' | The header element of the Tabs component.            |
-| 'tab-root'    | The tab element of the Tab component.                |
-| 'tab-content' | The tab content element of the TabContent component. |
-
+	{`
+| Class name      | Applied to                                          |
+| --------------- | --------------------------------------------------- |
+| \`tabs-root\`   | The root element of the Tabs component              |
+| \`tabs-header\` | The header element of the Tabs component            |
+| \`tab-root\`    | The tab element of the Tab component                |
+| \`tab-content\` | The tab content element of the TabContent component |
 `}
-
 </Markdown>
-
-## Examples
 
 <Source
 	dark
-	language="tsx"
-	code={`
-    <Tabs 
-    sx={{
-      '& .tabs-header': {
-        backgroundColor: 'red',
-        color: 'blue',
-      },
-    }}
-    >
-    ...
-</Tabs>
-  `}
+	language="css"
+	code={`.tabs-header {
+	font-weight: bold;
+}`}
 />

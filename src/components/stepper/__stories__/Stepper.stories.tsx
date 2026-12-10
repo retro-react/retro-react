@@ -3,7 +3,8 @@ import { Container } from '../../../components/container';
 import { Stepper } from '../index';
 
 const meta: Meta<typeof Stepper> = {
-	title: 'Components/Stepper',
+	title: 'More components/Stepper',
+	id: 'components-stepper',
 	component: Stepper,
 	parameters: {
 		docs: {

@@ -6,10 +6,14 @@ import { Text } from '../../text';
 import { Window } from '../index';
 
 const meta: Meta<typeof Window> = {
-	title: 'Components/Window',
+	title: 'Desktop shell/Window',
+	id: 'components-window',
 	component: Window,
 	parameters: {
 		layout: 'fullscreen',
+		// These stories fill the viewport, so the Docs page shows them in
+		// fixed-height frames.
+		docs: { story: { inline: false, height: '480px' } },
 	},
 	argTypes: {
 		color: {

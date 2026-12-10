@@ -9,7 +9,8 @@ import {
 import { Tree, TreeNodeData } from '../index';
 
 const meta: Meta<typeof Tree> = {
-	title: 'Components/Tree',
+	title: 'App chrome/Tree',
+	id: 'components-tree',
 	component: Tree,
 	parameters: {
 		docs: {

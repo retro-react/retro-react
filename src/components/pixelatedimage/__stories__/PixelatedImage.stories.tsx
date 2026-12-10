@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { PixelatedImage } from '../index';
 
 const meta: Meta<typeof PixelatedImage> = {
-	title: 'Components/PixelatedImage',
+	title: 'Retro extras/PixelatedImage',
+	id: 'components-pixelatedimage',
 	component: PixelatedImage,
 	parameters: {
 		docs: {

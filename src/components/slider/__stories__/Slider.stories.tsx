@@ -5,7 +5,8 @@ import { Text } from '../../text';
 import { Slider } from '../index';
 
 export default {
-	title: 'Forms/Slider',
+	title: 'Form controls/Slider',
+	id: 'forms-slider',
 	component: Slider,
 	decorators: [
 		(Story) => (

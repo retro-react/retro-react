@@ -3,7 +3,8 @@ import { useState } from 'react';
 import { Tab, TabContent, Tabs } from '../index';
 
 const meta: Meta<typeof Tabs> = {
-	title: 'Components/Tabs',
+	title: 'App chrome/Tabs',
+	id: 'components-tabs',
 	component: Tabs,
 	argTypes: {
 		children: { control: false },

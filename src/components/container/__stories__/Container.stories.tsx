@@ -3,6 +3,7 @@ import { Container } from '../index';
 
 const meta: Meta<typeof Container> = {
 	title: 'Layout/Container',
+	id: 'layout-container',
 	component: Container,
 	argTypes: {
 		fluid: {

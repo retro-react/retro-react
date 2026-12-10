@@ -4,7 +4,8 @@ import { Group } from '../../../components/group';
 import { Avatar } from '../index';
 
 export default {
-	title: 'Components/Avatar',
+	title: 'More components/Avatar',
+	id: 'components-avatar',
 	component: Avatar,
 	argTypes: {
 		color: {

@@ -4,7 +4,8 @@ import { action } from 'storybook/actions';
 import { Select } from '../index';
 
 export default {
-	title: 'Forms/Select',
+	title: 'Form controls/Select',
+	id: 'forms-select',
 	component: Select,
 	decorators: [
 		(Story) => (

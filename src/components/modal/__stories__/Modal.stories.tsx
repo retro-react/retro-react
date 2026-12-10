@@ -6,7 +6,8 @@ import { colorOptions } from '../../../utils/getColorScheme';
 import { Modal } from '../index';
 
 const meta: Meta<typeof Modal> = {
-	title: 'Components/Modal',
+	title: 'Menus and dialogs/Modal',
+	id: 'components-modal',
 	component: Modal,
 	argTypes: {
 		color: {

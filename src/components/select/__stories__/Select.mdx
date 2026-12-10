@@ -1,46 +1,50 @@
 import {
-	Heading,
+	Controls,
+	Description,
 	Markdown,
 	Meta,
+	Primary,
 	Source,
+	Stories,
+	Subtitle,
 	Title,
 } from '@storybook/addon-docs/blocks';
+import * as SelectStories from './Select.stories';
 
-<Meta title="CSS/Select" />
+<Meta of={SelectStories} />
 
-## Select CSS
+<Title />
+
+<Subtitle />
+
+<Description />
+
+<Primary />
+
+<Controls />
+
+<Stories />
+
+## Class names
+
+Every part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .select-label'`. The root element also has the `retro-ui` class.
 
 <Markdown>
-{`
-Target these class names from the sx prop or from your own stylesheet.
-
-| Class name            | Description                          |
-| --------------------- | ------------------------------------ |
-| 'select-root'         | The root element of the select       |
-| 'select-label'        | The label element of the select      |
-| 'select-input'        | The input element of the select      |
-| 'select-clear-button' | The button that clears the selection |
-| 'select-error'        | The error message below the select   |
-
+	{`
+| Class name              | Applied to                           |
+| ----------------------- | ------------------------------------ |
+| \`select-root\`         | The root element of the select       |
+| \`select-label\`        | The label element of the select      |
+| \`select-input\`        | The input element of the select      |
+| \`select-clear-button\` | The button that clears the selection |
+| \`select-error\`        | The error message below the select   |
 `}
-
 </Markdown>
-
-## Examples
 
 <Source
 	dark
-	language="tsx"
-	code={`
-    <Select 
-    sx={{
-      '& .select-input': {
-        backgroundColor: 'red',
-        color: 'blue',
-      },
-    }}
-    >
-    ...
-</Select>
-  `}
+	language="css"
+	code={`.select-label {
+	font-weight: bold;
+}`}
 />

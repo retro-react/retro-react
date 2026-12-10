@@ -4,6 +4,7 @@ import { Group } from '../index';
 
 const meta: Meta<typeof Group> = {
 	title: 'Layout/Group',
+	id: 'layout-group',
 	component: Group,
 	argTypes: {
 		gap: {

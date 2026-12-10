@@ -5,7 +5,8 @@ import { Button } from '../../button';
 import { MessageBox } from '../index';
 
 const meta: Meta<typeof MessageBox> = {
-	title: 'Components/MessageBox',
+	title: 'Menus and dialogs/MessageBox',
+	id: 'components-messagebox',
 	component: MessageBox,
 	parameters: { layout: 'fullscreen' },
 	argTypes: {

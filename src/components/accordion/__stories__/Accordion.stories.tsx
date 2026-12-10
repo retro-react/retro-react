@@ -12,7 +12,8 @@ import {
 import { Accordion } from '../index';
 
 const meta: Meta<typeof Accordion> = {
-	title: 'Components/Accordion',
+	title: 'Layout/Accordion',
+	id: 'components-accordion',
 	component: Accordion,
 	parameters: {
 		layout: 'padded',

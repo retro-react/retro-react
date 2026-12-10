@@ -1,43 +1,52 @@
 import {
-	Heading,
+	Controls,
+	Description,
 	Markdown,
 	Meta,
+	Primary,
 	Source,
+	Stories,
+	Subtitle,
 	Title,
 } from '@storybook/addon-docs/blocks';
+import * as TreeStories from './Tree.stories';
 
-<Meta title="CSS/Tree" />
+<Meta of={TreeStories} />
 
-## Tree CSS
+<Title />
+
+<Subtitle />
+
+<Description />
+
+<Primary />
+
+<Controls />
+
+<Stories />
+
+## Class names
+
+Every part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .tree-node'`. The root element also has the `retro-ui` class.
 
 <Markdown>
-{`
-Target these class names from the sx prop or from your own stylesheet.
-
-| Class name            | Description                                       |
-| --------------------- | ------------------------------------------------- |
-| 'tree-root'           | The root element of the tree.                     |
-| 'tree-node'           | The tree node element.                            |
-| 'tree-node-label'     | The label element of the tree node.               |
-| 'tree-node-content'   | The content element of the tree node.             |
-| 'tree-node-container' | The container element of the tree node.           |
-| 'tree-node-children'  | The children container element of the tree node.  |
-| 'tree-expanded'       | The expanded state class for tree node container. |
-
+	{`
+| Class name              | Applied to                                       |
+| ----------------------- | ------------------------------------------------ |
+| \`tree-root\`           | The root element of the tree                     |
+| \`tree-node\`           | The tree node element                            |
+| \`tree-node-label\`     | The label element of the tree node               |
+| \`tree-node-content\`   | The content element of the tree node             |
+| \`tree-node-container\` | The container element of the tree node           |
+| \`tree-node-children\`  | The children container element of the tree node  |
+| \`tree-expanded\`       | The expanded state class for tree node container |
 `}
-
 </Markdown>
-
-## Examples
 
 <Source
 	dark
-	language="tsx"
-	code={`<Tree 
-  data={[ { label: 'Parent 1', content: <Text variant="paragraph">This is some content</Text>,  children: [...], }, ]} 
-  sx={{ 
-    '& .tree-node-label': { color: 'blue', fontSize: '1.2rem', }, 
-    '& .tree-node-content': { backgroundColor: 'red', }, 
-    }} 
-/>`}
+	language="css"
+	code={`.tree-node {
+	font-weight: bold;
+}`}
 />

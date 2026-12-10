@@ -1,10 +1,13 @@
-import { Markdown, Meta, Source } from '@storybook/addon-docs/blocks';
+import { Canvas, Markdown, Meta, Source } from '@storybook/addon-docs/blocks';
+import * as IconStories from './Icons.stories';
 
-<Meta title="Icons/Guide" />
+<Meta title="Overview/Icons" id="icons-guide" />
 
 # Icons
 
-`retro-react/icons` has about 80 pixel icons for files, toolbar actions, dialogs, media controls and applications. They were drawn for this project on 16 and 32 pixel grids with the 16 VGA colours, and are MIT licensed like the rest of the package.
+`retro-react/icons` has 81 pixel icons for files, toolbar actions, dialogs, media controls and applications. They were drawn for this project on 16 and 32 pixel grids with the 16 VGA colours, and are MIT licensed like the rest of the package.
+
+<Canvas of={IconStories.All} />
 
 ## Import
 
@@ -23,7 +26,7 @@ Each icon is a named export, so your bundler only keeps the ones you use.
 
 ## Sizes
 
-- `size` defaults to 16. Every icon has a 16 pixel drawing. About 30 of the desktop icons also have their own 32 pixel drawing; the others show the 16 pixel drawing at twice the size.
+- `size` defaults to 16. Every icon has a 16 pixel drawing. 37 of them, mostly desktop icons, also have their own 32 pixel drawing; the others show the 16 pixel drawing at twice the size.
 - Other sizes scale the closest drawing. Whole multiples stay sharp: 48 uses the 16 pixel drawing at three times, 64 uses the 32 pixel drawing at twice. A size like 24 still renders but the pixels come out uneven.
 - Each component has a `sizes` property that lists the sizes it was drawn at, for example `FolderIcon.sizes` is `[16, 32]`.
 
@@ -43,8 +46,8 @@ Toolbar glyphs such as `BackIcon`, `UndoIcon`, `CloseIcon` and the media control
 	dark
 	language="tsx"
 	code={`<span style={{ position: 'relative', display: 'inline-flex' }}>
-	<NotepadIcon size={32} />
-	<ShortcutIcon size={32} style={{ position: 'absolute', inset: 0 }} />
+  <NotepadIcon size={32} />
+  <ShortcutIcon size={32} style={{ position: 'absolute', inset: 0 }} />
 </span>`}
 />
 
@@ -74,25 +77,25 @@ Toolbar glyphs such as `BackIcon`, `UndoIcon`, `CloseIcon` and the media control
 	code={`import { createIcon } from 'retro-react/icons';
 
 export const DiamondIcon = createIcon('DiamondIcon', {
-	16: [
-		'................',
-		'.......kk.......',
-		'......kwrk......',
-		'.....kwrrrk.....',
-		'....kwrrrrrk....',
-		'...kwrrrrrrrk...',
-		'..kwrrrrrrrrrk..',
-		'.kwrrrrrrrrrrmk.',
-		'.krrrrrrrrrrrmk.',
-		'..krrrrrrrrrmk..',
-		'...krrrrrrrmk...',
-		'....krrrrrmk....',
-		'.....krrrmk.....',
-		'......krmk......',
-		'.......kk.......',
-		'................',
-	],
-	// Optional: a separate 32 by 32 drawing for the large size.
+  16: [
+    '................',
+    '.......kk.......',
+    '......kwrk......',
+    '.....kwrrrk.....',
+    '....kwrrrrrk....',
+    '...kwrrrrrrrk...',
+    '..kwrrrrrrrrrk..',
+    '.kwrrrrrrrrrrmk.',
+    '.krrrrrrrrrrrmk.',
+    '..krrrrrrrrrmk..',
+    '...krrrrrrrmk...',
+    '....krrrrrmk....',
+    '.....krrrmk.....',
+    '......krmk......',
+    '.......kk.......',
+    '................',
+  ],
+  // Optional: a separate 32 by 32 drawing for the large size.
 });`}
 />
 

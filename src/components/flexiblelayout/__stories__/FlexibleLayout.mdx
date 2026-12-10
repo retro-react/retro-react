@@ -1,58 +1,52 @@
 import {
-	Heading,
+	Controls,
+	Description,
 	Markdown,
 	Meta,
+	Primary,
 	Source,
+	Stories,
+	Subtitle,
 	Title,
 } from '@storybook/addon-docs/blocks';
+import * as FlexibleLayoutStories from './FlexibleLayout.stories';
 
-<Meta title="CSS/FlexibleLayout" />
+<Meta of={FlexibleLayoutStories} />
 
-## FlexibleLayout CSS
+<Title />
+
+<Subtitle />
+
+<Description />
+
+<Primary />
+
+<Controls />
+
+<Stories />
+
+## Class names
+
+Every part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .flexible-layout-header'`. The root element also has the `retro-ui` class.
 
 <Markdown>
-{`
-Target these class names from the sx prop or from your own stylesheet.
-
-| Class name                      | Description                             |
-| ------------------------------- | --------------------------------------- |
-| 'flexible-layout-root'          | The root element of the FlexibleLayout. |
-| 'flexible-layout-header'        | The header section.                     |
-| 'flexible-layout-footer'        | The footer section.                     |
-| 'flexible-layout-sidebar-left'  | The left sidebar section.               |
-| 'flexible-layout-sidebar-right' | The right sidebar section.              |
-| 'flexible-layout-main-content'  | The main content section.               |
-| 'flexible-layout-child-cell'    | Common class for child elements.        |
-
+	{`
+| Class name                        | Applied to                             |
+| --------------------------------- | -------------------------------------- |
+| \`flexible-layout-root\`          | The root element of the FlexibleLayout |
+| \`flexible-layout-header\`        | The header section                     |
+| \`flexible-layout-footer\`        | The footer section                     |
+| \`flexible-layout-sidebar-left\`  | The left sidebar section               |
+| \`flexible-layout-sidebar-right\` | The right sidebar section              |
+| \`flexible-layout-main-content\`  | The main content section               |
+| \`flexible-layout-child-cell\`    | Common class for child elements        |
 `}
-
 </Markdown>
-
-## Examples
 
 <Source
 	dark
-	language="tsx"
-	code={`
-    <FlexibleLayout
-      sx={{
-        '& .flexible-layout-header': {
-          backgroundColor: 'red',
-        },
-        '& .flexible-layout-footer': {
-          backgroundColor: 'blue',
-        },
-      }}
-    >
-      <LayoutHeader>
-        Header
-      </LayoutHeader>
-      <LayoutMain>
-        Main Content
-      </LayoutMain>
-      <LayoutFooter>
-        Footer
-      </LayoutFooter>
-    </FlexibleLayout>
-  `}
+	language="css"
+	code={`.flexible-layout-header {
+	font-weight: bold;
+}`}
 />

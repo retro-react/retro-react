@@ -2,7 +2,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { SevenSegmentDisplay } from '../index';
 
 const meta: Meta<typeof SevenSegmentDisplay> = {
-	title: 'Components/SevenSegmentDisplay',
+	title: 'Retro extras/SevenSegmentDisplay',
+	id: 'components-sevensegmentdisplay',
 	component: SevenSegmentDisplay,
 	parameters: {
 		docs: {
