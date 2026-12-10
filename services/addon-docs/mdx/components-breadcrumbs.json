@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-breadcrumbs": {
+      "id": "components-breadcrumbs",
+      "name": "components-breadcrumbs",
+      "docs": {
+        "components-breadcrumbs--docs": {
+          "id": "components-breadcrumbs--docs",
+          "name": "Docs",
+          "path": "./src/components/breadcrumbs/__stories__/Breadcrumbs.mdx",
+          "title": "More components/Breadcrumbs",
+          "content": "import {\n\tControls,\n\tDescription,\n\tMarkdown,\n\tMeta,\n\tPrimary,\n\tSource,\n\tStories,\n\tSubtitle,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\nimport * as BreadcrumbsStories from './Breadcrumbs.stories';\n\n<Meta of={BreadcrumbsStories} />\n\n<Title />\n\n<Subtitle />\n\n<Description />\n\n<Primary />\n\n<Controls />\n\n<Stories />\n\n## Class names\n\nEvery part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .breadcrumb'`. The root element also has the `retro-ui` class.\n\n<Markdown>\n\t{`\n| Class name            | Applied to                                        |\n| --------------------- | ------------------------------------------------- |\n| \\`breadcrumbs-root\\`  | The root element of the breadcrumbs               |\n| \\`breadcrumb\\`        | The breadcrumb element itself                     |\n| \\`breadcrumb-active\\` | The active breadcrumb item                        |\n| \\`breadcrumb-anchor\\` | The anchor element for non-active breadcrumb item |\n`}\n</Markdown>\n\n<Source\n\tdark\n\tlanguage=\"css\"\n\tcode={`.breadcrumb {\n\tfont-weight: bold;\n}`}\n/>\n",
+          "summary": "## Class names Every part below has a stable class name. Target it from a stylesheet, or f..."
+        }
+      }
+    }
+  }
+}

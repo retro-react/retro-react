@@ -4,7 +4,7 @@
       "id": "components-modal",
       "path": "./src/components/modal/__stories__/Modal.stories.tsx",
       "name": "Modal",
-      "description": "Modals are used to display content in a layer above the app.\nThey are centered on the screen and can be triggered by a button.\n\nFocus moves into the Modal when it opens, Tab stays inside it and focus\nreturns to the previously focused element when it closes. Pressing\n`Escape` calls `onClose`.",
+      "description": "Modals are used to display content in a layer above the app.\nThey are centered on the screen and can be triggered by a button.\n\nFocus moves into the Modal when it opens (to `initialFocus` when set, else\nto the first focusable element), Tab stays inside it and focus\nreturns to the previously focused element when it closes. Pressing\n`Escape` calls `onClose`.",
       "jsDocTags": {
         "example": [
           "<Modal open={open} onClose={handleClose} title=\"Dialog\">\n\t\tContent\n</Modal>"
@@ -120,6 +120,27 @@
               }
             ]
           },
+          "initialFocus": {
+            "name": "initialFocus",
+            "required": false,
+            "type": {
+              "name": "string | RefObject<HTMLElement | null> | undefined"
+            },
+            "description": "The element that receives focus when the Modal opens: a ref, or a CSS\nselector matched inside the Modal, for example `'[name=\"email\"]'`.\nWhen it is not set or matches nothing, the first focusable element\ngets focus, which is the title bar close button.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/modal/Modal.tsx"
+              }
+            ]
+          },
           "sx": {
             "name": "sx",
             "required": false,
@@ -219,6 +240,20 @@
           "table": {
             "type": {
               "summary": "(event: Event | MouseEvent<Element, MouseEvent> | KeyboardEvent) => void"
+            }
+          }
+        },
+        "initialFocus": {
+          "name": "initialFocus",
+          "description": "The element that receives focus when the Modal opens: a ref, or a CSS\nselector matched inside the Modal, for example `'[name=\"email\"]'`.\nWhen it is not set or matches nothing, the first focusable element\ngets focus, which is the title bar close button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | RefObject<HTMLElement | null> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | RefObject<HTMLElement | null> | undefined"
             }
           }
         },

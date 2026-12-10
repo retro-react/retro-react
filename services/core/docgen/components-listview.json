@@ -286,6 +286,27 @@
               }
             ]
           },
+          "onItemContextMenu": {
+            "name": "onItemContextMenu",
+            "required": false,
+            "type": {
+              "name": "(item: ListViewItem, event: MouseEvent<HTMLElement, MouseEvent> | KeyboardEvent<HTMLElement>) => void"
+            },
+            "description": "Fires when the user asks for the context menu of an item: right click,\nShift+F10 or the ContextMenu key. The item is selected first; an item\nthat is already part of a multiple selection keeps that selection, and\na right click on the empty background clears it. Without this callback\na right click leaves the selection alone. The event is not cancelled,\nso a `ContextMenu` around the list still opens.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ListViewProps",
+              "fileName": "src/components/listview/ListView.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ListViewProps",
+                "fileName": "src/components/listview/ListView.tsx"
+              }
+            ]
+          },
           "sx": {
             "name": "sx",
             "required": false,
@@ -502,6 +523,20 @@
             },
             "defaultValue": {
               "summary": "'ascending'"
+            }
+          }
+        },
+        "onItemContextMenu": {
+          "name": "onItemContextMenu",
+          "description": "Fires when the user asks for the context menu of an item: right click,\nShift+F10 or the ContextMenu key. The item is selected first; an item\nthat is already part of a multiple selection keeps that selection, and\na right click on the empty background clears it. Without this callback\na right click leaves the selection alone. The event is not cancelled,\nso a `ContextMenu` around the list still opens.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(item: ListViewItem, event: MouseEvent<HTMLElement, MouseEvent> | KeyboardEvent<HTMLElement>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(item: ListViewItem, event: MouseEvent<HTMLElement, MouseEvent> | KeyboardEvent<HTMLElement>) => void"
             }
           }
         },

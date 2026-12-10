@@ -1,0 +1,83 @@
+{
+  "components": {
+    "icons": {
+      "id": "icons",
+      "name": "Icons",
+      "path": "./src/icons/__stories__/Icons.stories.tsx",
+      "import": "import {\n  BackIcon,\n  CloseIcon,\n  ForwardIcon,\n  UndoIcon,\n  ComputerIcon,\n  CopyIcon,\n  CutIcon,\n  DesktopIcon,\n  DocumentIcon,\n  FindIcon,\n  FolderIcon,\n  FolderOpenIcon,\n  HelpIcon,\n  ImageFileIcon,\n  PlayIcon,\n  StopIcon,\n  NetworkIcon,\n  NewIcon,\n  NotepadIcon,\n  OpenIcon,\n  PasteIcon,\n  PowerIcon,\n  ProgramIcon,\n  PropertiesIcon,\n  RecycleBinFullIcon,\n  RedoIcon,\n  SaveIcon,\n  SettingsIcon,\n  ShortcutIcon,\n  StartMenu,\n  StartMenuItem,\n  StartMenuSeparator,\n  Taskbar,\n  TaskbarButton,\n  TaskbarClock,\n  TaskbarTray,\n  TerminalIcon,\n  TextFileIcon,\n  Toolbar,\n  ToolbarButton,\n  ToolbarSeparator,\n  Tree,\n} from 'retro-react';",
+      "stories": {
+        "icons--all": {
+          "id": "icons--all",
+          "name": "All",
+          "snippet": "const All = () => <Gallery zoom={1} />;",
+          "template": [
+            "const All = () => <Gallery",
+            {
+              "kind": "attr",
+              "arg": "zoom",
+              "text": " zoom={1}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "zoom"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "Every icon at 16 and 32 pixels on the grey face colour and on white. Icons\nwithout their own 32 pixel drawing show the 16 pixel one at twice the size."
+        },
+        "icons--magnified": {
+          "id": "icons--magnified",
+          "name": "Magnified",
+          "snippet": "const Magnified = () => <Gallery zoom={4} />;",
+          "template": [
+            "const Magnified = () => <Gallery",
+            {
+              "kind": "attr",
+              "arg": "zoom",
+              "text": " zoom={4}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "zoom"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            " />;"
+          ],
+          "description": "The same gallery at four times the size, for checking single pixels."
+        },
+        "icons--in-use": {
+          "id": "icons--in-use",
+          "name": "In Use",
+          "snippet": "const InUse = () => (\n\t<div\n\t\tstyle={{ background: '#c0c0c0', padding: 12, display: 'grid', gap: 12 }}\n\t>\n\t\t<Toolbar aria-label=\"Standard\">\n\t\t\t<ToolbarButton aria-label=\"New\">\n\t\t\t\t<NewIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarButton aria-label=\"Open\">\n\t\t\t\t<OpenIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarButton aria-label=\"Save\">\n\t\t\t\t<SaveIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarSeparator />\n\t\t\t<ToolbarButton aria-label=\"Cut\">\n\t\t\t\t<CutIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarButton aria-label=\"Copy\">\n\t\t\t\t<CopyIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarButton aria-label=\"Paste\">\n\t\t\t\t<PasteIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarSeparator />\n\t\t\t<ToolbarButton aria-label=\"Undo\">\n\t\t\t\t<UndoIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarButton aria-label=\"Redo\" disabled>\n\t\t\t\t<RedoIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarSeparator />\n\t\t\t<ToolbarButton aria-label=\"Find\">\n\t\t\t\t<FindIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarButton aria-label=\"Properties\">\n\t\t\t\t<PropertiesIcon />\n\t\t\t</ToolbarButton>\n\t\t</Toolbar>\n\n\t\t<div style={{ display: 'flex', gap: 12, alignItems: 'start' }}>\n\t\t\t<div style={{ background: '#fff', padding: 4, width: 200 }}>\n\t\t\t\t<Tree data={tree} />\n\t\t\t</div>\n\t\t\t<div\n\t\t\t\tstyle={{\n\t\t\t\t\tbackground: '#008080',\n\t\t\t\t\tpadding: 8,\n\t\t\t\t\tdisplay: 'flex',\n\t\t\t\t\tgap: 8,\n\t\t\t\t\talignItems: 'start',\n\t\t\t\t}}\n\t\t\t>\n\t\t\t\t<DesktopIcon icon={<ComputerIcon size={32} />} label=\"My Computer\" />\n\t\t\t\t<DesktopIcon icon={<NetworkIcon size={32} />} label=\"Network\" />\n\t\t\t\t<DesktopIcon\n\t\t\t\t\ticon={<RecycleBinFullIcon size={32} />}\n\t\t\t\t\tlabel=\"Recycle Bin\"\n\t\t\t\t/>\n\t\t\t\t<DesktopIcon\n\t\t\t\t\ticon={\n\t\t\t\t\t\t<span style={{ position: 'relative', display: 'inline-flex' }}>\n\t\t\t\t\t\t\t<NotepadIcon size={32} />\n\t\t\t\t\t\t\t<ShortcutIcon\n\t\t\t\t\t\t\t\tsize={32}\n\t\t\t\t\t\t\t\tstyle={{ position: 'absolute', left: 0, top: 0 }}\n\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t}\n\t\t\t\t\tlabel=\"Shortcut to Notepad\"\n\t\t\t\t/>\n\t\t\t</div>\n\t\t</div>\n\n\t\t<div style={{ position: 'relative', height: 380, background: '#008080' }}>\n\t\t\t<Taskbar position=\"absolute\">\n\t\t\t\t<StartMenu banner=\"retro-react\" defaultOpen>\n\t\t\t\t\t<StartMenuItem icon={<FolderIcon size={32} />}>\n\t\t\t\t\t\tPrograms\n\t\t\t\t\t</StartMenuItem>\n\t\t\t\t\t<StartMenuItem icon={<DocumentIcon size={32} />}>\n\t\t\t\t\t\tDocuments\n\t\t\t\t\t</StartMenuItem>\n\t\t\t\t\t<StartMenuItem icon={<SettingsIcon size={32} />}>\n\t\t\t\t\t\tSettings\n\t\t\t\t\t</StartMenuItem>\n\t\t\t\t\t<StartMenuItem icon={<FindIcon size={32} />}>Find</StartMenuItem>\n\t\t\t\t\t<StartMenuItem icon={<HelpIcon size={32} />}>Help</StartMenuItem>\n\t\t\t\t\t<StartMenuItem icon={<TerminalIcon size={32} />}>\n\t\t\t\t\t\tRun...\n\t\t\t\t\t</StartMenuItem>\n\t\t\t\t\t<StartMenuSeparator />\n\t\t\t\t\t<StartMenuItem icon={<PowerIcon size={32} />}>\n\t\t\t\t\t\tShut Down...\n\t\t\t\t\t</StartMenuItem>\n\t\t\t\t</StartMenu>\n\t\t\t\t<TaskbarButton icon={<NotepadIcon />} active>\n\t\t\t\t\tUntitled - Notepad\n\t\t\t\t</TaskbarButton>\n\t\t\t\t<TaskbarTray>\n\t\t\t\t\t<TaskbarClock date={new Date(1998, 5, 25, 16, 20)} />\n\t\t\t\t</TaskbarTray>\n\t\t\t</Taskbar>\n\t\t</div>\n\t</div>\n);",
+          "template": [
+            "const InUse = () => (\n\t<div\n\t\tstyle={{ background: '#c0c0c0', padding: 12, display: 'grid', gap: 12 }}\n\t>\n\t\t<Toolbar aria-label=\"Standard\">\n\t\t\t<ToolbarButton aria-label=\"New\">\n\t\t\t\t<NewIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarButton aria-label=\"Open\">\n\t\t\t\t<OpenIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarButton aria-label=\"Save\">\n\t\t\t\t<SaveIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarSeparator />\n\t\t\t<ToolbarButton aria-label=\"Cut\">\n\t\t\t\t<CutIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarButton aria-label=\"Copy\">\n\t\t\t\t<CopyIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarButton aria-label=\"Paste\">\n\t\t\t\t<PasteIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarSeparator />\n\t\t\t<ToolbarButton aria-label=\"Undo\">\n\t\t\t\t<UndoIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarButton aria-label=\"Redo\" disabled>\n\t\t\t\t<RedoIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarSeparator />\n\t\t\t<ToolbarButton aria-label=\"Find\">\n\t\t\t\t<FindIcon />\n\t\t\t</ToolbarButton>\n\t\t\t<ToolbarButton aria-label=\"Properties\">\n\t\t\t\t<PropertiesIcon />\n\t\t\t</ToolbarButton>\n\t\t</Toolbar>\n\n\t\t<div style={{ display: 'flex', gap: 12, alignItems: 'start' }}>\n\t\t\t<div style={{ background: '#fff', padding: 4, width: 200 }}>\n\t\t\t\t<Tree data={tree} />\n\t\t\t</div>\n\t\t\t<div\n\t\t\t\tstyle={{\n\t\t\t\t\tbackground: '#008080',\n\t\t\t\t\tpadding: 8,\n\t\t\t\t\tdisplay: 'flex',\n\t\t\t\t\tgap: 8,\n\t\t\t\t\talignItems: 'start',\n\t\t\t\t}}\n\t\t\t>\n\t\t\t\t<DesktopIcon icon={<ComputerIcon size={32} />} label=\"My Computer\" />\n\t\t\t\t<DesktopIcon icon={<NetworkIcon size={32} />} label=\"Network\" />\n\t\t\t\t<DesktopIcon\n\t\t\t\t\ticon={<RecycleBinFullIcon size={32} />}\n\t\t\t\t\tlabel=\"Recycle Bin\"\n\t\t\t\t/>\n\t\t\t\t<DesktopIcon\n\t\t\t\t\ticon={\n\t\t\t\t\t\t<span style={{ position: 'relative', display: 'inline-flex' }}>\n\t\t\t\t\t\t\t<NotepadIcon size={32} />\n\t\t\t\t\t\t\t<ShortcutIcon\n\t\t\t\t\t\t\t\tsize={32}\n\t\t\t\t\t\t\t\tstyle={{ position: 'absolute', left: 0, top: 0 }}\n\t\t\t\t\t\t\t/>\n\t\t\t\t\t\t</span>\n\t\t\t\t\t}\n\t\t\t\t\tlabel=\"Shortcut to Notepad\"\n\t\t\t\t/>\n\t\t\t</div>\n\t\t</div>\n\n\t\t<div style={{ position: 'relative', height: 380, background: '#008080' }}>\n\t\t\t<Taskbar position=\"absolute\">\n\t\t\t\t<StartMenu banner=\"retro-react\" defaultOpen>\n\t\t\t\t\t<StartMenuItem icon={<FolderIcon size={32} />}>\n\t\t\t\t\t\tPrograms\n\t\t\t\t\t</StartMenuItem>\n\t\t\t\t\t<StartMenuItem icon={<DocumentIcon size={32} />}>\n\t\t\t\t\t\tDocuments\n\t\t\t\t\t</StartMenuItem>\n\t\t\t\t\t<StartMenuItem icon={<SettingsIcon size={32} />}>\n\t\t\t\t\t\tSettings\n\t\t\t\t\t</StartMenuItem>\n\t\t\t\t\t<StartMenuItem icon={<FindIcon size={32} />}>Find</StartMenuItem>\n\t\t\t\t\t<StartMenuItem icon={<HelpIcon size={32} />}>Help</StartMenuItem>\n\t\t\t\t\t<StartMenuItem icon={<TerminalIcon size={32} />}>\n\t\t\t\t\t\tRun...\n\t\t\t\t\t</StartMenuItem>\n\t\t\t\t\t<StartMenuSeparator />\n\t\t\t\t\t<StartMenuItem icon={<PowerIcon size={32} />}>\n\t\t\t\t\t\tShut Down...\n\t\t\t\t\t</StartMenuItem>\n\t\t\t\t</StartMenu>\n\t\t\t\t<TaskbarButton icon={<NotepadIcon />} active>\n\t\t\t\t\tUntitled - Notepad\n\t\t\t\t</TaskbarButton>\n\t\t\t\t<TaskbarTray>\n\t\t\t\t\t<TaskbarClock date={new Date(1998, 5, 25, 16, 20)} />\n\t\t\t\t</TaskbarTray>\n\t\t\t</Taskbar>\n\t\t</div>\n\t</div>\n);"
+          ],
+          "description": "The icons inside the library's components: a toolbar, a tree, desktop\nicons with a shortcut overlay, and a Start menu."
+        },
+        "icons--current-color": {
+          "id": "icons--current-color",
+          "name": "Current Color",
+          "snippet": "const CurrentColor = () => (\n\t<div\n\t\tstyle={{ display: 'flex', gap: 16, padding: 12, background: '#c0c0c0' }}\n\t>\n\t\t{['#000000', '#000080', '#800000', '#808080'].map((color) => (\n\t\t\t<span key={color} style={{ color, display: 'flex', gap: 4 }}>\n\t\t\t\t<actions.BackIcon />\n\t\t\t\t<actions.ForwardIcon />\n\t\t\t\t<actions.UndoIcon />\n\t\t\t\t<actions.CloseIcon />\n\t\t\t\t<media.PlayIcon />\n\t\t\t\t<media.StopIcon />\n\t\t\t</span>\n\t\t))}\n\t</div>\n);",
+          "template": [
+            "const CurrentColor = () => (\n\t<div\n\t\tstyle={{ display: 'flex', gap: 16, padding: 12, background: '#c0c0c0' }}\n\t>\n\t\t{['#000000', '#000080', '#800000', '#808080'].map((color) => (\n\t\t\t<span key={color} style={{ color, display: 'flex', gap: 4 }}>\n\t\t\t\t<actions.BackIcon />\n\t\t\t\t<actions.ForwardIcon />\n\t\t\t\t<actions.UndoIcon />\n\t\t\t\t<actions.CloseIcon />\n\t\t\t\t<media.PlayIcon />\n\t\t\t\t<media.StopIcon />\n\t\t\t</span>\n\t\t))}\n\t</div>\n);"
+          ],
+          "description": "Glyphs drawn in `currentColor` follow the text colour, including the grey\nof a disabled control. Coloured icons keep their own colours."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

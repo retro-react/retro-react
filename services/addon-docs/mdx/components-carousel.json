@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-carousel": {
+      "id": "components-carousel",
+      "name": "components-carousel",
+      "docs": {
+        "components-carousel--docs": {
+          "id": "components-carousel--docs",
+          "name": "Docs",
+          "path": "./src/components/carousel/__stories__/Carousel.mdx",
+          "title": "More components/Carousel",
+          "content": "import {\n\tControls,\n\tDescription,\n\tMarkdown,\n\tMeta,\n\tPrimary,\n\tSource,\n\tStories,\n\tSubtitle,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\nimport * as CarouselStories from './Carousel.stories';\n\n<Meta of={CarouselStories} />\n\n<Title />\n\n<Subtitle />\n\n<Description />\n\n<Primary />\n\n<Controls />\n\n<Stories />\n\n## Class names\n\nEvery part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .carousel-item'`. The root element also has the `retro-ui` class.\n\n<Markdown>\n\t{`\n| Class name                    | Applied to                                                         |\n| ----------------------------- | ------------------------------------------------------------------ |\n| \\`carousel-root\\`             | A common class for the root element of the Carousel component      |\n| \\`carousel-item\\`             | Applied to each Carousel item                                      |\n| \\`carousel-button\\`           | Applied to both the previous and next buttons in the Carousel      |\n| \\`carousel-button-prev\\`      | Applied specifically to the previous button in the Carousel        |\n| \\`carousel-button-next\\`      | Applied specifically to the next button in the Carousel            |\n| \\`carousel-button-icon\\`      | Applied to both the previous and next button icons in the Carousel |\n| \\`carousel-button-icon-prev\\` | Applied specifically to the previous button icon in the Carousel   |\n| \\`carousel-button-icon-next\\` | Applied specifically to the next button icon in the Carousel       |\n`}\n</Markdown>\n\n<Source\n\tdark\n\tlanguage=\"css\"\n\tcode={`.carousel-item {\n\tfont-weight: bold;\n}`}\n/>\n",
+          "summary": "## Class names Every part below has a stable class name. Target it from a stylesheet, or f..."
+        }
+      }
+    }
+  }
+}

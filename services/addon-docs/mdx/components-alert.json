@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-alert": {
+      "id": "components-alert",
+      "name": "components-alert",
+      "docs": {
+        "components-alert--docs": {
+          "id": "components-alert--docs",
+          "name": "Docs",
+          "path": "./src/components/alert/__stories__/Alert.mdx",
+          "title": "Data and feedback/Alert",
+          "content": "import {\n\tControls,\n\tDescription,\n\tMarkdown,\n\tMeta,\n\tPrimary,\n\tSource,\n\tStories,\n\tSubtitle,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\nimport * as AlertStories from './Alert.stories';\n\n<Meta of={AlertStories} />\n\n<Title />\n\n<Subtitle />\n\n<Description />\n\n<Primary />\n\n<Controls />\n\n<Stories />\n\n## Class names\n\nEvery part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .alert-title'`. The root element also has the `retro-ui` class.\n\n<Markdown>\n\t{`\n| Class name      | Applied to                     |\n| --------------- | ------------------------------ |\n| \\`alert-root\\`  | The root element of the alert  |\n| \\`alert-title\\` | The title element of the alert |\n`}\n</Markdown>\n\n<Source\n\tdark\n\tlanguage=\"css\"\n\tcode={`.alert-title {\n\tfont-weight: bold;\n}`}\n/>\n",
+          "summary": "## Class names Every part below has a stable class name. Target it from a stylesheet, or f..."
+        }
+      }
+    }
+  }
+}

@@ -10,8 +10,12 @@ Version 2.0.0. Install with `npm install retro-react`. Needs React 18 or 19. Eve
 - The root element has the class `retro-ui` plus `<name>-root`, for example `button-root`.
 - Stateful components can be controlled (`value` or `open` with a change callback) or uncontrolled (`defaultValue` or `defaultOpen`). A few older components use their own prop names; the props listed for each component are the source of truth.
 - Event handlers you pass are called before the component's own. Call `event.preventDefault()` to skip the built-in handling.
+- Icons live in a separate entry point: `import { FolderIcon } from 'retro-react/icons'`. They are pixel icons with a `size` of 16 or 32 and a `title` prop for an accessible name.
+- Colour schemes: wrap any part of the app in `<ColorSchemeProvider scheme={colorSchemes.brick}>` to recolour it.
+- For the bitmap interface font, add `import 'retro-react/fonts.css'` once.
 - All modules are marked `"use client"`. In the Next.js App Router they can be imported from a Server Component file but render on the client.
 - The look is Windows 95 and 98: grey `#c0c0c0` surfaces, navy `#000080` selection, no rounded corners. `Button` is the grey push button by default; `variant="primary"` makes it navy.
+- Colours follow the Windows 95 and 98 colour schemes. Wrap any part of the tree in `<ColorSchemeProvider scheme={colorSchemes.brick}>` to change them, or put the result of `getColorSchemeVariables(colorSchemes.brick)` on `:root`. `colorSchemes` has 21 schemes, among them `windowsStandard` (the default look), `highContrastBlack` and `highContrastWhite`. A custom scheme is an object of the same shape (`ColorScheme`).
 - Put app content inside `Window`. Use `MessageBox` for confirmations, `Modal` for custom dialogs, `Menubar` with `MenubarMenu` and `MenuItem` for application menus, and `Taskbar` with `StartMenu` for a desktop shell.
 
 ## Desktop shell
@@ -53,6 +57,8 @@ The raised Start button. Use it on its own for a custom popup, or use
 
 A Start button with the menu that pops up above it. Arrow keys move through
 the items, Escape, an outside click or picking an item closes the menu.
+A `StartMenuItem` with a `submenu` opens it to the side, the way Programs
+and Settings do.
 
 ```tsx
 <StartMenu banner="Retro 98">
@@ -76,12 +82,22 @@ the items, Escape, an outside click or picking an item closes the menu.
 ### StartMenuItem
 
 One entry in a `StartMenu`. Picking it closes the menu unless `onClick`
-calls `event.preventDefault()`.
+calls `event.preventDefault()` or the item has a `submenu`.
+
+```tsx
+<StartMenuItem
+	icon={<ProgramsIcon />}
+	submenu={<MenuItem icon={<NotepadIcon />}>Notepad</MenuItem>}
+>
+	Programs
+</StartMenuItem>
+```
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `disabled` | `boolean` | `false` | Greys out the item and blocks activation. |
 | `icon` | `ReactNode` | `undefined` | Icon shown before the label, up to 32px. |
+| `submenu` | `ReactNode` | `undefined` | The items of a submenu, usually `MenuItem`s with 16px icons. The item then shows an arrow and opens the submenu on hover, click, Right or Enter instead of closing the Start menu. |
 | `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
 
 ### StartMenuSeparator
@@ -148,6 +164,11 @@ bar, resized from the bottom-right corner and closed with its close button
 or Escape. Position, size and active state each work controlled or
 uncontrolled.
 
+Minimize and Maximize buttons appear when you ask for them with
+`onMinimize` or `minimizable`, and `onMaximizedChange`, `maximized` or
+`maximizable`. To manage several windows with a taskbar, use
+`WindowManager` and `ManagedWindow`.
+
 ```tsx
 <Window title="Notepad" defaultPosition={{ x: 80, y: 60 }} onClose={close}>
 	Window content
@@ -158,19 +179,27 @@ uncontrolled.
 | --- | --- | --- | --- |
 | `active` | `boolean` | `undefined` | Marks the window as the active one. The title bar darkens and z-index drops when inactive. Pass it to control the active state. |
 | `bounds` | `WindowBounds` | `viewport` | Constrain dragging. - `'viewport'` keeps the window inside the browser viewport. - `'parent'` keeps the window inside its offset parent. - `false` disables clamping. |
+| `captionLabels` | `Partial<WindowCaptionLabels>` | `{ minimize: 'Minimize window', maximize: 'Maximize window', restore: 'Restore window', close: 'Close window' }` | Accessible names of the title bar buttons, for translations. |
 | `closable` | `boolean` | `true` | Show the close button in the title bar. |
+| `closeOnEscape` | `boolean` | `true` | Close the window when Escape is pressed inside it. Turn it off for an application window whose content uses Escape itself. |
 | `color` | `string` | `primary` | Title bar background color when the window is active. |
 | `defaultActive` | `boolean` | `true` | Initial active state when uncontrolled. |
+| `defaultMaximized` | `boolean` | `false` | Initial maximized state when uncontrolled. |
 | `defaultPosition` | `WindowPosition` | `{ x: 40, y: 40 }` | Initial position when uncontrolled. Only read on first render. |
 | `defaultSize` | `WindowSize` |  | Initial size when uncontrolled and resizable. |
 | `draggable` | `boolean` | `true` | Allow dragging the window by its title bar. |
 | `icon` | `ReactNode` |  | Optional icon rendered to the left of the title. |
+| `maximizable` | `boolean` | `true when `maximized` or `onMaximizedChange` is set, otherwise false` | Show the Maximize button, which becomes Restore while the window is maximized, and let a double click on the title bar toggle the state. |
+| `maximized` | `boolean` |  | Controlled maximized state. A maximized window fills the viewport, or its nearest positioned ancestor when `bounds` is `'parent'`. It cannot be dragged or resized. Its position and size are kept, so restoring puts it back where it was. |
 | `maxSize` | `WindowSize` |  | Largest size the window can be resized to. |
+| `minimizable` | `boolean` | `true when `onMinimize` is set, otherwise false` | Show the Minimize button. The Window does not hide itself: `onMinimize` decides what minimizing means, for example a `WindowManager` moves the window to the taskbar. |
 | `minSize` | `WindowSize` | `{ width: 160, height: 80 }` | Smallest size the window can be resized to. |
 | `onActivate` | `(() => void)` |  | Fires when the user interacts with an inactive window. |
 | `onClose` | `(() => void)` |  | Fires when the user clicks the close button or presses Escape. |
 | `onDragEnd` | `((position: WindowPosition) => void)` |  | Fires when a drag gesture ends. |
 | `onDragStart` | `((position: WindowPosition) => void)` |  | Fires when a drag gesture begins. |
+| `onMaximizedChange` | `((maximized: boolean) => void)` |  | Fires with the new state when the user maximizes or restores the window. |
+| `onMinimize` | `(() => void)` |  | Fires when the user clicks the Minimize button. |
 | `onPositionChange` | `((position: WindowPosition) => void)` |  | Fires when the user drags the window. |
 | `onResizeEnd` | `((size: WindowSize) => void)` |  | Fires when a resize gesture ends. |
 | `onResizeStart` | `((size: WindowSize) => void)` |  | Fires when a resize gesture begins. |
@@ -180,6 +209,108 @@ uncontrolled.
 | `size` | `WindowSize` |  | Controlled window size. Requires `resizable` and `onSizeChange`. |
 | `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
 | `title` | `ReactNode` |  | The title shown in the title bar. |
+
+### ManagedWindow
+
+A `Window` driven by the nearest `WindowManager`. Its position, size,
+stacking, active title bar and minimized and maximized states come from
+the manager, and the user's changes go back to it. It takes every `Window`
+prop; a `position` or `size` passed here is drawn in place of the stored
+one, which lets an app fit stored geometry to a smaller screen.
+
+Pressing, focusing or maximizing the window activates it. When the window
+becomes active, focus moves into it: to the element that
+had focus when it was last active, else to an element marked
+`data-autofocus`, else to the window itself. Closing or minimizing the
+active window activates the next one down, which takes focus the same way.
+
+```tsx
+<ManagedWindow windowId="notes" title="Notes" resizable>
+	<TextArea />
+</ManagedWindow>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `bounds` | `WindowBounds` | `'viewport'` | Constrain dragging. - `'viewport'` keeps the window inside the browser viewport. - `'parent'` keeps the window inside its offset parent. - `false` disables clamping. |
+| `captionLabels` | `Partial<WindowCaptionLabels>` | `{ minimize: 'Minimize window', maximize: 'Maximize window', restore: 'Restore window', close: 'Close window' }` | Accessible names of the title bar buttons, for translations. |
+| `closable` | `boolean` | `true` | Show the close button in the title bar. |
+| `closeOnEscape` | `boolean` | `true` | Close the window when Escape is pressed inside it. Turn it off for an application window whose content uses Escape itself. |
+| `color` | `string` | `'primary'` | Title bar background color when the window is active. |
+| `defaultPosition` | `WindowPosition` | `{ x: 40, y: 40 }` | Initial position when uncontrolled. Only read on first render. |
+| `defaultSize` | `WindowSize` |  | Initial size when uncontrolled and resizable. |
+| `draggable` | `boolean` | `true` | Allow dragging the window by its title bar. |
+| `icon` | `ReactNode` |  | Optional icon rendered to the left of the title. |
+| `maximizable` | `boolean` | `the value of `resizable`` | Show the Maximize and Restore button. |
+| `maxSize` | `WindowSize` |  | Largest size the window can be resized to. |
+| `minimizable` | `boolean` | `true` | Show the Minimize button, which hides the window until it is activated again, for example from its taskbar button. |
+| `minSize` | `WindowSize` | `{ width: 160, height: 80 }` | Smallest size the window can be resized to. |
+| `onActivate` | `(() => void)` |  | Fires when the user interacts with an inactive window. |
+| `onClose` | `(() => void)` |  | Replaces the default close, which removes the window from the manager. Use it to ask before closing, then call `close(windowId)` from `useWindowManager`. |
+| `onDragEnd` | `((position: WindowPosition) => void)` |  | Fires when a drag gesture ends. |
+| `onDragStart` | `((position: WindowPosition) => void)` |  | Fires when a drag gesture begins. |
+| `onMaximizedChange` | `((maximized: boolean) => void)` |  | Fires with the new state when the user maximizes or restores the window. |
+| `onMinimize` | `(() => void)` |  | Fires when the user clicks the Minimize button. |
+| `onPositionChange` | `((position: WindowPosition) => void)` |  | Fires when the user drags the window. |
+| `onResizeEnd` | `((size: WindowSize) => void)` |  | Fires when a resize gesture ends. |
+| `onResizeStart` | `((size: WindowSize) => void)` |  | Fires when a resize gesture begins. |
+| `onSizeChange` | `((size: WindowSize) => void)` |  | Fires when the user resizes the window. |
+| `position` | `WindowPosition` |  | Controlled window position. |
+| `resizable` | `boolean` | `false` | Show a resize handle in the bottom-right corner. |
+| `size` | `WindowSize` |  | Controlled window size. Requires `resizable` and `onSizeChange`. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+| `title` | `ReactNode` |  | The title shown in the title bar. |
+| `windowId (required)` | `string` |  | Id of the window in the nearest `WindowManager`. Nothing renders while no window with this id is open. |
+
+### TaskbarWindowList
+
+One `TaskbarButton` per window of the nearest `WindowManager`, in the
+order the windows were opened. The active window's button is pressed in.
+Clicking it minimizes the window; clicking any other button restores that
+window and brings it to the front. Put it inside a `Taskbar`, after the
+`StartMenu`.
+
+```tsx
+<Taskbar>
+	<StartMenu>...</StartMenu>
+	<TaskbarWindowList getIcon={(win) => <AppIcon />} />
+</Taskbar>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `getIcon` | `((win: ManagedWindowState<TData>) => ReactNode)` | `undefined` | The 16px icon of a window's button. |
+| `getLabel` | `((win: ManagedWindowState<TData>) => ReactNode)` | `the window's `title`, else its id` | The label of a window's button. |
+| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
+
+### WindowManager
+
+Keeps track of a set of windows: which are open, their stacking order,
+the one active window, and which are minimized or maximized. It renders
+no element of its own. Draw each window with `ManagedWindow` and, if you
+want a taskbar, put a `TaskbarWindowList` in it.
+
+The state is plain data. Leave it to the manager, or pass `state` and
+`onStateChange` to keep it yourself and save it.
+
+```tsx
+<WindowManager defaultState={...}>
+	{windows.map((win) => (
+		<ManagedWindow key={win.id} windowId={win.id} title={win.title}>...</ManagedWindow>
+	))}
+	<Taskbar>
+		<TaskbarWindowList />
+	</Taskbar>
+</WindowManager>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `baseZIndex` | `number` | `100` | z-index of the backmost window. Each window above it gets one more. `Taskbar` sits at 300. |
+| `cascade` | `CascadeOptions` | `{ origin: { x: 24, y: 24 }, step: 24, count: 8 }` | Where windows opened without a position go. |
+| `defaultState` | `WindowManagerState<TData>` | `{ windows: [], stack: [], nextId: 1 }` | Initial state when uncontrolled. |
+| `onStateChange` | `((state: WindowManagerState<TData>, action: WindowManagerAction<TData>) => void)` |  | Fires with the next state and the action that produced it. |
+| `state` | `WindowManagerState<TData>` |  | Controlled state. Pair it with `onStateChange`, for example to save the open windows in localStorage. |
 
 ## Menus and dialogs
 
@@ -204,6 +335,8 @@ one, Escape closes it and returns focus to the bar.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `children` | `ReactNode` | `undefined` | The top-level menus. Each direct child should be a `MenubarMenu`. |
+| `mnemonicScope` | `RefObject<HTMLElement \| null> \| "window"` | `undefined` | Where Alt plus a menu's `mnemonic` is listened for. Leave it out to listen on the whole page. Pass a ref to answer only while focus is inside that element, or `'window'` to answer only while focus is inside the closest `Window`, or the menubar's parent element outside a window. Use a scope when a page has more than one menubar. With a scope and nothing focused on the page, a menubar answers only if it is the only one on the page. |
+| `returnFocus` | `RefObject<HTMLElement \| null> \| "trigger" \| "previous"` | `trigger` | Where focus goes when a menu closes because an item was chosen. `'trigger'` focuses the menu title, `'previous'` the element that had focus before the menubar was entered, and a ref that element. Escape always returns focus to the menu title. |
 | `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
 
 ### MenubarMenu
@@ -217,7 +350,7 @@ the dropdown.
 | `defaultOpen` | `boolean` | `false` | Whether the dropdown starts open when uncontrolled. |
 | `disabled` | `boolean` | `false` | Greys out the entry and skips it during keyboard navigation. |
 | `label (required)` | `ReactNode` |  | Caption of the top-level entry. |
-| `mnemonic` | `string` | `undefined` | A letter of `label` to underline. Alt plus that letter opens the menu from anywhere on the page. Underlining needs `label` to be a string. |
+| `mnemonic` | `string` | `undefined` | A letter of `label` to underline. Alt plus that letter opens the menu while focus is inside the menubar's `mnemonicScope`. Underlining needs `label` to be a string. |
 | `onOpenChange` | `((open: boolean) => void)` | `undefined` | Called when the dropdown opens or closes. |
 | `open` | `boolean` | `undefined` | Whether the dropdown is open. Pass it to control the menu. |
 | `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
@@ -228,6 +361,9 @@ Menu component for displaying a list of items. Can be used for navigation or dro
 
 Up and Down move between the enabled items and wrap around, Home and End
 jump to the first and last one, Enter and Space activate the focused item.
+A letter chooses the item with that `mnemonic`, or else focuses the next
+item starting with it. Right opens a submenu, and inside a submenu Left
+and Escape close it.
 
 ```tsx
 <Menu>
@@ -253,11 +389,24 @@ No props of its own beyond the DOM attributes of its root.
 ### MenuItem
 
 One entry of a `Menu`. A disabled item is skipped by the arrow keys and
-does not run `onClick`.
+does not run `onClick`. It can show a check mark or bullet, an icon, an
+underlined access key, a shortcut and a submenu.
+
+```tsx
+<MenuItem icon={<SaveIcon />} shortcut="Ctrl+S" mnemonic="S">Save</MenuItem>
+<MenuItem checked={wrap} onClick={toggleWrap}>Word Wrap</MenuItem>
+<MenuItem submenu={[<MenuItem key="a">Calculator</MenuItem>]}>Accessories</MenuItem>
+```
 
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
+| `checked` | `boolean` | `undefined` | Makes the item a check box item (`menuitemcheckbox`) and draws a check mark in front of it when true. With `radio` it draws a bullet instead. |
 | `disabled` | `boolean` | `false` | Greys out the item and disables click and keyboard activation. |
+| `icon` | `ReactNode` | `undefined` | A 16px icon in the left margin. Every item of the menu then leaves room for one. |
+| `mnemonic` | `string` | `undefined` | Access key. The first matching letter of a text label is underlined, and pressing the letter while the menu is open chooses the item. |
+| `radio` | `boolean` | `false` | Makes the item one choice of a group (`menuitemradio`). `checked` draws the bullet. |
+| `shortcut` | `ReactNode` | `undefined` | Key combination shown at the right edge, such as "Ctrl+S". It is only a label: handle the keys yourself, and pass `aria-keyshortcuts` to announce them. |
+| `submenu` | `ReactNode` | `undefined` | The items of a submenu. The item then shows an arrow and opens the submenu on hover, click, Right or Enter. Left or Escape closes it. |
 | `sx` | `ThemeUICSSObject` |  | Theme-ui styling properties @example { backgroundColor: 'primary', ':hover': { backgroundColor: 'secondary' } } |
 
 ### ContextMenu
@@ -283,7 +432,7 @@ goes back to where it was.
 | `children` | `ReactNode` | `undefined` | The area that opens the menu on right click, Shift+F10 or the ContextMenu key. The keys only work while focus is inside the area, so give it a focusable child or pass `tabIndex={0}`. |
 | `defaultOpen` | `boolean` | `false` | Whether the menu starts open when uncontrolled. |
 | `disabled` | `boolean` | `false` | Leaves the browser's own context menu in place. |
-| `menu (required)` | `ReactNode` |  | The `MenuItem`s to show in the menu. |
+| `menu (required)` | `ReactNode` |  | The `MenuItem`s to show in the menu. They can have icons, check marks, shortcuts and submenus. |
 | `menuLabel` | `string` | `Context menu` | Accessible name of the menu. |
 | `onOpenChange` | `((open: boolean) => void)` | `undefined` | Called when the menu opens or closes. |
 | `open` | `boolean` | `undefined` | Whether the menu is open. Pass it to control the component. |
@@ -315,6 +464,7 @@ opens and answers Enter; Escape cancels.
 | `children` | `ReactNode` | `undefined` | The message. It is announced as the dialog's description. |
 | `defaultButton` | `MessageBoxAction` | `the first button` | The button that takes initial focus and answers Enter. |
 | `icon` | `string \| number \| bigint \| boolean \| ReactElement<unknown, string \| JSXElementConstructor<any>> \| Iterable<ReactNode> \| ReactPortal \| Promise<...> \| null` | `undefined` | Icon shown left of the message: one of the four built-in icons or any node of your own. |
+| `initialFocus` | `string \| RefObject<HTMLElement \| null>` | `undefined` | The element that receives focus when the Modal opens: a ref, or a CSS selector matched inside the Modal, for example `'[name="email"]'`. When it is not set or matches nothing, the first focusable element gets focus, which is the title bar close button. |
 | `labels` | `Partial<Record<MessageBoxAction, string>>` | `{ ok: 'OK', cancel: 'Cancel', yes: 'Yes', no: 'No', retry: 'Retry' }` | Replacement button captions, for translation. |
 | `onAction` | `((action: MessageBoxAction) => void)` | `undefined` | Called with the chosen action before `onClose`. Escape, the close button and the backdrop report `'cancel'` when the box has a Cancel button. Without one they only call `onClose`, so dismissing a yes/no box is not reported as an answer. |
 | `onClose` | `((event: Event \| MouseEvent<Element, MouseEvent> \| KeyboardEvent) => void)` | `undefined` | Called whenever the box should close: after any button, on Escape, on the title bar close button and on a backdrop click. |
@@ -327,7 +477,8 @@ opens and answers Enter; Escape cancels.
 Modals are used to display content in a layer above the app.
 They are centered on the screen and can be triggered by a button.
 
-Focus moves into the Modal when it opens, Tab stays inside it and focus
+Focus moves into the Modal when it opens (to `initialFocus` when set, else
+to the first focusable element), Tab stays inside it and focus
 returns to the previously focused element when it closes. Pressing
 `Escape` calls `onClose`.
 
@@ -341,6 +492,7 @@ returns to the previously focused element when it closes. Pressing
 | --- | --- | --- | --- |
 | `backdrop` | `boolean` | `true` | Renders an invisible layer behind the Modal that blocks clicks on the page and asks to close when clicked. The page is not dimmed. |
 | `color` | `string` | `primary` | The library color or hex color of the title bar. |
+| `initialFocus` | `string \| RefObject<HTMLElement \| null>` | `undefined` | The element that receives focus when the Modal opens: a ref, or a CSS selector matched inside the Modal, for example `'[name="email"]'`. When it is not set or matches nothing, the first focusable element gets focus, which is the title bar close button. |
 | `onClose` | `((event: Event \| MouseEvent<Element, MouseEvent> \| KeyboardEvent) => void)` | `undefined` | Called when the Modal asks to close: on Escape, on the title bar close button and on a backdrop click. The Modal does not close itself, so set `open` to `false` here. @param event The click or key event that asked for the close. |
 | `open` | `boolean` | `false` | Whether the Modal is open or not. |
 | `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
@@ -539,6 +691,7 @@ listbox in icons and list view and a grid in details view. Give it an
 | `columns` | `ListViewColumn[]` | `[]` | Columns of the details view. The first column always shows the item's icon and label, the others show `item.values[column.key]`. |
 | `defaultSelectedIds` | `string[]` | `[]` | Initial selection when uncontrolled. |
 | `items (required)` | `ListViewItem[]` |  | The items to show. |
+| `onItemContextMenu` | `((item: ListViewItem, event: MouseEvent<HTMLElement, MouseEvent> \| KeyboardEvent<HTMLElement>) => void)` | `undefined` | Fires when the user asks for the context menu of an item: right click, Shift+F10 or the ContextMenu key. The item is selected first; an item that is already part of a multiple selection keeps that selection, and a right click on the empty background clears it. Without this callback a right click leaves the selection alone. The event is not cancelled, so a `ContextMenu` around the list still opens. |
 | `onOpen` | `((item: ListViewItem) => void)` | `undefined` | Fires on double click and on Enter. |
 | `onSelectionChange` | `((selectedIds: string[]) => void)` | `undefined` | Fires with the selected ids, in item order. |
 | `onSort` | `((key: string) => void)` | `undefined` | Fires with the column key when a header is clicked. Headers are only buttons when this is set. Sorting the items is up to the consumer. |
@@ -577,10 +730,10 @@ Variants: default, file-manager, explorer.
 | --- | --- | --- | --- |
 | `data (required)` | `TreeNodeData[]` | `[]` | The data to be displayed in the tree. `Label` is the only required property. @example ```tsx const data = [ { label: 'Parent 1', content: <Text variant="paragraph">This is some content</Text>, children: [ { label: 'Child 1', content: 'Child 1 content', collapsed: false, }, { label: 'Child 2', children: [ ... ], }, ], }, ]; ``` |
 | `defaultCollapsed` | `boolean` | `false` | Initial collapsed state of every node that does not set its own `collapsed`. Read once on mount and ignored when `expandedNodes` is set. |
-| `expandedNodes` | `string[]` | `undefined` | Set of expanded node labels (for controlled expand state). When provided, the Tree's expand/collapse state is controlled. |
-| `onNodeSelect` | `((nodeLabel: string) => void)` | `undefined` | Fires with the node's label on click, Enter and Space. |
-| `onNodeToggle` | `((nodeLabel: string, expanded: boolean) => void)` | `undefined` | Fires with the node's label and its next expanded state when a node is expanded or collapsed. |
-| `selectedNode` | `string` | `undefined` | Label of the selected node. Selection is always controlled: update this from `onNodeSelect`. |
+| `expandedNodes` | `string[]` | `undefined` | Set of expanded node labels, or ids for nodes that have one (for controlled expand state). When provided, the Tree's expand/collapse state is controlled. |
+| `onNodeSelect` | `((nodeLabel: string) => void)` | `undefined` | Fires with the node's label, or its `id` when it has one, on click, Enter and Space. |
+| `onNodeToggle` | `((nodeLabel: string, expanded: boolean) => void)` | `undefined` | Fires with the node's label, or its `id` when it has one, and its next expanded state when a node is expanded or collapsed. |
+| `selectedNode` | `string` | `undefined` | Label of the selected node, or its `id` when the node has one. Selection is always controlled: update this from `onNodeSelect`. |
 | `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
 | `variant` | `TreeVariant` | `default` | The visual variant of the Tree. - default: white background with dotted connector lines - file-manager: white background, indentation only, no connector lines - explorer: button face background with dotted connector lines |
 
@@ -615,7 +768,7 @@ the first and last tab. The tab that takes focus becomes the active one.
 | Prop | Type | Default | Description |
 | --- | --- | --- | --- |
 | `activeTabLabel` | `string` | `undefined` | The active tab label (controlled mode). |
-| `children (required)` | `TabsChildren \| TabsChildren[]` |  | The content of the tabs (only Tab and TabContent components). |
+| `children (required)` | `false \| ReactElement<TabProps, string \| JSXElementConstructor<any>> \| ReactElement<TabContentProps, string \| JSXElementConstructor<...>> \| TabsChildren[] \| Iterable<...> \| null \| undefined` |  | The content of the tabs: `Tab` and `TabContent` elements, directly or inside fragments and arrays. |
 | `defaultActiveTabLabel` | `string` | `undefined` | The default active tab label (uncontrolled mode). |
 | `onTabChange` | `((label: string) => void)` | `undefined` | Callback fired when the active tab changes. |
 | `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
@@ -630,19 +783,6 @@ The tab header. Has to be used with `Tabs` component. Has to have the same label
 | `label (required)` | `string` |  | The label of the tab. Has to match the id of the corresponding TabContent. |
 | `onClick` | `((event: MouseEvent<HTMLButtonElement, MouseEvent>) => void)` | `undefined` | The onClick handler of the tab. It runs before the tab is activated. Call `event.preventDefault()` to keep the current tab. |
 | `setActiveTabLabel` | `((label: string) => void)` |  | @internal Used to set the active tab label. |
-| `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
-
-### TabContent
-
-The content of the tab. Has to be a child of the `Tabs` component.
-Pass the label of the `Tab` component as the `label` prop.
-
-The `label` prop has to match the label of the corresponding `Tab` component.
-
-| Prop | Type | Default | Description |
-| --- | --- | --- | --- |
-| `children` | `ReactNode` | `undefined` | The content of the tab. |
-| `label (required)` | `string` |  | The label of the `TabContent` component. Has to match the label of the corresponding Tab. |
 | `sx` | `ThemeUICSSObject` | `undefined` | Theme-ui styling properties |
 
 ### Navbar
@@ -756,17 +896,30 @@ Only works on Chrome, Edge, Safari and other browsers that support the
 `::-webkit-scrollbar` pseudo element. Other browsers show their native
 scrollbars.
 
+The element that scrolls is yours. Give it `tabIndex={0}`, a role and a
+name so that keyboard users can reach and scroll it.
+
 ```tsx
 // Windows 95 scrollbar
 <Scrollbar variant="default">
-	<div style={{ height: 200, overflow: 'auto' }}>
+	<div
+		tabIndex={0}
+		role="region"
+		aria-label="Release notes"
+		style={{ height: 200, overflow: 'auto' }}
+	>
 		Long content here...
 	</div>
 </Scrollbar>
 
 // Terminal style scrollbar
 <Scrollbar variant="terminal">
-	<div style={{ height: 200, overflow: 'auto' }}>
+	<div
+		tabIndex={0}
+		role="region"
+		aria-label="Log"
+		style={{ height: 200, overflow: 'auto' }}
+	>
 		Terminal content...
 	</div>
 </Scrollbar>
@@ -1141,6 +1294,7 @@ Tick marks, labelled marks and a value tooltip are optional.
 | --- | --- | --- | --- |
 | `defaultValue` | `number` | `0` | The default value of the Slider when uncontrolled. |
 | `disabled` | `boolean` | `false` | If `true`, the Slider will be disabled. |
+| `label` | `ReactNode` | `undefined` | Text shown above the slider and used as the accessible name of the input, through a `label` element. |
 | `marks` | `Record<number, string>` | `undefined` | Custom labels for specific values. Object with value as key and label as value. |
 | `max` | `number` | `100` | The maximum allowed value of the Slider. |
 | `min` | `number` | `0` | The minimum allowed value of the Slider. |
@@ -1252,7 +1406,7 @@ Server-side pagination is currently not supported. If you need to use server-sid
 | `columnWidths` | `string[]` | `undefined` | An array that specifies the width of each column. For instance, ['20%', '30%', '50%'] would give the first column a width of 20%, the second column a width of 30%, and the third column a width of 50%. |
 | `data` | `TableCellValue[][]` | `[]` | A two-dimensional array representing the content of the table. Each inner array represents a row, and each item within this array represents a cell within that row. |
 | `headers` | `string[]` | `[]` | An array of strings that will be used as the table headers. |
-| `maxHeight` | `string` | `undefined` | The maximum height of the table. If the table exceeds this height, it will become scrollable. This is useful if you want to render a table with a large number of rows. This is not virtualized. |
+| `maxHeight` | `string` | `undefined` | The maximum height of the table. If the table exceeds this height, it will become scrollable. This is useful if you want to render a table with a large number of rows. This is not virtualized. While the rows overflow, the scrolling wrapper is a tab stop. When the table has an `aria-label` or `aria-labelledby`, the wrapper is also a region with the same name. |
 | `onRowClick` | `((row: TableCellValue[]) => void)` | `undefined` | A function that is called when a user clicks on a row or presses Enter or Space on it. It can be used to provide more interactivity, such as navigating to a different page or opening a modal with more information about the clicked row. Rows are only focusable when this is set. |
 | `pagination` | `boolean` | `false` | A boolean that, if true, will render the table with pagination. This will render a pagination component below the table that allows the user to navigate between pages. |
 | `paginationLabel` | `((page: number, totalPages: number) => string)` | `(page, totalPages) => `Page ${page} of ${totalPages}`` | Builds the text shown between the pagination buttons. Use it to translate the label. |
@@ -1365,8 +1519,8 @@ and all other props go to the wrapper. Give it a label with `aria-label`
 or `aria-labelledby`.
 
 ```tsx
-<ProgressBar value={50} />
-<ProgressBar value={75} animated />
+<ProgressBar aria-label="Copying files" value={50} />
+<ProgressBar aria-label="Installing" value={75} animated />
 ```
 
 | Prop | Type | Default | Description |
@@ -1652,6 +1806,31 @@ Group is a simple layout component that provides a way to group and apply layout
 | `gap` | `string` | `10px` | The gap between each child element. |
 | `sx` | `ThemeUICSSObject` | `undefined` | Theme UI style object. Applied after the component's own styles. |
 
+## Theming
+
+### ColorSchemeProvider
+
+Applies a Windows colour scheme to the components inside it. The provider
+renders a `div` with `display: contents`, so it adds no box to the layout,
+and sets the scheme as CSS custom properties on it. Overlays that render
+into `document.body` (Modal, MessageBox, Popover, Tooltip, ContextMenu)
+get the same scheme. Providers can be nested, and two providers side by
+side can show different schemes.
+
+The library needs no provider: without one, everything is drawn in Windows
+Standard.
+
+```tsx
+<ColorSchemeProvider scheme={colorSchemes.brick}>
+  <Window title="Brick">A window in the Brick scheme.</Window>
+</ColorSchemeProvider>
+```
+
+| Prop | Type | Default | Description |
+| --- | --- | --- | --- |
+| `scheme (required)` | `Partial<ColorScheme>` |  | The colour scheme for everything inside the provider. Pass one of `colorSchemes` or an object of your own. A scheme may leave entries out; those keep the value of the scheme around the provider, or Windows Standard when there is none. |
+| `sx` | `ThemeUICSSObject` |  | Theme-UI sx prop for additional styling. |
+
 ## Retro extras
 
 ### CRT
@@ -1920,6 +2099,6 @@ You can target the `Text` component with the global class `.text-root` in order 
 | `align` | `TextAlign` | `left` | The alignment of the Text. |
 | `bevel` | `boolean` | `false` | Add a two-step text shadow that makes the text look raised. |
 | `blink` | `boolean` | `false` | Make the Text blink once a second. It does not blink with `prefers-reduced-motion`. |
-| `color` | `TextColor` | `#000000` | The color of the Text. Supports css color property and theme colors from library. Colors included in theme are: `primary`, `secondary`, `success`, `error`, `warn`, `greyscale` and `rainbow`. |
+| `color` | `TextColor` | `#000000` | The color of the Text. Supports css color property and theme colors from library. Colors included in theme are: `primary`, `secondary`, `success`, `error`, `warn`, `greyscale` and `rainbow`. The default black is the button text colour of the colour scheme, so it stays readable in a high contrast scheme. |
 | `sx` | `ThemeUICSSObject` |  | Theme UI style object applied to the root element. |
 | `variant` | `TextVariant` | `paragraph` | The variant of the Text. `h1` to `h6` render the matching heading element in bold. The other variants render a `p` and differ in font size. |

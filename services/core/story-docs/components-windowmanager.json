@@ -1,0 +1,31 @@
+{
+  "components": {
+    "components-windowmanager": {
+      "id": "components-windowmanager",
+      "name": "WindowManager",
+      "path": "./src/components/windowmanager/__stories__/WindowManager.stories.tsx",
+      "import": "import {\n  Button,\n  ManagedWindow,\n  NotepadIcon,\n  StartMenu,\n  StartMenuItem,\n  Taskbar,\n  TaskbarClock,\n  TaskbarTray,\n  TaskbarWindowList,\n  Text,\n  WindowManager,\n} from 'retro-react';",
+      "stories": {
+        "components-windowmanager--default": {
+          "id": "components-windowmanager--default",
+          "name": "Default",
+          "snippet": "const Default = () => (\n\t<WindowManager defaultState={firstState()}>\n\t\t<Desktop />\n\t</WindowManager>\n);",
+          "template": [
+            "const Default = () => (\n\t<WindowManager defaultState={firstState()}>\n\t\t<Desktop />\n\t</WindowManager>\n);"
+          ],
+          "description": "A desktop with a taskbar. The active window's taskbar button is pressed\nin. Clicking it minimizes the window; clicking another button restores\nand activates that window."
+        },
+        "components-windowmanager--controlled": {
+          "id": "components-windowmanager--controlled",
+          "name": "Controlled",
+          "snippet": "const Controlled = () => {\n\tconst [state, setState] = useState(firstState);\n\treturn (\n\t\t<WindowManager state={state} onStateChange={setState}>\n\t\t\t<Desktop />\n\t\t\t<pre\n\t\t\t\tstyle={{\n\t\t\t\t\tposition: 'absolute',\n\t\t\t\t\tright: 8,\n\t\t\t\t\ttop: 8,\n\t\t\t\t\tmargin: 0,\n\t\t\t\t\tpadding: 8,\n\t\t\t\t\tmaxHeight: '50vh',\n\t\t\t\t\toverflow: 'auto',\n\t\t\t\t\tbackground: '#ffffff',\n\t\t\t\t\tfont: '11px monospace',\n\t\t\t\t}}\n\t\t\t>\n\t\t\t\t{JSON.stringify(\n\t\t\t\t\t{ stack: state.stack, windows: state.windows.length },\n\t\t\t\t\tnull,\n\t\t\t\t\t1,\n\t\t\t\t)}\n\t\t\t</pre>\n\t\t</WindowManager>\n\t);\n};",
+          "template": [
+            "const Controlled = () => {\n\tconst [state, setState] = useState(firstState);\n\treturn (\n\t\t<WindowManager state={state} onStateChange={setState}>\n\t\t\t<Desktop />\n\t\t\t<pre\n\t\t\t\tstyle={{\n\t\t\t\t\tposition: 'absolute',\n\t\t\t\t\tright: 8,\n\t\t\t\t\ttop: 8,\n\t\t\t\t\tmargin: 0,\n\t\t\t\t\tpadding: 8,\n\t\t\t\t\tmaxHeight: '50vh',\n\t\t\t\t\toverflow: 'auto',\n\t\t\t\t\tbackground: '#ffffff',\n\t\t\t\t\tfont: '11px monospace',\n\t\t\t\t}}\n\t\t\t>\n\t\t\t\t{JSON.stringify(\n\t\t\t\t\t{ stack: state.stack, windows: state.windows.length },\n\t\t\t\t\tnull,\n\t\t\t\t\t1,\n\t\t\t\t)}\n\t\t\t</pre>\n\t\t</WindowManager>\n\t);\n};"
+          ],
+          "description": "The state is kept by the story and shown under the desktop as JSON."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

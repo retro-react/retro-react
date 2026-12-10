@@ -4,7 +4,7 @@
       "id": "components-contextmenu",
       "name": "ContextMenu",
       "path": "./src/components/contextmenu/__stories__/ContextMenu.stories.tsx",
-      "import": "import { Button, ContextMenu, MenuItem } from 'retro-react';\nimport { action } from 'storybook/actions';",
+      "import": "import { Button, ContextMenu, MenuItem, MenuSeparator } from 'retro-react';\nimport { action } from 'storybook/actions';",
       "stories": {
         "components-contextmenu--default": {
           "id": "components-contextmenu--default",
@@ -166,6 +166,104 @@
               "space": "\n  "
             },
             "\n  style={desktop}\n>\n\tDisabled: the browser menu appears instead.\n</ContextMenu>;"
+          ],
+          "warning": "Incomplete snippet: `pick` could not be resolved statically."
+        },
+        "components-contextmenu--with-submenu": {
+          "id": "components-contextmenu--with-submenu",
+          "name": "With Submenu",
+          "snippet": "const WithSubmenu = () => <ContextMenu\n  menu={[\n  \t<MenuItem\n  \t\tkey=\"arrange\"\n  \t\tsubmenu={\n  \t\t\t<>\n  \t\t\t\t<MenuItem radio checked onClick={() => pick('by Name')}>\n  \t\t\t\t\tby Name\n  \t\t\t\t</MenuItem>\n  \t\t\t\t<MenuItem radio onClick={() => pick('by Type')}>\n  \t\t\t\t\tby Type\n  \t\t\t\t</MenuItem>\n  \t\t\t\t<MenuItem radio onClick={() => pick('by Size')}>\n  \t\t\t\t\tby Size\n  \t\t\t\t</MenuItem>\n  \t\t\t\t<MenuSeparator />\n  \t\t\t\t<MenuItem checked onClick={() => pick('Auto Arrange')}>\n  \t\t\t\t\tAuto Arrange\n  \t\t\t\t</MenuItem>\n  \t\t\t</>\n  \t\t}\n  \t>\n  \t\tArrange Icons\n  \t</MenuItem>,\n  \t<MenuItem key=\"line-up\" onClick={() => pick('Line up Icons')}>\n  \t\tLine up Icons\n  \t</MenuItem>,\n  \t<MenuSeparator key=\"s1\" />,\n  \t<MenuItem key=\"paste\" disabled shortcut=\"Ctrl+V\">\n  \t\tPaste\n  \t</MenuItem>,\n  \t<MenuItem\n  \t\tkey=\"new\"\n  \t\tsubmenu={\n  \t\t\t<>\n  \t\t\t\t<MenuItem onClick={() => pick('New folder')}>Folder</MenuItem>\n  \t\t\t\t<MenuItem onClick={() => pick('New shortcut')}>Shortcut</MenuItem>\n  \t\t\t</>\n  \t\t}\n  \t>\n  \t\tNew\n  \t</MenuItem>,\n  \t<MenuSeparator key=\"s2\" />,\n  \t<MenuItem key=\"properties\" onClick={() => pick('Properties')}>\n  \t\tProperties\n  \t</MenuItem>,\n  ]}\n  onOpenChange={action('onOpenChange')}\n  tabIndex={0}\n  aria-label=\"Desktop\"\n  style={desktop}\n>\n\tRight click anywhere on the desktop, or focus it and press Shift+F10.\n</ContextMenu>;",
+          "template": [
+            "const WithSubmenu = () => <ContextMenu",
+            {
+              "kind": "attr",
+              "arg": "menu",
+              "text": "\n  menu={[\n  \t<MenuItem\n  \t\tkey=\"arrange\"\n  \t\tsubmenu={\n  \t\t\t<>\n  \t\t\t\t<MenuItem radio checked onClick={() => pick('by Name')}>\n  \t\t\t\t\tby Name\n  \t\t\t\t</MenuItem>\n  \t\t\t\t<MenuItem radio onClick={() => pick('by Type')}>\n  \t\t\t\t\tby Type\n  \t\t\t\t</MenuItem>\n  \t\t\t\t<MenuItem radio onClick={() => pick('by Size')}>\n  \t\t\t\t\tby Size\n  \t\t\t\t</MenuItem>\n  \t\t\t\t<MenuSeparator />\n  \t\t\t\t<MenuItem checked onClick={() => pick('Auto Arrange')}>\n  \t\t\t\t\tAuto Arrange\n  \t\t\t\t</MenuItem>\n  \t\t\t</>\n  \t\t}\n  \t>\n  \t\tArrange Icons\n  \t</MenuItem>,\n  \t<MenuItem key=\"line-up\" onClick={() => pick('Line up Icons')}>\n  \t\tLine up Icons\n  \t</MenuItem>,\n  \t<MenuSeparator key=\"s1\" />,\n  \t<MenuItem key=\"paste\" disabled shortcut=\"Ctrl+V\">\n  \t\tPaste\n  \t</MenuItem>,\n  \t<MenuItem\n  \t\tkey=\"new\"\n  \t\tsubmenu={\n  \t\t\t<>\n  \t\t\t\t<MenuItem onClick={() => pick('New folder')}>Folder</MenuItem>\n  \t\t\t\t<MenuItem onClick={() => pick('New shortcut')}>Shortcut</MenuItem>\n  \t\t\t</>\n  \t\t}\n  \t>\n  \t\tNew\n  \t</MenuItem>,\n  \t<MenuSeparator key=\"s2\" />,\n  \t<MenuItem key=\"properties\" onClick={() => pick('Properties')}>\n  \t\tProperties\n  \t</MenuItem>,\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={action('onOpenChange')}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "tabIndex",
+              "text": "\n  tabIndex={0}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n  aria-label=\"Desktop\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "menu",
+                "onOpenChange",
+                "tabIndex",
+                "aria-label",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  style={desktop}\n>\n\tRight click anywhere on the desktop, or focus it and press Shift+F10.\n</ContextMenu>;"
+          ],
+          "warning": "Incomplete snippet: `pick` could not be resolved statically."
+        },
+        "components-contextmenu--with-submenu-open": {
+          "id": "components-contextmenu--with-submenu-open",
+          "name": "With Submenu Open",
+          "snippet": "const WithSubmenuOpen = () => <ContextMenu\n  menu={[\n  \t<MenuItem\n  \t\tkey=\"arrange\"\n  \t\tsubmenu={\n  \t\t\t<>\n  \t\t\t\t<MenuItem radio checked onClick={() => pick('by Name')}>\n  \t\t\t\t\tby Name\n  \t\t\t\t</MenuItem>\n  \t\t\t\t<MenuItem radio onClick={() => pick('by Type')}>\n  \t\t\t\t\tby Type\n  \t\t\t\t</MenuItem>\n  \t\t\t\t<MenuItem radio onClick={() => pick('by Size')}>\n  \t\t\t\t\tby Size\n  \t\t\t\t</MenuItem>\n  \t\t\t\t<MenuSeparator />\n  \t\t\t\t<MenuItem checked onClick={() => pick('Auto Arrange')}>\n  \t\t\t\t\tAuto Arrange\n  \t\t\t\t</MenuItem>\n  \t\t\t</>\n  \t\t}\n  \t>\n  \t\tArrange Icons\n  \t</MenuItem>,\n  \t<MenuItem key=\"line-up\" onClick={() => pick('Line up Icons')}>\n  \t\tLine up Icons\n  \t</MenuItem>,\n  \t<MenuSeparator key=\"s1\" />,\n  \t<MenuItem key=\"paste\" disabled shortcut=\"Ctrl+V\">\n  \t\tPaste\n  \t</MenuItem>,\n  \t<MenuItem\n  \t\tkey=\"new\"\n  \t\tsubmenu={\n  \t\t\t<>\n  \t\t\t\t<MenuItem onClick={() => pick('New folder')}>Folder</MenuItem>\n  \t\t\t\t<MenuItem onClick={() => pick('New shortcut')}>Shortcut</MenuItem>\n  \t\t\t</>\n  \t\t}\n  \t>\n  \t\tNew\n  \t</MenuItem>,\n  \t<MenuSeparator key=\"s2\" />,\n  \t<MenuItem key=\"properties\" onClick={() => pick('Properties')}>\n  \t\tProperties\n  \t</MenuItem>,\n  ]}\n  onOpenChange={action('onOpenChange')}\n  tabIndex={0}\n  aria-label=\"Desktop\"\n  style={desktop}\n>\n\tRight click anywhere on the desktop, or focus it and press Shift+F10.\n</ContextMenu>;",
+          "template": [
+            "const WithSubmenuOpen = () => <ContextMenu",
+            {
+              "kind": "attr",
+              "arg": "menu",
+              "text": "\n  menu={[\n  \t<MenuItem\n  \t\tkey=\"arrange\"\n  \t\tsubmenu={\n  \t\t\t<>\n  \t\t\t\t<MenuItem radio checked onClick={() => pick('by Name')}>\n  \t\t\t\t\tby Name\n  \t\t\t\t</MenuItem>\n  \t\t\t\t<MenuItem radio onClick={() => pick('by Type')}>\n  \t\t\t\t\tby Type\n  \t\t\t\t</MenuItem>\n  \t\t\t\t<MenuItem radio onClick={() => pick('by Size')}>\n  \t\t\t\t\tby Size\n  \t\t\t\t</MenuItem>\n  \t\t\t\t<MenuSeparator />\n  \t\t\t\t<MenuItem checked onClick={() => pick('Auto Arrange')}>\n  \t\t\t\t\tAuto Arrange\n  \t\t\t\t</MenuItem>\n  \t\t\t</>\n  \t\t}\n  \t>\n  \t\tArrange Icons\n  \t</MenuItem>,\n  \t<MenuItem key=\"line-up\" onClick={() => pick('Line up Icons')}>\n  \t\tLine up Icons\n  \t</MenuItem>,\n  \t<MenuSeparator key=\"s1\" />,\n  \t<MenuItem key=\"paste\" disabled shortcut=\"Ctrl+V\">\n  \t\tPaste\n  \t</MenuItem>,\n  \t<MenuItem\n  \t\tkey=\"new\"\n  \t\tsubmenu={\n  \t\t\t<>\n  \t\t\t\t<MenuItem onClick={() => pick('New folder')}>Folder</MenuItem>\n  \t\t\t\t<MenuItem onClick={() => pick('New shortcut')}>Shortcut</MenuItem>\n  \t\t\t</>\n  \t\t}\n  \t>\n  \t\tNew\n  \t</MenuItem>,\n  \t<MenuSeparator key=\"s2\" />,\n  \t<MenuItem key=\"properties\" onClick={() => pick('Properties')}>\n  \t\tProperties\n  \t</MenuItem>,\n  ]}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "onOpenChange",
+              "text": "\n  onOpenChange={action('onOpenChange')}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "tabIndex",
+              "text": "\n  tabIndex={0}",
+              "space": "\n  "
+            },
+            {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n  aria-label=\"Desktop\"",
+              "space": "\n  "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "style",
+                "menu",
+                "onOpenChange",
+                "tabIndex",
+                "aria-label",
+                "children"
+              ],
+              "separator": "\n  ",
+              "text": "",
+              "space": "\n  "
+            },
+            "\n  style={desktop}\n>\n\tRight click anywhere on the desktop, or focus it and press Shift+F10.\n</ContextMenu>;"
           ],
           "warning": "Incomplete snippet: `pick` could not be resolved statically."
         }

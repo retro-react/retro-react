@@ -4,10 +4,10 @@
       "id": "components-scrollbar",
       "path": "./src/components/scrollbar/__stories__/Scrollbar.stories.tsx",
       "name": "Scrollbar",
-      "description": "Restyles the scrollbars of the content inside it. It has four variants:\n- Default: Windows 95/98 scrollbar with a raised thumb, arrow buttons and\n  a dithered track\n- Windows: the same scrollbar with a darker thumb\n- Terminal: dark scrollbar with green accents\n- Amber: amber terminal scrollbar\n\nOnly works on Chrome, Edge, Safari and other browsers that support the\n`::-webkit-scrollbar` pseudo element. Other browsers show their native\nscrollbars.",
+      "description": "Restyles the scrollbars of the content inside it. It has four variants:\n- Default: Windows 95/98 scrollbar with a raised thumb, arrow buttons and\n  a dithered track\n- Windows: the same scrollbar with a darker thumb\n- Terminal: dark scrollbar with green accents\n- Amber: amber terminal scrollbar\n\nOnly works on Chrome, Edge, Safari and other browsers that support the\n`::-webkit-scrollbar` pseudo element. Other browsers show their native\nscrollbars.\n\nThe element that scrolls is yours. Give it `tabIndex={0}`, a role and a\nname so that keyboard users can reach and scroll it.",
       "jsDocTags": {
         "example": [
-          "// Windows 95 scrollbar\n<Scrollbar variant=\"default\">\n\t<div style={{ height: 200, overflow: 'auto' }}>\n\t\tLong content here...\n\t</div>\n</Scrollbar>\n\n// Terminal style scrollbar\n<Scrollbar variant=\"terminal\">\n\t<div style={{ height: 200, overflow: 'auto' }}>\n\t\tTerminal content...\n\t</div>\n</Scrollbar>"
+          "// Windows 95 scrollbar\n<Scrollbar variant=\"default\">\n\t<div\n\t\ttabIndex={0}\n\t\trole=\"region\"\n\t\taria-label=\"Release notes\"\n\t\tstyle={{ height: 200, overflow: 'auto' }}\n\t>\n\t\tLong content here...\n\t</div>\n</Scrollbar>\n\n// Terminal style scrollbar\n<Scrollbar variant=\"terminal\">\n\t<div\n\t\ttabIndex={0}\n\t\trole=\"region\"\n\t\taria-label=\"Log\"\n\t\tstyle={{ height: 200, overflow: 'auto' }}\n\t>\n\t\tTerminal content...\n\t</div>\n</Scrollbar>"
         ]
       },
       "reactComponentMeta": {

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-marquee": {
+      "id": "components-marquee",
+      "name": "components-marquee",
+      "docs": {
+        "components-marquee--docs": {
+          "id": "components-marquee--docs",
+          "name": "Docs",
+          "path": "./src/components/marquee/__stories__/Marquee.mdx",
+          "title": "Retro extras/Marquee",
+          "content": "import {\n\tControls,\n\tDescription,\n\tMarkdown,\n\tMeta,\n\tPrimary,\n\tSource,\n\tStories,\n\tSubtitle,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\nimport * as MarqueeStories from './Marquee.stories';\n\n<Meta of={MarqueeStories} />\n\n<Title />\n\n<Subtitle />\n\n<Description />\n\n<Primary />\n\n<Controls />\n\n<Stories />\n\n## Class names\n\nEvery part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .marquee-content'`. The root element also has the `retro-ui` class.\n\n<Markdown>\n\t{`\n| Class name                | Applied to                                                   |\n| ------------------------- | ------------------------------------------------------------ |\n| \\`marquee-root\\`          | The root element of the marquee                              |\n| \\`marquee-content\\`       | Both copies of the scrolling content                         |\n| \\`marquee-content-clone\\` | The second copy, which closes the loop and is hidden from AT |\n`}\n</Markdown>\n\n<Source\n\tdark\n\tlanguage=\"css\"\n\tcode={`.marquee-content {\n\tfont-weight: bold;\n}`}\n/>\n",
+          "summary": "## Class names Every part below has a stable class name. Target it from a stylesheet, or f..."
+        }
+      }
+    }
+  }
+}

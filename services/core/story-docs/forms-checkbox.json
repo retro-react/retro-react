@@ -59,9 +59,9 @@
         "forms-checkbox--without-label": {
           "id": "forms-checkbox--without-label",
           "name": "Without Label",
-          "snippet": "const WithoutLabel = () => (\n\t<div style={{ display: 'flex', gap: 8 }}>\n\t\t<Checkbox color=\"primary\" defaultChecked />\n\t\t<Checkbox color=\"success\" defaultChecked />\n\t\t<Checkbox color=\"error\" defaultChecked />\n\t</div>\n);",
+          "snippet": "const WithoutLabel = () => (\n\t<div style={{ display: 'flex', gap: 8 }}>\n\t\t<Checkbox aria-label=\"Primary\" color=\"primary\" defaultChecked />\n\t\t<Checkbox aria-label=\"Success\" color=\"success\" defaultChecked />\n\t\t<Checkbox aria-label=\"Error\" color=\"error\" defaultChecked />\n\t</div>\n);",
           "template": [
-            "const WithoutLabel = () => (\n\t<div style={{ display: 'flex', gap: 8 }}>\n\t\t<Checkbox color=\"primary\" defaultChecked />\n\t\t<Checkbox color=\"success\" defaultChecked />\n\t\t<Checkbox color=\"error\" defaultChecked />\n\t</div>\n);"
+            "const WithoutLabel = () => (\n\t<div style={{ display: 'flex', gap: 8 }}>\n\t\t<Checkbox aria-label=\"Primary\" color=\"primary\" defaultChecked />\n\t\t<Checkbox aria-label=\"Success\" color=\"success\" defaultChecked />\n\t\t<Checkbox aria-label=\"Error\" color=\"error\" defaultChecked />\n\t</div>\n);"
           ]
         }
       }

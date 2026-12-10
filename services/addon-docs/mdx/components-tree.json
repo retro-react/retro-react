@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-tree": {
+      "id": "components-tree",
+      "name": "components-tree",
+      "docs": {
+        "components-tree--docs": {
+          "id": "components-tree--docs",
+          "name": "Docs",
+          "path": "./src/components/tree/__stories__/Tree.mdx",
+          "title": "App chrome/Tree",
+          "content": "import {\n\tControls,\n\tDescription,\n\tMarkdown,\n\tMeta,\n\tPrimary,\n\tSource,\n\tStories,\n\tSubtitle,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\nimport * as TreeStories from './Tree.stories';\n\n<Meta of={TreeStories} />\n\n<Title />\n\n<Subtitle />\n\n<Description />\n\n<Primary />\n\n<Controls />\n\n<Stories />\n\n## Class names\n\nEvery part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .tree-node'`. The root element also has the `retro-ui` class.\n\n<Markdown>\n\t{`\n| Class name              | Applied to                                       |\n| ----------------------- | ------------------------------------------------ |\n| \\`tree-root\\`           | The root element of the tree                     |\n| \\`tree-node\\`           | The tree node element                            |\n| \\`tree-node-label\\`     | The label element of the tree node               |\n| \\`tree-node-content\\`   | The content element of the tree node             |\n| \\`tree-node-container\\` | The container element of the tree node           |\n| \\`tree-node-children\\`  | The children container element of the tree node  |\n| \\`tree-expanded\\`       | The expanded state class for tree node container |\n`}\n</Markdown>\n\n<Source\n\tdark\n\tlanguage=\"css\"\n\tcode={`.tree-node {\n\tfont-weight: bold;\n}`}\n/>\n",
+          "summary": "## Class names Every part below has a stable class name. Target it from a stylesheet, or f..."
+        }
+      }
+    }
+  }
+}

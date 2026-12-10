@@ -9,7 +9,7 @@
         "forms-slider--default": {
           "id": "forms-slider--default",
           "name": "Default",
-          "snippet": "const Default = () => {\n\tconst [, updateArgs] = useArgs();\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tVolume: {50}%\n\t\t\t</Text>\n\t\t\t<Slider\n\t\t\t  value={50}\n\t\t\t  min={0}\n\t\t\t  max={100}\n\t\t\t  step={1}\n\t\t\t  showTooltip\n\t\t\t  showTicks={false}\n\t\t\t  disabled={false}\n\t\t\t  onChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};",
+          "snippet": "const Default = () => {\n\tconst [, updateArgs] = useArgs();\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tVolume: {50}%\n\t\t\t</Text>\n\t\t\t<Slider\n\t\t\t\taria-label=\"Volume\"\n\t\t\t\tvalue={50} min={0} max={100} step={1} showTooltip showTicks={false} disabled={false}\n\t\t\t\tonChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};",
           "template": [
             "const Default = () => {\n\tconst [, updateArgs] = useArgs();\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tVolume: ",
             {
@@ -20,50 +20,57 @@
             "%\n\t\t\t</Text>\n\t\t\t<Slider",
             {
               "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n\t\t\t\taria-label=\"Volume\"",
+              "space": "\n\t\t\t\t"
+            },
+            {
+              "kind": "attr",
               "arg": "value",
-              "text": "\n\t\t\t  value={50}",
-              "space": "\n\t\t\t  "
+              "text": "\n\t\t\t\tvalue={50}",
+              "space": "\n\t\t\t\t"
             },
             {
               "kind": "attr",
               "arg": "min",
-              "text": "\n\t\t\t  min={0}",
-              "space": "\n\t\t\t  "
+              "text": " min={0}",
+              "space": " "
             },
             {
               "kind": "attr",
               "arg": "max",
-              "text": "\n\t\t\t  max={100}",
-              "space": "\n\t\t\t  "
+              "text": " max={100}",
+              "space": " "
             },
             {
               "kind": "attr",
               "arg": "step",
-              "text": "\n\t\t\t  step={1}",
-              "space": "\n\t\t\t  "
+              "text": " step={1}",
+              "space": " "
             },
             {
               "kind": "attr",
               "arg": "showTooltip",
-              "text": "\n\t\t\t  showTooltip",
-              "space": "\n\t\t\t  "
+              "text": " showTooltip",
+              "space": " "
             },
             {
               "kind": "attr",
               "arg": "showTicks",
-              "text": "\n\t\t\t  showTicks={false}",
-              "space": "\n\t\t\t  "
+              "text": " showTicks={false}",
+              "space": " "
             },
             {
               "kind": "attr",
               "arg": "disabled",
-              "text": "\n\t\t\t  disabled={false}",
-              "space": "\n\t\t\t  "
+              "text": " disabled={false}",
+              "space": " "
             },
             {
               "kind": "attrs",
               "spread": true,
               "except": [
+                "aria-label",
                 "onChange",
                 "value",
                 "min",
@@ -73,17 +80,17 @@
                 "showTicks",
                 "disabled"
               ],
-              "separator": "\n\t\t\t  ",
+              "separator": " ",
               "text": "",
-              "space": "\n\t\t\t  "
+              "space": " "
             },
-            "\n\t\t\t  onChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
+            "\n\t\t\t\tonChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
           ]
         },
         "forms-slider--with-ticks": {
           "id": "forms-slider--with-ticks",
           "name": "With Ticks",
-          "snippet": "const WithTicks = () => {\n\tconst [, updateArgs] = useArgs();\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tVolume: {30}%\n\t\t\t</Text>\n\t\t\t<Slider\n\t\t\t  value={30}\n\t\t\t  min={0}\n\t\t\t  max={100}\n\t\t\t  step={10}\n\t\t\t  showTooltip\n\t\t\t  showTicks\n\t\t\t  onChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};",
+          "snippet": "const WithTicks = () => {\n\tconst [, updateArgs] = useArgs();\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tVolume: {30}%\n\t\t\t</Text>\n\t\t\t<Slider\n\t\t\t\taria-label=\"Volume\"\n\t\t\t\tvalue={30} min={0} max={100} step={10} showTooltip showTicks\n\t\t\t\tonChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};",
           "template": [
             "const WithTicks = () => {\n\tconst [, updateArgs] = useArgs();\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tVolume: ",
             {
@@ -94,44 +101,51 @@
             "%\n\t\t\t</Text>\n\t\t\t<Slider",
             {
               "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n\t\t\t\taria-label=\"Volume\"",
+              "space": "\n\t\t\t\t"
+            },
+            {
+              "kind": "attr",
               "arg": "value",
-              "text": "\n\t\t\t  value={30}",
-              "space": "\n\t\t\t  "
+              "text": "\n\t\t\t\tvalue={30}",
+              "space": "\n\t\t\t\t"
             },
             {
               "kind": "attr",
               "arg": "min",
-              "text": "\n\t\t\t  min={0}",
-              "space": "\n\t\t\t  "
+              "text": " min={0}",
+              "space": " "
             },
             {
               "kind": "attr",
               "arg": "max",
-              "text": "\n\t\t\t  max={100}",
-              "space": "\n\t\t\t  "
+              "text": " max={100}",
+              "space": " "
             },
             {
               "kind": "attr",
               "arg": "step",
-              "text": "\n\t\t\t  step={10}",
-              "space": "\n\t\t\t  "
+              "text": " step={10}",
+              "space": " "
             },
             {
               "kind": "attr",
               "arg": "showTooltip",
-              "text": "\n\t\t\t  showTooltip",
-              "space": "\n\t\t\t  "
+              "text": " showTooltip",
+              "space": " "
             },
             {
               "kind": "attr",
               "arg": "showTicks",
-              "text": "\n\t\t\t  showTicks",
-              "space": "\n\t\t\t  "
+              "text": " showTicks",
+              "space": " "
             },
             {
               "kind": "attrs",
               "spread": true,
               "except": [
+                "aria-label",
                 "onChange",
                 "value",
                 "min",
@@ -140,25 +154,25 @@
                 "showTooltip",
                 "showTicks"
               ],
-              "separator": "\n\t\t\t  ",
+              "separator": " ",
               "text": "",
-              "space": "\n\t\t\t  "
+              "space": " "
             },
-            "\n\t\t\t  onChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
+            "\n\t\t\t\tonChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
           ]
         },
         "forms-slider--with-marks": {
           "id": "forms-slider--with-marks",
           "name": "With Marks",
-          "snippet": "const WithMarks = () => {\n\tconst [value, setValue] = React.useState(2);\n\tconst labels = ['Low', 'Medium', 'High', 'Ultra'];\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tGraphics quality: {labels[value]}\n\t\t\t</Text>\n\t\t\t<Slider\n\t\t\t\tvalue={value}\n\t\t\t\tmin={0}\n\t\t\t\tmax={3}\n\t\t\t\tstep={1}\n\t\t\t\tonChange={setValue}\n\t\t\t\tshowTooltip\n\t\t\t\tshowTicks\n\t\t\t\tmarks={{ 0: 'Low', 1: 'Medium', 2: 'High', 3: 'Ultra' }}\n\t\t\t/>\n\t\t</div>\n\t);\n};",
+          "snippet": "const WithMarks = () => {\n\tconst [value, setValue] = React.useState(2);\n\tconst labels = ['Low', 'Medium', 'High', 'Ultra'];\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tGraphics quality: {labels[value]}\n\t\t\t</Text>\n\t\t\t<Slider\n\t\t\t\taria-label=\"Graphics quality\"\n\t\t\t\tvalue={value}\n\t\t\t\tmin={0}\n\t\t\t\tmax={3}\n\t\t\t\tstep={1}\n\t\t\t\tonChange={setValue}\n\t\t\t\tshowTooltip\n\t\t\t\tshowTicks\n\t\t\t\tmarks={{ 0: 'Low', 1: 'Medium', 2: 'High', 3: 'Ultra' }}\n\t\t\t/>\n\t\t</div>\n\t);\n};",
           "template": [
-            "const WithMarks = () => {\n\tconst [value, setValue] = React.useState(2);\n\tconst labels = ['Low', 'Medium', 'High', 'Ultra'];\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tGraphics quality: {labels[value]}\n\t\t\t</Text>\n\t\t\t<Slider\n\t\t\t\tvalue={value}\n\t\t\t\tmin={0}\n\t\t\t\tmax={3}\n\t\t\t\tstep={1}\n\t\t\t\tonChange={setValue}\n\t\t\t\tshowTooltip\n\t\t\t\tshowTicks\n\t\t\t\tmarks={{ 0: 'Low', 1: 'Medium', 2: 'High', 3: 'Ultra' }}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
+            "const WithMarks = () => {\n\tconst [value, setValue] = React.useState(2);\n\tconst labels = ['Low', 'Medium', 'High', 'Ultra'];\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tGraphics quality: {labels[value]}\n\t\t\t</Text>\n\t\t\t<Slider\n\t\t\t\taria-label=\"Graphics quality\"\n\t\t\t\tvalue={value}\n\t\t\t\tmin={0}\n\t\t\t\tmax={3}\n\t\t\t\tstep={1}\n\t\t\t\tonChange={setValue}\n\t\t\t\tshowTooltip\n\t\t\t\tshowTicks\n\t\t\t\tmarks={{ 0: 'Low', 1: 'Medium', 2: 'High', 3: 'Ultra' }}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
           ]
         },
         "forms-slider--disabled": {
           "id": "forms-slider--disabled",
           "name": "Disabled",
-          "snippet": "const Disabled = () => {\n\tconst [, updateArgs] = useArgs();\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tVolume: {25}%\n\t\t\t</Text>\n\t\t\t<Slider\n\t\t\t  value={25}\n\t\t\t  min={0}\n\t\t\t  max={100}\n\t\t\t  disabled\n\t\t\t  showTooltip={false}\n\t\t\t  onChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};",
+          "snippet": "const Disabled = () => {\n\tconst [, updateArgs] = useArgs();\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tVolume: {25}%\n\t\t\t</Text>\n\t\t\t<Slider\n\t\t\t\taria-label=\"Volume\"\n\t\t\t\tvalue={25} min={0} max={100} disabled showTooltip={false}\n\t\t\t\tonChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};",
           "template": [
             "const Disabled = () => {\n\tconst [, updateArgs] = useArgs();\n\treturn (\n\t\t<div style={{ width: 360, padding: 20 }}>\n\t\t\t<Text variant=\"paragraph\" style={{ marginBottom: 10 }}>\n\t\t\t\tVolume: ",
             {
@@ -169,38 +183,45 @@
             "%\n\t\t\t</Text>\n\t\t\t<Slider",
             {
               "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n\t\t\t\taria-label=\"Volume\"",
+              "space": "\n\t\t\t\t"
+            },
+            {
+              "kind": "attr",
               "arg": "value",
-              "text": "\n\t\t\t  value={25}",
-              "space": "\n\t\t\t  "
+              "text": "\n\t\t\t\tvalue={25}",
+              "space": "\n\t\t\t\t"
             },
             {
               "kind": "attr",
               "arg": "min",
-              "text": "\n\t\t\t  min={0}",
-              "space": "\n\t\t\t  "
+              "text": " min={0}",
+              "space": " "
             },
             {
               "kind": "attr",
               "arg": "max",
-              "text": "\n\t\t\t  max={100}",
-              "space": "\n\t\t\t  "
+              "text": " max={100}",
+              "space": " "
             },
             {
               "kind": "attr",
               "arg": "disabled",
-              "text": "\n\t\t\t  disabled",
-              "space": "\n\t\t\t  "
+              "text": " disabled",
+              "space": " "
             },
             {
               "kind": "attr",
               "arg": "showTooltip",
-              "text": "\n\t\t\t  showTooltip={false}",
-              "space": "\n\t\t\t  "
+              "text": " showTooltip={false}",
+              "space": " "
             },
             {
               "kind": "attrs",
               "spread": true,
               "except": [
+                "aria-label",
                 "onChange",
                 "value",
                 "min",
@@ -208,12 +229,21 @@
                 "disabled",
                 "showTooltip"
               ],
-              "separator": "\n\t\t\t  ",
+              "separator": " ",
               "text": "",
-              "space": "\n\t\t\t  "
+              "space": " "
             },
-            "\n\t\t\t  onChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
+            "\n\t\t\t\tonChange={(value) => updateArgs({ value })}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
           ]
+        },
+        "forms-slider--with-label": {
+          "id": "forms-slider--with-label",
+          "name": "With Label",
+          "snippet": "const WithLabel = () => (\n\t<div style={{ width: 300 }}>\n\t\t<Slider label=\"Speaker volume:\" defaultValue={60} showTicks step={10} />\n\t</div>\n);",
+          "template": [
+            "const WithLabel = () => (\n\t<div style={{ width: 300 }}>\n\t\t<Slider label=\"Speaker volume:\" defaultValue={60} showTicks step={10} />\n\t</div>\n);"
+          ],
+          "description": "`label` renders a `label` element above the track that names the input."
         }
       }
     }

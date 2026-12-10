@@ -264,7 +264,7 @@
             "type": {
               "name": "string"
             },
-            "description": "The maximum height of the table. If the table exceeds this height, it will become scrollable. This is useful if you want to render a table with a\nlarge number of rows. This is not virtualized.",
+            "description": "The maximum height of the table. If the table exceeds this height, it will become scrollable. This is useful if you want to render a table with a\nlarge number of rows. This is not virtualized.\n\nWhile the rows overflow, the scrolling wrapper is a tab stop. When the\ntable has an `aria-label` or `aria-labelledby`, the wrapper is also a\nregion with the same name.",
             "defaultValue": {
               "value": "undefined"
             },
@@ -530,7 +530,7 @@
         },
         "maxHeight": {
           "name": "maxHeight",
-          "description": "The maximum height of the table. If the table exceeds this height, it will become scrollable. This is useful if you want to render a table with a\nlarge number of rows. This is not virtualized.",
+          "description": "The maximum height of the table. If the table exceeds this height, it will become scrollable. This is useful if you want to render a table with a\nlarge number of rows. This is not virtualized.\n\nWhile the rows overflow, the scrolling wrapper is a tab stop. When the\ntable has an `aria-label` or `aria-labelledby`, the wrapper is also a\nregion with the same name.",
           "type": {
             "required": false,
             "name": "string"

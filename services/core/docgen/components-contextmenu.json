@@ -21,7 +21,7 @@
             "type": {
               "name": "ReactNode"
             },
-            "description": "The `MenuItem`s to show in the menu.",
+            "description": "The `MenuItem`s to show in the menu. They can have icons, check marks,\nshortcuts and submenus.",
             "defaultValue": null,
             "parent": {
               "name": "ContextMenuProps",
@@ -186,7 +186,7 @@
       "argTypes": {
         "menu": {
           "name": "menu",
-          "description": "The `MenuItem`s to show in the menu.",
+          "description": "The `MenuItem`s to show in the menu. They can have icons, check marks,\nshortcuts and submenus.",
           "type": {
             "required": true,
             "name": "other",

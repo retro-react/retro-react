@@ -75,7 +75,7 @@
             "type": {
               "name": "TextColor"
             },
-            "description": "The color of the Text. Supports css color property and theme colors from library.\nColors included in theme are: `primary`, `secondary`, `success`, `error`, `warn`, `greyscale` and `rainbow`.",
+            "description": "The color of the Text. Supports css color property and theme colors from library.\nColors included in theme are: `primary`, `secondary`, `success`, `error`, `warn`, `greyscale` and `rainbow`.\nThe default black is the button text colour of the colour scheme, so it\nstays readable in a high contrast scheme.",
             "defaultValue": {
               "value": "'#000000'"
             },
@@ -278,7 +278,7 @@
         },
         "color": {
           "name": "color",
-          "description": "The color of the Text. Supports css color property and theme colors from library.\nColors included in theme are: `primary`, `secondary`, `success`, `error`, `warn`, `greyscale` and `rainbow`.",
+          "description": "The color of the Text. Supports css color property and theme colors from library.\nColors included in theme are: `primary`, `secondary`, `success`, `error`, `warn`, `greyscale` and `rainbow`.\nThe default black is the button text colour of the colour scheme, so it\nstays readable in a high contrast scheme.",
           "type": {
             "required": false,
             "name": "other",

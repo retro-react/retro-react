@@ -36,6 +36,48 @@
               }
             ]
           },
+          "mnemonicScope": {
+            "name": "mnemonicScope",
+            "required": false,
+            "type": {
+              "name": "RefObject<HTMLElement | null> | \"window\" | undefined"
+            },
+            "description": "Where Alt plus a menu's `mnemonic` is listened for. Leave it out to\nlisten on the whole page. Pass a ref to answer only while focus is\ninside that element, or `'window'` to answer only while focus is inside\nthe closest `Window`, or the menubar's parent element outside a window.\nUse a scope when a page has more than one menubar. With a scope and\nnothing focused on the page, a menubar answers only if it is the only\none on the page.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "MenubarProps",
+              "fileName": "src/components/menubar/Menubar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenubarProps",
+                "fileName": "src/components/menubar/Menubar.tsx"
+              }
+            ]
+          },
+          "returnFocus": {
+            "name": "returnFocus",
+            "required": false,
+            "type": {
+              "name": "RefObject<HTMLElement | null> | \"previous\" | \"trigger\" | undefined"
+            },
+            "description": "Where focus goes when a menu closes because an item was chosen.\n`'trigger'` focuses the menu title, `'previous'` the element that had\nfocus before the menubar was entered, and a ref that element. Escape\nalways returns focus to the menu title.",
+            "defaultValue": {
+              "value": "'trigger'"
+            },
+            "parent": {
+              "name": "MenubarProps",
+              "fileName": "src/components/menubar/Menubar.tsx"
+            },
+            "declarations": [
+              {
+                "name": "MenubarProps",
+                "fileName": "src/components/menubar/Menubar.tsx"
+              }
+            ]
+          },
           "sx": {
             "name": "sx",
             "required": false,
@@ -96,7 +138,7 @@
                 "type": {
                   "name": "string"
                 },
-                "description": "A letter of `label` to underline. Alt plus that letter opens the menu\nfrom anywhere on the page. Underlining needs `label` to be a string.",
+                "description": "A letter of `label` to underline. Alt plus that letter opens the menu\nwhile focus is inside the menubar's `mnemonicScope`. Underlining needs\n`label` to be a string.",
                 "defaultValue": {
                   "value": "undefined"
                 },
@@ -256,7 +298,7 @@
             },
             "mnemonic": {
               "name": "mnemonic",
-              "description": "A letter of `label` to underline. Alt plus that letter opens the menu\nfrom anywhere on the page. Underlining needs `label` to be a string.",
+              "description": "A letter of `label` to underline. Alt plus that letter opens the menu\nwhile focus is inside the menubar's `mnemonicScope`. Underlining needs\n`label` to be a string.",
               "type": {
                 "required": false,
                 "name": "string"
@@ -369,6 +411,37 @@
           "table": {
             "type": {
               "summary": "ReactNode"
+            }
+          }
+        },
+        "mnemonicScope": {
+          "name": "mnemonicScope",
+          "description": "Where Alt plus a menu's `mnemonic` is listened for. Leave it out to\nlisten on the whole page. Pass a ref to answer only while focus is\ninside that element, or `'window'` to answer only while focus is inside\nthe closest `Window`, or the menubar's parent element outside a window.\nUse a scope when a page has more than one menubar. With a scope and\nnothing focused on the page, a menubar answers only if it is the only\none on the page.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<HTMLElement | null> | \"window\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<HTMLElement | null> | \"window\" | undefined"
+            }
+          }
+        },
+        "returnFocus": {
+          "name": "returnFocus",
+          "description": "Where focus goes when a menu closes because an item was chosen.\n`'trigger'` focuses the menu title, `'previous'` the element that had\nfocus before the menubar was entered, and a ref that element. Escape\nalways returns focus to the menu title.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "RefObject<HTMLElement | null> | \"previous\" | \"trigger\" | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "RefObject<HTMLElement | null> | \"previous\" | \"trigger\" | undefined"
+            },
+            "defaultValue": {
+              "summary": "'trigger'"
             }
           }
         },

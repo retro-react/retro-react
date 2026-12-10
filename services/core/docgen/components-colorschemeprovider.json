@@ -1,0 +1,90 @@
+{
+  "components": {
+    "components-colorschemeprovider": {
+      "id": "components-colorschemeprovider",
+      "path": "./src/components/colorschemeprovider/__stories__/ColorSchemeProvider.stories.tsx",
+      "name": "ColorSchemeProvider",
+      "description": "Applies a Windows colour scheme to the components inside it. The provider\nrenders a `div` with `display: contents`, so it adds no box to the layout,\nand sets the scheme as CSS custom properties on it. Overlays that render\ninto `document.body` (Modal, MessageBox, Popover, Tooltip, ContextMenu)\nget the same scheme. Providers can be nested, and two providers side by\nside can show different schemes.\n\nThe library needs no provider: without one, everything is drawn in Windows\nStandard.",
+      "jsDocTags": {
+        "example": [
+          "<ColorSchemeProvider scheme={colorSchemes.brick}>\n  <Window title=\"Brick\">A window in the Brick scheme.</Window>\n</ColorSchemeProvider>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "ColorSchemeProvider",
+        "exportName": "ColorSchemeProvider",
+        "filePath": "src/components/colorschemeprovider/index.tsx",
+        "props": {
+          "scheme": {
+            "name": "scheme",
+            "required": true,
+            "type": {
+              "name": "Partial<ColorScheme>"
+            },
+            "description": "The colour scheme for everything inside the provider. Pass one of\n`colorSchemes` or an object of your own. A scheme may leave entries out;\nthose keep the value of the scheme around the provider, or Windows\nStandard when there is none.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ColorSchemeProviderProps",
+              "fileName": "src/components/colorschemeprovider/ColorSchemeProvider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorSchemeProviderProps",
+                "fileName": "src/components/colorschemeprovider/ColorSchemeProvider.tsx"
+              }
+            ]
+          },
+          "sx": {
+            "name": "sx",
+            "required": false,
+            "type": {
+              "name": "ThemeUICSSObject"
+            },
+            "description": "Theme-UI sx prop for additional styling.",
+            "defaultValue": null,
+            "parent": {
+              "name": "ColorSchemeProviderProps",
+              "fileName": "src/components/colorschemeprovider/ColorSchemeProvider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ColorSchemeProviderProps",
+                "fileName": "src/components/colorschemeprovider/ColorSchemeProvider.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "scheme": {
+          "name": "scheme",
+          "description": "The colour scheme for everything inside the provider. Pass one of\n`colorSchemes` or an object of your own. A scheme may leave entries out;\nthose keep the value of the scheme around the provider, or Windows\nStandard when there is none.",
+          "type": {
+            "required": true,
+            "name": "other",
+            "value": "Partial<ColorScheme>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<ColorScheme>"
+            }
+          }
+        },
+        "sx": {
+          "name": "sx",
+          "description": "Theme-UI sx prop for additional styling.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ThemeUICSSObject"
+          },
+          "table": {
+            "type": {
+              "summary": "ThemeUICSSObject"
+            }
+          }
+        }
+      }
+    }
+  }
+}

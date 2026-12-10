@@ -10,8 +10,12 @@ Version 2.0.0. Install with `npm install retro-react`. Needs React 18 or 19. Eve
 - The root element has the class `retro-ui` plus `<name>-root`, for example `button-root`.
 - Stateful components can be controlled (`value` or `open` with a change callback) or uncontrolled (`defaultValue` or `defaultOpen`). A few older components use their own prop names; the props listed for each component are the source of truth.
 - Event handlers you pass are called before the component's own. Call `event.preventDefault()` to skip the built-in handling.
+- Icons live in a separate entry point: `import { FolderIcon } from 'retro-react/icons'`. They are pixel icons with a `size` of 16 or 32 and a `title` prop for an accessible name.
+- Colour schemes: wrap any part of the app in `<ColorSchemeProvider scheme={colorSchemes.brick}>` to recolour it.
+- For the bitmap interface font, add `import 'retro-react/fonts.css'` once.
 - All modules are marked `"use client"`. In the Next.js App Router they can be imported from a Server Component file but render on the client.
 - The look is Windows 95 and 98: grey `#c0c0c0` surfaces, navy `#000080` selection, no rounded corners. `Button` is the grey push button by default; `variant="primary"` makes it navy.
+- Colours follow the Windows 95 and 98 colour schemes. Wrap any part of the tree in `<ColorSchemeProvider scheme={colorSchemes.brick}>` to change them, or put the result of `getColorSchemeVariables(colorSchemes.brick)` on `:root`. `colorSchemes` has 21 schemes, among them `windowsStandard` (the default look), `highContrastBlack` and `highContrastWhite`. A custom scheme is an object of the same shape (`ColorScheme`).
 - Put app content inside `Window`. Use `MessageBox` for confirmations, `Modal` for custom dialogs, `Menubar` with `MenubarMenu` and `MenuItem` for application menus, and `Taskbar` with `StartMenu` for a desktop shell.
 
 ## Desktop shell
@@ -26,6 +30,9 @@ Version 2.0.0. Install with `npm install retro-react`. Needs React 18 or 19. Eve
 - `TaskbarClock`: The taskbar clock.
 - `DesktopIcon`: A desktop shortcut: an icon above a label.
 - `Window`: A Windows 95 style window with a title bar.
+- `ManagedWindow`: A `Window` driven by the nearest `WindowManager`.
+- `TaskbarWindowList`: One `TaskbarButton` per window of the nearest `WindowManager`, in the order the windows were opened.
+- `WindowManager`: Keeps track of a set of windows: which are open, their stacking order, the one active window, and which are minimized or maximized.
 
 ## Menus and dialogs
 
@@ -54,7 +61,6 @@ Version 2.0.0. Install with `npm install retro-react`. Needs React 18 or 19. Eve
 - `Tree`: A tree view styled like Windows 95 Explorer.
 - `Tabs`: Tabs are used to group content together.
 - `Tab`: The tab header.
-- `TabContent`: The content of the tab.
 - `Navbar`: A navigation bar.
 - `NavItem`: NavItem is used inside Navbar to represent an individual navigation item.
 - `NavLogo`: The logo or product name at the start of a `Navbar`.
@@ -111,6 +117,10 @@ Version 2.0.0. Install with `npm install retro-react`. Needs React 18 or 19. Eve
 - `LayoutSidebarRight`
 - `LayoutMain`
 - `Group`: Group is a simple layout component that provides a way to group and apply layout to its children.
+
+## Theming
+
+- `ColorSchemeProvider`: Applies a Windows colour scheme to the components inside it.
 
 ## Retro extras
 

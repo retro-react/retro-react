@@ -82,9 +82,9 @@
             "name": "children",
             "required": true,
             "type": {
-              "name": "TabsChildren | TabsChildren[]"
+              "name": "false | ReactElement<TabProps, string | JSXElementConstructor<any>> | ReactElement<TabContentProps, string | JSXElementConstructor<...>> | TabsChildren[] | Iterable<...> | null | undefined"
             },
-            "description": "The content of the tabs (only Tab and TabContent components).",
+            "description": "The content of the tabs: `Tab` and `TabContent` elements, directly or\ninside fragments and arrays.",
             "defaultValue": null,
             "parent": {
               "name": "TabsProps",
@@ -163,15 +163,15 @@
         },
         "children": {
           "name": "children",
-          "description": "The content of the tabs (only Tab and TabContent components).",
+          "description": "The content of the tabs: `Tab` and `TabContent` elements, directly or\ninside fragments and arrays.",
           "type": {
             "required": true,
             "name": "other",
-            "value": "TabsChildren | TabsChildren[]"
+            "value": "false | ReactElement<TabProps, string | JSXElementConstructor<any>> | ReactElement<TabContentProps, string | JSXElementConstructor<...>> | TabsChildren[] | Iterable<...> | null | undefined"
           },
           "table": {
             "type": {
-              "summary": "TabsChildren | TabsChildren[]"
+              "summary": "false | ReactElement<TabProps, string | JSXElementConstructor<any>> | ReactElement<TabContentProps, string | JSXElementConstructor<...>> | TabsChildren[] | Iterable<...> | null | undefined"
             }
           }
         },

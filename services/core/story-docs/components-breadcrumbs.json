@@ -48,81 +48,85 @@
         "components-breadcrumbs--separators": {
           "id": "components-breadcrumbs--separators",
           "name": "Separators",
-          "snippet": "const Separators = () => <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n\t<Breadcrumbs\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}\n\t  separator=\"arrow\"\n\t/>\n\t<Breadcrumbs\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}\n\t  separator=\"backslash\"\n\t/>\n\t<Breadcrumbs\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}\n\t  separator=\"dot\"\n\t/>\n\t<Breadcrumbs\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}\n\t  separator=\"pipe\"\n\t/>\n</div>;",
+          "snippet": "const Separators = () => <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n\t<Breadcrumbs\n\t\titems={[\n\t\t\t{ text: 'Home', href: '#' },\n\t\t\t{ text: 'Category', href: '#' },\n\t\t\t{ text: 'Current', active: true },\n\t\t]}\n\t\tseparator=\"arrow\"\n\t\taria-label=\"Breadcrumbs, arrow separator\"\n\t/>\n\t<Breadcrumbs\n\t\titems={[\n\t\t\t{ text: 'Home', href: '#' },\n\t\t\t{ text: 'Category', href: '#' },\n\t\t\t{ text: 'Current', active: true },\n\t\t]}\n\t\tseparator=\"backslash\"\n\t\taria-label=\"Breadcrumbs, backslash separator\"\n\t/>\n\t<Breadcrumbs\n\t\titems={[\n\t\t\t{ text: 'Home', href: '#' },\n\t\t\t{ text: 'Category', href: '#' },\n\t\t\t{ text: 'Current', active: true },\n\t\t]}\n\t\tseparator=\"dot\"\n\t\taria-label=\"Breadcrumbs, dot separator\"\n\t/>\n\t<Breadcrumbs\n\t\titems={[\n\t\t\t{ text: 'Home', href: '#' },\n\t\t\t{ text: 'Category', href: '#' },\n\t\t\t{ text: 'Current', active: true },\n\t\t]}\n\t\tseparator=\"pipe\"\n\t\taria-label=\"Breadcrumbs, pipe separator\"\n\t/>\n</div>;",
           "template": [
             "const Separators = () => <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>\n\t<Breadcrumbs",
             {
               "kind": "attr",
               "arg": "items",
-              "text": "\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}",
-              "space": "\n\t  "
+              "text": "\n\t\titems={[\n\t\t\t{ text: 'Home', href: '#' },\n\t\t\t{ text: 'Category', href: '#' },\n\t\t\t{ text: 'Current', active: true },\n\t\t]}",
+              "space": "\n\t\t"
             },
             {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "separator",
+                "aria-label",
                 "items"
               ],
-              "separator": "\n\t  ",
+              "separator": " ",
               "text": "",
-              "space": "\n\t  "
+              "space": " "
             },
-            "\n\t  separator=\"arrow\"\n\t/>\n\t<Breadcrumbs",
+            "\n\t\tseparator=\"arrow\"\n\t\taria-label=\"Breadcrumbs, arrow separator\"\n\t/>\n\t<Breadcrumbs",
             {
               "kind": "attr",
               "arg": "items",
-              "text": "\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}",
-              "space": "\n\t  "
+              "text": "\n\t\titems={[\n\t\t\t{ text: 'Home', href: '#' },\n\t\t\t{ text: 'Category', href: '#' },\n\t\t\t{ text: 'Current', active: true },\n\t\t]}",
+              "space": "\n\t\t"
             },
             {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "separator",
+                "aria-label",
                 "items"
               ],
-              "separator": "\n\t  ",
+              "separator": " ",
               "text": "",
-              "space": "\n\t  "
+              "space": " "
             },
-            "\n\t  separator=\"backslash\"\n\t/>\n\t<Breadcrumbs",
+            "\n\t\tseparator=\"backslash\"\n\t\taria-label=\"Breadcrumbs, backslash separator\"\n\t/>\n\t<Breadcrumbs",
             {
               "kind": "attr",
               "arg": "items",
-              "text": "\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}",
-              "space": "\n\t  "
+              "text": "\n\t\titems={[\n\t\t\t{ text: 'Home', href: '#' },\n\t\t\t{ text: 'Category', href: '#' },\n\t\t\t{ text: 'Current', active: true },\n\t\t]}",
+              "space": "\n\t\t"
             },
             {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "separator",
+                "aria-label",
                 "items"
               ],
-              "separator": "\n\t  ",
+              "separator": " ",
               "text": "",
-              "space": "\n\t  "
+              "space": " "
             },
-            "\n\t  separator=\"dot\"\n\t/>\n\t<Breadcrumbs",
+            "\n\t\tseparator=\"dot\"\n\t\taria-label=\"Breadcrumbs, dot separator\"\n\t/>\n\t<Breadcrumbs",
             {
               "kind": "attr",
               "arg": "items",
-              "text": "\n\t  items={[\n\t  \t{ text: 'Home', href: '#' },\n\t  \t{ text: 'Category', href: '#' },\n\t  \t{ text: 'Current', active: true },\n\t  ]}",
-              "space": "\n\t  "
+              "text": "\n\t\titems={[\n\t\t\t{ text: 'Home', href: '#' },\n\t\t\t{ text: 'Category', href: '#' },\n\t\t\t{ text: 'Current', active: true },\n\t\t]}",
+              "space": "\n\t\t"
             },
             {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "separator",
+                "aria-label",
                 "items"
               ],
-              "separator": "\n\t  ",
+              "separator": " ",
               "text": "",
-              "space": "\n\t  "
+              "space": " "
             },
-            "\n\t  separator=\"pipe\"\n\t/>\n</div>;"
+            "\n\t\tseparator=\"pipe\"\n\t\taria-label=\"Breadcrumbs, pipe separator\"\n\t/>\n</div>;"
           ]
         },
         "components-breadcrumbs--file-path": {

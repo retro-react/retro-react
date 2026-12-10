@@ -4,7 +4,7 @@
       "id": "components-listview",
       "name": "ListView",
       "path": "./src/components/listview/__stories__/ListView.stories.tsx",
-      "import": "import { DocumentIcon, FolderIcon, ListView, NotepadIcon } from 'retro-react';",
+      "import": "import {\n  ContextMenu,\n  DocumentIcon,\n  FolderIcon,\n  ListView,\n  MenuItem,\n  MenuSeparator,\n  NotepadIcon,\n} from 'retro-react';",
       "stories": {
         "components-listview--default": {
           "id": "components-listview--default",
@@ -260,6 +260,15 @@
           "template": [
             "const OpenAndSelect = () => {\n\tconst [selectedIds, setSelectedIds] = useState<string[]>([]);\n\tconst [opened, setOpened] = useState('nothing yet');\n\treturn (\n\t\t<div style={{ font: '11px sans-serif' }}>\n\t\t\t<ListView\n\t\t\t\taria-label=\"Files\"\n\t\t\t\titems={toItems(files, 32)}\n\t\t\t\tselectionMode=\"multiple\"\n\t\t\t\tselectedIds={selectedIds}\n\t\t\t\tonSelectionChange={setSelectedIds}\n\t\t\t\tonOpen={(item) => setOpened(item.id)}\n\t\t\t\tsx={{ height: 200 }}\n\t\t\t/>\n\t\t\t<p>Selected: {selectedIds.join(', ') || 'none'}</p>\n\t\t\t<p>Opened: {opened}</p>\n\t\t</div>\n\t);\n};"
           ]
+        },
+        "components-listview--with-context-menu": {
+          "id": "components-listview--with-context-menu",
+          "name": "With Context Menu",
+          "snippet": "const WithContextMenu = () => {\n\tconst [selectedIds, setSelectedIds] = useState<string[]>([]);\n\tconst [log, setLog] = useState('nothing yet');\n\tconst count = selectedIds.length;\n\treturn (\n\t\t<div style={{ font: '11px sans-serif' }}>\n\t\t\t<ContextMenu\n\t\t\t\tmenuLabel={count ? 'Selection' : 'Folder'}\n\t\t\t\tmenu={\n\t\t\t\t\tcount ? (\n\t\t\t\t\t\t<>\n\t\t\t\t\t\t\t<MenuItem onClick={() => setLog(`Open ${selectedIds}`)}>\n\t\t\t\t\t\t\t\tOpen\n\t\t\t\t\t\t\t</MenuItem>\n\t\t\t\t\t\t\t<MenuSeparator />\n\t\t\t\t\t\t\t<MenuItem\n\t\t\t\t\t\t\t\tonClick={() => setLog(`Delete ${selectedIds.join(', ')}`)}\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\tDelete {count > 1 ? `${count} items` : ''}\n\t\t\t\t\t\t\t</MenuItem>\n\t\t\t\t\t\t\t<MenuItem disabled={count > 1}>Rename</MenuItem>\n\t\t\t\t\t\t</>\n\t\t\t\t\t) : (\n\t\t\t\t\t\t<>\n\t\t\t\t\t\t\t<MenuItem onClick={() => setLog('New Folder')}>\n\t\t\t\t\t\t\t\tNew Folder\n\t\t\t\t\t\t\t</MenuItem>\n\t\t\t\t\t\t\t<MenuItem onClick={() => setLog('Refresh')}>Refresh</MenuItem>\n\t\t\t\t\t\t</>\n\t\t\t\t\t)\n\t\t\t\t}\n\t\t\t>\n\t\t\t\t<ListView\n\t\t\t\t\taria-label=\"Files\"\n\t\t\t\t\titems={toItems(files, 16)}\n\t\t\t\t\tview=\"details\"\n\t\t\t\t\tcolumns={columns}\n\t\t\t\t\tselectionMode=\"multiple\"\n\t\t\t\t\tselectedIds={selectedIds}\n\t\t\t\t\tonSelectionChange={setSelectedIds}\n\t\t\t\t\tonItemContextMenu={(item) => setLog(`Menu for ${item.id}`)}\n\t\t\t\t\tsx={{ height: 180 }}\n\t\t\t\t/>\n\t\t\t</ContextMenu>\n\t\t\t<p>Last action: {log}</p>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const WithContextMenu = () => {\n\tconst [selectedIds, setSelectedIds] = useState<string[]>([]);\n\tconst [log, setLog] = useState('nothing yet');\n\tconst count = selectedIds.length;\n\treturn (\n\t\t<div style={{ font: '11px sans-serif' }}>\n\t\t\t<ContextMenu\n\t\t\t\tmenuLabel={count ? 'Selection' : 'Folder'}\n\t\t\t\tmenu={\n\t\t\t\t\tcount ? (\n\t\t\t\t\t\t<>\n\t\t\t\t\t\t\t<MenuItem onClick={() => setLog(`Open ${selectedIds}`)}>\n\t\t\t\t\t\t\t\tOpen\n\t\t\t\t\t\t\t</MenuItem>\n\t\t\t\t\t\t\t<MenuSeparator />\n\t\t\t\t\t\t\t<MenuItem\n\t\t\t\t\t\t\t\tonClick={() => setLog(`Delete ${selectedIds.join(', ')}`)}\n\t\t\t\t\t\t\t>\n\t\t\t\t\t\t\t\tDelete {count > 1 ? `${count} items` : ''}\n\t\t\t\t\t\t\t</MenuItem>\n\t\t\t\t\t\t\t<MenuItem disabled={count > 1}>Rename</MenuItem>\n\t\t\t\t\t\t</>\n\t\t\t\t\t) : (\n\t\t\t\t\t\t<>\n\t\t\t\t\t\t\t<MenuItem onClick={() => setLog('New Folder')}>\n\t\t\t\t\t\t\t\tNew Folder\n\t\t\t\t\t\t\t</MenuItem>\n\t\t\t\t\t\t\t<MenuItem onClick={() => setLog('Refresh')}>Refresh</MenuItem>\n\t\t\t\t\t\t</>\n\t\t\t\t\t)\n\t\t\t\t}\n\t\t\t>\n\t\t\t\t<ListView\n\t\t\t\t\taria-label=\"Files\"\n\t\t\t\t\titems={toItems(files, 16)}\n\t\t\t\t\tview=\"details\"\n\t\t\t\t\tcolumns={columns}\n\t\t\t\t\tselectionMode=\"multiple\"\n\t\t\t\t\tselectedIds={selectedIds}\n\t\t\t\t\tonSelectionChange={setSelectedIds}\n\t\t\t\t\tonItemContextMenu={(item) => setLog(`Menu for ${item.id}`)}\n\t\t\t\t\tsx={{ height: 180 }}\n\t\t\t\t/>\n\t\t\t</ContextMenu>\n\t\t\t<p>Last action: {log}</p>\n\t\t</div>\n\t);\n};"
+          ],
+          "description": "Right click, Shift+F10 or the ContextMenu key selects the item and calls\n`onItemContextMenu`. A right click on an item that is already part of a\nmultiple selection keeps the selection. Wrap the list in a `ContextMenu`\nand choose its items from what is selected."
         }
       }
     }

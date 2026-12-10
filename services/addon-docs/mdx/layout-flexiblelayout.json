@@ -1,0 +1,18 @@
+{
+  "components": {
+    "layout-flexiblelayout": {
+      "id": "layout-flexiblelayout",
+      "name": "layout-flexiblelayout",
+      "docs": {
+        "layout-flexiblelayout--docs": {
+          "id": "layout-flexiblelayout--docs",
+          "name": "Docs",
+          "path": "./src/components/flexiblelayout/__stories__/FlexibleLayout.mdx",
+          "title": "Layout/FlexibleLayout",
+          "content": "import {\n\tControls,\n\tDescription,\n\tMarkdown,\n\tMeta,\n\tPrimary,\n\tSource,\n\tStories,\n\tSubtitle,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\nimport * as FlexibleLayoutStories from './FlexibleLayout.stories';\n\n<Meta of={FlexibleLayoutStories} />\n\n<Title />\n\n<Subtitle />\n\n<Description />\n\n<Primary />\n\n<Controls />\n\n<Stories />\n\n## Class names\n\nEvery part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .flexible-layout-header'`. The root element also has the `retro-ui` class.\n\n<Markdown>\n\t{`\n| Class name                        | Applied to                             |\n| --------------------------------- | -------------------------------------- |\n| \\`flexible-layout-root\\`          | The root element of the FlexibleLayout |\n| \\`flexible-layout-header\\`        | The header section                     |\n| \\`flexible-layout-footer\\`        | The footer section                     |\n| \\`flexible-layout-sidebar-left\\`  | The left sidebar section               |\n| \\`flexible-layout-sidebar-right\\` | The right sidebar section              |\n| \\`flexible-layout-main-content\\`  | The main content section               |\n| \\`flexible-layout-child-cell\\`    | Common class for child elements        |\n`}\n</Markdown>\n\n<Source\n\tdark\n\tlanguage=\"css\"\n\tcode={`.flexible-layout-header {\n\tfont-weight: bold;\n}`}\n/>\n",
+          "summary": "## Class names Every part below has a stable class name. Target it from a stylesheet, or f..."
+        }
+      }
+    }
+  }
+}

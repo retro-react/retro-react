@@ -251,9 +251,9 @@
         "forms-input--disabled": {
           "id": "forms-input--disabled",
           "name": "Disabled",
-          "snippet": "const Disabled = () => (\n\t<div style={{ display: 'grid', gap: 12, width: 320 }}>\n\t\t<Input variant=\"classic\" disabled defaultValue=\"Classic\" />\n\t\t<Input variant=\"filled\" disabled defaultValue=\"Filled\" />\n\t\t<Input variant=\"outlined\" disabled defaultValue=\"Outlined\" />\n\t\t<Input variant=\"terminal\" disabled defaultValue=\"Terminal\" />\n\t</div>\n);",
+          "snippet": "const Disabled = () => (\n\t<div style={{ display: 'grid', gap: 12, width: 320 }}>\n\t\t<Input\n\t\t\taria-label=\"Classic\"\n\t\t\tvariant=\"classic\"\n\t\t\tdisabled\n\t\t\tdefaultValue=\"Classic\"\n\t\t/>\n\t\t<Input\n\t\t\taria-label=\"Filled\"\n\t\t\tvariant=\"filled\"\n\t\t\tdisabled\n\t\t\tdefaultValue=\"Filled\"\n\t\t/>\n\t\t<Input\n\t\t\taria-label=\"Outlined\"\n\t\t\tvariant=\"outlined\"\n\t\t\tdisabled\n\t\t\tdefaultValue=\"Outlined\"\n\t\t/>\n\t\t<Input\n\t\t\taria-label=\"Terminal\"\n\t\t\tvariant=\"terminal\"\n\t\t\tdisabled\n\t\t\tdefaultValue=\"Terminal\"\n\t\t/>\n\t</div>\n);",
           "template": [
-            "const Disabled = () => (\n\t<div style={{ display: 'grid', gap: 12, width: 320 }}>\n\t\t<Input variant=\"classic\" disabled defaultValue=\"Classic\" />\n\t\t<Input variant=\"filled\" disabled defaultValue=\"Filled\" />\n\t\t<Input variant=\"outlined\" disabled defaultValue=\"Outlined\" />\n\t\t<Input variant=\"terminal\" disabled defaultValue=\"Terminal\" />\n\t</div>\n);"
+            "const Disabled = () => (\n\t<div style={{ display: 'grid', gap: 12, width: 320 }}>\n\t\t<Input\n\t\t\taria-label=\"Classic\"\n\t\t\tvariant=\"classic\"\n\t\t\tdisabled\n\t\t\tdefaultValue=\"Classic\"\n\t\t/>\n\t\t<Input\n\t\t\taria-label=\"Filled\"\n\t\t\tvariant=\"filled\"\n\t\t\tdisabled\n\t\t\tdefaultValue=\"Filled\"\n\t\t/>\n\t\t<Input\n\t\t\taria-label=\"Outlined\"\n\t\t\tvariant=\"outlined\"\n\t\t\tdisabled\n\t\t\tdefaultValue=\"Outlined\"\n\t\t/>\n\t\t<Input\n\t\t\taria-label=\"Terminal\"\n\t\t\tvariant=\"terminal\"\n\t\t\tdisabled\n\t\t\tdefaultValue=\"Terminal\"\n\t\t/>\n\t</div>\n);"
           ]
         },
         "forms-input--read-only": {
@@ -309,12 +309,58 @@
             "\n  />\n);"
           ]
         },
+        "forms-input--read-only-with-sx": {
+          "id": "forms-input--read-only-with-sx",
+          "name": "Read Only With Sx",
+          "snippet": "const ReadOnlyWithSx = () => (\n  <Input\n    label=\"Computer name\"\n    readOnly\n    defaultValue=\"DESKTOP-95\"\n    sx={{ width: 260, backgroundColor: '#ffffe1' }}\n  />\n);",
+          "template": [
+            "const ReadOnlyWithSx = () => (\n  <Input",
+            {
+              "kind": "attr",
+              "arg": "label",
+              "text": "\n    label=\"Computer name\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "readOnly",
+              "text": "\n    readOnly",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "defaultValue",
+              "text": "\n    defaultValue=\"DESKTOP-95\"",
+              "space": "\n    "
+            },
+            {
+              "kind": "attr",
+              "arg": "sx",
+              "text": "\n    sx={{ width: 260, backgroundColor: '#ffffe1' }}",
+              "space": "\n    "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "label",
+                "readOnly",
+                "defaultValue",
+                "sx"
+              ],
+              "separator": "\n    ",
+              "text": "",
+              "space": "\n    "
+            },
+            "\n  />\n);"
+          ]
+        },
         "forms-input--in-a-row": {
           "id": "forms-input--in-a-row",
           "name": "In A Row",
-          "snippet": "const InARow = () => (\n\t<div style={{ display: 'grid', gap: 8 }}>\n\t\t{(['small', 'medium', 'large'] as const).map((size) => (\n\t\t\t<div\n\t\t\t\tkey={size}\n\t\t\t\tstyle={{ display: 'flex', alignItems: 'center', gap: 6 }}\n\t\t\t>\n\t\t\t\t<Input\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"Input\"\n\t\t\t\t\tsx={{ minWidth: 90, width: 90 }}\n\t\t\t\t/>\n\t\t\t\t<PasswordInput\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"secret\"\n\t\t\t\t\tsx={{ input: { minWidth: 90, width: 90 } }}\n\t\t\t\t/>\n\t\t\t\t<Select\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"a\"\n\t\t\t\t\tclearable={false}\n\t\t\t\t\tsx={{ select: { minWidth: 90 } }}\n\t\t\t\t>\n\t\t\t\t\t<option value=\"a\">Select</option>\n\t\t\t\t</Select>\n\t\t\t\t<Autocomplete\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"Autocomplete\"\n\t\t\t\t\tclearable={false}\n\t\t\t\t\tsx={{ input: { minWidth: 100, width: 100 } }}\n\t\t\t\t/>\n\t\t\t\t<NumberInput size={size} defaultValue={95} sx={{ width: 60 }} />\n\t\t\t\t<Button size={size}>Button</Button>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);",
+          "snippet": "const InARow = () => (\n\t<div style={{ display: 'grid', gap: 8 }}>\n\t\t{(['small', 'medium', 'large'] as const).map((size) => (\n\t\t\t<div\n\t\t\t\tkey={size}\n\t\t\t\tstyle={{ display: 'flex', alignItems: 'center', gap: 6 }}\n\t\t\t>\n\t\t\t\t<Input\n\t\t\t\t\taria-label={`Input, ${size}`}\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"Input\"\n\t\t\t\t\tsx={{ minWidth: 90, width: 90 }}\n\t\t\t\t/>\n\t\t\t\t<PasswordInput\n\t\t\t\t\taria-label={`Password, ${size}`}\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"secret\"\n\t\t\t\t\tsx={{ input: { minWidth: 90, width: 90 } }}\n\t\t\t\t/>\n\t\t\t\t<Select\n\t\t\t\t\taria-label={`Select, ${size}`}\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"a\"\n\t\t\t\t\tclearable={false}\n\t\t\t\t\tsx={{ select: { minWidth: 90 } }}\n\t\t\t\t>\n\t\t\t\t\t<option value=\"a\">Select</option>\n\t\t\t\t</Select>\n\t\t\t\t<Autocomplete\n\t\t\t\t\taria-label={`Autocomplete, ${size}`}\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"Autocomplete\"\n\t\t\t\t\tclearable={false}\n\t\t\t\t\tsx={{ input: { minWidth: 100, width: 100 } }}\n\t\t\t\t/>\n\t\t\t\t<NumberInput\n\t\t\t\t\taria-label={`Number, ${size}`}\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue={95}\n\t\t\t\t\tsx={{ width: 60 }}\n\t\t\t\t/>\n\t\t\t\t<Button size={size}>Button</Button>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);",
           "template": [
-            "const InARow = () => (\n\t<div style={{ display: 'grid', gap: 8 }}>\n\t\t{(['small', 'medium', 'large'] as const).map((size) => (\n\t\t\t<div\n\t\t\t\tkey={size}\n\t\t\t\tstyle={{ display: 'flex', alignItems: 'center', gap: 6 }}\n\t\t\t>\n\t\t\t\t<Input\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"Input\"\n\t\t\t\t\tsx={{ minWidth: 90, width: 90 }}\n\t\t\t\t/>\n\t\t\t\t<PasswordInput\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"secret\"\n\t\t\t\t\tsx={{ input: { minWidth: 90, width: 90 } }}\n\t\t\t\t/>\n\t\t\t\t<Select\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"a\"\n\t\t\t\t\tclearable={false}\n\t\t\t\t\tsx={{ select: { minWidth: 90 } }}\n\t\t\t\t>\n\t\t\t\t\t<option value=\"a\">Select</option>\n\t\t\t\t</Select>\n\t\t\t\t<Autocomplete\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"Autocomplete\"\n\t\t\t\t\tclearable={false}\n\t\t\t\t\tsx={{ input: { minWidth: 100, width: 100 } }}\n\t\t\t\t/>\n\t\t\t\t<NumberInput size={size} defaultValue={95} sx={{ width: 60 }} />\n\t\t\t\t<Button size={size}>Button</Button>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);"
+            "const InARow = () => (\n\t<div style={{ display: 'grid', gap: 8 }}>\n\t\t{(['small', 'medium', 'large'] as const).map((size) => (\n\t\t\t<div\n\t\t\t\tkey={size}\n\t\t\t\tstyle={{ display: 'flex', alignItems: 'center', gap: 6 }}\n\t\t\t>\n\t\t\t\t<Input\n\t\t\t\t\taria-label={`Input, ${size}`}\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"Input\"\n\t\t\t\t\tsx={{ minWidth: 90, width: 90 }}\n\t\t\t\t/>\n\t\t\t\t<PasswordInput\n\t\t\t\t\taria-label={`Password, ${size}`}\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"secret\"\n\t\t\t\t\tsx={{ input: { minWidth: 90, width: 90 } }}\n\t\t\t\t/>\n\t\t\t\t<Select\n\t\t\t\t\taria-label={`Select, ${size}`}\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"a\"\n\t\t\t\t\tclearable={false}\n\t\t\t\t\tsx={{ select: { minWidth: 90 } }}\n\t\t\t\t>\n\t\t\t\t\t<option value=\"a\">Select</option>\n\t\t\t\t</Select>\n\t\t\t\t<Autocomplete\n\t\t\t\t\taria-label={`Autocomplete, ${size}`}\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue=\"Autocomplete\"\n\t\t\t\t\tclearable={false}\n\t\t\t\t\tsx={{ input: { minWidth: 100, width: 100 } }}\n\t\t\t\t/>\n\t\t\t\t<NumberInput\n\t\t\t\t\taria-label={`Number, ${size}`}\n\t\t\t\t\tsize={size}\n\t\t\t\t\tdefaultValue={95}\n\t\t\t\t\tsx={{ width: 60 }}\n\t\t\t\t/>\n\t\t\t\t<Button size={size}>Button</Button>\n\t\t\t</div>\n\t\t))}\n\t</div>\n);"
           ]
         }
       }

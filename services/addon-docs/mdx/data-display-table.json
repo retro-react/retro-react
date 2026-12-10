@@ -1,0 +1,18 @@
+{
+  "components": {
+    "data-display-table": {
+      "id": "data-display-table",
+      "name": "data-display-table",
+      "docs": {
+        "data-display-table--docs": {
+          "id": "data-display-table--docs",
+          "name": "Docs",
+          "path": "./src/components/table/__stories__/Table.mdx",
+          "title": "Data and feedback/Table",
+          "content": "import {\n\tControls,\n\tDescription,\n\tMarkdown,\n\tMeta,\n\tPrimary,\n\tSource,\n\tStories,\n\tSubtitle,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\nimport * as TableStories from './Table.stories';\n\n<Meta of={TableStories} />\n\n<Title />\n\n<Subtitle />\n\n<Description />\n\n<Primary />\n\n<Controls />\n\n<Stories />\n\n## Class names\n\nEvery part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .retro-table-header'`. The root element also has the `retro-ui` class.\n\n<Markdown>\n\t{`\n| Class name                  | Applied to                                    |\n| --------------------------- | --------------------------------------------- |\n| \\`table-wrapper\\`           | The outermost wrapper of the Table component  |\n| \\`table-root\\`              | The root element of the Table component       |\n| \\`retro-table-header\\`      | The container for the table headers           |\n| \\`retro-table-header-cell\\` | Each individual cell of the table header      |\n| \\`retro-table-row\\`         | Each row of the table in table body           |\n| \\`retro-table-cell\\`        | Each individual cell within a table body row  |\n| \\`table-pagination\\`        | The container for the pagination controls     |\n| \\`retro-pagination-button\\` | The buttons used to navigate through pages    |\n| \\`retro-pagination-arrow\\`  | The arrow icons within the pagination buttons |\n`}\n</Markdown>\n\n<Source\n\tdark\n\tlanguage=\"css\"\n\tcode={`.retro-table-header {\n\tfont-weight: bold;\n}`}\n/>\n",
+          "summary": "## Class names Every part below has a stable class name. Target it from a stylesheet, or f..."
+        }
+      }
+    }
+  }
+}

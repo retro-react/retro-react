@@ -225,6 +225,27 @@
               }
             ]
           },
+          "label": {
+            "name": "label",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "Text shown above the slider and used as the accessible name of the\ninput, through a `label` element.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "SliderProps",
+              "fileName": "src/components/slider/Slider.tsx"
+            },
+            "declarations": [
+              {
+                "name": "SliderProps",
+                "fileName": "src/components/slider/Slider.tsx"
+              }
+            ]
+          },
           "sx": {
             "name": "sx",
             "required": false,
@@ -399,6 +420,20 @@
           "table": {
             "type": {
               "summary": "Record<number, string>"
+            }
+          }
+        },
+        "label": {
+          "name": "label",
+          "description": "Text shown above the slider and used as the accessible name of the\ninput, through a `label` element.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
             }
           }
         },

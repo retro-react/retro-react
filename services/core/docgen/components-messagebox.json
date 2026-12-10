@@ -261,6 +261,27 @@
               }
             ]
           },
+          "initialFocus": {
+            "name": "initialFocus",
+            "required": false,
+            "type": {
+              "name": "string | RefObject<HTMLElement | null> | undefined"
+            },
+            "description": "The element that receives focus when the Modal opens: a ref, or a CSS\nselector matched inside the Modal, for example `'[name=\"email\"]'`.\nWhen it is not set or matches nothing, the first focusable element\ngets focus, which is the title bar close button.",
+            "defaultValue": {
+              "value": "undefined"
+            },
+            "parent": {
+              "name": "ModalProps",
+              "fileName": "src/components/modal/Modal.tsx"
+            },
+            "declarations": [
+              {
+                "name": "ModalProps",
+                "fileName": "src/components/modal/Modal.tsx"
+              }
+            ]
+          },
           "sx": {
             "name": "sx",
             "required": false,
@@ -452,6 +473,20 @@
             },
             "defaultValue": {
               "summary": "true"
+            }
+          }
+        },
+        "initialFocus": {
+          "name": "initialFocus",
+          "description": "The element that receives focus when the Modal opens: a ref, or a CSS\nselector matched inside the Modal, for example `'[name=\"email\"]'`.\nWhen it is not set or matches nothing, the first focusable element\ngets focus, which is the title bar close button.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "string | RefObject<HTMLElement | null> | undefined"
+          },
+          "table": {
+            "type": {
+              "summary": "string | RefObject<HTMLElement | null> | undefined"
             }
           }
         },

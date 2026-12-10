@@ -1,0 +1,18 @@
+{
+  "components": {
+    "data-display-statistics": {
+      "id": "data-display-statistics",
+      "name": "data-display-statistics",
+      "docs": {
+        "data-display-statistics--docs": {
+          "id": "data-display-statistics--docs",
+          "name": "Docs",
+          "path": "./src/components/statistics/__stories__/Statistics.mdx",
+          "title": "More components/Statistics",
+          "content": "import {\n\tControls,\n\tDescription,\n\tMarkdown,\n\tMeta,\n\tPrimary,\n\tSource,\n\tStories,\n\tSubtitle,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\nimport * as StatisticsStories from './Statistics.stories';\n\n<Meta of={StatisticsStories} />\n\n<Title />\n\n<Subtitle />\n\n<Description />\n\n<Primary />\n\n<Controls />\n\n<Stories />\n\n## Class names\n\nEvery part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .statistics-icon-container'`. The root element also has the `retro-ui` class.\n\n<Markdown>\n\t{`\n| Class name                    | Applied to                                                       |\n| ----------------------------- | ---------------------------------------------------------------- |\n| \\`statistics-root\\`           | The root element of the Statistics component                     |\n| \\`statistics-icon-container\\` | The container for the icon in the Statistics component           |\n| \\`statistics-number\\`         | The element that displays the number in the Statistics component |\n| \\`statistics-prefix\\`         | The prefix to the number in the Statistics component             |\n| \\`statistics-suffix\\`         | The suffix to the number in the Statistics component             |\n| \\`statistics-label\\`          | The label element of the Statistics component                    |\n`}\n</Markdown>\n\n<Source\n\tdark\n\tlanguage=\"css\"\n\tcode={`.statistics-icon-container {\n\tfont-weight: bold;\n}`}\n/>\n",
+          "summary": "## Class names Every part below has a stable class name. Target it from a stylesheet, or f..."
+        }
+      }
+    }
+  }
+}

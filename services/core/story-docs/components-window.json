@@ -162,6 +162,22 @@
             },
             "\n\t>\n\t\t<Text>Window with a leading icon in the title bar.</Text>\n\t</Window>\n</Stage>;"
           ]
+        },
+        "components-window--caption-buttons": {
+          "id": "components-window--caption-buttons",
+          "name": "Caption Buttons",
+          "snippet": "const CaptionButtons = () => {\n\tconst [minimized, setMinimized] = useState(0);\n\treturn (\n\t\t<Stage>\n\t\t\t<Window\n\t\t\t\ttitle=\"Minimize, Maximize and Close\"\n\t\t\t\tdefaultPosition={{ x: 40, y: 40 }}\n\t\t\t\tdefaultSize={{ width: 320, height: 140 }}\n\t\t\t\tresizable\n\t\t\t\tonMinimize={() => setMinimized((count) => count + 1)}\n\t\t\t\tmaximizable\n\t\t\t>\n\t\t\t\t<Text>\n\t\t\t\t\tMinimize was clicked {minimized} times. Maximize fills the viewport;\n\t\t\t\t\tdouble click the title bar to toggle it.\n\t\t\t\t</Text>\n\t\t\t</Window>\n\t\t\t<Window\n\t\t\t\ttitle=\"Minimize only\"\n\t\t\t\tdefaultPosition={{ x: 40, y: 200 }}\n\t\t\t\tdefaultSize={{ width: 320, height: 100 }}\n\t\t\t\tminimizable\n\t\t\t\tdefaultActive={false}\n\t\t\t>\n\t\t\t\t<Text>Each button shows only when it is asked for.</Text>\n\t\t\t</Window>\n\t\t\t<Window\n\t\t\t\ttitle=\"Maximize only\"\n\t\t\t\tdefaultPosition={{ x: 380, y: 200 }}\n\t\t\t\tdefaultSize={{ width: 280, height: 100 }}\n\t\t\t\tmaximizable\n\t\t\t\tclosable={false}\n\t\t\t\tdefaultActive={false}\n\t\t\t>\n\t\t\t\t<Text>No Close button here.</Text>\n\t\t\t</Window>\n\t\t</Stage>\n\t);\n};",
+          "template": [
+            "const CaptionButtons = () => {\n\tconst [minimized, setMinimized] = useState(0);\n\treturn (\n\t\t<Stage>\n\t\t\t<Window\n\t\t\t\ttitle=\"Minimize, Maximize and Close\"\n\t\t\t\tdefaultPosition={{ x: 40, y: 40 }}\n\t\t\t\tdefaultSize={{ width: 320, height: 140 }}\n\t\t\t\tresizable\n\t\t\t\tonMinimize={() => setMinimized((count) => count + 1)}\n\t\t\t\tmaximizable\n\t\t\t>\n\t\t\t\t<Text>\n\t\t\t\t\tMinimize was clicked {minimized} times. Maximize fills the viewport;\n\t\t\t\t\tdouble click the title bar to toggle it.\n\t\t\t\t</Text>\n\t\t\t</Window>\n\t\t\t<Window\n\t\t\t\ttitle=\"Minimize only\"\n\t\t\t\tdefaultPosition={{ x: 40, y: 200 }}\n\t\t\t\tdefaultSize={{ width: 320, height: 100 }}\n\t\t\t\tminimizable\n\t\t\t\tdefaultActive={false}\n\t\t\t>\n\t\t\t\t<Text>Each button shows only when it is asked for.</Text>\n\t\t\t</Window>\n\t\t\t<Window\n\t\t\t\ttitle=\"Maximize only\"\n\t\t\t\tdefaultPosition={{ x: 380, y: 200 }}\n\t\t\t\tdefaultSize={{ width: 280, height: 100 }}\n\t\t\t\tmaximizable\n\t\t\t\tclosable={false}\n\t\t\t\tdefaultActive={false}\n\t\t\t>\n\t\t\t\t<Text>No Close button here.</Text>\n\t\t\t</Window>\n\t\t</Stage>\n\t);\n};"
+          ]
+        },
+        "components-window--maximized": {
+          "id": "components-window--maximized",
+          "name": "Maximized",
+          "snippet": "const Maximized = () => (\n\t<Stage>\n\t\t<Window\n\t\t\ttitle=\"Maximized window\"\n\t\t\tdefaultPosition={{ x: 80, y: 60 }}\n\t\t\tdefaultSize={{ width: 360, height: 220 }}\n\t\t\tresizable\n\t\t\tminimizable\n\t\t\tmaximizable\n\t\t\tdefaultMaximized\n\t\t>\n\t\t\t<Text>\n\t\t\t\tThe Restore button puts the window back at its earlier position and\n\t\t\t\tsize.\n\t\t\t</Text>\n\t\t</Window>\n\t</Stage>\n);",
+          "template": [
+            "const Maximized = () => (\n\t<Stage>\n\t\t<Window\n\t\t\ttitle=\"Maximized window\"\n\t\t\tdefaultPosition={{ x: 80, y: 60 }}\n\t\t\tdefaultSize={{ width: 360, height: 220 }}\n\t\t\tresizable\n\t\t\tminimizable\n\t\t\tmaximizable\n\t\t\tdefaultMaximized\n\t\t>\n\t\t\t<Text>\n\t\t\t\tThe Restore button puts the window back at its earlier position and\n\t\t\t\tsize.\n\t\t\t</Text>\n\t\t</Window>\n\t</Stage>\n);"
+          ]
         }
       }
     }

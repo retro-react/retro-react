@@ -4,7 +4,7 @@
       "id": "components-taskbar",
       "name": "Taskbar",
       "path": "./src/components/taskbar/__stories__/Taskbar.stories.tsx",
-      "import": "import {\n  BinIcon,\n  ComputerIcon,\n  DesktopIcon,\n  DocumentIcon,\n  FindIcon,\n  FolderIcon,\n  HelpIcon,\n  ListView,\n  NotepadIcon,\n  RunIcon,\n  SettingsIcon,\n  StartButton,\n  StartMenu,\n  StartMenuItem,\n  StartMenuSeparator,\n  StatusBar,\n  StatusBarField,\n  Taskbar,\n  TaskbarButton,\n  TaskbarClock,\n  TaskbarTray,\n  Toolbar,\n  ToolbarButton,\n  ToolbarSeparator,\n  Window,\n} from 'retro-react';",
+      "import": "import {\n  BinIcon,\n  ComputerIcon,\n  DesktopIcon,\n  DocumentIcon,\n  FindIcon,\n  FolderIcon,\n  HelpIcon,\n  ListView,\n  MenuItem,\n  NotepadIcon,\n  RunIcon,\n  SettingsIcon,\n  StartButton,\n  StartMenu,\n  StartMenuItem,\n  StartMenuSeparator,\n  StatusBar,\n  StatusBarField,\n  Taskbar,\n  TaskbarButton,\n  TaskbarClock,\n  TaskbarTray,\n  Toolbar,\n  ToolbarButton,\n  ToolbarSeparator,\n  Window,\n} from 'retro-react';",
       "stories": {
         "components-taskbar--default": {
           "id": "components-taskbar--default",
@@ -196,6 +196,58 @@
             "const Desktop = () => <DesktopScene />;"
           ],
           "description": "Taskbar, Start menu, desktop icons and windows put together."
+        },
+        "components-taskbar--start-menu-with-submenus": {
+          "id": "components-taskbar--start-menu-with-submenus",
+          "name": "Start Menu With Submenus",
+          "snippet": "const StartMenuWithSubmenus = () => <Stage height={420}>\n\t<Taskbar position=\"absolute\">\n\t\t<StartMenu banner=\"retro-react\">{startMenuWithSubmenus}</StartMenu>\n\t\t<TaskbarTray>\n\t\t\t<TaskbarClock date={FOUR_TWENTY} />\n\t\t</TaskbarTray>\n\t</Taskbar>\n</Stage>;",
+          "template": [
+            "const StartMenuWithSubmenus = () => <Stage height={420}>\n\t<Taskbar",
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": " position=\"absolute\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "position",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t\t<StartMenu banner=\"retro-react\">{startMenuWithSubmenus}</StartMenu>\n\t\t<TaskbarTray>\n\t\t\t<TaskbarClock date={FOUR_TWENTY} />\n\t\t</TaskbarTray>\n\t</Taskbar>\n</Stage>;"
+          ]
+        },
+        "components-taskbar--start-menu-with-submenus-open": {
+          "id": "components-taskbar--start-menu-with-submenus-open",
+          "name": "Start Menu With Submenus Open",
+          "snippet": "const StartMenuWithSubmenusOpen = () => <Stage height={420}>\n\t<Taskbar position=\"absolute\">\n\t\t<StartMenu banner=\"retro-react\">{startMenuWithSubmenus}</StartMenu>\n\t\t<TaskbarTray>\n\t\t\t<TaskbarClock date={FOUR_TWENTY} />\n\t\t</TaskbarTray>\n\t</Taskbar>\n</Stage>;",
+          "template": [
+            "const StartMenuWithSubmenusOpen = () => <Stage height={420}>\n\t<Taskbar",
+            {
+              "kind": "attr",
+              "arg": "position",
+              "text": " position=\"absolute\"",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "position",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t\t<StartMenu banner=\"retro-react\">{startMenuWithSubmenus}</StartMenu>\n\t\t<TaskbarTray>\n\t\t\t<TaskbarClock date={FOUR_TWENTY} />\n\t\t</TaskbarTray>\n\t</Taskbar>\n</Stage>;"
+          ]
         }
       }
     }

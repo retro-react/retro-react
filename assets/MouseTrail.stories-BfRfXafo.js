@@ -1,0 +1,23 @@
+import{a as e,n as t}from"./rolldown-runtime-Dxh6kD9_.js";import{_ as n}from"./iframe-Dh0sGHMO.js";import{t as r}from"./jsx-runtime-DclU3Yl9.js";import{D as i,E as a,O as o,k as s,n as c,t as l}from"./theme-ui-core-jsx-runtime.browser.esm-gk0mYZK5.js";import{n as u,t as d}from"./usePrefersReducedMotion-DraDhQLD.js";import{n as f,t as p}from"./getColorGradients-CY2oJe91.js";var m,h,g;function _(){return(_=t((()=>{m=e(n()),h=r(),g=m.memo(({$top:e,$left:t,$width:n,$height:r,$color:i,$visible:a})=>{let o={position:`absolute`,top:e,left:t,width:n,height:`${r+2}px`,backgroundColor:i},s={...o,transform:`rotate(-45deg) skewX(22.5deg) skewY(22.5deg)`},c={...o,transform:`rotate(45deg) skewX(22.5deg) skewY(22.5deg)`};return(0,h.jsxs)(`span`,{style:{position:`relative`,width:n,visibility:a?`visible`:`hidden`,transition:`visibility 0.5s`,userSelect:`none`,pointerEvents:`none`},children:[(0,h.jsx)(`span`,{style:s}),(0,h.jsx)(`span`,{style:c})]})}),g.displayName=`TrailingStar`})))()}var v,y;function b(){return(b=t((()=>{v=n(),s(),i(),f(),d(),_(),l(),y=(0,v.forwardRef)(({id:e,className:t,particleSize:n=5,particleColor:r=`rainbow`,offset:i={x:0,y:0},style:s,sx:l,...d},f)=>{let m=i.y,h=i.x,_=(0,v.useRef)(null),[y,b]=(0,v.useState)([]),x=(0,v.useRef)([]),S=u(),C=(0,v.useRef)({x:0,y:0}),w=e=>{_.current=e,typeof f==`function`?f(e):f&&(f.current=e)},T=e=>{for(let t=0;t<e.length;t++)if(!e[t].visible)return t;return-1};return(0,v.useEffect)(()=>{if(S)return;let e=new Set,t=0,i=0,a=0,o=null,s=e=>{x.current=e,b(e)},c=e=>{let n=_.current?.getBoundingClientRect();n&&(C.current={x:e.clientX-n.left,y:e.clientY-n.top}),t=Date.now(),o===null&&(o=requestAnimationFrame(f))},l=t=>{let n=Math.floor(Math.random()*1500)+1e3,r=setTimeout(()=>{e.delete(r),s(x.current.map((e,n)=>n===t?{...e,visible:!1}:e))},n);e.add(r)},u=()=>{let e=p(r),t=e[Math.floor(Math.random()*e.length)],i=Math.floor(Math.random()*n)+n/2,a=T(x.current),o=a===-1?x.current.length:a;if(o>=50)return;let c=x.current.slice();c[o]={x:C.current.x-i/2+h,y:C.current.y-i/2+m,size:i,color:t,visible:!0},s(c),l(o)},d=()=>{let e=Math.random()>.5;s(x.current.map(t=>({...t,y:t.y+1+Math.random()*3,x:t.x+(Math.random()-.5)*2,size:e?Math.max(0,t.size-.1):t.size})))},f=()=>{let e=Date.now(),n=e-t<2e3;n&&e-i>=50&&(i=e,u()),e-a>=20&&(a=e,d()),o=n||x.current.some(e=>e.visible)?requestAnimationFrame(f):null};return window.addEventListener(`mousemove`,c),()=>{window.removeEventListener(`mousemove`,c),o!==null&&cancelAnimationFrame(o),e.forEach(e=>clearTimeout(e)),e.clear(),x.current=[],b([])}},[r,n,h,m,S]),c(`div`,{id:e,sx:l,className:a(`mouse-trail-root`,t,o),ref:w,"aria-hidden":`true`,style:{position:`absolute`,top:0,left:0,width:`100%`,height:`100%`,overflow:`hidden`,pointerEvents:`none`,zIndex:9999,...s},...d,children:(S?[]:y).map((e,t)=>c(g,{$top:e.y,$left:e.x,$width:e.size,$height:e.size,$color:e.color,$visible:e.visible},`retro-mouse-trail-star-${t}`))})}),y.displayName=`MouseTrail`})))()}var x,S,C,w,T,E;function D(){return(D=t((()=>{b(),x=r(),S={title:`Retro extras/MouseTrail`,id:`components-mousetrail`,component:y,argTypes:{particleSize:{control:{type:`number`,min:1,max:20},description:`Maximum particle size in pixels.`},particleColor:{description:"Color token (or gradient name such as `rainbow`) used to tint particles."},offset:{description:"Offset of the particle origin from the cursor, e.g. `{ x: 5, y: 15 }` places them below-right of the pointer."}}},C=({children:e})=>(0,x.jsxs)(`div`,{style:{position:`relative`,height:360,width:`100%`,border:`1px dashed #888`,background:`repeating-linear-gradient(45deg, #fafafa, #fafafa 12px, #f0f0f0 12px, #f0f0f0 24px)`,display:`flex`,alignItems:`center`,justifyContent:`center`,color:`#666`,fontFamily:`monospace`},children:[`Move your mouse inside this area`,e]}),w={args:{particleSize:6,particleColor:`rainbow`,offset:{x:0,y:0}},render:e=>(0,x.jsx)(C,{children:(0,x.jsx)(y,{...e})})},T={args:{particleSize:14,particleColor:`primary`,offset:{x:0,y:0}},render:e=>(0,x.jsx)(C,{children:(0,x.jsx)(y,{...e})})},E=[`Default`,`LargeParticles`],w.parameters={...w.parameters,docs:{...w.parameters?.docs,source:{originalSource:`{
+	args: {
+		particleSize: 6,
+		particleColor: 'rainbow',
+		offset: { x: 0, y: 0 },
+	},
+	render: (args) => (
+		<Stage>
+			<MouseTrail {...args} />
+		</Stage>
+	),
+}`,...w.parameters?.docs?.source}}},T.parameters={...T.parameters,docs:{...T.parameters?.docs,source:{originalSource:`{
+	args: {
+		particleSize: 14,
+		particleColor: 'primary',
+		offset: { x: 0, y: 0 },
+	},
+	render: (args) => (
+		<Stage>
+			<MouseTrail {...args} />
+		</Stage>
+	),
+}`,...T.parameters?.docs?.source}}}})))()}D();export{w as Default,T as LargeParticles,E as __namedExportsOrder,S as default};

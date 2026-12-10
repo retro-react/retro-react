@@ -1,0 +1,18 @@
+{
+  "components": {
+    "forms-select": {
+      "id": "forms-select",
+      "name": "forms-select",
+      "docs": {
+        "forms-select--docs": {
+          "id": "forms-select--docs",
+          "name": "Docs",
+          "path": "./src/components/select/__stories__/Select.mdx",
+          "title": "Form controls/Select",
+          "content": "import {\n\tControls,\n\tDescription,\n\tMarkdown,\n\tMeta,\n\tPrimary,\n\tSource,\n\tStories,\n\tSubtitle,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\nimport * as SelectStories from './Select.stories';\n\n<Meta of={SelectStories} />\n\n<Title />\n\n<Subtitle />\n\n<Description />\n\n<Primary />\n\n<Controls />\n\n<Stories />\n\n## Class names\n\nEvery part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .select-label'`. The root element also has the `retro-ui` class.\n\n<Markdown>\n\t{`\n| Class name              | Applied to                           |\n| ----------------------- | ------------------------------------ |\n| \\`select-root\\`         | The root element of the select       |\n| \\`select-label\\`        | The label element of the select      |\n| \\`select-input\\`        | The input element of the select      |\n| \\`select-clear-button\\` | The button that clears the selection |\n| \\`select-error\\`        | The error message below the select   |\n`}\n</Markdown>\n\n<Source\n\tdark\n\tlanguage=\"css\"\n\tcode={`.select-label {\n\tfont-weight: bold;\n}`}\n/>\n",
+          "summary": "## Class names Every part below has a stable class name. Target it from a stylesheet, or f..."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "components": {
+    "components-colorschemeprovider": {
+      "id": "components-colorschemeprovider",
+      "name": "ColorSchemeProvider",
+      "path": "./src/components/colorschemeprovider/__stories__/ColorSchemeProvider.stories.tsx",
+      "import": "import {\n  Alert,\n  Badge,\n  Button,\n  Checkbox,\n  Chip,\n  ColorSchemeProvider,\n  DatePicker,\n  GroupBox,\n  Input,\n  ListView,\n  Menu,\n  Menubar,\n  MenubarMenu,\n  MenuItem,\n  MenuSeparator,\n  MessageBox,\n  NumberInput,\n  ProgressBar,\n  Radio,\n  RadioGroup,\n  Select,\n  Slider,\n  StatusBar,\n  StatusBarField,\n  Stepper,\n  Tab,\n  TabContent,\n  Table,\n  Tabs,\n  Text,\n  TextArea,\n  ToggleButton,\n  Tooltip,\n  Tree,\n  Window,\n} from 'retro-react';\nimport { colorSchemes } from '../../../themes/colorSchemes';",
+      "stories": {
+        "components-colorschemeprovider--default": {
+          "id": "components-colorschemeprovider--default",
+          "name": "Default",
+          "snippet": "const Default = () => <div style={{ padding: 16 }}>\n\t<ColorSchemeProvider scheme={colorSchemes.rose}>\n\t\t<div\n\t\t\tstyle={{\n\t\t\t\tdisplay: 'inline-flex',\n\t\t\t\tflexDirection: 'column',\n\t\t\t\tgap: 8,\n\t\t\t\tpadding: 12,\n\t\t\t\tbackground: 'var(--retro-button-face)',\n\t\t\t\tcolor: 'var(--retro-button-text)',\n\t\t\t}}\n\t\t>\n\t\t\t<Input aria-label=\"Name\" defaultValue=\"Text in a field\" />\n\t\t\t<Select aria-label=\"Drive\">\n\t\t\t\t<option>Drive C:</option>\n\t\t\t\t<option>Drive D:</option>\n\t\t\t</Select>\n\t\t\t<RadioGroup defaultValue=\"one\" name=\"default-scheme-radio\">\n\t\t\t\t<Radio value=\"one\" label=\"First choice\" />\n\t\t\t\t<Radio value=\"two\" label=\"Second choice\" />\n\t\t\t</RadioGroup>\n\t\t\t<Checkbox defaultChecked label=\"Checked\" />\n\t\t\t<Checkbox disabled label=\"Disabled\" />\n\t\t\t<Slider aria-label=\"Volume\" defaultValue={40} />\n\t\t\t<ProgressBar aria-label=\"Progress\" value={60} />\n\t\t\t<div style={{ display: 'flex', gap: 6 }}>\n\t\t\t\t<Button variant=\"primary\">Primary</Button>\n\t\t\t\t<Button>OK</Button>\n\t\t\t\t<Button disabled>Cancel</Button>\n\t\t\t</div>\n\t\t</div>\n\t</ColorSchemeProvider>\n</div>;",
+          "template": [
+            "const Default = () => <div style={{ padding: 16 }}>\n\t<ColorSchemeProvider",
+            {
+              "kind": "attr",
+              "arg": "scheme",
+              "text": " scheme={colorSchemes.rose}",
+              "space": " "
+            },
+            {
+              "kind": "attrs",
+              "spread": true,
+              "except": [
+                "scheme",
+                "children"
+              ],
+              "separator": " ",
+              "text": "",
+              "space": " "
+            },
+            ">\n\t\t<div\n\t\t\tstyle={{\n\t\t\t\tdisplay: 'inline-flex',\n\t\t\t\tflexDirection: 'column',\n\t\t\t\tgap: 8,\n\t\t\t\tpadding: 12,\n\t\t\t\tbackground: 'var(--retro-button-face)',\n\t\t\t\tcolor: 'var(--retro-button-text)',\n\t\t\t}}\n\t\t>\n\t\t\t<Input aria-label=\"Name\" defaultValue=\"Text in a field\" />\n\t\t\t<Select aria-label=\"Drive\">\n\t\t\t\t<option>Drive C:</option>\n\t\t\t\t<option>Drive D:</option>\n\t\t\t</Select>\n\t\t\t<RadioGroup defaultValue=\"one\" name=\"default-scheme-radio\">\n\t\t\t\t<Radio value=\"one\" label=\"First choice\" />\n\t\t\t\t<Radio value=\"two\" label=\"Second choice\" />\n\t\t\t</RadioGroup>\n\t\t\t<Checkbox defaultChecked label=\"Checked\" />\n\t\t\t<Checkbox disabled label=\"Disabled\" />\n\t\t\t<Slider aria-label=\"Volume\" defaultValue={40} />\n\t\t\t<ProgressBar aria-label=\"Progress\" value={60} />\n\t\t\t<div style={{ display: 'flex', gap: 6 }}>\n\t\t\t\t<Button variant=\"primary\">Primary</Button>\n\t\t\t\t<Button>OK</Button>\n\t\t\t\t<Button disabled>Cancel</Button>\n\t\t\t</div>\n\t\t</div>\n\t</ColorSchemeProvider>\n</div>;"
+          ],
+          "description": "A provider scopes a scheme to its children."
+        },
+        "components-colorschemeprovider--all-schemes": {
+          "id": "components-colorschemeprovider--all-schemes",
+          "name": "All Schemes",
+          "snippet": "const AllSchemes = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'grid',\n\t\t\tgridTemplateColumns: `repeat(auto-fill, ${PREVIEW_WIDTH}px)`,\n\t\t\tgap: 12,\n\t\t\tpadding: 12,\n\t\t\tbackground: '#ffffff',\n\t\t\tfontFamily: \"'Pixelated MS Sans Serif', Tahoma, sans-serif\",\n\t\t\tfontSize: 11,\n\t\t}}\n\t>\n\t\t{names.map((name) => (\n\t\t\t<figure key={name} style={{ margin: 0 }}>\n\t\t\t\t<SchemePreview scheme={colorSchemes[name]} />\n\t\t\t\t<figcaption style={{ padding: '4px 0 0', color: '#000000' }}>\n\t\t\t\t\t{colorSchemeNames[name]} (<code>{name}</code>)\n\t\t\t\t</figcaption>\n\t\t\t</figure>\n\t\t))}\n\t</div>\n);",
+          "template": [
+            "const AllSchemes = () => (\n\t<div\n\t\tstyle={{\n\t\t\tdisplay: 'grid',\n\t\t\tgridTemplateColumns: `repeat(auto-fill, ${PREVIEW_WIDTH}px)`,\n\t\t\tgap: 12,\n\t\t\tpadding: 12,\n\t\t\tbackground: '#ffffff',\n\t\t\tfontFamily: \"'Pixelated MS Sans Serif', Tahoma, sans-serif\",\n\t\t\tfontSize: 11,\n\t\t}}\n\t>\n\t\t{names.map((name) => (\n\t\t\t<figure key={name} style={{ margin: 0 }}>\n\t\t\t\t<SchemePreview scheme={colorSchemes[name]} />\n\t\t\t\t<figcaption style={{ padding: '4px 0 0', color: '#000000' }}>\n\t\t\t\t\t{colorSchemeNames[name]} (<code>{name}</code>)\n\t\t\t\t</figcaption>\n\t\t\t</figure>\n\t\t))}\n\t</div>\n);"
+          ],
+          "description": "Every scheme that ships with the library, side by side."
+        },
+        "components-colorschemeprovider--appearance-picker": {
+          "id": "components-colorschemeprovider--appearance-picker",
+          "name": "Appearance Picker",
+          "snippet": "const AppearancePicker = () => <AppearanceDialog />;",
+          "template": [
+            "const AppearancePicker = () => <AppearanceDialog />;"
+          ],
+          "description": "The Appearance tab of Display Properties. The preview follows the list.\nApply puts the scheme on the dialog and the desktop around it."
+        },
+        "components-colorschemeprovider--side-by-side": {
+          "id": "components-colorschemeprovider--side-by-side",
+          "name": "Side By Side",
+          "snippet": "const SideBySide = () => (\n\t<div style={{ display: 'flex', gap: 12, padding: 12 }}>\n\t\t<SchemePreview scheme={colorSchemes.marine} />\n\t\t<SchemePreview scheme={colorSchemes.pumpkin} />\n\t\t<ColorSchemeProvider scheme={colorSchemes.highContrastBlack}>\n\t\t\t<MessageBox\n\t\t\t\topen\n\t\t\t\ttitle=\"High Contrast Black\"\n\t\t\t\ticon=\"warning\"\n\t\t\t\tbuttons=\"okCancel\"\n\t\t\t>\n\t\t\t\tThis dialog is in a portal.\n\t\t\t</MessageBox>\n\t\t</ColorSchemeProvider>\n\t</div>\n);",
+          "template": [
+            "const SideBySide = () => (\n\t<div style={{ display: 'flex', gap: 12, padding: 12 }}>\n\t\t<SchemePreview scheme={colorSchemes.marine} />\n\t\t<SchemePreview scheme={colorSchemes.pumpkin} />\n\t\t<ColorSchemeProvider scheme={colorSchemes.highContrastBlack}>\n\t\t\t<MessageBox\n\t\t\t\topen\n\t\t\t\ttitle=\"High Contrast Black\"\n\t\t\t\ticon=\"warning\"\n\t\t\t\tbuttons=\"okCancel\"\n\t\t\t>\n\t\t\t\tThis dialog is in a portal.\n\t\t\t</MessageBox>\n\t\t</ColorSchemeProvider>\n\t</div>\n);"
+          ],
+          "description": "Two providers side by side, and one nested in the other. The message box\nis rendered into `document.body` and still takes the scheme of the\nprovider it was opened from."
+        },
+        "components-colorschemeprovider--custom-scheme": {
+          "id": "components-colorschemeprovider--custom-scheme",
+          "name": "Custom Scheme",
+          "snippet": "const CustomScheme = () => (\n\t<div style={{ padding: 12 }}>\n\t\t<SchemePreview\n\t\t\tscheme={{\n\t\t\t\t...colorSchemes.windowsStandard,\n\t\t\t\tbuttonFace: '#d4d0c8',\n\t\t\t\tbuttonLight: '#d4d0c8',\n\t\t\t\tbuttonDkShadow: '#404040',\n\t\t\t\tmenu: '#d4d0c8',\n\t\t\t\tactiveTitle: '#0a246a',\n\t\t\t\thighlight: '#0a246a',\n\t\t\t\tinactiveTitleText: '#d4d0c8',\n\t\t\t\tdesktop: '#3a6ea5',\n\t\t\t}}\n\t\t/>\n\t</div>\n);",
+          "template": [
+            "const CustomScheme = () => (\n\t<div style={{ padding: 12 }}>\n\t\t<SchemePreview\n\t\t\tscheme={{\n\t\t\t\t...colorSchemes.windowsStandard,\n\t\t\t\tbuttonFace: '#d4d0c8',\n\t\t\t\tbuttonLight: '#d4d0c8',\n\t\t\t\tbuttonDkShadow: '#404040',\n\t\t\t\tmenu: '#d4d0c8',\n\t\t\t\tactiveTitle: '#0a246a',\n\t\t\t\thighlight: '#0a246a',\n\t\t\t\tinactiveTitleText: '#d4d0c8',\n\t\t\t\tdesktop: '#3a6ea5',\n\t\t\t}}\n\t\t/>\n\t</div>\n);"
+          ],
+          "description": "A scheme of your own is an object with the same keys."
+        },
+        "components-colorschemeprovider--high-contrast": {
+          "id": "components-colorschemeprovider--high-contrast",
+          "name": "High Contrast",
+          "snippet": "const HighContrast = () => (\n\t<div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, padding: 12 }}>\n\t\t<ColorSchemeProvider scheme={colorSchemes.highContrastBlack}>\n\t\t\t<Controls title=\"High Contrast Black\" />\n\t\t</ColorSchemeProvider>\n\t\t<ColorSchemeProvider scheme={colorSchemes.highContrastWhite}>\n\t\t\t<Controls title=\"High Contrast White\" />\n\t\t</ColorSchemeProvider>\n\t</div>\n);",
+          "template": [
+            "const HighContrast = () => (\n\t<div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, padding: 12 }}>\n\t\t<ColorSchemeProvider scheme={colorSchemes.highContrastBlack}>\n\t\t\t<Controls title=\"High Contrast Black\" />\n\t\t</ColorSchemeProvider>\n\t\t<ColorSchemeProvider scheme={colorSchemes.highContrastWhite}>\n\t\t\t<Controls title=\"High Contrast White\" />\n\t\t</ColorSchemeProvider>\n\t</div>\n);"
+          ],
+          "description": "The two high contrast schemes on one of most controls. Title, selection,\ndisabled and menu text all come from the scheme, so they stay readable."
+        },
+        "components-colorschemeprovider--standard-matches-default": {
+          "id": "components-colorschemeprovider--standard-matches-default",
+          "name": "Standard Matches Default",
+          "snippet": "const StandardMatchesDefault = () => (\n\t<div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, padding: 12 }}>\n\t\t<Controls title=\"Controls\" />\n\t\t<ColorSchemeProvider scheme={colorSchemes.windowsStandard}>\n\t\t\t<Controls title=\"Controls\" />\n\t\t</ColorSchemeProvider>\n\t</div>\n);",
+          "template": [
+            "const StandardMatchesDefault = () => (\n\t<div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, padding: 12 }}>\n\t\t<Controls title=\"Controls\" />\n\t\t<ColorSchemeProvider scheme={colorSchemes.windowsStandard}>\n\t\t\t<Controls title=\"Controls\" />\n\t\t</ColorSchemeProvider>\n\t</div>\n);"
+          ],
+          "description": "The same controls with no provider and inside a Windows Standard provider.\nThe two must look the same."
+        }
+      }
+    }
+  },
+  "nonManifestStories": {}
+}

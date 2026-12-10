@@ -1,0 +1,18 @@
+{
+  "components": {
+    "components-popover": {
+      "id": "components-popover",
+      "name": "components-popover",
+      "docs": {
+        "components-popover--docs": {
+          "id": "components-popover--docs",
+          "name": "Docs",
+          "path": "./src/components/popover/__stories__/Popover.mdx",
+          "title": "Menus and dialogs/Popover",
+          "content": "import {\n\tControls,\n\tDescription,\n\tMarkdown,\n\tMeta,\n\tPrimary,\n\tSource,\n\tStories,\n\tSubtitle,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\nimport * as PopoverStories from './Popover.stories';\n\n<Meta of={PopoverStories} />\n\n<Title />\n\n<Subtitle />\n\n<Description />\n\n<Primary />\n\n<Controls />\n\n<Stories />\n\n## Class names\n\nEvery part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .popover-button-root'`. The root element also has the `retro-ui` class.\n\n<Markdown>\n\t{`\n| Class name               | Applied to                              |\n| ------------------------ | --------------------------------------- |\n| \\`popover-button-root\\`  | The root element of the popover button  |\n| \\`popover-content-root\\` | The root element of the popover content |\n`}\n</Markdown>\n\n<Source\n\tdark\n\tlanguage=\"css\"\n\tcode={`.popover-button-root {\n\tfont-weight: bold;\n}`}\n/>\n",
+          "summary": "## Class names Every part below has a stable class name. Target it from a stylesheet, or f..."
+        }
+      }
+    }
+  }
+}

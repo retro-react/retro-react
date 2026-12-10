@@ -99,7 +99,7 @@
             "type": {
               "name": "string"
             },
-            "description": "Label of the selected node. Selection is always controlled: update this\nfrom `onNodeSelect`.",
+            "description": "Label of the selected node, or its `id` when the node has one.\nSelection is always controlled: update this from `onNodeSelect`.",
             "defaultValue": {
               "value": "undefined"
             },
@@ -120,7 +120,7 @@
             "type": {
               "name": "(nodeLabel: string) => void"
             },
-            "description": "Fires with the node's label on click, Enter and Space.",
+            "description": "Fires with the node's label, or its `id` when it has one, on click,\nEnter and Space.",
             "defaultValue": {
               "value": "undefined"
             },
@@ -144,7 +144,7 @@
                 "name": "string"
               }
             },
-            "description": "Set of expanded node labels (for controlled expand state).\nWhen provided, the Tree's expand/collapse state is controlled.",
+            "description": "Set of expanded node labels, or ids for nodes that have one (for\ncontrolled expand state). When provided, the Tree's expand/collapse state is controlled.",
             "defaultValue": {
               "value": "undefined"
             },
@@ -165,7 +165,7 @@
             "type": {
               "name": "(nodeLabel: string, expanded: boolean) => void"
             },
-            "description": "Fires with the node's label and its next expanded state when a node is\nexpanded or collapsed.",
+            "description": "Fires with the node's label, or its `id` when it has one, and its next\nexpanded state when a node is expanded or collapsed.",
             "defaultValue": {
               "value": "undefined"
             },
@@ -265,7 +265,7 @@
         },
         "selectedNode": {
           "name": "selectedNode",
-          "description": "Label of the selected node. Selection is always controlled: update this\nfrom `onNodeSelect`.",
+          "description": "Label of the selected node, or its `id` when the node has one.\nSelection is always controlled: update this from `onNodeSelect`.",
           "type": {
             "required": false,
             "name": "string"
@@ -278,7 +278,7 @@
         },
         "onNodeSelect": {
           "name": "onNodeSelect",
-          "description": "Fires with the node's label on click, Enter and Space.",
+          "description": "Fires with the node's label, or its `id` when it has one, on click,\nEnter and Space.",
           "type": {
             "required": false,
             "name": "function",
@@ -292,7 +292,7 @@
         },
         "expandedNodes": {
           "name": "expandedNodes",
-          "description": "Set of expanded node labels (for controlled expand state).\nWhen provided, the Tree's expand/collapse state is controlled.",
+          "description": "Set of expanded node labels, or ids for nodes that have one (for\ncontrolled expand state). When provided, the Tree's expand/collapse state is controlled.",
           "type": {
             "required": false,
             "raw": "string[]",
@@ -309,7 +309,7 @@
         },
         "onNodeToggle": {
           "name": "onNodeToggle",
-          "description": "Fires with the node's label and its next expanded state when a node is\nexpanded or collapsed.",
+          "description": "Fires with the node's label, or its `id` when it has one, and its next\nexpanded state when a node is expanded or collapsed.",
           "type": {
             "required": false,
             "name": "function",

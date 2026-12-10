@@ -1,0 +1,238 @@
+{
+  "components": {
+    "components-windowmanager": {
+      "id": "components-windowmanager",
+      "path": "./src/components/windowmanager/__stories__/WindowManager.stories.tsx",
+      "name": "WindowManager",
+      "description": "Keeps track of a set of windows: which are open, their stacking order,\nthe one active window, and which are minimized or maximized. It renders\nno element of its own. Draw each window with `ManagedWindow` and, if you\nwant a taskbar, put a `TaskbarWindowList` in it.\n\nThe state is plain data. Leave it to the manager, or pass `state` and\n`onStateChange` to keep it yourself and save it.",
+      "jsDocTags": {
+        "example": [
+          "<WindowManager defaultState={...}>\n\t{windows.map((win) => (\n\t\t<ManagedWindow key={win.id} windowId={win.id} title={win.title}>...</ManagedWindow>\n\t))}\n\t<Taskbar>\n\t\t<TaskbarWindowList />\n\t</Taskbar>\n</WindowManager>"
+        ]
+      },
+      "reactComponentMeta": {
+        "displayName": "WindowManager",
+        "exportName": "WindowManager",
+        "filePath": "src/components/windowmanager/index.tsx",
+        "props": {
+          "state": {
+            "name": "state",
+            "required": false,
+            "type": {
+              "name": "WindowManagerState<unknown>"
+            },
+            "description": "Controlled state. Pair it with `onStateChange`, for example to save the\nopen windows in localStorage.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowManagerProps",
+              "fileName": "src/components/windowmanager/WindowManager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowManagerProps",
+                "fileName": "src/components/windowmanager/WindowManager.tsx"
+              }
+            ]
+          },
+          "defaultState": {
+            "name": "defaultState",
+            "required": false,
+            "type": {
+              "name": "WindowManagerState<unknown>"
+            },
+            "description": "Initial state when uncontrolled.",
+            "defaultValue": {
+              "value": "{ windows: [], stack: [], nextId: 1 }"
+            },
+            "parent": {
+              "name": "WindowManagerProps",
+              "fileName": "src/components/windowmanager/WindowManager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowManagerProps",
+                "fileName": "src/components/windowmanager/WindowManager.tsx"
+              }
+            ]
+          },
+          "onStateChange": {
+            "name": "onStateChange",
+            "required": false,
+            "type": {
+              "name": "(state: WindowManagerState<unknown>, action: WindowManagerAction<unknown>) => void"
+            },
+            "description": "Fires with the next state and the action that produced it.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowManagerProps",
+              "fileName": "src/components/windowmanager/WindowManager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowManagerProps",
+                "fileName": "src/components/windowmanager/WindowManager.tsx"
+              }
+            ]
+          },
+          "cascade": {
+            "name": "cascade",
+            "required": false,
+            "type": {
+              "name": "CascadeOptions"
+            },
+            "description": "Where windows opened without a position go.",
+            "defaultValue": {
+              "value": "{ origin: { x: 24, y: 24 }, step: 24, count: 8 }"
+            },
+            "parent": {
+              "name": "WindowManagerProps",
+              "fileName": "src/components/windowmanager/WindowManager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowManagerProps",
+                "fileName": "src/components/windowmanager/WindowManager.tsx"
+              }
+            ]
+          },
+          "baseZIndex": {
+            "name": "baseZIndex",
+            "required": false,
+            "type": {
+              "name": "number"
+            },
+            "description": "z-index of the backmost window. Each window above it gets one more.\n`Taskbar` sits at 300.",
+            "defaultValue": {
+              "value": "100"
+            },
+            "parent": {
+              "name": "WindowManagerProps",
+              "fileName": "src/components/windowmanager/WindowManager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowManagerProps",
+                "fileName": "src/components/windowmanager/WindowManager.tsx"
+              }
+            ]
+          },
+          "children": {
+            "name": "children",
+            "required": false,
+            "type": {
+              "name": "ReactNode"
+            },
+            "description": "",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowManagerProps",
+              "fileName": "src/components/windowmanager/WindowManager.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowManagerProps",
+                "fileName": "src/components/windowmanager/WindowManager.tsx"
+              }
+            ]
+          }
+        }
+      },
+      "argTypes": {
+        "state": {
+          "name": "state",
+          "description": "Controlled state. Pair it with `onStateChange`, for example to save the\nopen windows in localStorage.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WindowManagerState<unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "WindowManagerState<unknown>"
+            }
+          }
+        },
+        "defaultState": {
+          "name": "defaultState",
+          "description": "Initial state when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "WindowManagerState<unknown>"
+          },
+          "table": {
+            "type": {
+              "summary": "WindowManagerState<unknown>"
+            },
+            "defaultValue": {
+              "summary": "object",
+              "detail": "{\n  windows: [],\n  stack: [],\n  nextId: 1\n}"
+            }
+          }
+        },
+        "onStateChange": {
+          "name": "onStateChange",
+          "description": "Fires with the next state and the action that produced it.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(state: WindowManagerState<unknown>, action: WindowManagerAction<unknown>) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(state: WindowManagerState<unknown>, action: WindowManagerAction<unknown>) => void"
+            }
+          }
+        },
+        "cascade": {
+          "name": "cascade",
+          "description": "Where windows opened without a position go.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "CascadeOptions"
+          },
+          "table": {
+            "type": {
+              "summary": "CascadeOptions"
+            },
+            "defaultValue": {
+              "summary": "object",
+              "detail": "{\n  origin: {\n    x: 24,\n    y: 24\n  },\n  step: 24,\n  count: 8\n}"
+            }
+          }
+        },
+        "baseZIndex": {
+          "name": "baseZIndex",
+          "description": "z-index of the backmost window. Each window above it gets one more.\n`Taskbar` sits at 300.",
+          "type": {
+            "required": false,
+            "name": "number"
+          },
+          "table": {
+            "type": {
+              "summary": "number"
+            },
+            "defaultValue": {
+              "summary": "100"
+            }
+          }
+        },
+        "children": {
+          "name": "children",
+          "description": "",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "ReactNode"
+          },
+          "table": {
+            "type": {
+              "summary": "ReactNode"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "components": {
+    "forms-switch": {
+      "id": "forms-switch",
+      "name": "forms-switch",
+      "docs": {
+        "forms-switch--docs": {
+          "id": "forms-switch--docs",
+          "name": "Docs",
+          "path": "./src/components/switch/__stories__/Switch.mdx",
+          "title": "Form controls/Switch",
+          "content": "import {\n\tControls,\n\tDescription,\n\tMarkdown,\n\tMeta,\n\tPrimary,\n\tSource,\n\tStories,\n\tSubtitle,\n\tTitle,\n} from '@storybook/addon-docs/blocks';\nimport * as SwitchStories from './Switch.stories';\n\n<Meta of={SwitchStories} />\n\n<Title />\n\n<Subtitle />\n\n<Description />\n\n<Primary />\n\n<Controls />\n\n<Stories />\n\n## Class names\n\nEvery part below has a stable class name. Target it from a stylesheet, or from the `sx` prop of the component with a nested selector such as `'& .switch-input'`. The root element also has the `retro-ui` class.\n\n<Markdown>\n\t{`\n| Class name                | Applied to                                    |\n| ------------------------- | --------------------------------------------- |\n| \\`switch-root\\`           | The root element of the Switch component      |\n| \\`switch-input\\`          | The checkbox input element inside the Switch  |\n| \\`switch-rounded-slider\\` | The slider element with the \"rounded\" variant |\n| \\`switch-square-slider\\`  | The slider element with the \"square\" variant  |\n`}\n</Markdown>\n\n<Source\n\tdark\n\tlanguage=\"css\"\n\tcode={`.switch-input {\n\tfont-weight: bold;\n}`}\n/>\n",
+          "summary": "## Class names Every part below has a stable class name. Target it from a stylesheet, or f..."
+        }
+      }
+    }
+  }
+}

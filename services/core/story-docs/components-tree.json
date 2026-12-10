@@ -4,7 +4,7 @@
       "id": "components-tree",
       "name": "Tree",
       "path": "./src/components/tree/__stories__/Tree.stories.tsx",
-      "import": "import { Text, Tree } from 'retro-react';",
+      "import": "import { ComputerIcon, DocumentIcon, FolderIcon, Text, Tree } from 'retro-react';",
       "stories": {
         "components-tree--default": {
           "id": "components-tree--default",
@@ -100,6 +100,15 @@
           "template": [
             "const ControlledExpansion = () => {\n\tconst [expanded, setExpanded] = React.useState<string[]>([]);\n\treturn (\n\t\t<div>\n\t\t\t<Text variant=\"body2\">Expanded: {expanded.join(', ') || 'None'}</Text>\n\t\t\t<Tree\n\t\t\t\tdata={fileSystemData}\n\t\t\t\texpandedNodes={expanded}\n\t\t\t\tonNodeToggle={(label, isExpanded) =>\n\t\t\t\t\tsetExpanded((current) =>\n\t\t\t\t\t\tisExpanded\n\t\t\t\t\t\t\t? [...current, label]\n\t\t\t\t\t\t\t: current.filter((other) => other !== label),\n\t\t\t\t\t)\n\t\t\t\t}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
           ]
+        },
+        "components-tree--with-ids-and-icons": {
+          "id": "components-tree--with-ids-and-icons",
+          "name": "With Ids And Icons",
+          "snippet": "const WithIdsAndIcons = () => {\n\tconst [selectedNode, setSelectedNode] = React.useState('home-notes');\n\treturn (\n\t\t<div>\n\t\t\t<Text variant=\"body2\">Selected id: {selectedNode}</Text>\n\t\t\t<Tree\n\t\t\t\taria-label=\"Folders\"\n\t\t\t\tvariant=\"file-manager\"\n\t\t\t\tdata={projectData}\n\t\t\t\tselectedNode={selectedNode}\n\t\t\t\tonNodeSelect={setSelectedNode}\n\t\t\t/>\n\t\t</div>\n\t);\n};",
+          "template": [
+            "const WithIdsAndIcons = () => {\n\tconst [selectedNode, setSelectedNode] = React.useState('home-notes');\n\treturn (\n\t\t<div>\n\t\t\t<Text variant=\"body2\">Selected id: {selectedNode}</Text>\n\t\t\t<Tree\n\t\t\t\taria-label=\"Folders\"\n\t\t\t\tvariant=\"file-manager\"\n\t\t\t\tdata={projectData}\n\t\t\t\tselectedNode={selectedNode}\n\t\t\t\tonNodeSelect={setSelectedNode}\n\t\t\t/>\n\t\t</div>\n\t);\n};"
+          ],
+          "description": "Nodes with an `id` are selected, expanded and reported by that id, so the\ntwo folders called Notes stay apart. `icon` and `expandedIcon` replace the\nbuilt-in folder and document pictures."
         }
       }
     }

@@ -4,7 +4,7 @@
       "id": "components-window",
       "path": "./src/components/window/__stories__/Window.stories.tsx",
       "name": "Window",
-      "description": "A Windows 95 style window with a title bar. It can be dragged by the title\nbar, resized from the bottom-right corner and closed with its close button\nor Escape. Position, size and active state each work controlled or\nuncontrolled.",
+      "description": "A Windows 95 style window with a title bar. It can be dragged by the title\nbar, resized from the bottom-right corner and closed with its close button\nor Escape. Position, size and active state each work controlled or\nuncontrolled.\n\nMinimize and Maximize buttons appear when you ask for them with\n`onMinimize` or `minimizable`, and `onMaximizedChange`, `maximized` or\n`maximizable`. To manage several windows with a taskbar, use\n`WindowManager` and `ManagedWindow`.",
       "jsDocTags": {
         "example": [
           "<Window title=\"Notepad\" defaultPosition={{ x: 80, y: 60 }} onClose={close}>\n\tWindow content\n</Window>"
@@ -322,6 +322,168 @@
             },
             "description": "Fires when the user clicks the close button or presses Escape.",
             "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "closeOnEscape": {
+            "name": "closeOnEscape",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Close the window when Escape is pressed inside it. Turn it off for an\napplication window whose content uses Escape itself.",
+            "defaultValue": {
+              "value": "true"
+            },
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "minimizable": {
+            "name": "minimizable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the Minimize button. The Window does not hide itself: `onMinimize`\ndecides what minimizing means, for example a `WindowManager` moves the\nwindow to the taskbar.",
+            "defaultValue": {
+              "value": "true when `onMinimize` is set, otherwise false"
+            },
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "onMinimize": {
+            "name": "onMinimize",
+            "required": false,
+            "type": {
+              "name": "() => void"
+            },
+            "description": "Fires when the user clicks the Minimize button.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "maximizable": {
+            "name": "maximizable",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Show the Maximize button, which becomes Restore while the window is\nmaximized, and let a double click on the title bar toggle the state.",
+            "defaultValue": {
+              "value": "true when `maximized` or `onMaximizedChange` is set, otherwise false"
+            },
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "maximized": {
+            "name": "maximized",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Controlled maximized state. A maximized window fills the viewport, or\nits nearest positioned ancestor when `bounds` is `'parent'`. It cannot\nbe dragged or resized. Its position and size are kept, so restoring\nputs it back where it was.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "defaultMaximized": {
+            "name": "defaultMaximized",
+            "required": false,
+            "type": {
+              "name": "boolean"
+            },
+            "description": "Initial maximized state when uncontrolled.",
+            "defaultValue": {
+              "value": "false"
+            },
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "onMaximizedChange": {
+            "name": "onMaximizedChange",
+            "required": false,
+            "type": {
+              "name": "(maximized: boolean) => void"
+            },
+            "description": "Fires with the new state when the user maximizes or restores the window.",
+            "defaultValue": null,
+            "parent": {
+              "name": "WindowProps",
+              "fileName": "src/components/window/Window.tsx"
+            },
+            "declarations": [
+              {
+                "name": "WindowProps",
+                "fileName": "src/components/window/Window.tsx"
+              }
+            ]
+          },
+          "captionLabels": {
+            "name": "captionLabels",
+            "required": false,
+            "type": {
+              "name": "Partial<WindowCaptionLabels>"
+            },
+            "description": "Accessible names of the title bar buttons, for translations.",
+            "defaultValue": {
+              "value": "{ minimize: 'Minimize window', maximize: 'Maximize window', restore: 'Restore window', close: 'Close window' }"
+            },
             "parent": {
               "name": "WindowProps",
               "fileName": "src/components/window/Window.tsx"
@@ -732,6 +894,129 @@
           "table": {
             "type": {
               "summary": "() => void"
+            }
+          }
+        },
+        "closeOnEscape": {
+          "name": "closeOnEscape",
+          "description": "Close the window when Escape is pressed inside it. Turn it off for an\napplication window whose content uses Escape itself.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true"
+            }
+          }
+        },
+        "minimizable": {
+          "name": "minimizable",
+          "description": "Show the Minimize button. The Window does not hide itself: `onMinimize`\ndecides what minimizing means, for example a `WindowManager` moves the\nwindow to the taskbar.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true when `onMinimize` is set, otherwise false"
+            }
+          }
+        },
+        "onMinimize": {
+          "name": "onMinimize",
+          "description": "Fires when the user clicks the Minimize button.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "() => void"
+          },
+          "table": {
+            "type": {
+              "summary": "() => void"
+            }
+          }
+        },
+        "maximizable": {
+          "name": "maximizable",
+          "description": "Show the Maximize button, which becomes Restore while the window is\nmaximized, and let a double click on the title bar toggle the state.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "true when `maximized` or `onMaximizedChange` is set, otherwise false"
+            }
+          }
+        },
+        "maximized": {
+          "name": "maximized",
+          "description": "Controlled maximized state. A maximized window fills the viewport, or\nits nearest positioned ancestor when `bounds` is `'parent'`. It cannot\nbe dragged or resized. Its position and size are kept, so restoring\nputs it back where it was.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            }
+          }
+        },
+        "defaultMaximized": {
+          "name": "defaultMaximized",
+          "description": "Initial maximized state when uncontrolled.",
+          "type": {
+            "required": false,
+            "name": "boolean"
+          },
+          "table": {
+            "type": {
+              "summary": "boolean"
+            },
+            "defaultValue": {
+              "summary": "false"
+            }
+          }
+        },
+        "onMaximizedChange": {
+          "name": "onMaximizedChange",
+          "description": "Fires with the new state when the user maximizes or restores the window.",
+          "type": {
+            "required": false,
+            "name": "function",
+            "value": "(maximized: boolean) => void"
+          },
+          "table": {
+            "type": {
+              "summary": "(maximized: boolean) => void"
+            }
+          }
+        },
+        "captionLabels": {
+          "name": "captionLabels",
+          "description": "Accessible names of the title bar buttons, for translations.",
+          "type": {
+            "required": false,
+            "name": "other",
+            "value": "Partial<WindowCaptionLabels>"
+          },
+          "table": {
+            "type": {
+              "summary": "Partial<WindowCaptionLabels>"
+            },
+            "defaultValue": {
+              "summary": "object",
+              "detail": "{\n  minimize: 'Minimize window',\n  maximize: 'Maximize window',\n  restore: 'Restore window',\n  close: 'Close window'\n}"
             }
           }
         },

@@ -47,6 +47,14 @@
           "template": [
             "const WithClickHandler = () => (\n\t<Tabs>\n\t\t<Tab label=\"open\">Open</Tab>\n\t\t<Tab label=\"locked\" onClick={(event) => event.preventDefault()}>\n\t\t\tLocked\n\t\t</Tab>\n\t\t<TabContent label=\"open\">This tab can be selected.</TabContent>\n\t\t<TabContent label=\"locked\">This content is never shown.</TabContent>\n\t</Tabs>\n);"
           ]
+        },
+        "components-tabs--from-an-array": {
+          "id": "components-tabs--from-an-array",
+          "name": "From An Array",
+          "snippet": "const FromAnArray = () => (\n\t<Tabs>\n\t\t{pages.map((page) => (\n\t\t\t<Tab key={page.label} label={page.label}>\n\t\t\t\t{page.label}\n\t\t\t</Tab>\n\t\t))}\n\t\t{pages.map((page) => (\n\t\t\t<TabContent key={page.label} label={page.label}>\n\t\t\t\t{page.body}\n\t\t\t</TabContent>\n\t\t))}\n\t</Tabs>\n);",
+          "template": [
+            "const FromAnArray = () => (\n\t<Tabs>\n\t\t{pages.map((page) => (\n\t\t\t<Tab key={page.label} label={page.label}>\n\t\t\t\t{page.label}\n\t\t\t</Tab>\n\t\t))}\n\t\t{pages.map((page) => (\n\t\t\t<TabContent key={page.label} label={page.label}>\n\t\t\t\t{page.body}\n\t\t\t</TabContent>\n\t\t))}\n\t</Tabs>\n);"
+          ]
         }
       }
     }

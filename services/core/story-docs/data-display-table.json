@@ -210,7 +210,7 @@
         "data-display-table--scrollable": {
           "id": "data-display-table--scrollable",
           "name": "Scrollable",
-          "snippet": "const Scrollable = () => (\n  <Table\n    headers={['Name', 'Role', 'Location']}\n    data={Array.from({ length: 30 }, (_, i) => [\n    \t`Row ${i + 1}`,\n    \t'Operator',\n    \t'Remote',\n    ])}\n    bordered\n    maxHeight=\"240px\"\n  />\n);",
+          "snippet": "const Scrollable = () => (\n  <Table\n    headers={['Name', 'Role', 'Location']}\n    data={Array.from({ length: 30 }, (_, i) => [\n    \t`Row ${i + 1}`,\n    \t'Operator',\n    \t'Remote',\n    ])}\n    bordered\n    maxHeight=\"240px\"\n    aria-label=\"Operators\"\n  />\n);",
           "template": [
             "const Scrollable = () => (\n  <Table",
             {
@@ -238,13 +238,20 @@
               "space": "\n    "
             },
             {
+              "kind": "attr",
+              "arg": "aria-label",
+              "text": "\n    aria-label=\"Operators\"",
+              "space": "\n    "
+            },
+            {
               "kind": "attrs",
               "spread": true,
               "except": [
                 "headers",
                 "data",
                 "bordered",
-                "maxHeight"
+                "maxHeight",
+                "aria-label"
               ],
               "separator": "\n    ",
               "text": "",
