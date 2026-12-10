@@ -1,9 +1,9 @@
 import { css, keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import { statusField } from '../../constants/bevels';
-import { WIN31_BLUE, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { SYSTEM_FONT } from '../../constants/fonts';
 import { reducedMotion } from '../../constants/states';
+import { SYS } from '../../constants/system';
 
 const progressAnimation = keyframes`
 	0% {
@@ -30,7 +30,7 @@ export const ProgressBar = styled.div<{
 	box-sizing: border-box;
 	width: 100%;
 	height: 20px;
-	background: ${WIN31_BUTTON_FACE};
+	background: ${SYS.buttonFace};
 	${statusField}
 
 	&::after {
@@ -46,14 +46,14 @@ export const ProgressBar = styled.div<{
 		${(props) =>
 			props.$animated
 				? css`
-						background-color: ${WIN31_BLUE};
+						background-color: ${SYS.highlight};
 						background-image: linear-gradient(
 							-45deg,
-							${WIN31_BUTTON_FACE} 25%,
+							${SYS.buttonFace} 25%,
 							transparent 25%,
 							transparent 50%,
-							${WIN31_BUTTON_FACE} 50%,
-							${WIN31_BUTTON_FACE} 75%,
+							${SYS.buttonFace} 50%,
+							${SYS.buttonFace} 75%,
 							transparent 75%,
 							transparent
 						);
@@ -71,7 +71,7 @@ export const ProgressBar = styled.div<{
 						);
 						background: linear-gradient(
 								90deg,
-								${WIN31_BLUE} 0 10px,
+								${SYS.highlight} 0 10px,
 								transparent 0
 							)
 							0 0 / 12px 100%;

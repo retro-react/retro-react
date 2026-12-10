@@ -1,13 +1,8 @@
 import styled from '@emotion/styled';
 import { raised } from '../../constants/bevels';
-import {
-	BLACK,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_HIGHLIGHT,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { disabledText, selectedHighlight } from '../../constants/states';
+import { SYS } from '../../constants/system';
 
 export const MenuContainer = styled.div`
 	position: relative;
@@ -16,8 +11,8 @@ export const MenuContainer = styled.div`
 	${raised}
 	/* One pixel of face between the edge and the rows, as in Windows 95. */
 	padding: 2px;
-	background-color: ${WIN31_BUTTON_FACE};
-	color: ${BLACK};
+	background-color: ${SYS.menu};
+	color: ${SYS.menuText};
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
 	min-width: 150px;
@@ -35,8 +30,8 @@ export const MenuItemDivider = styled.li`
 	margin: 3px 1px;
 	padding: 0;
 	border: none;
-	border-top: 1px solid ${WIN31_BUTTON_SHADOW};
-	border-bottom: 1px solid ${WIN31_BUTTON_HIGHLIGHT};
+	border-top: 1px solid ${SYS.buttonShadow};
+	border-bottom: 1px solid ${SYS.buttonHighlight};
 `;
 
 export const MenuItem = styled.li`
@@ -47,7 +42,7 @@ export const MenuItem = styled.li`
 	font-size: ${FONT_SIZES.NORMAL};
 	line-height: 13px;
 	background-color: transparent;
-	color: ${BLACK};
+	color: ${SYS.menuText};
 	cursor: default;
 	position: relative;
 
@@ -70,7 +65,7 @@ export const MenuItem = styled.li`
 		&:active,
 		&:focus-visible {
 			background-color: transparent;
-			color: ${WIN31_BUTTON_SHADOW};
+			color: ${SYS.grayText};
 		}
 	}
 `;

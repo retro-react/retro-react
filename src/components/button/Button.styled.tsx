@@ -1,21 +1,14 @@
 import { css, keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import { pressed, raisedButton } from '../../constants/bevels';
-import {
-	ERROR,
-	SUCCESS,
-	VGA_BLACK,
-	VGA_WHITE,
-	WARN,
-	WIN31_BLUE,
-	WIN31_BUTTON_FACE,
-} from '../../constants/colors';
+import { BLACK, ERROR, SUCCESS, WARN, WHITE } from '../../constants/colors';
 import { SYSTEM_FONT } from '../../constants/fonts';
 import {
 	disabledText,
 	focusVisible,
 	reducedMotion,
 } from '../../constants/states';
+import { SYS } from '../../constants/system';
 import type { ButtonSize, ButtonVariant } from './Button';
 
 const loading = keyframes`
@@ -64,32 +57,32 @@ const colored = (background: string, color: string) => css`
 const getVariantStyles = (variant: ButtonVariant) => {
 	switch (variant) {
 		case 'primary':
-			return colored(WIN31_BLUE, VGA_WHITE);
+			return colored(SYS.highlight, SYS.highlightText);
 
 		case 'secondary':
-			return colored(WIN31_BUTTON_FACE, VGA_BLACK);
+			return colored(SYS.buttonFace, SYS.buttonText);
 
 		case 'success':
-			return colored(SUCCESS, VGA_WHITE);
+			return colored(SUCCESS, WHITE);
 
 		case 'warning':
-			return colored(WARN, VGA_BLACK);
+			return colored(WARN, BLACK);
 
 		case 'error':
-			return colored(ERROR, VGA_WHITE);
+			return colored(ERROR, WHITE);
 
 		case 'outline':
 			return css`
-				background: ${WIN31_BUTTON_FACE};
-				color: ${VGA_BLACK};
-				border: 1px solid ${VGA_BLACK};
+				background: ${SYS.buttonFace};
+				color: ${SYS.buttonText};
+				border: 1px solid ${SYS.windowFrame};
 			`;
 
 		case 'flat':
 		default:
 			return css`
 				background: transparent;
-				color: ${VGA_BLACK};
+				color: ${SYS.buttonText};
 				border: 1px solid transparent;
 
 				/* Like a toolbar button, the edge shows under the pointer. */
@@ -145,8 +138,7 @@ export const Button = styled.button<{
 	&:disabled {
 		cursor: not-allowed;
 		${disabledText}
-		${(props) =>
-			props.variant !== 'flat' && `background: ${WIN31_BUTTON_FACE};`}
+		${(props) => props.variant !== 'flat' && `background: ${SYS.buttonFace};`}
 		filter: none;
 		transform: none;
 	}

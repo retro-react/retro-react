@@ -1,15 +1,9 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { pressed, raised, raisedButton, sunken } from '../../constants/bevels';
-import {
-	VGA_BLACK,
-	VGA_WHITE,
-	WIN31_BLUE,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { SYSTEM_FONT, TERMINAL_FONT } from '../../constants/fonts';
 import { disabledText, focusVisible } from '../../constants/states';
+import { SYS } from '../../constants/system';
 import {
 	arrowDown,
 	CLOSE_GLYPH,
@@ -31,29 +25,29 @@ const withDropButton = (size: SelectSizes) => {
 		background:
 			${dropButton(inner)} right 1px top 1px no-repeat,
 			${highlight('transparent')},
-			${VGA_WHITE};
+			${SYS.window};
 
 		&:focus:not(:disabled) {
 			outline: none;
-			color: ${VGA_WHITE};
+			color: ${SYS.highlightText};
 			background:
 				${dropButton(inner)} right 1px top 1px no-repeat,
-				${highlight(WIN31_BLUE)},
-				${VGA_WHITE};
+				${highlight(SYS.highlight)},
+				${SYS.window};
 		}
 
 		&:active:not(:disabled) {
 			background:
 				${dropButton(inner, 'pressed')} right 1px top 1px no-repeat,
 				${highlight('transparent')},
-				${VGA_WHITE};
-			color: ${VGA_BLACK};
+				${SYS.window};
+			color: ${SYS.windowText};
 		}
 
 		&:disabled {
 			background:
 				${dropButton(inner, 'disabled')} right 1px top 1px no-repeat,
-				${WIN31_BUTTON_FACE};
+				${SYS.buttonFace};
 			${disabledText}
 			cursor: not-allowed;
 		}
@@ -74,8 +68,8 @@ const getSelectVariantStyles = (variant: SelectVariants, size: SelectSizes) => {
 			return css`
 				${raised}
 				background: ${arrowDown()} right 6px center no-repeat
-					${WIN31_BUTTON_FACE};
-				color: ${VGA_BLACK};
+					${SYS.buttonFace};
+				color: ${SYS.buttonText};
 
 				${focusVisible(-3)}
 
@@ -87,13 +81,13 @@ const getSelectVariantStyles = (variant: SelectVariants, size: SelectSizes) => {
 
 		case 'outlined':
 			return css`
-				border: 1px solid ${WIN31_BUTTON_SHADOW};
+				border: 1px solid ${SYS.buttonShadow};
 				box-shadow: none;
-				color: ${VGA_BLACK};
+				color: ${SYS.windowText};
 				${withDropButton(size)}
 
 				&:focus {
-					border-color: ${VGA_BLACK};
+					border-color: ${SYS.windowFrame};
 				}
 			`;
 
@@ -123,7 +117,7 @@ const getSelectVariantStyles = (variant: SelectVariants, size: SelectSizes) => {
 		default:
 			return css`
 				${sunken}
-				color: ${VGA_BLACK};
+				color: ${SYS.windowText};
 				${withDropButton(size)}
 			`;
 	}
@@ -151,8 +145,8 @@ export const Select = styled.select<{
 
 	option {
 		font-family: ${SYSTEM_FONT};
-		background: ${VGA_WHITE};
-		color: ${VGA_BLACK};
+		background: ${SYS.window};
+		color: ${SYS.windowText};
 		padding: 2px 6px;
 	}
 
@@ -168,10 +162,10 @@ export const ClearButton = styled.button`
 	width: 16px;
 	margin: 0;
 	padding: 0;
-	background: ${CLOSE_GLYPH} center no-repeat ${WIN31_BUTTON_FACE};
+	background: ${CLOSE_GLYPH} center no-repeat ${SYS.buttonFace};
 	${raisedButton}
 	${focusVisible(-3)}
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 	cursor: pointer;
 
 	&:active:not(:disabled) {

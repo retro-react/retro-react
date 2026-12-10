@@ -1,13 +1,8 @@
 import styled from '@emotion/styled';
 import { pressed, raisedButton, sunken } from '../../constants/bevels';
-import {
-	VGA_BLACK,
-	VGA_WHITE,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { disabledText, focusVisible } from '../../constants/states';
+import { SYS } from '../../constants/system';
 
 export const BreadcrumbsWrapper = styled.nav`
 	display: flex;
@@ -17,8 +12,8 @@ export const BreadcrumbsWrapper = styled.nav`
 	min-height: 23px;
 	padding: 2px 4px;
 	/* A white sunken field, like the address bar of an Explorer window. */
-	background-color: ${VGA_WHITE};
-	color: ${VGA_BLACK};
+	background-color: ${SYS.window};
+	color: ${SYS.windowText};
 	${sunken}
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
@@ -28,18 +23,18 @@ export const BreadcrumbsWrapper = styled.nav`
 		flex-wrap: nowrap;
 		overflow-x: auto;
 		scrollbar-width: thin;
-		scrollbar-color: ${WIN31_BUTTON_SHADOW} ${WIN31_BUTTON_FACE};
+		scrollbar-color: ${SYS.buttonShadow} ${SYS.buttonFace};
 
 		&::-webkit-scrollbar {
 			height: 12px;
 		}
 		&::-webkit-scrollbar-track {
-			background: ${WIN31_BUTTON_FACE};
-			border: 1px inset ${WIN31_BUTTON_FACE};
+			background: ${SYS.buttonFace};
+			border: 1px inset ${SYS.buttonFace};
 		}
 		&::-webkit-scrollbar-thumb {
-			background: ${WIN31_BUTTON_SHADOW};
-			border: 1px outset ${WIN31_BUTTON_SHADOW};
+			background: ${SYS.buttonShadow};
+			border: 1px outset ${SYS.buttonShadow};
 		}
 	}
 `;
@@ -64,7 +59,7 @@ export const Breadcrumb = styled.li<{
 	display: inline-flex;
 	align-items: center;
 	font-size: inherit;
-	color: ${VGA_BLACK};
+	color: ${SYS.windowText};
 	${(props) => props.$disabled && disabledText}
 	font-weight: ${(props) => (props.$active ? 'bold' : 'normal')};
 	white-space: nowrap;
@@ -73,7 +68,7 @@ export const Breadcrumb = styled.li<{
 export const BreadcrumbSeparator = styled.span<{
 	$type: 'arrow' | 'backslash' | 'dot' | 'pipe';
 }>`
-	color: ${WIN31_BUTTON_SHADOW};
+	color: ${SYS.grayText};
 	font-weight: normal;
 	text-shadow: none;
 	margin: 0 4px;
@@ -84,7 +79,7 @@ export const BreadcrumbSeparator = styled.span<{
 export const BreadcrumbAnchor = styled.a<{
 	$disabled?: boolean;
 }>`
-	color: ${(props) => (props.$disabled ? 'inherit' : VGA_BLACK)};
+	color: ${(props) => (props.$disabled ? 'inherit' : SYS.windowText)};
 	text-decoration: none;
 	padding: 1px 3px;
 	background: transparent;
@@ -102,7 +97,7 @@ export const BreadcrumbAnchor = styled.a<{
 `;
 
 export const BreadcrumbActive = styled.span`
-	color: ${VGA_BLACK};
+	color: ${SYS.windowText};
 	font-weight: bold;
 	padding: 1px 3px;
 	background: transparent;
@@ -121,9 +116,9 @@ export const BreadcrumbIcon = styled.span`
 export const CopyButton = styled.button`
 	box-sizing: border-box;
 	height: 17px;
-	background: ${WIN31_BUTTON_FACE};
+	background: ${SYS.buttonFace};
 	${raisedButton}
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
 	line-height: 13px;
@@ -140,7 +135,7 @@ export const CopyButton = styled.button`
 `;
 
 export const TruncationIndicator = styled.span`
-	color: ${WIN31_BUTTON_SHADOW};
+	color: ${SYS.grayText};
 	font-weight: normal;
 	margin: 0 4px;
 	cursor: help;

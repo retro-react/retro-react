@@ -1,7 +1,7 @@
 import styled from '@emotion/styled';
 import { statusField } from '../../constants/bevels';
-import { BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
+import { SYS } from '../../constants/system';
 import { SIZE_GRIP } from '../window/Window.styled';
 
 export const StatusBar = styled.div<{ $sizeGrip: boolean }>`
@@ -10,8 +10,8 @@ export const StatusBar = styled.div<{ $sizeGrip: boolean }>`
 	gap: 2px;
 	box-sizing: border-box;
 	padding: 2px 0 0;
-	background: ${WIN31_BUTTON_FACE};
-	color: ${BLACK};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
 	${({ $sizeGrip }) =>

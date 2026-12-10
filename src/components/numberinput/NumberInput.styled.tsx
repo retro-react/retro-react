@@ -1,13 +1,8 @@
 import styled from '@emotion/styled';
 import { pressed, raisedButton, sunken } from '../../constants/bevels';
-import {
-	VGA_BLACK,
-	VGA_WHITE,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { SYSTEM_FONT } from '../../constants/fonts';
 import { disabledText } from '../../constants/states';
+import { GRAY_TEXT_SHADOW, SYS } from '../../constants/system';
 import {
 	FIELD_SIZES,
 	fieldError,
@@ -42,7 +37,7 @@ export const Field = styled.div<{
 	height: ${(props) => FIELD_SIZES[props.$size].height}px;
 	padding: 1px;
 	background: ${(props) =>
-		props.$disabled || props.$readOnly ? WIN31_BUTTON_FACE : VGA_WHITE};
+		props.$disabled || props.$readOnly ? SYS.buttonFace : SYS.window};
 	font-size: ${(props) => FIELD_SIZES[props.$size].fontSize};
 `;
 
@@ -55,7 +50,7 @@ export const Input = styled.input`
 	border: 0;
 	border-radius: 0;
 	background: transparent;
-	color: ${VGA_BLACK};
+	color: ${SYS.windowText};
 	font-family: ${SYSTEM_FONT};
 	font-size: inherit;
 	/* A Windows text field shows focus with its caret alone. */
@@ -91,8 +86,8 @@ export const SpinButton = styled.button`
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	background: ${WIN31_BUTTON_FACE};
-	color: ${VGA_BLACK};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 	cursor: pointer;
 	touch-action: none;
 
@@ -110,11 +105,11 @@ export const SpinButton = styled.button`
 	}
 
 	&:disabled {
-		color: ${WIN31_BUTTON_SHADOW};
+		color: ${SYS.grayText};
 		cursor: not-allowed;
 
 		svg {
-			filter: drop-shadow(1px 1px 0 ${VGA_WHITE});
+			filter: drop-shadow(1px 1px 0 ${GRAY_TEXT_SHADOW});
 		}
 	}
 `;

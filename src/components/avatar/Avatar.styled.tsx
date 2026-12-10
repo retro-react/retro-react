@@ -28,7 +28,7 @@ export const Avatar = styled.div<{
 	font-weight: normal;
 	box-sizing: border-box;
 	font-size: ${(props) => fontSizeStyles[props.$size]};
-	color: ${(props) => systemTextColor(props.$color)};
+	color: ${(props) => systemTextColor(props.$color, props.theme)};
 	text-align: center;
 	line-height: 1;
 	background: ${(props) =>

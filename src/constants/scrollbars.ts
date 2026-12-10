@@ -1,4 +1,5 @@
 import { css } from '@emotion/react';
+import { glyph, GlyphName } from '../themes/glyphs';
 import { pressed, raised } from './bevels';
 import {
 	VGA_BLACK,
@@ -6,20 +7,27 @@ import {
 	WIN31_BUTTON_FACE,
 	WIN31_BUTTON_SHADOW,
 } from './colors';
+import { SYS } from './system';
 
 const svg = (body: string) =>
 	`url("data:image/svg+xml,${encodeURIComponent(
 		`<svg xmlns='http://www.w3.org/2000/svg' shape-rendering='crispEdges' ${body}</svg>`,
 	)}")`;
 
+// The built-in images are drawn in Windows Standard. A colour scheme
+// replaces each one through its glyph variable.
+
 // White and grey checkerboard used for the scrollbar track.
 const TRACK = svg(
 	`width='2' height='2'><rect width='2' height='2' fill='${WIN31_BUTTON_FACE}'/><rect width='1' height='1' fill='${VGA_WHITE}'/><rect x='1' y='1' width='1' height='1' fill='${VGA_WHITE}'/>`,
 );
 
-const arrow = (rotation: number) =>
-	svg(
-		`width='16' height='16'><path transform='rotate(${rotation} 8 8)' d='M7 6h1v1h1v1h1v1h1v1H4V9h1V8h1V7h1z' fill='${VGA_BLACK}'/>`,
+const arrow = (name: GlyphName, rotation: number) =>
+	glyph(
+		name,
+		svg(
+			`width='16' height='16'><path transform='rotate(${rotation} 8 8)' d='M7 6h1v1h1v1h1v1h1v1H4V9h1V8h1V7h1z' fill='${VGA_BLACK}'/>`,
+		),
 	);
 
 // Diagonal ridges of the classic size grip.
@@ -39,7 +47,7 @@ const GRIP = svg(
  */
 export const classicScrollbarRules = (
 	select: (pseudo: string) => string,
-	thumbColor: string = WIN31_BUTTON_FACE,
+	thumbColor: string = SYS.buttonFace,
 ) => css`
 	${select('::-webkit-scrollbar')} {
 		width: 16px;
@@ -47,8 +55,8 @@ export const classicScrollbarRules = (
 	}
 
 	${select('::-webkit-scrollbar-track')} {
-		background-color: ${WIN31_BUTTON_FACE};
-		background-image: ${TRACK};
+		background-color: ${SYS.buttonFace};
+		background-image: ${glyph('scrollbar-track', TRACK)};
 	}
 
 	${select('::-webkit-scrollbar-thumb')} {
@@ -61,7 +69,7 @@ export const classicScrollbarRules = (
 		display: none;
 		width: 16px;
 		height: 16px;
-		background-color: ${WIN31_BUTTON_FACE};
+		background-color: ${SYS.buttonFace};
 		background-repeat: no-repeat;
 		background-position: center;
 	}
@@ -77,28 +85,28 @@ export const classicScrollbarRules = (
 	}
 
 	${select('::-webkit-scrollbar-button:vertical:decrement')} {
-		background-image: ${arrow(0)};
+		background-image: ${arrow('scroll-up', 0)};
 	}
 
 	${select('::-webkit-scrollbar-button:vertical:increment')} {
-		background-image: ${arrow(180)};
+		background-image: ${arrow('scroll-down', 180)};
 	}
 
 	${select('::-webkit-scrollbar-button:horizontal:decrement')} {
-		background-image: ${arrow(270)};
+		background-image: ${arrow('scroll-left', 270)};
 	}
 
 	${select('::-webkit-scrollbar-button:horizontal:increment')} {
-		background-image: ${arrow(90)};
+		background-image: ${arrow('scroll-right', 90)};
 	}
 
 	${select('::-webkit-scrollbar-corner')},
 	${select('::-webkit-resizer')} {
-		background-color: ${WIN31_BUTTON_FACE};
+		background-color: ${SYS.buttonFace};
 	}
 
 	${select('::-webkit-resizer')} {
-		background-image: ${GRIP};
+		background-image: ${glyph('scroll-grip', GRIP)};
 	}
 `;
 

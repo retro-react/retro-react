@@ -8,18 +8,11 @@ import {
 	useState,
 } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
-import {
-	BLACK,
-	WHITE,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import commonClassNames from '../../constants/commonClassNames';
 import { DITHER } from '../../constants/patterns';
+import { SYS } from '../../constants/system';
 import { classNames } from '../../utils/classNames';
 import { Button, ButtonProps, ButtonSize } from '../button/Button';
-
-const EDGE_LIGHT = '#dfdfdf';
 
 export interface ToggleButtonProps extends ButtonProps {
 	/**
@@ -50,12 +43,12 @@ const PAD_Y: Record<ButtonSize, number> = { small: 2, medium: 3, large: 5 };
 const PAD_X = 8;
 
 const RAISED_EDGE = {
-	borderColor: `${WHITE} ${BLACK} ${BLACK} ${WHITE}`,
-	boxShadow: `inset 1px 1px 0 ${EDGE_LIGHT}, inset -1px -1px 0 ${WIN31_BUTTON_SHADOW}`,
+	borderColor: `${SYS.buttonHighlight} ${SYS.buttonDkShadow} ${SYS.buttonDkShadow} ${SYS.buttonHighlight}`,
+	boxShadow: `inset 1px 1px 0 ${SYS.buttonLight}, inset -1px -1px 0 ${SYS.buttonShadow}`,
 };
 const PRESSED_EDGE = {
-	borderColor: `${BLACK} ${WHITE} ${WHITE} ${BLACK}`,
-	boxShadow: `inset 1px 1px 0 ${WIN31_BUTTON_SHADOW}, inset -1px -1px 0 ${EDGE_LIGHT}`,
+	borderColor: `${SYS.buttonDkShadow} ${SYS.buttonHighlight} ${SYS.buttonHighlight} ${SYS.buttonDkShadow}`,
+	boxShadow: `inset 1px 1px 0 ${SYS.buttonShadow}, inset -1px -1px 0 ${SYS.buttonLight}`,
 };
 
 export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(
@@ -73,9 +66,9 @@ export const ToggleButton = forwardRef<HTMLButtonElement, ToggleButtonProps>(
 					padding: selected ? pressedPadding : restPadding,
 					border: '1px solid',
 					...(selected ? PRESSED_EDGE : RAISED_EDGE),
-					backgroundColor: WIN31_BUTTON_FACE,
+					backgroundColor: SYS.buttonFace,
 					backgroundImage: selected ? DITHER : 'none',
-					color: BLACK,
+					color: SYS.buttonText,
 					filter: 'none',
 					'&:active:not(:disabled)': {
 						...PRESSED_EDGE,

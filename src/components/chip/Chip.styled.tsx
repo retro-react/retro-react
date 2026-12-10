@@ -19,7 +19,7 @@ export const Chip = styled.div<{ $color: ChipColor; $clickable?: boolean }>`
 	font-weight: normal;
 	line-height: 14px;
 	background: ${({ $color, theme }) => systemColor($color, theme)};
-	color: ${({ $color }) => systemTextColor($color)};
+	color: ${({ $color, theme }) => systemTextColor($color, theme)};
 	cursor: default;
 	user-select: none;
 

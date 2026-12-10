@@ -2,6 +2,7 @@
 import { forwardRef } from 'react';
 import { ThemeUICSSObject } from 'theme-ui';
 import commonClassNames from '../../constants/commonClassNames';
+import { SYS } from '../../constants/system';
 import { classNames } from '../../utils/classNames';
 import {
 	ColorGradients,
@@ -59,7 +60,7 @@ export const Divider = forwardRef<HTMLDivElement, DividerProps>(
 		// Grey first, white second: the line looks cut into the surface.
 		const etched = `linear-gradient(${
 			orientation === 'horizontal' ? 'to bottom' : 'to right'
-		}, #808080 50%, #ffffff 50%)`;
+		}, ${SYS.buttonShadow} 50%, ${SYS.buttonHighlight} 50%)`;
 
 		return (
 			<div

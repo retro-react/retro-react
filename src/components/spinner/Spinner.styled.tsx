@@ -1,9 +1,9 @@
 import { keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import { raised } from '../../constants/bevels';
-import { VGA_BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { SYSTEM_FONT } from '../../constants/fonts';
 import { reducedMotion } from '../../constants/states';
+import { SYS } from '../../constants/system';
 import { SpinnerSize } from './Spinner';
 
 // Authentic WIN31 spinning animation - simple rotation
@@ -68,7 +68,7 @@ export const HourglassSpinner = styled.div<{ $size: SpinnerSize }>`
 		width: 100%;
 		height: 100%;
 		font-size: ${({ $size }) => spinnerSize[$size]};
-		color: ${VGA_BLACK};
+		color: ${SYS.buttonText};
 		line-height: 1;
 		animation: ${spin} 1.5s linear infinite;
 		${reducedMotion}
@@ -92,7 +92,7 @@ const dotSize = {
 export const Dot = styled.div<{ $size: SpinnerSize }>`
 	width: ${({ $size }) => dotSize[$size]};
 	height: ${({ $size }) => dotSize[$size]};
-	background: ${VGA_BLACK};
+	background: ${SYS.buttonText};
 	border-radius: 0; /* Square dots for authentic feel */
 	animation: ${dotPulse} 1s ease-in-out infinite;
 	${reducedMotion}
@@ -128,7 +128,7 @@ export const Bar = styled.div<{ $size: SpinnerSize }>`
 	--spinner-bar-max: ${({ $size }) => barSize[$size].max};
 	width: ${({ $size }) => barSize[$size].width};
 	height: var(--spinner-bar-min);
-	background: ${VGA_BLACK};
+	background: ${SYS.buttonText};
 	animation: ${barHeight} 1.2s ease-in-out infinite;
 	${reducedMotion}
 
@@ -150,7 +150,7 @@ export const Bar = styled.div<{ $size: SpinnerSize }>`
 export const RotatingSpinner = styled.div<{ $size: SpinnerSize }>`
 	width: ${({ $size }) => spinnerSize[$size]};
 	height: ${({ $size }) => spinnerSize[$size]};
-	background: ${WIN31_BUTTON_FACE};
+	background: ${SYS.buttonFace};
 
 	/* Authentic WIN31 raised border */
 	${raised}
@@ -166,7 +166,7 @@ export const RotatingSpinner = styled.div<{ $size: SpinnerSize }>`
 		left: 50%;
 		width: 2px;
 		height: 2px;
-		background: ${VGA_BLACK};
+		background: ${SYS.buttonText};
 		transform: translate(-50%, -50%);
 	}
 

@@ -8,17 +8,13 @@ import {
 	statusField,
 } from '../../constants/bevels';
 import { SCREEN_XM } from '../../constants/breakpoints';
-import {
-	VGA_BLACK,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import {
 	focusVisible,
 	reducedMotion,
 	selectedHighlight,
 } from '../../constants/states';
+import { SYS } from '../../constants/system';
 import { NavbarVariant } from './Navbar';
 
 // Every variant is grey chrome. They differ in their edge and in how the
@@ -28,7 +24,7 @@ const containerEdge = (variant: NavbarVariant) => {
 		case 'menu-bar':
 			return css`
 				padding: 0;
-				border-bottom: 1px solid ${WIN31_BUTTON_SHADOW};
+				border-bottom: 1px solid ${SYS.buttonShadow};
 			`;
 		case 'status-bar':
 			return css`
@@ -51,7 +47,7 @@ const itemLook = (variant: NavbarVariant, open = false) =>
 		? css`
 				min-height: 20px;
 				padding: 2px 6px;
-				background: ${WIN31_BUTTON_FACE};
+				background: ${SYS.buttonFace};
 				${statusField}
 				cursor: default;
 			`
@@ -73,7 +69,7 @@ const itemLook = (variant: NavbarVariant, open = false) =>
 					height: 23px;
 					padding: 3px 12px;
 					text-align: center;
-					background: ${WIN31_BUTTON_FACE};
+					background: ${SYS.buttonFace};
 					${open ? pressed : raisedButton}
 					${open && 'padding: 4px 11px 2px 13px;'}
 
@@ -91,8 +87,8 @@ export const NavbarContainer = styled.nav<{
 	align-items: center;
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
-	background: ${WIN31_BUTTON_FACE};
-	color: ${VGA_BLACK};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 
 	position: sticky;
 	top: 0;
@@ -126,7 +122,7 @@ export const NavbarItemsContainer = styled.ul<{
 		top: 100%;
 		right: 0;
 		width: 100%;
-		background: ${WIN31_BUTTON_FACE};
+		background: ${SYS.buttonFace};
 		transition:
 			max-height 0.3s ease-in-out,
 			visibility 0.3s ease-in-out;
@@ -140,7 +136,7 @@ export const NavbarItemsContainer = styled.ul<{
 `;
 
 export const NavbarItemWrapper = styled.li`
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 	font-family: ${SYSTEM_FONT};
 
 	@media (max-width: ${SCREEN_XM}px) {
@@ -159,7 +155,7 @@ export const NavItem = styled.span<{
 	font-weight: normal;
 	line-height: 14px;
 	white-space: nowrap;
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 	cursor: pointer;
 	position: relative;
 	transition: none;
@@ -194,13 +190,13 @@ export const HamburgerMenu = styled.button<{
 	padding: 0;
 	${({ $open }) => ($open ? pressed : raisedButton)}
 	/* Three black bars, 12px wide. */
-	background: ${WIN31_BUTTON_FACE}
+	background: ${SYS.buttonFace}
 		linear-gradient(
-			${VGA_BLACK} 0 2px,
+			${SYS.buttonText} 0 2px,
 			transparent 2px 4px,
-			${VGA_BLACK} 4px 6px,
+			${SYS.buttonText} 4px 6px,
 			transparent 6px 8px,
-			${VGA_BLACK} 8px 10px
+			${SYS.buttonText} 8px 10px
 		)
 		no-repeat center / 12px 10px;
 	cursor: pointer;
@@ -244,7 +240,7 @@ export const NavMenuTrigger = styled.button<{
 	font-weight: normal;
 	line-height: 14px;
 	white-space: nowrap;
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 	cursor: pointer;
 	position: relative;
 	transition: none;
@@ -277,6 +273,6 @@ export const NavMenuDropdown = styled.div<{
 	box-sizing: border-box;
 	${raised}
 	padding: 2px;
-	background: ${WIN31_BUTTON_FACE};
+	background: ${SYS.buttonFace};
 	min-width: 120px;
 `;

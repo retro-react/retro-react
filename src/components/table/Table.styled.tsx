@@ -1,10 +1,11 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { pressed, raisedButton, sunken } from '../../constants/bevels';
-import { BLACK, WHITE, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { classicScrollbars } from '../../constants/scrollbars';
 import { focusVisible, selectedHighlight } from '../../constants/states';
+import { SYS } from '../../constants/system';
+import { glyph } from '../../themes/glyphs';
 import getColorScheme from '../../utils/getColorScheme';
 import { tint } from '../../utils/mixColor';
 import { TableColors } from './Table';
@@ -15,18 +16,26 @@ const svg = (path: string) =>
 	)}")`;
 
 const SORT_ARROWS = {
-	ascending: svg('M3 2h2v1H3zM2 3h4v1H2zM1 4h6v1H1zM0 5h8v1H0z'),
-	descending: svg('M0 2h8v1H0zM1 3h6v1H1zM2 4h4v1H2zM3 5h2v1H3z'),
+	ascending: glyph(
+		'sort-ascending',
+		svg('M3 2h2v1H3zM2 3h4v1H2zM1 4h6v1H1zM0 5h8v1H0z'),
+	),
+	descending: glyph(
+		'sort-descending',
+		svg('M0 2h8v1H0zM1 3h6v1H1zM2 4h4v1H2zM3 5h2v1H3z'),
+	),
 };
 
-const GRID_LINE = WIN31_BUTTON_FACE;
+const GRID_LINE = SYS.buttonFace;
+// Half way between a face and a window: #dfdfdf in Windows Standard.
+const STRIPE = `color-mix(in srgb, ${SYS.buttonFace} 51%, ${SYS.window})`;
 
 export const TableWrapper = styled.div<{ $maxHeight?: string }>`
 	box-sizing: border-box;
 	${sunken}
 	/* Keeps the content off the inner line of the edge */
 	padding: 1px;
-	background-color: ${WHITE};
+	background-color: ${SYS.window};
 	${classicScrollbars}
 	${({ $maxHeight }) =>
 		$maxHeight &&
@@ -49,7 +58,7 @@ export const TableContainer = styled.table<{
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
 	line-height: 15px;
-	color: ${BLACK};
+	color: ${SYS.windowText};
 	width: 100%;
 	border-collapse: separate;
 	border-spacing: 0;
@@ -86,8 +95,8 @@ export const TableHeaderCell = styled.th<{
 }>`
 	box-sizing: border-box;
 	${raisedButton}
-	background-color: ${WIN31_BUTTON_FACE};
-	color: ${BLACK};
+	background-color: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 	font-weight: normal;
 	height: 18px;
 	padding: 0 5px;
@@ -100,8 +109,8 @@ export const TableHeaderCell = styled.th<{
 		$sortable &&
 		`
 		&:active {
-			border-color: ${BLACK} ${WHITE} ${WHITE} ${BLACK};
-			box-shadow: inset 1px 1px 0 #808080, inset -1px -1px 0 #dfdfdf;
+			border-color: ${SYS.buttonDkShadow} ${SYS.buttonHighlight} ${SYS.buttonHighlight} ${SYS.buttonDkShadow};
+			box-shadow: inset 1px 1px 0 ${SYS.buttonShadow}, inset -1px -1px 0 ${SYS.buttonLight};
 			padding: 1px 4px 0 6px;
 		}
 
@@ -150,7 +159,7 @@ export const Tr = styled.tr<{
 		&:nth-of-type(even) {
 			background-color: ${
 				$color === 'greyscale'
-					? '#dfdfdf'
+					? STRIPE
 					: $color === 'warn'
 						? tint(getColorScheme($color), 30)
 						: tint(getColorScheme($color), 55)
@@ -174,7 +183,7 @@ export const Tr = styled.tr<{
 export const PaginationContainer = styled.div<{ $bordered?: boolean }>`
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
-	color: ${BLACK};
+	color: ${SYS.buttonText};
 	display: flex;
 	justify-content: end;
 	align-items: center;
@@ -190,8 +199,8 @@ export const PaginationButton = styled.button`
 	height: 23px;
 	margin: 0;
 	padding: 0;
-	color: ${BLACK};
-	background-color: ${WIN31_BUTTON_FACE};
+	color: ${SYS.buttonText};
+	background-color: ${SYS.buttonFace};
 	${raisedButton}
 	${focusVisible(-4)}
 

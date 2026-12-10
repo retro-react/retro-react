@@ -1,10 +1,11 @@
 import { css } from '@emotion/react';
+import { SYS } from './system';
 
-// The four colours of a Windows 95 3D edge.
-const EDGE_DARKEST = '#000000';
-const EDGE_SHADOW = '#808080';
-const EDGE_LIGHT = '#dfdfdf';
-const EDGE_HIGHLIGHT = '#ffffff';
+// The four colours of a Windows 95 3D edge. They follow the colour scheme.
+const EDGE_DARKEST = SYS.buttonDkShadow;
+const EDGE_SHADOW = SYS.buttonShadow;
+const EDGE_LIGHT = SYS.buttonLight;
+const EDGE_HIGHLIGHT = SYS.buttonHighlight;
 
 // Each edge is two 1px lines: the border is the outer line and the inset
 // shadow is the inner one. The line order differs between windows, buttons

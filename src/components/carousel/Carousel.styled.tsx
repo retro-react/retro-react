@@ -1,18 +1,15 @@
 import styled from '@emotion/styled';
 import { pressed, raised, raisedButton, sunken } from '../../constants/bevels';
-import {
-	VGA_BLACK,
-	WIN31_BLUE,
-	WIN31_BUTTON_FACE,
-} from '../../constants/colors';
 import { SYSTEM_FONT } from '../../constants/fonts';
 import { focusVisible, reducedMotion } from '../../constants/states';
+import { SYS } from '../../constants/system';
+import { glyph } from '../../themes/glyphs';
 
 export const CarouselWrapper = styled.div`
 	position: relative;
 	overflow: hidden;
 
-	background: ${WIN31_BUTTON_FACE};
+	background: ${SYS.buttonFace};
 	${sunken};
 	/* Keeps the slides off the inner line of the edge */
 	box-sizing: border-box;
@@ -33,7 +30,7 @@ export const CarouselNav = styled.div`
 	gap: 4px;
 	padding: 4px 8px;
 
-	background: ${WIN31_BUTTON_FACE};
+	background: ${SYS.buttonFace};
 	${raised};
 `;
 
@@ -44,7 +41,7 @@ export const CarouselDot = styled.button<{ $isActive: boolean }>`
 	margin: 0;
 	padding: 0;
 
-	background: ${(props) => (props.$isActive ? WIN31_BLUE : WIN31_BUTTON_FACE)};
+	background: ${(props) => (props.$isActive ? SYS.highlight : SYS.buttonFace)};
 	${(props) => (props.$isActive ? pressed : raisedButton)};
 
 	${focusVisible(1)}
@@ -90,8 +87,14 @@ const arrow = (path: string) =>
 	)}")`;
 
 const ARROWS = {
-	left: arrow('M3 0h1v7H3zM2 1h1v5H2zM1 2h1v3H1zM0 3h1v1H0z'),
-	right: arrow('M0 0h1v7H0zM1 1h1v5H1zM2 2h1v3H2zM3 3h1v1H3z'),
+	left: glyph(
+		'arrow-left',
+		arrow('M3 0h1v7H3zM2 1h1v5H2zM1 2h1v3H1zM0 3h1v1H0z'),
+	),
+	right: glyph(
+		'arrow-right',
+		arrow('M0 0h1v7H0zM1 1h1v5H1zM2 2h1v3H2zM3 3h1v1H3z'),
+	),
 };
 
 export const CarouselButton = styled.button<{
@@ -108,11 +111,11 @@ export const CarouselButton = styled.button<{
 	margin: 0;
 	padding: 0;
 
-	background: ${WIN31_BUTTON_FACE} ${(props) => ARROWS[props.$position]}
-		no-repeat center;
+	background: ${SYS.buttonFace} ${(props) => ARROWS[props.$position]} no-repeat
+		center;
 	${raisedButton};
 
-	color: ${VGA_BLACK};
+	color: ${SYS.buttonText};
 
 	/* Only the arrow moves when the button is held down */
 	&:active {

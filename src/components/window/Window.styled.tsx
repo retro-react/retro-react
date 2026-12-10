@@ -1,15 +1,15 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { pressed, raised, raisedButton } from '../../constants/bevels';
-import {
-	VGA_BLACK,
-	VGA_WHITE,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { focusVisible } from '../../constants/states';
-import getColorScheme, { ComponentColors } from '../../utils/getColorScheme';
+import { SYS } from '../../constants/system';
+import { glyph } from '../../themes/glyphs';
+import {
+	ComponentColors,
+	getTitleColor,
+	getTitleTextColor,
+} from '../../utils/getColorScheme';
 
 const svg = (width: number, height: number, body: string) =>
 	`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${width}' height='${height}' shape-rendering='crispEdges'%3E${body}%3C/svg%3E")`;
@@ -17,21 +17,27 @@ const svg = (width: number, height: number, body: string) =>
 // The 8x7 pixel X of a Windows 95 Close button.
 const CLOSE_PATH =
 	'M0 0h2v1H0zM6 0h2v1H6zM1 1h2v1H1zM5 1h2v1H5zM2 2h4v1H2zM3 3h2v1H3zM2 4h4v1H2zM1 5h2v1H1zM5 5h2v1H5zM0 6h2v1H0zM6 6h2v1H6z';
-const CLOSE_GLYPH = svg(8, 7, `%3Cpath d='${CLOSE_PATH}'/%3E`);
-const CLOSE_GLYPH_DISABLED = svg(
-	9,
-	8,
-	`%3Cpath transform='translate(1 1)' fill='%23fff' d='${CLOSE_PATH}'/%3E%3Cpath fill='%23808080' d='${CLOSE_PATH}'/%3E`,
+const CLOSE_GLYPH = glyph('close', svg(8, 7, `%3Cpath d='${CLOSE_PATH}'/%3E`));
+const CLOSE_GLYPH_DISABLED = glyph(
+	'close-disabled',
+	svg(
+		9,
+		8,
+		`%3Cpath transform='translate(1 1)' fill='%23fff' d='${CLOSE_PATH}'/%3E%3Cpath fill='%23808080' d='${CLOSE_PATH}'/%3E`,
+	),
 );
 
 /**
  * The 12x12 size grip drawn in the bottom right corner of a resizable
  * window or a status bar: three diagonal ridges, white over grey.
  */
-export const SIZE_GRIP = svg(
-	12,
-	12,
-	`%3Cpath fill='%23fff' d='M11 0h1v1h-1zM10 1h1v1h-1zM9 2h1v1H9zM8 3h1v1H8zM7 4h1v1H7zM11 4h1v1h-1zM6 5h1v1H6zM10 5h1v1h-1zM5 6h1v1H5zM9 6h1v1H9zM4 7h1v1H4zM8 7h1v1H8zM3 8h1v1H3zM7 8h1v1H7zM11 8h1v1h-1zM2 9h1v1H2zM6 9h1v1H6zM10 9h1v1h-1zM1 10h1v1H1zM5 10h1v1H5zM9 10h1v1H9zM0 11h1v1H0zM4 11h1v1H4zM8 11h1v1H8z'/%3E%3Cpath fill='%23808080' d='M11 1h1v1h-1zM10 2h2v1h-2zM9 3h2v1H9zM8 4h2v1H8zM7 5h2v1H7zM11 5h1v1h-1zM6 6h2v1H6zM10 6h2v1h-2zM5 7h2v1H5zM9 7h2v1H9zM4 8h2v1H4zM8 8h2v1H8zM3 9h2v1H3zM7 9h2v1H7zM11 9h1v1h-1zM2 10h2v1H2zM6 10h2v1H6zM10 10h2v1h-2zM1 11h2v1H1zM5 11h2v1H5zM9 11h2v1H9z'/%3E`,
+export const SIZE_GRIP = glyph(
+	'size-grip',
+	svg(
+		12,
+		12,
+		`%3Cpath fill='%23fff' d='M11 0h1v1h-1zM10 1h1v1h-1zM9 2h1v1H9zM8 3h1v1H8zM7 4h1v1H7zM11 4h1v1h-1zM6 5h1v1H6zM10 5h1v1h-1zM5 6h1v1H5zM9 6h1v1H9zM4 7h1v1H4zM8 7h1v1H8zM3 8h1v1H3zM7 8h1v1H7zM11 8h1v1h-1zM2 9h1v1H2zM6 9h1v1H6zM10 9h1v1h-1zM1 10h1v1H1zM5 10h1v1H5zM9 10h1v1H9zM0 11h1v1H0zM4 11h1v1H4zM8 11h1v1H8z'/%3E%3Cpath fill='%23808080' d='M11 1h1v1h-1zM10 2h2v1h-2zM9 3h2v1H9zM8 4h2v1H8zM7 5h2v1H7zM11 5h1v1h-1zM6 6h2v1H6zM10 6h2v1h-2zM5 7h2v1H5zM9 7h2v1H9zM4 8h2v1H4zM8 8h2v1H8zM3 9h2v1H3zM7 9h2v1H7zM11 9h1v1h-1zM2 10h2v1H2zM6 10h2v1H6zM10 10h2v1h-2zM1 11h2v1H1zM5 11h2v1H5zM9 11h2v1H9z'/%3E`,
+	),
 );
 
 /** Title bar shared by Window and Modal: 18px tall, bold white on navy. */
@@ -46,7 +52,7 @@ export const titleBar = css`
 	font-size: ${FONT_SIZES.NORMAL};
 	font-weight: bold;
 	line-height: 18px;
-	color: ${VGA_WHITE};
+	color: ${SYS.activeTitleText};
 	flex-shrink: 0;
 `;
 
@@ -68,8 +74,8 @@ export const captionButton = css`
 	padding: 0;
 	margin: 0;
 	${raisedButton}
-	background: ${WIN31_BUTTON_FACE} ${CLOSE_GLYPH} no-repeat 3px 2px;
-	color: ${VGA_BLACK};
+	background: ${SYS.buttonFace} ${CLOSE_GLYPH} no-repeat 3px 2px;
+	color: ${SYS.buttonText};
 	/* The glyph is a background image, so any text content is hidden. */
 	font-size: 0;
 	line-height: 0;
@@ -97,8 +103,8 @@ export const WindowContainer = styled.div<{
 	box-sizing: border-box;
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
-	color: ${VGA_BLACK};
-	background: ${WIN31_BUTTON_FACE};
+	color: ${SYS.buttonText};
+	background: ${SYS.buttonFace};
 	${raised}
 	/* One pixel of face between the edge and the content. */
 	padding: 2px;
@@ -113,11 +119,14 @@ export const WindowTitleBar = styled.div<{
 	$draggable: boolean;
 }>`
 	${titleBar}
-	color: ${(props) => (props.$active ? VGA_WHITE : WIN31_BUTTON_FACE)};
+	color: ${(props) =>
+		props.$active
+			? getTitleTextColor(props.$color, props.theme)
+			: SYS.inactiveTitleText};
 	background: ${(props) =>
 		props.$active
-			? getColorScheme(props.$color, props.theme)
-			: WIN31_BUTTON_SHADOW};
+			? getTitleColor(props.$color, props.theme)
+			: SYS.inactiveTitle};
 	cursor: ${(props) => (props.$draggable ? 'move' : 'default')};
 `;
 
@@ -152,8 +161,8 @@ export const WindowContent = styled.div`
 	min-height: 0;
 	overflow: auto;
 	padding: 8px;
-	background: ${WIN31_BUTTON_FACE};
-	color: ${VGA_BLACK};
+	background: ${SYS.buttonFace};
+	color: ${SYS.buttonText};
 	user-select: text;
 `;
 

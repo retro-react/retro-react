@@ -1,18 +1,13 @@
 import { css, keyframes } from '@emotion/react';
 import styled from '@emotion/styled';
 import { pressed, raisedButton, sunken } from '../../constants/bevels';
-import {
-	BLACK,
-	WHITE,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import {
 	disabledText,
 	focusVisible,
 	reducedMotion,
 } from '../../constants/states';
+import { SYS } from '../../constants/system';
 
 const spin = keyframes`
 	from {
@@ -26,7 +21,7 @@ const spin = keyframes`
 export const AccordionWrapper = styled.div`
 	font-family: ${SYSTEM_FONT};
 	margin-bottom: 2px;
-	background-color: ${WIN31_BUTTON_FACE};
+	background-color: ${SYS.buttonFace};
 `;
 
 export const AccordionHeader = styled.button<{
@@ -39,14 +34,14 @@ export const AccordionHeader = styled.button<{
 	box-sizing: border-box;
 	min-height: 23px;
 	margin: 0;
-	background-color: ${WIN31_BUTTON_FACE};
+	background-color: ${SYS.buttonFace};
 	${raisedButton};
 	padding: 3px 6px;
 	font-size: ${FONT_SIZES.NORMAL};
 	font-weight: normal;
 	font-family: ${SYSTEM_FONT};
 	line-height: 13px;
-	color: ${BLACK};
+	color: ${SYS.buttonText};
 	width: 100%;
 	cursor: ${(props) => (props.$disabled ? 'not-allowed' : 'pointer')};
 	text-align: left;
@@ -100,7 +95,7 @@ export const AccordionToggleIcon = styled.span<{
 	justify-content: center;
 	font-size: 8px;
 	line-height: 1;
-	color: ${BLACK};
+	color: ${SYS.buttonText};
 	margin-left: 8px;
 	min-width: 12px;
 	height: 12px;
@@ -138,18 +133,18 @@ export const AccordionContentInner = styled.div`
 	box-sizing: border-box;
 	margin-top: 2px;
 	padding: 6px 8px;
-	background-color: ${WHITE};
+	background-color: ${SYS.window};
 	${sunken}
 	font-size: ${FONT_SIZES.NORMAL};
 	line-height: 1.4;
-	color: ${BLACK};
+	color: ${SYS.windowText};
 `;
 
 export const LoadingContent = styled.div`
 	display: flex;
 	align-items: center;
 	gap: 8px;
-	color: ${WIN31_BUTTON_SHADOW};
+	color: ${SYS.grayText};
 	font-style: italic;
 	padding: 8px 0;
 `;

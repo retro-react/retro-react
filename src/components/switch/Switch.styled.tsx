@@ -1,12 +1,7 @@
 import styled from '@emotion/styled';
 import { raisedButton, sunken } from '../../constants/bevels';
-import {
-	VGA_BLACK,
-	WHITE,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { SYSTEM_FONT } from '../../constants/fonts';
+import { SYS } from '../../constants/system';
 import getColorScheme, { ComponentColors } from '../../utils/getColorScheme';
 import { SwitchSize, SwitchVariant } from './Switch';
 
@@ -48,7 +43,7 @@ export const SwitchSlider = styled.span<{
 	left: 0;
 	right: 0;
 	bottom: 0;
-	background: ${(props) => (props.$disabled ? WIN31_BUTTON_FACE : WHITE)};
+	background: ${(props) => (props.$disabled ? SYS.buttonFace : SYS.window)};
 	${sunken}
 	border-radius: ${({ $variant }) => ($variant === 'rounded' ? '20px' : '0')};
 	transition: none;
@@ -61,7 +56,7 @@ export const SwitchSlider = styled.span<{
 		top: 1px;
 		width: ${({ $size }) => SIZES[$size].height - 4}px;
 		height: ${({ $size }) => SIZES[$size].height - 4}px;
-		background: ${WIN31_BUTTON_FACE};
+		background: ${SYS.buttonFace};
 		${raisedButton}
 		border-radius: ${({ $variant }) => ($variant === 'rounded' ? '50%' : '0')};
 		transition: none;
@@ -74,14 +69,14 @@ export const SwitchSlider = styled.span<{
 	}
 
 	input:focus-visible + & {
-		outline: 1px dotted ${VGA_BLACK};
+		outline: 1px dotted ${SYS.windowFrame};
 		outline-offset: 1px;
 	}
 
 	input:checked + & {
 		background: ${(props) =>
 			props.$disabled || props.$color === 'greyscale'
-				? WIN31_BUTTON_SHADOW
+				? SYS.buttonShadow
 				: getColorScheme(props.$color, props.theme)};
 	}
 `;

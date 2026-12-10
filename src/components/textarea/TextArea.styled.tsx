@@ -1,15 +1,10 @@
 import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import { sunken } from '../../constants/bevels';
-import {
-	VGA_BLACK,
-	VGA_WHITE,
-	WIN31_BUTTON_FACE,
-	WIN31_BUTTON_SHADOW,
-} from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { classicScrollbars } from '../../constants/scrollbars';
 import { disabledText } from '../../constants/states';
+import { SYS } from '../../constants/system';
 import { fieldError, fieldHelper, fieldLabel } from '../input/fieldStyles';
 import type { TextAreaResize, TextAreaSize } from './TextArea';
 
@@ -50,8 +45,8 @@ export const TextArea = styled.textarea<{
 	min-height: 40px;
 	margin: 0;
 	padding: 3px 4px;
-	background: ${VGA_WHITE};
-	color: ${VGA_BLACK};
+	background: ${SYS.window};
+	color: ${SYS.windowText};
 	font-family: ${SYSTEM_FONT};
 	font-size: ${(props) => fontSizes[props.$size]};
 	line-height: 1.3;
@@ -63,16 +58,16 @@ export const TextArea = styled.textarea<{
 	${classicScrollbars}
 
 	&::placeholder {
-		color: ${WIN31_BUTTON_SHADOW};
+		color: ${SYS.grayText};
 		opacity: 1;
 	}
 
 	&:read-only {
-		background-color: ${WIN31_BUTTON_FACE};
+		background-color: ${SYS.buttonFace};
 	}
 
 	&:disabled {
-		background-color: ${WIN31_BUTTON_FACE};
+		background-color: ${SYS.buttonFace};
 		${disabledText}
 		cursor: not-allowed;
 	}

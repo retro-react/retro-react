@@ -31,6 +31,8 @@ export interface TextProps extends React.HTMLAttributes<HTMLDivElement> {
 	/**
 	 * The color of the Text. Supports css color property and theme colors from library.
 	 * Colors included in theme are: `primary`, `secondary`, `success`, `error`, `warn`, `greyscale` and `rainbow`.
+	 * The default black is the button text colour of the colour scheme, so it
+	 * stays readable in a high contrast scheme.
 	 *
 	 * @default '#000000'
 	 */

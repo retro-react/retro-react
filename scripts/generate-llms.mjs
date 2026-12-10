@@ -71,6 +71,7 @@ const GROUPS = {
 		'flexiblelayout',
 		'group',
 	],
+	Theming: ['colorschemeprovider'],
 	'Retro extras': [
 		'crt',
 		'terminal',
@@ -142,6 +143,10 @@ const docsByDirectory = new Map(
 	]),
 );
 
+const schemeCount = Object.keys(
+	createRequire(import.meta.url)(join(root, 'dist/index.js')).colorSchemes,
+).length;
+
 const header = `# ${pkg.name}
 
 > ${pkg.description}
@@ -157,6 +162,7 @@ const conventions = `## Conventions
 - Event handlers you pass are called before the component's own. Call \`event.preventDefault()\` to skip the built-in handling.
 - All modules are marked \`"use client"\`. In the Next.js App Router they can be imported from a Server Component file but render on the client.
 - The look is Windows 95 and 98: grey \`#c0c0c0\` surfaces, navy \`#000080\` selection, no rounded corners. \`Button\` is the grey push button by default; \`variant="primary"\` makes it navy.
+- Colours follow the Windows 95 and 98 colour schemes. Wrap any part of the tree in \`<ColorSchemeProvider scheme={colorSchemes.brick}>\` to change them, or put the result of \`getColorSchemeVariables(colorSchemes.brick)\` on \`:root\`. \`colorSchemes\` has ${schemeCount} schemes, among them \`windowsStandard\` (the default look), \`highContrastBlack\` and \`highContrastWhite\`. A custom scheme is an object of the same shape (\`ColorScheme\`).
 - Put app content inside \`Window\`. Use \`MessageBox\` for confirmations, \`Modal\` for custom dialogs, \`Menubar\` with \`MenubarMenu\` and \`MenuItem\` for application menus, and \`Taskbar\` with \`StartMenu\` for a desktop shell.
 `;
 

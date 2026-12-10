@@ -1,14 +1,14 @@
 import styled from '@emotion/styled';
-import { VGA_BLACK, WIN31_BUTTON_FACE } from '../../constants/colors';
 import { FONT_SIZES, SYSTEM_FONT } from '../../constants/fonts';
 import { disabledText, selectedHighlight } from '../../constants/states';
+import { SYS } from '../../constants/system';
 
 export const Menubar = styled.div`
 	display: flex;
 	flex-wrap: wrap;
 	padding: 0;
-	background: ${WIN31_BUTTON_FACE};
-	color: ${VGA_BLACK};
+	background: ${SYS.menu};
+	color: ${SYS.menuText};
 	font-family: ${SYSTEM_FONT};
 	font-size: ${FONT_SIZES.NORMAL};
 `;
